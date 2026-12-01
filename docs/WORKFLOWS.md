@@ -489,7 +489,7 @@ cells are simulated parity checks, labelled simulated, never
 presented as live harness runs. The context budget became a gate:
 a skill over 2,000 tokens fails the eval run unless it is listed in
 `scripts/context-budget-exceptions.json` with its reason and
-measured tokens — the only exception is `studio-help` (10,792
+measured tokens — the only exception is `studio-help` (13,957
 tokens; it lists the whole roster). The studio-tests suite
 (`studio-tests/`, 971 checks, 0 fail) proves the core, the golden
 runs, the consistency rules, the sync, the hook, the shield, the
@@ -779,6 +779,49 @@ reads and, after the primary was stopped, promoted in 4 seconds and
 accepted a write. Proof
 log + project:
 `workspace/devpeak-live-tests-proof/phase2-slice5-data/`.
+
+## Phase 2 remainder — slice 6: Quality testing family, the suite that proves itself
+
+Slice 6 finishes the Quality testing family: 7/24 → 24/24 (110
+agents, 302 skills — coverage 307 of 320, 95.9%). The plan names
+10 of the 24 (tdd, unit-test, integration-test, e2e-test,
+contract-test, load-test, smoke-check, visual-regression,
+mutation-test, flaky-fix) and leaves 14 slots unnamed ("+ 14
+more"); the slice names the other 14 — coverage-gate, test-data,
+snapshot-test, property-test, api-test, performance-test,
+accessibility-test, regression-test, test-isolation, test-review,
+chaos-test, database-test, mock-strategy, acceptance-test. The
+plan names no new agents for this family — the Quality group of 9
+already exists in full and serves it. The plan's Quality commands
+all existed; /flaky now chains flaky-fix and /regression now chains
+regression-test. No new commands invented. Each skill states its
+distinction from its near neighbour in its own file;
+`validate_core.py` gains `check_quality_testing()` enforcing all
+37 distinction lines. Every Context line matches `peak_context.py
+measure` exactly (17/17) — none over the 2,000-token budget, the
+largest at 1,797 tokens, so no pruning was needed; `studio-help`
+grew 13,319 → 13,957 tokens, still the one budget exception, its
+recorded count updated. The read-through caught one real error in
+the generated content: property-test claimed a ৳120,000 loan at
+12% over 12 months repays ৳127,680 (and an instalment of ৳10,640)
+— neither number follows from any repayment schedule; flat
+interest gives ৳134,400 total and ৳11,200 a month, and the skill
+now says so. Proof: a small loans feature in a fresh temp repo,
+using only the new skills — a deliberately flaky test failing 4 of
+20 runs on unchanged code, quarantined and fixed to 50/50 green; a
+mutation pass with 18/19 killed at first, the survivor killed by a
+new test, final 19/19 (100%, 0 survivors); a visual-regression
+check in chrome-headless-shell with an unchanged re-capture diffing
+at exactly 0.0000% on both viewports while a +24 px filter-bar
+shift diffed 12.1907% (1440 px) and 22.3028% (390 px); a coverage
+gate (80/75/80) that failed at 74.21% lines on unit tests alone
+and passed the full suite at 99.61% / 97.84% / 100%; and a
+contract check 24/24 green. Whole suite 98/98 green, independently
+re-run from the proof directory. Two real bugs found and fixed
+along the way (a shared mutable store making contract tests
+order-dependent, and a p95 budget judged under parallel load).
+Proof log + project:
+`workspace/devpeak-live-tests-proof/phase2-slice6-quality-testing/`.
 
 ## Working rules
 

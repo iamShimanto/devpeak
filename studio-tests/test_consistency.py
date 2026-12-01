@@ -31,13 +31,13 @@ from helpers import (ROOT, list_agent_names, list_command_names,
                      read_text, run_cli)
 
 EXPECTED_AGENTS = 110
-EXPECTED_SKILLS = 285
+EXPECTED_SKILLS = 302
 EXPECTED_RULES = 35
 EXPECTED_COMMANDS = 110
 EXPECTED_TEMPLATES = 180
 # The current-counts line the README must carry (added in Phase 13;
 # update it in the same step as the roster).
-CURRENT_COUNTS_LINE = ("Current: 110 agents, 285 skills, 35 rules, "
+CURRENT_COUNTS_LINE = ("Current: 110 agents, 302 skills, 35 rules, "
                        "110 commands, 180 templates.")
 PHASE_STEP_NAME_RE = re.compile(r"(phase|step)[-_ ]?\d", re.IGNORECASE)
 TREE_DIRS = ("core", "scripts", "docs", "studio-tests", "examples")
@@ -104,10 +104,10 @@ class TestDocsStateTrueCounts(unittest.TestCase):
             len([n for n in FAMILY_PLAN_NAMED.get(f, ())
                  if n not in on_disk])
             for f in FAMILY_TARGETS if f != "Team views")
-        missing = 320 - 290  # 290 present (280 skills + 10 Team views)
-        self.assertEqual(missing_named, 5)
-        self.assertEqual(missing - missing_named, 25)
-        self.assertIn("290 of 320", text,
+        missing = 320 - 307  # 307 present (297 skills + 10 Team views)
+        self.assertEqual(missing_named, 2)
+        self.assertEqual(missing - missing_named, 11)
+        self.assertIn("307 of 320", text,
                       "docs/COVERAGE.md must state the true skill "
                       "coverage (290 of 320)")
         self.assertIn(

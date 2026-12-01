@@ -79,7 +79,8 @@ from validate_data import (
     FRONTEND_AGENTS, FRONTEND_SKILLS,
     DOCS_AGENTS, DOCS_SKILLS, GROWTH_SKILLS, INTEGRATION_SKILLS,
     MOBILE_SKILLS, MOBILE_TEMPLATES, PROTOTYPE_AGENTS,
-    PROTOTYPE_SKILLS, RESEARCH_AGENTS,
+    PROTOTYPE_SKILLS, QUALITY_TESTING_AGENTS,
+    QUALITY_TESTING_SKILLS, RESEARCH_AGENTS,
     RESEARCH_SKILLS, RESEARCH_TEMPLATES, SECURITY_AGENTS,
     SECURITY_EXAMPLES, SECURITY_SKILLS, SECURITY_TEMPLATES,
     SHIP_AGENTS, SHIP_SKILLS, SHIP_TEMPLATES, START_PLAN_AGENTS,
@@ -1557,6 +1558,152 @@ class Checker:
                 self.fail("core/skills/%s/SKILL.md: must name %r, so the "
                           "two are never confused" % (skill, other))
 
+    def check_quality_testing(self):
+        """Quality testing (Phase 2 remainder, slice 6): the 24
+        family skills exist, the 9 Quality agents exist, and the
+        distinction lines between near-neighbour skills stay visible,
+        so no two are ever confused. load-test belongs to Quality
+        testing per the plan — it is not re-counted in Ship. The
+        /flaky command chains flaky-fix and /regression chains
+        regression-test; both skills exist now, so the chains name
+        them instead of the generic e2e-test step."""
+        for name in QUALITY_TESTING_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Quality testing family is missing skill %r"
+                          % name)
+        for name in QUALITY_TESTING_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("Quality testing family is missing agent %r"
+                          % name)
+        distinctions = (
+            ("visual-regression", "e2e-test",
+             "visual-regression proves the journey looks right; "
+             "e2e-test proves it works"),
+            ("visual-regression", "a11y-check",
+             "visual-regression checks rendered pixels; a11y-check "
+             "audits usability"),
+            ("visual-regression", "snapshot-test",
+             "visual-regression compares rendered pixels; "
+             "snapshot-test compares serialised output"),
+            ("mutation-test", "unit-test",
+             "mutation-test proves the test can fail; unit-test "
+             "proves it passes"),
+            ("mutation-test", "coverage-gate",
+             "mutation-test counts mutants killed; coverage-gate "
+             "counts lines run"),
+            ("flaky-fix", "test-isolation",
+             "flaky-fix triages any flaky test; test-isolation "
+             "prevents shared-state causes"),
+            ("flaky-fix", "e2e-test",
+             "flaky-fix fixes journeys that flicker; e2e-test "
+             "writes them"),
+            ("coverage-gate", "mutation-test",
+             "coverage-gate counts lines run; mutation-test counts "
+             "mutants killed"),
+            ("test-data", "seed-data",
+             "test-data designs per-test data; seed-data fills "
+             "fixed demo rows"),
+            ("test-data", "data-quality",
+             "test-data builds the data tests use; data-quality "
+             "checks dataset values"),
+            ("snapshot-test", "visual-regression",
+             "snapshot-test compares serialised output; "
+             "visual-regression compares rendered pixels"),
+            ("snapshot-test", "unit-test",
+             "snapshot-test asserts output shape has not drifted; "
+             "unit-test asserts behaviour"),
+            ("property-test", "unit-test",
+             "property-test checks invariants over generated "
+             "inputs; unit-test checks examples"),
+            ("property-test", "integration-test",
+             "property-test checks generated-input properties; "
+             "integration-test checks cross-module behaviour"),
+            ("api-test", "contract-test",
+             "api-test checks API behaviour; contract-test checks "
+             "shape against the written contract"),
+            ("api-test", "e2e-test",
+             "api-test works at the HTTP level; e2e-test works "
+             "through the UI"),
+            ("performance-test", "load-test",
+             "performance-test asserts single-request budgets; "
+             "load-test sustains concurrent load"),
+            ("performance-test", "performance-review",
+             "performance-test proves budgets in CI; "
+             "performance-review judges slowness"),
+            ("accessibility-test", "a11y-check",
+             "accessibility-test writes automated checks into the "
+             "suite; a11y-check audits a finished page"),
+            ("accessibility-test", "mobile-accessibility",
+             "accessibility-test covers the web suite; "
+             "mobile-accessibility covers mobile screens"),
+            ("regression-test", "bug-fix",
+             "regression-test owns the guard suite; bug-fix fixes "
+             "one bug and adds its test"),
+            ("regression-test", "e2e-test",
+             "regression-test guards fixed bugs; e2e-test covers "
+             "journeys"),
+            ("test-isolation", "flaky-fix",
+             "test-isolation prevents shared-state flakes at the "
+             "source; flaky-fix triages a test already flaky"),
+            ("test-isolation", "integration-test",
+             "test-isolation keeps each test's state separate; "
+             "integration-test crosses module boundaries"),
+            ("test-review", "code-review",
+             "test-review reviews the tests; code-review reviews "
+             "the change"),
+            ("test-review", "eval-set",
+             "test-review judges test code; eval-set judges AI "
+             "features"),
+            ("chaos-test", "load-test",
+             "chaos-test injects failures; load-test measures "
+             "under expected traffic"),
+            ("chaos-test", "disaster-recovery",
+             "chaos-test proves survival; disaster-recovery is "
+             "the plan for coming back"),
+            ("chaos-test", "incident-plan",
+             "chaos-test rehearses the failure; incident-plan "
+             "writes what to do when it happens"),
+            ("database-test", "integration-test",
+             "database-test targets the data layer; "
+             "integration-test crosses modules"),
+            ("database-test", "migration",
+             "database-test proves the schema change; migration "
+             "applies it"),
+            ("database-test", "data-quality",
+             "database-test checks data-layer behaviour; "
+             "data-quality checks dataset values"),
+            ("mock-strategy", "stub-api",
+             "mock-strategy decides test doubles inside tests; "
+             "stub-api is a fake API for prototypes"),
+            ("mock-strategy", "unit-test",
+             "mock-strategy decides which double and where; "
+             "unit-test uses the doubles"),
+            ("acceptance-test", "e2e-test",
+             "acceptance-test proves criteria pass; e2e-test "
+             "proves a journey works"),
+            ("acceptance-test", "spec-writer",
+             "acceptance-test executes the criteria; spec-writer "
+             "writes them"),
+        )
+        for skill, other, _why in distinctions:
+            path = os.path.join(CORE_SKILLS, skill, "SKILL.md")
+            if os.path.isfile(path) and other not in read_text(path):
+                self.fail("core/skills/%s/SKILL.md: must name %r, so the "
+                          "two are never confused" % (skill, other))
+        for command, skill in (("flaky", "flaky-fix"),
+                               ("regression", "regression-test")):
+            path = os.path.join(CORE_COMMANDS, command + ".md")
+            if not os.path.isfile(path):
+                self.fail("Quality testing family is missing command "
+                          "/%s" % command)
+                continue
+            chain = self.chain_section(read_text(path))
+            if "skill:%s" % skill not in chain:
+                self.fail("core/commands/%s.md: chain must name "
+                          "skill:%s" % (command, skill))
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -1783,6 +1930,7 @@ class Checker:
         self.check_build_frontend()
         self.check_start_plan()
         self.check_data()
+        self.check_quality_testing()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

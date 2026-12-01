@@ -197,6 +197,23 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - e2e-test — test one user journey end to end: seeded data, stable selectors, no flaky waits.
 - contract-test — test an API against its written contract: shape, errors, breaking changes.
 - smoke-check — smoke-check a change or a deploy: health, main pages, login, no console errors.
+- visual-regression — catch real layout changes with screenshot and pixel-diff testing — baselines, thresholds, and masked regions, reviewed before any baseline moves.
+- mutation-test — prove tests can actually catch faults by seeding small mutations into the code and checking the suite kills each one — a mutation score, not a coverage number.
+- flaky-fix — triage, quarantine, and fix tests that pass and fail on the same code — classify the cause, prove the fix with repeated runs, and keep the suite trusted.
+- coverage-gate — enforce numeric coverage thresholds in CI — lines, branches, and functions, per module and overall, with a red build below the bar.
+- test-data — design the data each test needs — fixtures, factories, and per-test rows that are small, named, and independent, so a test fails for its own reason.
+- snapshot-test — catch output-shape drift by snapshotting serialised output — DOM, API responses, and rendered text — and failing when the shape changes without review.
+- property-test — prove a property holds for every generated input — invariants over hundreds of random cases, with the failing case shrunk to its smallest form.
+- api-test — test one HTTP API's behaviour at the wire — auth, errors, pagination, idempotency, and the response clients actually get.
+- performance-test — assert single-request latency and resource budgets inside the test suite — one request, one budget, failing CI when it slips.
+- accessibility-test — run automated accessibility checks inside the test suite and CI — axe rules on every page, failing the build on violations.
+- regression-test — own the regression suite that guards every fixed bug — one guard test per bug, named for the bug, run on every change.
+- test-isolation — keep every test isolated — fresh state per test, no shared rows, no shared files, parallel-safe by construction.
+- test-review — review test code itself — assertions, mocks, and whether the tests cover the change they guard.
+- chaos-test — inject a real failure into a running system and prove it survives — killed database, slow dependency, lost disk — with a written hypothesis and a measured recovery.
+- database-test — test the data layer itself — migrations on a copy, transactions and rollbacks, repositories against a real database.
+- mock-strategy — decide which test double goes where — mock, stub, fake, or spy — and where the boundary sits.
+- acceptance-test — turn the spec's acceptance criteria into an automated suite that gates release — every criterion executable, every failure blocking.
 - security-review — review one change for security: auth, inputs, secrets, dependencies, leakage.
 - performance-review — review one change against its performance budget, with measurements.
 - bug-fix — fix one bug: reproduce, root cause, minimal fix, regression test.
@@ -674,7 +691,7 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - **Expected output:** the 250 skills, 105 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
-- **Context:** ~13319 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~13957 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

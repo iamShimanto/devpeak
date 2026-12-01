@@ -780,7 +780,7 @@ See [docs/EVALS.md](docs/EVALS.md) for how evals work,
 [docs/EVAL-REPORT.md](docs/EVAL-REPORT.md) for the published report
 — generated from a real run, never hand-written.
 
-Current: 110 agents, 285 skills, 35 rules, 110 commands, 180 templates.
+Current: 110 agents, 302 skills, 35 rules, 110 commands, 180 templates.
 
 - **Coverage audit (new):** `scripts/coverage.py` generates
   `core/skills/INDEX.md`, `core/agents/INDEX.md` and
@@ -809,7 +809,7 @@ Current: 110 agents, 285 skills, 35 rules, 110 commands, 180 templates.
   full-load budget now FAILS the eval run, unless it is listed in
   `scripts/context-budget-exceptions.json` with its reason and its
   measured token count — and a stale exception fails too. The only
-  exception is `studio-help` (10,792 tokens — it lists the whole
+  exception is `studio-help` (13,957 tokens — it lists the whole
   roster; its sections load through `context-retrieve` instead of
   whole).
 - **Studio tests (new):** `studio-tests/` — 971 checks, 0 fail,
@@ -1202,6 +1202,56 @@ templates. Coverage: 290 of 320 (90.6%), 30 skills still missing
   `workspace/devpeak-live-tests-proof/phase2-slice5-data/`. Evals:
   285/285 skills + 110/110 commands, all globals PASS; studio
   tests 1208/1208.
+
+## Phase 2 remainder — slice 6: Quality testing family (17 skills, no new agents)
+
+The sixth slice finishes the Quality testing family: 7/24 → 24/24.
+Current: 110 agents, 302 skills, 35 rules, 110 commands, 180
+templates. Coverage: 307 of 320 (95.9%), 13 skills still missing
+(2 named in the plan, 11 unnamed slots).
+
+- **The 17 skills:** the 3 the plan names that were still missing —
+  visual-regression (screenshot and pixel-diff testing: baselines,
+  thresholds, masked regions, reviewed before any baseline moves),
+  mutation-test (seed small faults and prove the suite kills them —
+  a mutation score, not a coverage number), flaky-fix (triage,
+  quarantine, and fix tests that pass and fail on the same code) —
+  plus the 14 slots the plan leaves unnamed ("+ 14 more"), named in
+  this slice and recorded as slice-named, never as plan-named:
+  coverage-gate, test-data, snapshot-test, property-test, api-test,
+  performance-test, accessibility-test, regression-test,
+  test-isolation, test-review, chaos-test, database-test,
+  mock-strategy, acceptance-test. No new agents (the plan names no
+  agent group for this family — the Quality group of 9 already
+  exists in full and serves it). The plan's Quality commands all
+  existed; /flaky now chains flaky-fix and /regression now chains
+  regression-test. No new commands invented. Each skill states its
+  distinction from its near neighbour in its own file;
+  `validate_core.py` gains `check_quality_testing()` enforcing all
+  37 distinction lines. Every Context line matches
+  `peak_context.py measure` exactly (17/17) — none came in over the
+  2,000-token budget (largest 1,797), so no pruning was needed.
+  `studio-help` lists all 17 skills and grew 13,319 → 13,957 tokens
+  — still the one budget exception, its recorded count updated.
+- **Proof run:** a small loans feature built in a fresh temp repo
+  using only the new skills (Node 24 stdlib only) — a deliberately
+  flaky test that failed 4 of 20 runs on unchanged code, quarantined
+  and fixed to 50/50 green; a mutation pass over the loans service
+  with 18/19 mutants killed at first, the survivor killed by a new
+  test, final 19/19 (100%, 0 survivors); a visual-regression check
+  in chrome-headless-shell where an unchanged re-capture diffed at
+  exactly 0.0000% on both viewports while a +24 px filter-bar shift
+  diffed 12.1907% (1440 px) and 22.3028% (390 px); a coverage gate
+  (80 lines / 75 branches / 80 functions) that failed at 74.21%
+  lines on unit tests alone and passed the full suite at 99.61% /
+  97.84% / 100%; and a contract check 24/24 green against a written
+  contract. Whole suite 98/98 green. Two real bugs found and fixed
+  along the way (a shared mutable store that made contract tests
+  order-dependent, and a p95 budget judged under parallel load).
+  Proof saved at
+  `workspace/devpeak-live-tests-proof/phase2-slice6-quality-testing/`.
+  Evals: 302/302 skills + 110/110 commands, all globals PASS;
+  studio tests 1242/1242.
 
 ## Contributing
 

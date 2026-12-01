@@ -240,6 +240,39 @@ DATA_AGENTS = (
     "database-engineer", "cache-engineer", "migration-engineer",
     "analytics-engineer", "etl-engineer", "backup-engineer")
 
+# Quality testing (Phase 2 remainder, slice 6). The plan §8 names 10
+# skills (tdd, unit-test, integration-test, e2e-test, contract-test,
+# load-test, smoke-check, visual-regression, mutation-test,
+# flaky-fix) and leaves 14 slots unnamed ("+ 14 more"). Seven of
+# the named skills already exist; the other 3 were built in slice 6,
+# along with the 14 unnamed slots, named in slice 6: coverage-gate,
+# test-data, snapshot-test, property-test, api-test,
+# performance-test, accessibility-test, regression-test,
+# test-isolation, test-review, chaos-test, database-test,
+# mock-strategy, acceptance-test. The plan names no new agents for
+# this family — the Quality group (test-engineer, e2e-engineer,
+# qa-tester, code-reviewer, refactor-engineer,
+# performance-engineer, debugger, build-fixer, eval-engineer)
+# already exists in full, and serves it. The plan's Quality
+# commands (/tdd, /test, /e2e, /review, /security-review, /perf,
+# /a11y, /smoke, /fix, /debug, /refactor, /verify, + 8 more) all
+# exist; /flaky now chains flaky-fix and /regression now chains
+# regression-test. load-test belongs to Quality testing (plan §8
+# names it there), not Ship — see the audit note below.
+QUALITY_TESTING_SKILLS = (
+    "tdd", "unit-test", "integration-test", "e2e-test",
+    "contract-test", "load-test", "smoke-check",
+    "visual-regression", "mutation-test", "flaky-fix",
+    "coverage-gate", "test-data", "snapshot-test",
+    "property-test", "api-test", "performance-test",
+    "accessibility-test", "regression-test", "test-isolation",
+    "test-review", "chaos-test", "database-test",
+    "mock-strategy", "acceptance-test")
+QUALITY_TESTING_AGENTS = (
+    "test-engineer", "e2e-engineer", "qa-tester", "code-reviewer",
+    "refactor-engineer", "performance-engineer", "debugger",
+    "build-fixer", "eval-engineer")
+
 # Prototype and explore (Phase 2 remainder, slice 1). The plan §8
 # names 6 skills (prototype, spike, poc-to-production, cut-scope,
 # mvp-scope, experiment) and leaves 6 slots unnamed ("+ 6 more").
@@ -375,9 +408,7 @@ FAMILY_MEMBERS = {
     "Data": DATA_SKILLS,
     "Mobile": MOBILE_SKILLS,
     "AI and LLM": AI_SKILLS,
-    "Quality testing": (
-        "tdd", "unit-test", "integration-test", "e2e-test",
-        "contract-test", "load-test", "smoke-check"),
+    "Quality testing": QUALITY_TESTING_SKILLS,
     "Quality review": (
         "code-review", "security-review", "performance-review",
         "bug-fix", "refactor", "build-fix", "root-cause"),

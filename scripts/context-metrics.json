@@ -9,6 +9,18 @@
       "over_budget": false
     },
     {
+      "description_tokens": 50,
+      "full_tokens": 1750,
+      "name": "acceptance-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 50,
+      "full_tokens": 1696,
+      "name": "accessibility-test",
+      "over_budget": false
+    },
+    {
       "description_tokens": 49,
       "full_tokens": 879,
       "name": "activation-metric",
@@ -90,6 +102,12 @@
       "description_tokens": 48,
       "full_tokens": 1999,
       "name": "api-gateway",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 54,
+      "full_tokens": 1730,
+      "name": "api-test",
       "over_budget": false
     },
     {
@@ -231,6 +249,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 60,
+      "full_tokens": 1745,
+      "name": "chaos-test",
+      "over_budget": false
+    },
+    {
       "description_tokens": 55,
       "full_tokens": 1828,
       "name": "charts-ui",
@@ -357,6 +381,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 55,
+      "full_tokens": 1694,
+      "name": "coverage-gate",
+      "over_budget": false
+    },
+    {
       "description_tokens": 42,
       "full_tokens": 1939,
       "name": "cron-job",
@@ -438,6 +468,12 @@
       "description_tokens": 51,
       "full_tokens": 1979,
       "name": "data-table",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1780,
+      "name": "database-test",
       "over_budget": false
     },
     {
@@ -672,6 +708,12 @@
       "description_tokens": 46,
       "full_tokens": 1621,
       "name": "file-upload",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 53,
+      "full_tokens": 1730,
+      "name": "flaky-fix",
       "over_budget": false
     },
     {
@@ -1017,6 +1059,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 43,
+      "full_tokens": 1779,
+      "name": "mock-strategy",
+      "over_budget": false
+    },
+    {
       "description_tokens": 51,
       "full_tokens": 1993,
       "name": "modal-dialog",
@@ -1044,6 +1092,12 @@
       "description_tokens": 49,
       "full_tokens": 1714,
       "name": "multi-tenant-data",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 53,
+      "full_tokens": 1584,
+      "name": "mutation-test",
       "over_budget": false
     },
     {
@@ -1143,6 +1197,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 52,
+      "full_tokens": 1690,
+      "name": "performance-test",
+      "over_budget": false
+    },
+    {
       "description_tokens": 44,
       "full_tokens": 756,
       "name": "permission-audit",
@@ -1200,6 +1260,12 @@
       "description_tokens": 43,
       "full_tokens": 913,
       "name": "prompt-versioning",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 55,
+      "full_tokens": 1781,
+      "name": "property-test",
       "over_budget": false
     },
     {
@@ -1302,6 +1368,12 @@
       "description_tokens": 39,
       "full_tokens": 1012,
       "name": "refactor",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1725,
+      "name": "regression-test",
       "over_budget": false
     },
     {
@@ -1503,6 +1575,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 57,
+      "full_tokens": 1710,
+      "name": "snapshot-test",
+      "over_budget": false
+    },
+    {
       "description_tokens": 53,
       "full_tokens": 1740,
       "name": "soft-delete",
@@ -1582,7 +1660,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 13319,
+      "full_tokens": 13957,
       "name": "studio-help",
       "over_budget": true
     },
@@ -1620,6 +1698,24 @@
       "description_tokens": 40,
       "full_tokens": 976,
       "name": "tdd",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 57,
+      "full_tokens": 1740,
+      "name": "test-data",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1797,
+      "name": "test-isolation",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1774,
+      "name": "test-review",
       "over_budget": false
     },
     {
@@ -1674,6 +1770,12 @@
       "description_tokens": 42,
       "full_tokens": 1108,
       "name": "version-tag",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 61,
+      "full_tokens": 1714,
+      "name": "visual-regression",
       "over_budget": false
     },
     {

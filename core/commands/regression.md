@@ -17,7 +17,7 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:e2e-engineer | Runs the regression journeys end to end. |
-| 2 | skill:e2e-test | Runs the end-to-end flow for the affected journeys. |
+| 2 | skill:regression-test | Runs the regression set that guards what already worked, and names the first break. |
 
 ## Inputs
 

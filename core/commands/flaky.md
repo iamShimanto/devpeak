@@ -17,7 +17,7 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:e2e-engineer | Owns flaky-test triage: reproduce, decide test or code, fix or quarantine. |
-| 2 | skill:e2e-test | Runs the end-to-end flow the flaky test belongs to. |
+| 2 | skill:flaky-fix | Triages the flaky test: reproduce, find the cause, fix it or quarantine it the same day. |
 
 ## Inputs
 
