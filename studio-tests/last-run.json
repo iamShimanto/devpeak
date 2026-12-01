@@ -48,9 +48,9 @@
       "total": 43
     }
   },
-  "generated_at": "2026-12-01T10:51:09.789268Z",
+  "generated_at": "2026-12-01T10:52:24.804998Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "c269e37",
+  "git_head": "0f15ac7",
   "passed": 971,
   "total": 971
 }
