@@ -8,7 +8,7 @@ Claude Code is the primary v1 harness, and the only one with its own
 1. Clone the DevPeak repo:
 
    ```bash
-   git clone https://github.com/devpeak/devpeak.git
+   git clone https://github.com/iamShimanto/devpeak.git
    cd devpeak
    ```
 

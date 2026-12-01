@@ -23,7 +23,7 @@ The request enqueues the job and returns; the worker does the work. The job's pa
 ## Steps
 
 1. Read the spec for the job. Note its purpose, its trigger, its payload, and what "done" means. If any of those are missing, stop and raise it — do not invent the payload while writing the worker.
-2. Define the job in one place: its name, its payload shape, and the worker function that does the work. The payload carries ids, not whole records, and only plain data that survives a round trip through the queue.
+2. Define the job in one place: its name, its payload shape, and the worker function that does the work. The payload carries ids, not whole records, and only plain data that survives a round trip through the queue. BullMQ custom job ids must not contain `:` — BullMQ rejects them (`Custom Id cannot contain :`) — so build ids and idempotency keys from characters BullMQ accepts.
 3. Create or reuse the queue, with its name and connection written down. One queue per kind of work; do not share a queue across unrelated jobs.
 4. Set the retry and backoff policy and write it down: how many attempts, how long between them, and which failures are retryable. A failure that will never succeed on retry — a bad payload, a missing record — must not retry.
 5. Make the job idempotent: the worker must be safe to run twice with the same payload, and the second run must change nothing. Give the job a stable idempotency key derived from the work itself, and check it before doing anything irreversible.

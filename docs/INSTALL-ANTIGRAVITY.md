@@ -8,7 +8,7 @@ Antigravity shares the `.agents/` view with Codex and reads the shared
 1. Clone the DevPeak repo:
 
    ```bash
-   git clone https://github.com/devpeak/devpeak.git
+   git clone https://github.com/iamShimanto/devpeak.git
    cd devpeak
    ```
 

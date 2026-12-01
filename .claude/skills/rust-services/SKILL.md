@@ -26,7 +26,7 @@ Where this skill overlaps with go-services, it does not repeat it: the shape is 
 3. Decide the error shape, in writing, before building: one error type for the service, with context at every boundary. Record the decision so a later reader can tell what a caller sees when something fails.
 4. Build the handlers thin: they decode and validate the request, call the service, and encode the result. A handler never queries the database directly.
 5. Write the service that owns the business rules, and the storage layer that is the only place that talks to the database.
-6. Add graceful shutdown: the service stops accepting requests, waits for in-flight work within a stated timeout, then exits. A service that dies mid-request is a service that loses work.
+6. Add graceful shutdown: the service stops accepting requests, waits for in-flight work within a stated timeout, then exits. Handle SIGTERM as well as SIGINT — SIGTERM is the signal process managers and deploy stops send, so a service that only handles SIGINT dies mid-request on every deploy. A service that dies mid-request is a service that loses work.
 7. Expose a health endpoint that answers quickly without authentication and leaks no internal detail; the deploy check and the load balancer ask it, not a business endpoint.
 8. Write the test for the service, as the rust-testing-specialist defines 'tested': the success case, each error case in the contract, and the shutdown. Run the formatter and the linter, and fix every warning — a warning the team ignores is a warning that will one day be the outage.
 9. Run the tests, then the project's lint and type checks, on the new files. Fix failures in the code, not by weakening the test.
@@ -61,7 +61,7 @@ Where this skill overlaps with go-services, it does not repeat it: the shape is 
 
 - **Brief/input:** the spec asks for a service that lists items, creates an item with validation, and returns a 404 for a missing item — with a health endpoint and graceful shutdown.
 - **Expected output shape:** modules with a stated owner for their data, thin handlers, one error type with context, a health endpoint, graceful shutdown, and a test covering success, validation failure, 404, and shutdown.
-- **Pass criteria:** the routes behave, errors carry context, the health endpoint answers without authentication, shutdown finishes in-flight work, and all tests pass.
+- **Pass criteria:** the routes behave, errors carry context, the health endpoint answers without authentication, shutdown finishes in-flight work on SIGTERM as well as SIGINT, and all tests pass.
 - **Cost:** medium — one focused run, local only, no external calls.
 
 ## Done means
@@ -70,7 +70,7 @@ Where this skill overlaps with go-services, it does not repeat it: the shape is 
 - [ ] Handlers are thin; business rules live in services; storage is the only place that talks to the database.
 - [ ] The error shape is written down, and every error carries context.
 - [ ] The health endpoint answers quickly without authentication and leaks no internal detail.
-- [ ] Shutdown is graceful: in-flight work finishes within a stated timeout.
+- [ ] Shutdown is graceful: in-flight work finishes within a stated timeout, on SIGTERM as well as SIGINT.
 - [ ] The service's test covers success and each error case, and all tests pass.
 - [ ] The formatter and the linter pass with no warnings.
 - [ ] No test was weakened to make it pass; spec gaps were raised, not hidden.

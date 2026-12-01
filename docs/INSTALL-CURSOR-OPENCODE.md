@@ -9,7 +9,7 @@ the `.agents/` view with Antigravity.
 1. Clone the DevPeak repo:
 
    ```bash
-   git clone https://github.com/devpeak/devpeak.git
+   git clone https://github.com/iamShimanto/devpeak.git
    cd devpeak
    ```
 
