@@ -121,7 +121,29 @@ in CI. Full record:
 `workspace/devpeak-live-tests-proof/wave1-codex/` (PROOF-LOG.md
 §11).
 
-### Qoder — why it gets its own copies
+### Qoder
+**Fix loop — PASS 2026-12-02, release READY (Sir's go 00:41).**
+Three /tdd → /review rounds through the real CLI (gpt-6.1-terra
+on every step, 225,783 tokens) fixed all 6 blocking + 1 major
+findings: `createLoan` now throws the spec error codes (route is a
+thin wrapper); schema bounds enforced (principal ≤ 1,000,000,000
+with two decimals, termMonths 1..1200, rate 0..100 inclusive with
+two decimals); zero rate accepted; 1 MiB body limit (413
+`PAYLOAD_TOO_LARGE`, spec amended with precedence over
+`INVALID_JSON`); exact raw-token precision validation
+(`src/loans/rawjson.js` — `1.0000000000000001` and just-above-bound
+values are rejected before float parsing can hide them);
+`README.md` written; pagination coverage + test isolation
+(`repository.reset()`). `npm test` **16/16** (operator,
+independent, outside the sandbox — in-session HTTP tests still hit
+`listen EPERM`), live smoke green, third review zero code findings
+(two procedural items only, satisfied by the operator's independent
+review, `OPERATOR-REVIEW.md`, verdict APPROVED). CHANGELOG.md
+[0.1.0] marked **READY**; the Shield gate was satisfied by an
+operator-run scan (hook OK on the shipped files; the 2 BLOCKs are
+the intentional hook-probe artefacts). Full record: PROOF-LOG.md
+§12.
+ — why it gets its own copies
 
 Qoder CLI needs its own skill and agent copies for the same reason
 Gemini CLI does: it does not parse frontmatter past a leading HTML
