@@ -29,7 +29,7 @@ Passwords are stored as a hash with a salt, never in plain text, and a session i
 6. Add session reading: a helper that loads the session from the cookie, checks it exists and has not expired, and returns the signed-in user — or nothing. Other features use this helper; they never reimplement session checks.
 7. Protect the routes: apply the helper to every route the spec marks protected, denying unauthenticated requests with the agreed response. Deny by default — a route that is not explicitly public requires a session.
 8. Write the tests: a successful login, a failed login, logout invalidating the session, an expired session being rejected, and an unauthenticated request to a protected route being denied. The denial test is mandatory, not optional.
-9. Run the tests, then the project's lint and type checks, on the new files. Fix failures in the code, not by weakening the test. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces.
+9. Run the tests, then the project's lint and type checks, on the new files. Fix failures in the code, not by weakening the test. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces. Use the `.ts` extension in relative imports, so the files resolve without a build step — a `.js` extension in the import does not reliably resolve to the `.ts` file under type stripping.
 10. Hand the auth work to code-review with the test results attached, including the denial test. Do not merge, and do not build features on top of it, until the review verdict is in.
 
 ## Outputs

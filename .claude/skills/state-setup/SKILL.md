@@ -31,7 +31,7 @@ The rule that decides almost everything: if the data came from the server, it st
 6. If two components need the same server data, they share one query, not two. If they need the same client state, lift it to their nearest shared parent — no further.
 7. Handle the in-between states: loading, empty, error, and the moment after a mutation while the fresh data is on its way. A screen that flashes stale data as if it were current is a bug, not a loading state.
 8. Wire the feature up and check the flows by hand: load it, change something, watch the change land, break the network and watch the failure roll back, navigate away and back and watch the data come from the cache instead of a duplicate fetch.
-9. Run the project's lint and type checks on the new files, fix what they flag, and check the feature against the spec's data behaviour — what it shows, what stays in sync, and what survives a reload. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces.
+9. Run the project's lint and type checks on the new files, fix what they flag, and check the feature against the spec's data behaviour — what it shows, what stays in sync, and what survives a reload. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces. Use the `.ts` extension in relative imports, so the files resolve without a build step — a `.js` extension in the import does not reliably resolve to the `.ts` file under type stripping.
 10. Hand the work to code-review with a short note: which state is server state, which is client state, the cache rule for each query, and what you checked.
 
 ## Outputs

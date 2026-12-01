@@ -32,7 +32,7 @@ The work is not done when the reported width looks right. It is done when the la
 7. Re-check the page at the width that failed, then at the widths either side of it. A fix that only works at exactly the reported width is a patch, not a fix.
 8. Verify at the full set: a mobile width, a tablet width, and a desktop width. Check for horizontal scrolling at each, check that every control is reachable by keyboard, and check that text is never clipped or overlapping.
 9. Stress the fix: a longer label, a longer name, a narrower window than the reported one, and the browser's text zoom turned up. If any of those re-breaks the layout, the underlying decision is still wrong — go back to step 5.
-10. Run the project's lint and type checks on the changed files, fix what they flag, and hand the fix to code-review with the report, the width range it failed at, and the widths you verified. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces.
+10. Run the project's lint and type checks on the changed files, fix what they flag, and hand the fix to code-review with the report, the width range it failed at, and the widths you verified. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces. Use the `.ts` extension in relative imports, so the files resolve without a build step — a `.js` extension in the import does not reliably resolve to the `.ts` file under type stripping.
 
 ## Outputs
 

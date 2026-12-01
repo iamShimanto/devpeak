@@ -32,7 +32,7 @@ The server is the source of truth for validation. Client validation is a courtes
 7. Show server errors next to the field they belong to, in plain language, and announce them to assistive technology. A form-level error with no field attached belongs in a visible summary at the top, with focus moved to it.
 8. On success, show a clear confirmation and move focus somewhere sensible — the confirmation message, or the next step. Do not leave the user staring at an unchanged form wondering whether it worked.
 9. Test the form: every validation rule failing on the client, the server rejecting the submission with the input surviving, a successful submit, and the whole form completed by keyboard alone with focus landing on the first error after a failed submit.
-10. Run the project's lint and type checks on the new files, fix what they flag, and hand the form to code-review with the spec section and a note of what you checked. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces.
+10. Run the project's lint and type checks on the new files, fix what they flag, and hand the form to code-review with the spec section and a note of what you checked. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces. Use the `.ts` extension in relative imports, so the files resolve without a build step — a `.js` extension in the import does not reliably resolve to the `.ts` file under type stripping.
 
 ## Outputs
 

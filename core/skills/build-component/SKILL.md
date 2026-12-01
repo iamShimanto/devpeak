@@ -31,7 +31,7 @@ A component that only works with the exact content in the mock is not finished. 
 7. Handle the awkward content: long text that wraps or truncates gracefully, empty lists, missing images with meaningful alternative text (empty alternative text for decorative images), and every interactive element reachable by keyboard with visible focus.
 8. Write the test with the component, not after it: render with typical props, with empty or missing content, and with each state the component has. If the test is hard to write, the props are probably wrong.
 9. Render the component at mobile, tablet, and desktop widths and use it by keyboard alone. Fix what breaks; do not hand a component to review with a known broken width or an unreachable control.
-10. Run the project's lint and type checks on the new files, fix what they flag, and hand the component to code-review with the usage note and a list of what you checked. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces.
+10. Run the project's lint and type checks on the new files, fix what they flag, and hand the component to code-review with the usage note and a list of what you checked. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces. Use the `.ts` extension in relative imports, so the files resolve without a build step — a `.js` extension in the import does not reliably resolve to the `.ts` file under type stripping.
 
 ## Outputs
 

@@ -62,7 +62,19 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **form-engineer** — Use when a task needs a form built or fixed — fields, validation, error messages, submit states, or accessible inputs in Next.js.
 - **frontend-developer** — Use when an approved spec needs user-facing work: pages, components, forms, state, or accessible UI in Next.js.
 - **frontend-lead** — Use when frontend work needs an owner — architecture decisions, the component system, UI quality across pages, or a frontend task list split across specialists.
+- **go-cli-specialist** — Use when a Go command-line tool needs building or fixing — commands, flags, stdin and stdout conventions, exit codes, or a testable command structure.
+- **go-services-specialist** — Use when a Go service needs its HTTP layer built — standard-library handlers, middleware, routing, graceful shutdown, environment config, or structured logging.
+- **go-specialist** — Use when Go work needs an owner — service architecture, module layout, standard-library-first choices, or the quality of Go work across a service.
+- **nextjs-rsc-specialist** — Use when a Next.js page or component needs its rendering split decided — Server Components first, client components only where interactivity genuinely needs them, with data fetching, streaming, and suspense boundaries done right.
+- **nextjs-specialist** — Use when Next.js work needs an owner — App Router structure, rendering and caching decisions, or the quality of Next.js work across the project.
+- **nextjs-testing-specialist** — Use when a Next.js page or route handler needs tests — component tests, route-handler tests, loading and error states, and accessibility checks in tests.
+- **node-express-specialist** — Use when a Node service needs Express or Nest work — routers, middleware, request validation, error handling, or queue wiring with BullMQ.
+- **node-specialist** — Use when Node work needs an owner — service architecture, runtime and version choices, module layout, dependency policy, or the quality of Node work across a service.
+- **node-testing-specialist** — Use when a Node service needs its tests written or fixed — unit tests for services, route tests, repository mocks, test data, or deciding what "tested" means for a queue job.
 - **producer** — Use when a user has a goal in plain language and needs it turned into a brief, milestones, and a task list before any code is written.
+- **python-django-specialist** — Use when an approved spec needs Django work: apps, models and the ORM, migrations, views and serializers, the admin, or Django tests.
+- **python-fastapi-specialist** — Use when an approved spec needs FastAPI work: routers, Pydantic models, dependencies, async endpoints, or tests with the test client.
+- **python-specialist** — Use when Python work needs an owner — framework choice, service architecture, project layout, dependency policy, or the quality of Python work across a project.
 - **technical-director** — Use when a brief needs to become a technical spec, a data model, and an API contract, or when a technical risk or trade-off needs a decision.
 - **ui-engineer** — Use when a task needs a reusable component or a design-system piece built, fixed, or extended in React and Next.js.
 
@@ -75,8 +87,16 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **build-page** — Build one Next.js page from the spec — App Router, Server Components first, accessible forms, loading and error states; use it when the spec calls for a new page or screen.
 - **code-review** — Review a change before merge — scope, correctness, security basics, readability, and test coverage, with findings by severity and an APPROVED / NEEDS CHANGES verdict; use it on every change before it merges.
 - **crud-module** — Build one CRUD module module-wise — route, service, repository, schema, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a create/read/update/delete feature.
+- **django-orm** — Build one Django feature with the ORM — app, models, migration, queries that stay fast with select_related and prefetch_related where they matter and no N+1, and tests, with admin registration where it helps; use it when the spec calls for a Django feature that reads or writes the database.
+- **fastapi-setup** — Set up one FastAPI service the standard way — project layout, routers, Pydantic schemas, dependencies, error shape, health endpoint, and a test with the test client; use it when the spec calls for a new FastAPI service or a new feature in one.
 - **file-upload** — Add one file upload — size and type limits, validation, safe storage, and a test with a bad file on Next.js + Node with PostgreSQL; use it when the spec calls for users uploading a file.
+- **go-concurrency** — Add concurrency to one Go feature the safe way — goroutines, channels, context cancellation, errgroup, worker pools, and the race detector; use it when a feature must do work in parallel or handle many things at once.
+- **go-services** — Build one Go HTTP service the standard-library-first way — module layout, handler, middleware, config, graceful shutdown, health endpoint, and test; use it when the spec calls for a new Go service or a new feature inside one.
 - **migration** — Write one safe database migration — forward-only, re-runnable where possible, with a rollback note and a test on a copy first on PostgreSQL; use it when an approved design needs to change the schema.
+- **nextjs-app-router** — Build one App Router route or page group the right way — route, layout, loading and error states, Server Component data fetching, metadata, and the caching and revalidation choice, with a test; use it when the spec calls for a new route or a group of related pages in Next.js.
+- **nextjs-testing** — Add tests for one Next.js page or route handler — what to test, test setup, mocking data fetching instead of the framework, loading, error, and empty states, and accessibility assertions; use it when a page or route handler needs tests.
+- **node-api-patterns** — Set up the recurring patterns for one Node API service — project layout, router and middleware shape, shared error shape, request validation, and a health endpoint; use it when a new Node service starts or an existing one needs its patterns made consistent.
+- **node-queues** — Add one BullMQ background job to a Node service — job definition, queue, retry and backoff policy, idempotency, and failure visibility; use it when a request must hand slow work to a worker instead of doing it inline.
 - **project-brief** — Turn a goal into a one-page project brief — ask one round of questions first, then write design/project-brief.md; use it after start or whenever a goal needs pinning down before any spec work.
 - **queue-setup** — Add one background job via a queue — job definition, retry policy, failure visibility, and an idempotency note on Node with PostgreSQL; use it when the spec calls for work that runs after the request finishes.
 - **release** — Prepare a release — run the release checklist, write the changelog entry and PR description, bump the version, and note rollout and rollback; use it when a reviewed, tested change is ready to ship.
@@ -94,8 +114,11 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **database-code** — Database code
 - **frontend-code** — Frontend code
 - **git-workflow** — Git workflow
+- **go-standards** — Go standards
+- **python-standards** — Python standards
 - **security-baseline** — Security baseline
 - **test-standards** — Test standards
+- **typescript-standards** — TypeScript standards
 
 ## Changing this file
 

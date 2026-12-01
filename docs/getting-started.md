@@ -39,14 +39,15 @@ every time.
 ## 3. Learn the workflow
 
 [WORKFLOWS.md](WORKFLOWS.md) explains each skill in the loop, what it
-needs and what "done" means. The full skill catalogue is 18 skills after
-Phase 2 and grows to 320 in the Grand Plan v6; the shape never changes.
+needs and what "done" means. The full skill catalogue is 26 skills after
+Phase 3 and grows to 320 in the Grand Plan v6; the shape never changes.
 
 ## 4. Know the rules
 
-Seven rules are always on after Phase 2: coding-standards,
-test-standards, security-baseline, git-workflow, frontend-code, api-code
-and database-code. They live in `core/rules/` and are copied into every
+Ten rules are always on after Phase 3: coding-standards,
+test-standards, security-baseline, git-workflow, frontend-code, api-code,
+database-code, typescript-standards, python-standards and go-standards.
+They live in `core/rules/` and are copied into every
 harness view. No agent may override them.
 
 Two rules matter most on day one:

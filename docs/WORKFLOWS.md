@@ -2,7 +2,7 @@
 
 The studio runs one loop — brief to shipped — and each skill owns one step
 of it. The full catalogue will grow to 320 skills in 18 families in the
-Grand Plan v6; Phase 2 brings it to 18, and the shape never changes: one
+Grand Plan v6; Phase 3 brings it to 26, and the shape never changes: one
 job, numbered steps, explicit inputs and outputs, a done-checklist at the
 end — plus the v6 anatomy every skill now carries: `invoked-by`, a `cost`
 tier, a skip-excuses table, red flags, and a golden run.
@@ -49,6 +49,30 @@ The leads own the plan for each family: `frontend-lead` for the UI,
 migrations. Specialists build one piece at a time and hand each piece to
 `code-review` before the next starts.
 
+## Phase 3 — the stacks
+
+Phase 3 adds one lead and two specialists per stack, per-stack skills,
+and a stack doc each for Next.js, Node, Python and Go. The loop stays the
+same; these skills make the build step stack-aware instead of generic.
+
+| Skill | Agent | What it does | Done means |
+| --- | --- | --- | --- |
+| `nextjs-app-router` | nextjs-specialist | Builds one App Router route or page group: layout, states, metadata, caching choice | The route renders with its states, its metadata, and a written caching decision |
+| `nextjs-testing` | nextjs-testing-specialist | Tests one Next.js page or route handler: states, contract, accessibility | Every state is seen in a passing test; accessibility is asserted, not eyeballed |
+| `node-api-patterns` | node-specialist | Sets up the patterns for one Node API service: layout, router, error shape, health | Every endpoint built afterwards follows the same patterns |
+| `node-queues` | node-express-specialist | Adds one BullMQ job: retry policy, idempotency, visible failures | A double run changes nothing the second time; a give-up is seen |
+| `fastapi-setup` | python-fastapi-specialist | Sets up one FastAPI service: layout, schemas, dependencies, health | Requests are validated by Pydantic; tests use the test client |
+| `django-orm` | python-django-specialist | Builds one Django feature with the ORM: models, migration, fast queries | No N+1 on list views, proven by a query-count test |
+| `go-services` | go-services-specialist | Builds one Go HTTP service, standard-library-first: handlers, middleware, shutdown | The server starts from config, answers health, and drains on shutdown |
+| `go-concurrency` | go-specialist | Adds concurrency to one Go feature: owners, bounds, cancellation | Every goroutine has an owner and an end; the race detector is green |
+
+The stack docs live in `core/stacks/`: `nextjs.md`, `node.md`,
+`python.md`, `go.md`. Each one says when to use the stack, its
+conventions, and its pitfalls — the skills are the step-by-step work,
+the doc is the shared judgement. The language rules
+(`typescript-standards`, `python-standards`, `go-standards`) are always
+on alongside them.
+
 ## Coordination flow
 
 Work flows down the chain and results flow back up:
@@ -78,9 +102,10 @@ so a broken step is easy to find.
 
 ## What comes next
 
-Phase 2 added the build-frontend, build-backend and data families. Next
-comes Phase 3 — the stacks: 40 stack specialists across 10 stacks, with
-per-stack skills and docs. After that, the quality system (all 32 rules,
-the hook engine to 24 checks), then commands, memory, Shield and the rest
-of the Grand Plan v6. Each new skill follows the same shape — see
-`CONTRIBUTING.md` for the rules on adding one.
+Phase 2 added the build-frontend, build-backend and data families, and
+Phase 3 added the stacks: 4 stack leads, 8 stack specialists, 8
+per-stack skills, 4 stack docs, and the 3 language rules. Next comes the
+quality system (all 32 rules, the hook engine to 24 checks), then
+commands, memory, Shield and the rest of the Grand Plan v6. Each new
+skill follows the same shape — see `CONTRIBUTING.md` for the rules on
+adding one.

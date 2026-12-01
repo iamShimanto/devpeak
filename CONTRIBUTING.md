@@ -30,6 +30,10 @@ core clean, keep every harness in sync, and prove each addition with a test.
 - **Name files by job, never by build order.** `auth-setup`,
   `nextjs-specialist` — never `phase-1`, `step-2` or a numbered prefix.
   Phase names belong in the changelog, not in the tree.
+- **Stack docs live in `core/stacks/`.** One file per stack: when to use
+  it, its conventions, and its pitfalls. A stack doc says what the
+  skills do not — the judgement calls — and links to the skills that do
+  the step-by-step work.
 - **English only in v1.** Every agent, skill, rule, template and doc is
   written in English. No translations, no `i18n` folder, until after v1.0.
 - **Write like a person.** Short sentences, concrete steps, no filler.

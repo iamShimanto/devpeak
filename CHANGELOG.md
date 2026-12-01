@@ -5,6 +5,27 @@ Keep a Changelog, and the project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Added — Phase 3: stack specialists
+
+- **12 agents (25 total):** nextjs-specialist, nextjs-rsc-specialist,
+  nextjs-testing-specialist, node-specialist, node-express-specialist,
+  node-testing-specialist, python-specialist, python-fastapi-specialist,
+  python-django-specialist, go-specialist, go-services-specialist,
+  go-cli-specialist.
+- **8 skills (26 total):** nextjs-app-router, nextjs-testing,
+  node-api-patterns, node-queues, fastapi-setup, django-orm, go-services,
+  go-concurrency.
+- **3 rules (10 total):** typescript-standards, python-standards,
+  go-standards.
+- **4 stack docs:** `core/stacks/nextjs.md`, `node.md`, `python.md`,
+  `go.md` — when to use each stack, its conventions, and its pitfalls.
+- **studio-help roster fixed:** it still listed only the MVP roster
+  (8 skills, 5 agents, 4 rules); it now lists the full current roster
+  (26 skills, 25 agents, 10 rules), as CONTRIBUTING.md already required.
+- Proof run: one feature built in three stacks in a fresh temp repo,
+  following the new stack skills as written (Next.js page +
+  Node API service + FastAPI items service), 22/22 tests pass.
+
 ### Added — Phase 2: core build workflows
 
 - **8 agents (13 total):** frontend-lead, backend-lead, data-lead,

@@ -38,7 +38,7 @@ Build the layers in the order the template lists them: schema, repository, servi
 7. Write the tests: one test per operation, plus one for each validation failure and one for the main error case (for example, updating something that does not exist). Tests hit the service and the route, not just the happy path.
 8. Run the tests. Fix failures in the code, not by weakening the test. If a test cannot pass without changing the spec, stop and raise it — do not quietly change the contract.
 9. Run the project's lint and type checks on the new files, and fix what they flag. A module that passes its tests but fails the type check is not done.
-   If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties (`constructor(private repo: ...)`), no enums, no namespaces. Node rejects those at load time even though `tsc` accepts them — the proof run caught exactly this.
+   If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties (`constructor(private repo: ...)`), no enums, no namespaces. Use the `.ts` extension in relative imports, so the files resolve without a build step — a `.js` extension in the import does not reliably resolve to the `.ts` file under type stripping. Node rejects those at load time even though `tsc` accepts them — the proof run caught exactly this.
 10. Hand the module to code-review. Do not merge, and do not start the next module, until the review verdict is in.
 
 ## Outputs

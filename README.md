@@ -69,8 +69,8 @@ same rules every time.
 
 - `core/` — the source of truth, hand-written only. Agents (one file each,
   `model_tier` only, never a harness model name), skills (one folder each
-  with `SKILL.md`), rules (always-on standards), hooks (one check engine)
-  and templates.
+  with `SKILL.md`), rules (always-on standards), hooks (one check engine),
+  templates, and stack docs in `core/stacks/`.
 - `adapters/` — one thin folder per harness: folder mapping, model names
   and hook wiring. The only place a harness model name may appear.
 - `scripts/sync_harnesses.py` — reads `core/` + `adapters/` and generates
@@ -118,6 +118,28 @@ run) and a `rigor` knob in `project.yaml` (`light` by default,
   migration.
 - **Customisation:** your overrides live in `custom/` — sync never reads
   or writes it, so you can adapt the studio without forking it.
+
+## Phase 3 — stack specialists
+
+Phase 3 adds the stack depth on top of the build families: one lead and
+two specialists per stack for Next.js, Node, Python and Go, per-stack
+skills, per-stack docs in `core/stacks/`, and the three language rules.
+
+- **12 more agents (25 total):** nextjs-specialist, nextjs-rsc-specialist,
+  nextjs-testing-specialist, node-specialist, node-express-specialist,
+  node-testing-specialist, python-specialist, python-fastapi-specialist,
+  python-django-specialist, go-specialist, go-services-specialist,
+  go-cli-specialist.
+- **8 more skills (26 total):** nextjs-app-router, nextjs-testing,
+  node-api-patterns, node-queues, fastapi-setup, django-orm, go-services,
+  go-concurrency.
+- **3 more rules (10 total):** typescript-standards, python-standards,
+  go-standards.
+- **4 stack docs:** `core/stacks/nextjs.md`, `node.md`, `python.md`,
+  `go.md` — when to use each stack, its conventions, and its pitfalls.
+- **studio-help roster fixed:** it still listed only the MVP roster
+  (8 skills, 5 agents, 4 rules) while the studio had already grown past
+  it; it now lists the full current roster.
 
 The full studio grows from here — 120 agents, 320 skills, 110 commands,
 32 rules in the Grand Plan v6 — by adding more files of the same shape,

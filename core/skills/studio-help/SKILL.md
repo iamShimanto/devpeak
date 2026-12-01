@@ -11,7 +11,7 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 
 ## Inputs
 
-- Nothing the user needs to provide. The roster below is the source of truth for the MVP.
+- Nothing the user needs to provide. The roster below is the source of truth for the studio.
 - If the user already has a project, note where they are in the flow (no brief yet, brief done, spec in progress, building, reviewing, releasing) so the "what next" line points at the right skill.
 
 ## Steps
@@ -20,11 +20,11 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 2. Present the skills grouped by job, exactly as listed below. Do not add, rename, or invent entries.
 3. Present the agents and the rules the same way — the same names, no extras.
 4. Recommend one next step based on the user's stage, and name the skill that does it.
-5. If the user asks for something the MVP does not cover yet, say so plainly and point at the closest skill that does exist, rather than pretending the gap is covered.
+5. If the user asks for something the studio does not cover yet, say so plainly and point at the closest skill that does exist, rather than pretending the gap is covered.
 
 ## Outputs
 
-- The MVP roster, grouped by job, as shown below.
+- The studio roster, grouped by job, as shown below.
 - One recommended next step, named explicitly.
 
 ### Skills — grouped by job
@@ -40,6 +40,27 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 
 - crud-module — build one CRUD module: route, service, repository, schema, test.
 - build-page — build one Next.js page from the spec.
+- build-component — build one reusable component: props, states, tests, usage note.
+- build-form — build one accessible form: labels, field errors, both validation layers.
+- state-setup — set up state for one feature: server state cached, client state local.
+- responsive-fix — fix one layout break at its cause, verified at three widths.
+- build-api — build one contract-first non-CRUD endpoint: contract, schema, service, route, test.
+- auth-setup — add session-cookie auth: login, logout, hashed passwords, protected routes.
+- file-upload — add one file upload: limits, content-type check, safe storage.
+- queue-setup — add one background job: definition, retry policy, visible failures.
+- schema-design — design the data model for one feature: entities, fields, relations, indexes.
+- migration — write one safe forward-only migration, tested on a copy first.
+
+**Stacks**
+
+- nextjs-app-router — build one App Router route or page group: layout, states, metadata, caching choice.
+- nextjs-testing — add tests for one Next.js page or route handler: states, contract, accessibility.
+- node-api-patterns — set up the recurring patterns for one Node API service: layout, router, error shape, health.
+- node-queues — add one BullMQ background job to a Node service: retry policy, idempotency, visible failures.
+- fastapi-setup — set up one FastAPI service the standard way: layout, schemas, dependencies, health.
+- django-orm — build one Django feature with the ORM: models, migration, fast queries, admin.
+- go-services — build one Go HTTP service the standard-library-first way: handlers, middleware, shutdown.
+- go-concurrency — add concurrency to one Go feature the safe way: owners, bounds, cancellation, race detector.
 
 **Quality**
 
@@ -49,13 +70,41 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 
 - release — prepare a release: checklist, changelog, PR description, version bump.
 
-### Agents — the MVP team
+### Agents — grouped by tier
+
+**Directors**
 
 - producer — turns goals into briefs, milestones, tasks, and status.
 - technical-director — owns the spec, architecture, and technical risk.
-- backend-developer — builds API routes, services, and database access.
+
+**Leads**
+
+- frontend-lead — owns frontend architecture, the component system, and UI quality.
+- backend-lead — owns API and service boundaries, module architecture, and backend quality.
+- data-lead — owns the data model, data integrity, migrations, and query performance.
+- nextjs-specialist — stack lead for Next.js: App Router structure, rendering and caching decisions.
+- node-specialist — stack lead for Node: service architecture, runtime choices, module layout.
+- python-specialist — stack lead for Python: framework choice, service architecture, layout.
+- go-specialist — stack lead for Go: service architecture, module layout, standard-library-first choices.
+
+**Specialists**
+
 - frontend-developer — builds pages, components, forms, and state.
+- backend-developer — builds API routes, services, and database access.
+- ui-engineer — builds reusable components and design-system pieces.
+- form-engineer — builds accessible forms.
+- api-developer — builds non-CRUD API endpoints with their own contract.
+- auth-engineer — builds session-cookie authentication.
+- database-engineer — builds schema changes, indexes, and migrations.
 - code-reviewer — reviews changes for correctness, security basics, readability, and test coverage.
+- nextjs-rsc-specialist — decides the Server Components / client components split.
+- nextjs-testing-specialist — tests Next.js pages and route handlers, states and accessibility included.
+- node-express-specialist — builds Express / Nest routers, middleware, validation, and queue wiring.
+- node-testing-specialist — tests Node services: services, routes, repositories, queue jobs.
+- python-fastapi-specialist — builds FastAPI routers, Pydantic models, and dependencies.
+- python-django-specialist — builds Django apps, models, migrations, views, and the admin.
+- go-services-specialist — builds Go HTTP layers: handlers, middleware, shutdown, logging.
+- go-cli-specialist — builds Go command-line tools: commands, flags, exit codes.
 
 ### Rules — always on
 
@@ -63,6 +112,12 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - test-standards — what must be tested before a change counts as done.
 - security-baseline — secrets, auth, input handling, and dependencies.
 - git-workflow — branches, commits, and no force-push to main.
+- frontend-code — page, component, and form conventions.
+- api-code — contract-first routes, thin handlers, shared error shape.
+- database-code — schema, migration, and query conventions.
+- typescript-standards — strict mode, erasable TypeScript under type stripping, no unreasoned `any`.
+- python-standards — type hints, isolated environments, pinned dependencies, no bare except.
+- go-standards — gofmt, standard library first, errors as values, race detector in tests.
 
 ## Skip excuses
 
@@ -78,19 +133,19 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - A skill, agent, or rule is listed that is not in core/.
 - The roster is a wall of names with no grouping by job.
 - The recommended next step names no skill, or names one that does not fit the user's stage.
-- A gap in the MVP is glossed over instead of named.
+- A gap in the studio is glossed over instead of named.
 - The user leaves not knowing what to do next.
 
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 18 skills, 13 agents, and 7 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 26 skills, 25 agents, and 10 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
 
 ## Done means
 
-- [ ] The user has seen all 8 MVP skills, grouped by job, with no missing or invented entries.
-- [ ] The user has seen all 5 MVP agents and all 4 MVP rules by name.
+- [ ] The user has seen all 26 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 25 agents and all 10 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
-- [ ] Anything the MVP does not cover was named as missing, not glossed over.
+- [ ] Anything the studio does not cover was named as missing, not glossed over.

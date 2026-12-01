@@ -29,7 +29,7 @@ The layering is the same as the crud-module skill: the schema validates, the ser
 6. Write the repository functions the endpoint needs, using parameterised queries. No raw string concatenation of user input into SQL, ever. If the endpoint needs no database access, say so in its notes and skip this layer.
 7. Write the route: a thin Next.js API route that validates the request against the schema, calls the service, and returns the contract's status code and shape. Use the project's agreed error shape for every failure, with a safe message for the caller and detail in the logs.
 8. Write the tests: one per success case, one for each validation failure, and one for each error case in the contract. Tests hit the service and the route, not just the happy path.
-9. Run the tests, then the project's lint and type checks, on the new files. Fix failures in the code, not by weakening the test. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces.
+9. Run the tests, then the project's lint and type checks, on the new files. Fix failures in the code, not by weakening the test. If the project runs `.ts` files directly under Node's type stripping, write only erasable TypeScript: no parameter properties, no enums, no namespaces. Use the `.ts` extension in relative imports, so the files resolve without a build step — a `.js` extension in the import does not reliably resolve to the `.ts` file under type stripping.
 10. Hand the endpoint to code-review with the contract and the test results attached. Do not merge, and do not start the next endpoint, until the review verdict is in.
 
 ## Outputs
