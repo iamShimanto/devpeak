@@ -27,6 +27,8 @@ core clean, keep every harness in sync, and prove each addition with a test.
 - **A test for every addition.** Every new agent, skill or rule comes with
   a check that proves it: structure checks in `scripts/validate_core.py`,
   sync checks, hook fixtures, or a worked run in the relevant harness.
+  A new skill must also pass `scripts/run_evals.py`, and a change that
+  touches safety must pass `scripts/peak_shield.py`.
 - **Name files by job, never by build order.** `auth-setup`,
   `nextjs-specialist` — never `phase-1`, `step-2` or a numbered prefix.
   Phase names belong in the changelog, not in the tree.
@@ -76,16 +78,19 @@ core clean, keep every harness in sync, and prove each addition with a test.
 
 ## Before every pull request
 
-Run both, from the repo root:
+Run all four, from the repo root:
 
 ```bash
 python3 scripts/sync_harnesses.py
 python3 scripts/validate_core.py
+python3 scripts/peak_shield.py
+python3 scripts/run_evals.py
 ```
 
 Then check `git status`: the generated views must match the sync output
-exactly. CI runs the same two commands plus a sync-drift check, and it
-fails the PR if a generated file differs from what sync produces.
+exactly. CI runs the same four commands plus a sync-drift check, PeakShield
+fixture tests, and hook tests, and it fails the PR if a generated file
+differs from what sync produces.
 
 ## Pull requests
 

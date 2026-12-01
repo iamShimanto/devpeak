@@ -26,9 +26,13 @@ Claude-specific notes:
 - **auth-engineer** — Use when a project needs session-cookie authentication — login, logout, password storage, session expiry, or protecting routes from unauthenticated access.
 - **backend-developer** — Use when an approved spec needs server-side work: APIs, services, data access, validation, or background jobs.
 - **backend-lead** — Use when a backend feature needs an owner for API and service boundaries, module architecture, or backend quality before the specialists start building.
+- **build-fixer** — Use when a build or CI run is red: read the actual failure, fix its cause, keep the fix minimal, and verify green.
 - **code-reviewer** — Use when a change is finished and needs review before merge: scope, correctness, security basics, readability, and test coverage.
 - **data-lead** — Use when a feature needs an owner for its data model, data integrity, migrations, and query performance before any table is created.
 - **database-engineer** — Use when an approved spec needs database work: a schema change, an index, a query that must stay fast, or a migration written safely.
+- **debugger** — Use when something is broken and the cause is unknown: reproduce it first, narrow the cause with evidence, fix the cause not the symptom.
+- **e2e-engineer** — Use when a user journey needs an end-to-end test: seeded data, stable selectors, the real app running, and flaky-test triage.
+- **eval-engineer** — Use when a skill or behaviour needs a golden run or an eval: write it, run it, record the cost, and rewrite or delete the skill when it loses twice.
 - **form-engineer** — Use when a task needs a form built or fixed — fields, validation, error messages, submit states, or accessible inputs in Next.js.
 - **frontend-developer** — Use when an approved spec needs user-facing work: pages, components, forms, state, or accessible UI in Next.js.
 - **frontend-lead** — Use when frontend work needs an owner — architecture decisions, the component system, UI quality across pages, or a frontend task list split across specialists.
@@ -41,52 +45,93 @@ Claude-specific notes:
 - **node-express-specialist** — Use when a Node service needs Express or Nest work — routers, middleware, request validation, error handling, or queue wiring with BullMQ.
 - **node-specialist** — Use when Node work needs an owner — service architecture, runtime and version choices, module layout, dependency policy, or the quality of Node work across a service.
 - **node-testing-specialist** — Use when a Node service needs its tests written or fixed — unit tests for services, route tests, repository mocks, test data, or deciding what "tested" means for a queue job.
+- **performance-engineer** — Use when a page, API, or query is slow or needs a budget: profiling, concrete fixes, and load checks that prove the improvement.
 - **producer** — Use when a user has a goal in plain language and needs it turned into a brief, milestones, and a task list before any code is written.
 - **python-django-specialist** — Use when an approved spec needs Django work: apps, models and the ORM, migrations, views and serializers, the admin, or Django tests.
 - **python-fastapi-specialist** — Use when an approved spec needs FastAPI work: routers, Pydantic models, dependencies, async endpoints, or tests with the test client.
 - **python-specialist** — Use when Python work needs an owner — framework choice, service architecture, project layout, dependency policy, or the quality of Python work across a project.
+- **qa-lead** — Use when a feature needs a test strategy, a coverage gate, or an owner for the QA crew's work.
+- **qa-tester** — Use when a feature needs manual or exploratory testing, a bug reproduced with clear steps, or an acceptance check against the spec.
+- **quality-director** — Use when a change needs a final quality call: tests, reviews, evals, and golden runs weighed into a shippable-or-not verdict.
+- **refactor-engineer** — Use when a module needs restructuring without changing behaviour: small behaviour-preserving moves, tests green throughout, cleaner structure at the end.
+- **security-lead** — Use when a change touches auth, secrets, user data, or dependencies, or when a project needs its PeakShield policy set and enforced.
 - **technical-director** — Use when a brief needs to become a technical spec, a data model, and an API contract, or when a technical risk or trade-off needs a decision.
+- **test-engineer** — Use when a module needs unit or integration tests written test-first: a failing test before the code, minimal code to green, tests that can fail.
 - **ui-engineer** — Use when a task needs a reusable component or a design-system piece built, fixed, or extended in React and Next.js.
 
 ## Skills
 
 - **auth-setup** — Add session-cookie authentication to a project — login, logout, password hashing, protected routes, and session expiry, with tests on Next.js + Node with PostgreSQL; use it when the spec calls for users signing in.
+- **bug-fix** — Fix one bug — reproduce it first, find the root cause, make the minimal fix, add a regression test, verify the original report is resolved; use it on every bug report.
 - **build-api** — Build one contract-first API endpoint that is not plain CRUD — contract, validation, service, route, error shape, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a search, a calculation, an action, or a webhook endpoint.
 - **build-component** — Build one reusable React/Next.js component — clear props, one job, tests, and a usage note; use it when a page or the component plan calls for a new shared piece.
+- **build-fix** — Fix a broken build or CI run — read the actual failure, fix its cause, verify green, keep the fix minimal; use it whenever a build or CI run goes red.
 - **build-form** — Build one accessible form — labels, field errors, client and server validation, submit states, and no lost input; use it when the spec calls for a form on a page.
 - **build-page** — Build one Next.js page from the spec — App Router, Server Components first, accessible forms, loading and error states; use it when the spec calls for a new page or screen.
 - **code-review** — Review a change before merge — scope, correctness, security basics, readability, and test coverage, with findings by severity and an APPROVED / NEEDS CHANGES verdict; use it on every change before it merges.
+- **contract-test** — Test an API against its written contract — request and response shapes, status codes, breaking-change detection; use it when an endpoint is added or changed.
 - **crud-module** — Build one CRUD module module-wise — route, service, repository, schema, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a create/read/update/delete feature.
 - **django-orm** — Build one Django feature with the ORM — app, models, migration, queries that stay fast with select_related and prefetch_related where they matter and no N+1, and tests, with admin registration where it helps; use it when the spec calls for a Django feature that reads or writes the database.
+- **e2e-test** — Write an end-to-end test for one user journey — seeded data, stable selectors, the real app running, no flaky waits; use it when a journey must be proven from the user's side.
 - **fastapi-setup** — Set up one FastAPI service the standard way — project layout, routers, Pydantic schemas, dependencies, error shape, health endpoint, and a test with the test client; use it when the spec calls for a new FastAPI service or a new feature in one.
 - **file-upload** — Add one file upload — size and type limits, validation, safe storage, and a test with a bad file on Next.js + Node with PostgreSQL; use it when the spec calls for users uploading a file.
 - **go-concurrency** — Add concurrency to one Go feature the safe way — goroutines, channels, context cancellation, errgroup, worker pools, and the race detector; use it when a feature must do work in parallel or handle many things at once.
 - **go-services** — Build one Go HTTP service the standard-library-first way — module layout, handler, middleware, config, graceful shutdown, health endpoint, and test; use it when the spec calls for a new Go service or a new feature inside one.
+- **integration-test** — Test across module boundaries — service plus repository plus route against a real test database; use it when layers must be proven to work together, not just alone.
 - **migration** — Write one safe database migration — forward-only, re-runnable where possible, with a rollback note and a test on a copy first on PostgreSQL; use it when an approved design needs to change the schema.
 - **nextjs-app-router** — Build one App Router route or page group the right way — route, layout, loading and error states, Server Component data fetching, metadata, and the caching and revalidation choice, with a test; use it when the spec calls for a new route or a group of related pages in Next.js.
 - **nextjs-testing** — Add tests for one Next.js page or route handler — what to test, test setup, mocking data fetching instead of the framework, loading, error, and empty states, and accessibility assertions; use it when a page or route handler needs tests.
 - **node-api-patterns** — Set up the recurring patterns for one Node API service — project layout, router and middleware shape, shared error shape, request validation, and a health endpoint; use it when a new Node service starts or an existing one needs its patterns made consistent.
 - **node-queues** — Add one BullMQ background job to a Node service — job definition, queue, retry and backoff policy, idempotency, and failure visibility; use it when a request must hand slow work to a worker instead of doing it inline.
+- **performance-review** — Review a change against the performance budget — page, API, and query timings, profiling, and concrete fixes; use it when a change could make something slow.
 - **project-brief** — Turn a goal into a one-page project brief — ask one round of questions first, then write design/project-brief.md; use it after start or whenever a goal needs pinning down before any spec work.
 - **queue-setup** — Add one background job via a queue — job definition, retry policy, failure visibility, and an idempotency note on Node with PostgreSQL; use it when the spec calls for work that runs after the request finishes.
+- **refactor** — Refactor one module safely — tests green before, small behaviour-preserving moves, tests green after; use it when a module is hard to read, test, or extend.
 - **release** — Prepare a release — run the release checklist, write the changelog entry and PR description, bump the version, and note rollout and rollback; use it when a reviewed, tested change is ready to ship.
 - **responsive-fix** — Find and fix a responsive or layout break — reproduce it at the failing width, fix the layout rather than adding a per-device hack, and verify at mobile, tablet, and desktop widths; use it when a page or component breaks at some screen size.
+- **root-cause** — Find the root cause of a recurring failure — evidence, five-whys, the fix at the cause, and a guard so it cannot return silently; use it when a failure keeps coming back.
 - **schema-design** — Design the data model for one feature — entities, fields, relations, indexes, and what not to store on PostgreSQL; use it when a spec needs a data model before any table is created.
+- **security-review** — Review one change for security — auth, input validation, secrets, dependencies, error leakage, with blocking findings; use it on every change touching auth, secrets, or user data.
+- **smoke-check** — Check a change or a deploy still works at the surface — health endpoint, main pages load, login works, no console errors; use it after every change and every deploy.
 - **spec-writer** — Turn an approved brief into a buildable spec — data model, API contract, tasks, risks, and a done-checklist; use it after the brief is approved and before any building starts.
 - **start** — Guided onboarding for a new project — ask the goal, stack, and constraints, then create the project brief; use it when starting anything new or when someone says "make me a project".
 - **state-setup** — Set up state for one feature — server state versus client state, caching, and no duplicated server data in local state; use it when a feature needs data fetched, cached, or shared across components.
 - **studio-help** — Show what DevPeak can do — list every skill, agent, and rule grouped by job, and say what to do next; use it when someone asks what the studio offers or where to start.
+- **tdd** — Build one behaviour test-first — a failing test before any code, the minimal code to green, then refactor; use it for a new behaviour or a bug fixed with a test.
+- **unit-test** — Write unit tests for one module — behaviour not implementation, edges and error cases, tests that can fail; use it when a module needs tests or its tests are too weak.
 
 ## Rules
 
+- **accessibility-baseline** — Accessibility baseline
+- **admin-and-config** — Admin and config
+- **ai-code** — AI code
 - **api-code** — API code
+- **cache-code** — Cache code
 - **coding-standards** — Coding standards
 - **database-code** — Database code
+- **documentation** — Documentation
+- **e2e-standards** — End-to-end test standards
+- **env-and-secrets** — Environment and secrets
+- **error-handling** — Error handling
+- **eval-standards** — Eval standards
 - **frontend-code** — Frontend code
 - **git-workflow** — Git workflow
 - **go-standards** — Go standards
+- **logging-standards** — Logging standards
+- **memory-etiquette** — Memory etiquette
+- **module-structure** — Module structure
+- **naming** — Naming
+- **observability** — Observability
+- **performance-budget** — Performance budget
+- **pr-standards** — Pull request standards
+- **privacy-baseline** — Privacy baseline
+- **prototype-code** — Prototype code
 - **python-standards** — Python standards
+- **queue-code** — Queue code
+- **release-standards** — Release standards
+- **secrets-handling** — Secrets handling
 - **security-baseline** — Security baseline
+- **seo-baseline** — SEO baseline
 - **test-standards** — Test standards
 - **typescript-standards** — TypeScript standards
 

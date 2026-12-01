@@ -2,7 +2,7 @@
 
 The studio runs one loop — brief to shipped — and each skill owns one step
 of it. The full catalogue will grow to 320 skills in 18 families in the
-Grand Plan v6; Phase 3 brings it to 26, and the shape never changes: one
+Grand Plan v6; Phase 3 brings it to 26, Phase 4 to 38, and the shape never changes: one
 job, numbered steps, explicit inputs and outputs, a done-checklist at the
 end — plus the v6 anatomy every skill now carries: `invoked-by`, a `cost`
 tier, a skip-excuses table, red flags, and a golden run.
@@ -73,17 +73,52 @@ the doc is the shared judgement. The language rules
 (`typescript-standards`, `python-standards`, `go-standards`) are always
 on alongside them.
 
+## Phase 4 — the quality system
+
+Phase 4 adds the quality layer: test-first and review skills, the
+quality crew, all 32 rules, and the hook engine grown to 24 checks.
+The loop stays the same; these skills make the review step real
+instead of a checkbox.
+
+| Skill | Agent | What it does | Done means |
+| --- | --- | --- | --- |
+| `tdd` | test-engineer | Builds one behaviour test-first: failing test, minimal code to green, refactor | The test failed before the code and passes after, nothing else broke |
+| `unit-test` | test-engineer | Writes unit tests for one module: behaviour, edges, tests that can fail | Every behaviour has a test that fails when the code is deleted |
+| `integration-test` | test-engineer | Tests across module boundaries with a real test database | Service, repository, and route proven together |
+| `e2e-test` | e2e-engineer | Tests one user journey end to end: seeded data, stable selectors | The journey passes from first click to final confirmation |
+| `contract-test` | test-engineer | Tests an API against its written contract: shape, errors, breaking changes | A contract break is caught before it ships |
+| `smoke-check` | qa-tester | Smoke-checks a change or a deploy: health, main pages, login | The main paths work and the console is clean |
+| `security-review` | security-lead | Reviews one change for security: auth, inputs, secrets, dependencies, leakage | Zero blocking findings, or a BLOCKED verdict with concrete fixes |
+| `performance-review` | performance-engineer | Reviews one change against its performance budget, with measurements | Within budget, or over budget with a fix and a date |
+| `bug-fix` | debugger | Fixes one bug: reproduce, root cause, minimal fix, regression test | The original report is resolved and cannot return silently |
+| `refactor` | refactor-engineer | Refactors one module safely: tests green before, small steps, tests green after | Behaviour unchanged, tests green throughout |
+| `build-fix` | build-fixer | Fixes a broken build or CI run: read the failure, fix the cause, verify green | CI is green again and the fix is minimal |
+| `root-cause` | debugger | Finds the root cause of a recurring failure and guards against its return | The cause is fixed, not the symptom, with a guard in place |
+
+The quality crew is the quality-director (the final shippable-or-not
+call), the qa-lead (test strategy and the coverage gate), the
+security-lead (auth, secrets, PeakShield policy), and the specialists
+above. The hook (`core/hooks/studio-check.py`, 24 checks) blocks
+secrets, forbidden patterns, hand-edited generated files, and secrets
+in memory files, and warns about module-boundary breaks, missing
+tests, oversized files, unpinned dependencies, and missing
+`.env.example` entries. PeakShield (`scripts/peak_shield.py`) scans
+the studio itself — see [SHIELD.md](SHIELD.md) — and the eval harness
+(`scripts/run_evals.py`) proves every skill's golden run is present —
+see [EVALS.md](EVALS.md).
+
 ## Coordination flow
 
 Work flows down the chain and results flow back up:
 
 ```text
-producer -> technical-director -> developers -> code-reviewer -> release
+producer -> technical-director -> developers -> code-reviewer -> quality-director -> release
 ```
 
 The producer owns the brief, the technical director owns the spec, the
-developers own the build, the code reviewer owns the quality gate, and
-the release skill prepares the ship. No agent talks to everyone; each tier has one job,
+developers own the build, the code reviewer owns the quality gate, the
+quality-director owns the final shippable-or-not call, and the release
+skill prepares the ship. No agent talks to everyone; each tier has one job,
 so a broken step is easy to find.
 
 ## Working rules
@@ -102,10 +137,11 @@ so a broken step is easy to find.
 
 ## What comes next
 
-Phase 2 added the build-frontend, build-backend and data families, and
+Phase 2 added the build-frontend, build-backend and data families,
 Phase 3 added the stacks: 4 stack leads, 8 stack specialists, 8
-per-stack skills, 4 stack docs, and the 3 language rules. Next comes the
-quality system (all 32 rules, the hook engine to 24 checks), then
-commands, memory, Shield and the rest of the Grand Plan v6. Each new
-skill follows the same shape — see `CONTRIBUTING.md` for the rules on
-adding one.
+per-stack skills, 4 stack docs, and the 3 language rules. Phase 4
+added the quality system: 11 quality agents, 12 quality skills, all
+32 rules, the hook engine to 24 checks, PeakShield, and the eval
+harness. Next comes commands, then Peak Memory, and the rest of the
+Grand Plan v6. Each new skill follows the same shape — see
+`CONTRIBUTING.md` for the rules on adding one.

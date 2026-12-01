@@ -46,3 +46,19 @@ jobs:
         run: |
           printf 'print("hello devpeak")\n' > /tmp/devpeak-clean-fixture.py
           python3 core/hooks/studio-check.py /tmp/devpeak-clean-fixture.py
+
+      - name: PeakShield scan — studio scans itself clean
+        # PeakShield scans the studio's own agents, skills, hooks,
+        # adapters and workflows for hidden instructions, unsafe tool
+        # requests, over-broad permissions, secrets and licence
+        # metadata. A red Shield result blocks the tag.
+        run: python3 scripts/peak_shield.py
+
+      - name: PeakShield fixture tests — planted holes are caught
+        run: python3 scripts/peak_shield.py --test-fixtures
+
+      - name: Eval harness — every skill's golden run is present
+        # Static eval: structure, references, sync drift, hook and
+        # Shield, per skill. It proves the catalogue is sound; a live
+        # harness run of each golden run still needs a real harness.
+        run: python3 scripts/run_evals.py

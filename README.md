@@ -139,7 +139,52 @@ skills, per-stack docs in `core/stacks/`, and the three language rules.
   `go.md` — when to use each stack, its conventions, and its pitfalls.
 - **studio-help roster fixed:** it still listed only the MVP roster
   (8 skills, 5 agents, 4 rules) while the studio had already grown past
-  it; it now lists the full current roster.
+  it; it now lists the full current roster (38 skills, 36 agents,
+  32 rules), as CONTRIBUTING.md already required.
+
+## Phase 4 — quality system
+
+Phase 4 completes the quality layer on top of the build families and
+the stacks: the full rule set, a hook engine that checks far more
+than secrets, a scanner that checks the studio itself, and an eval
+harness that proves every skill's golden run is present.
+
+- **11 more agents (36 total):** quality-director, qa-lead,
+  security-lead, test-engineer, e2e-engineer, qa-tester,
+  refactor-engineer, performance-engineer, debugger, build-fixer,
+  eval-engineer.
+- **12 more skills (38 total):** tdd, unit-test, integration-test,
+  e2e-test, contract-test, smoke-check, security-review,
+  performance-review, bug-fix, refactor, build-fix, root-cause.
+- **22 more rules (32 total — the Grand Plan v6 target):**
+  cache-code, queue-code, e2e-standards, eval-standards,
+  prototype-code, secrets-handling, privacy-baseline, module-structure,
+  naming, pr-standards, release-standards, env-and-secrets,
+  error-handling, observability, logging-standards, performance-budget,
+  seo-baseline, documentation, accessibility-baseline, admin-and-config,
+  ai-code, memory-etiquette. (PHP and Rust standards are held back —
+  those stacks are not built yet.)
+- **Hook engine to 24 checks:** the secret scan plus forbidden
+  patterns, module-boundary checks, missing-test checks, oversized
+  files, hand-edited generated files, unpinned dependencies, missing
+  `.env.example` entries, and memory etiquette. Blocking checks stop
+  the write; warnings do not.
+- **PeakShield:** `scripts/peak_shield.py` scans the studio itself for
+  hidden instructions, unsafe tool requests, over-broad permissions,
+  secrets, and licence metadata, with a per-skill provenance record in
+  `core/shield/PROVENANCE.md` and three planted-hole fixtures that must
+  all be caught. It runs in CI on every PR. See
+  [docs/SHIELD.md](docs/SHIELD.md).
+- **Eval harness:** `scripts/run_evals.py` checks every skill's
+  frontmatter, anatomy, golden run, template and skill references, and
+  links, then runs validation, sync-drift, the hook, and PeakShield —
+  38/38 skills pass. The eval is static: it proves structure, not a
+  live harness run. See [docs/EVALS.md](docs/EVALS.md).
+- **4 more templates (14 total):** test-plan, bug-report,
+  security-review, performance-budget.
+- Proof run: a deliberately flawed feature in a fresh temp repo —
+  planted secret, missing test, forbidden pattern, oversized file —
+  caught by the hook and the review skills, then fixed to a clean pass.
 
 The full studio grows from here — 120 agents, 320 skills, 110 commands,
 32 rules in the Grand Plan v6 — by adding more files of the same shape,

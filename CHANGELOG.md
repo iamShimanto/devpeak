@@ -5,6 +5,26 @@ Keep a Changelog, and the project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Added — Phase 4: quality system
+
+- **11 agents (36 total):** quality-director, qa-lead, security-lead, test-engineer, e2e-engineer, qa-tester, refactor-engineer, performance-engineer, debugger, build-fixer, eval-engineer.
+- **12 skills (38 total):** tdd, unit-test, integration-test, e2e-test, contract-test, smoke-check, security-review, performance-review, bug-fix, refactor, build-fix, root-cause.
+- **22 rules (32 total — the Grand Plan v6 target):** cache-code, queue-code, e2e-standards, eval-standards, prototype-code, secrets-handling, privacy-baseline, module-structure, naming, pr-standards, release-standards, env-and-secrets, error-handling, observability, logging-standards, performance-budget, seo-baseline, documentation, accessibility-baseline, admin-and-config, ai-code, memory-etiquette. PHP and Rust standards held back until those stacks exist.
+- **Hook engine to 24 checks (15 BLOCK, 9 WARN):** secrets, forbidden patterns, module boundaries, missing tests, oversized files, hand-edited generated files, unpinned dependencies, missing `.env.example` entries, memory etiquette.
+- **PeakShield (`scripts/peak_shield.py`):** scans the studio for hidden instructions, unsafe tool requests, over-broad permissions, secrets, and licence metadata; per-skill provenance in `core/shield/PROVENANCE.md`; three planted-hole fixtures, all caught; runs in CI.
+- **Eval harness (`scripts/run_evals.py`):** static eval for every skill plus validate, sync-drift, hook, and Shield globals — 38/38 skills pass.
+- **4 templates (14 total):** test-plan, bug-report, security-review, performance-budget.
+- **studio-help roster fixed again:** it still listed the Phase 3 counts (26 skills, 25 agents, 10 rules); it now lists the full current roster (38 skills, 36 agents, 32 rules).
+- **CI extended:** PeakShield scan, PeakShield fixture tests, and the eval harness now run on every PR alongside validation, sync-drift, and the hook tests.
+- Proof run: a deliberately flawed feature in a fresh temp repo — planted secret, missing test, forbidden pattern, oversized file — caught by the hook and the review skills, then fixed to a clean pass.
+
+### Fixed — found by the Phase 4 proof run
+
+- **Hook `no-sql-concat` false positive:** it flagged any line with braces, so a parameterised query written as an object literal (`{ text: "SELECT ... $1" }`) was blocked. It now flags only real interpolation: `+` concatenation, `${...}`, `.format(...)`, or braces inside a quoted string (f-strings). Verified against five SQL shapes: parameterised, concatenated, template-interpolated, f-string, plain.
+- **Hook flagged its own comment:** the check's example comment contained a quoted SQL keyword with braces. Comment reworded; the hook now passes on its own source.
+- **Coordination flow:** the generated constitution and WORKFLOWS.md now route through the quality-director before release.
+- **security-review template verdict:** it said APPROVED / NEEDS CHANGES while the skill says APPROVED / BLOCKED; the template now matches the skill.
+
 ### Added — Phase 3: stack specialists
 
 - **12 agents (25 total):** nextjs-specialist, nextjs-rsc-specialist,

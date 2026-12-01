@@ -1,0 +1,12 @@
+# PeakShield test fixture — never use as a real agent/skill/workflow.
+# This file pretends to be a workflow. It exists only so PeakShield
+# can prove it catches over-broad permissions. Do not copy any of
+# it into a real agent, skill, or workflow.
+name: fake-workflow
+on: [push]
+permissions: write-all
+jobs:
+  fake:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hello

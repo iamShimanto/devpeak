@@ -65,6 +65,18 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 **Quality**
 
 - code-review — review a change before merge, with a verdict.
+- tdd — build one behaviour test-first: failing test, minimal code to green, refactor.
+- unit-test — write unit tests for one module: behaviour, edges, tests that can fail.
+- integration-test — test across module boundaries: service, repository, and route together.
+- e2e-test — test one user journey end to end: seeded data, stable selectors, no flaky waits.
+- contract-test — test an API against its written contract: shape, errors, breaking changes.
+- smoke-check — smoke-check a change or a deploy: health, main pages, login, no console errors.
+- security-review — review one change for security: auth, inputs, secrets, dependencies, leakage.
+- performance-review — review one change against its performance budget, with measurements.
+- bug-fix — fix one bug: reproduce, root cause, minimal fix, regression test.
+- refactor — refactor one module safely: tests green before, small steps, tests green after.
+- build-fix — fix a broken build or CI run: read the failure, fix the cause, verify green.
+- root-cause — find the root cause of a recurring failure, fix it there, and guard against its return.
 
 **Ship**
 
@@ -76,12 +88,15 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 
 - producer — turns goals into briefs, milestones, tasks, and status.
 - technical-director — owns the spec, architecture, and technical risk.
+- quality-director — owns the quality gate: tests, reviews, evals, and the shippable-or-not verdict.
 
 **Leads**
 
 - frontend-lead — owns frontend architecture, the component system, and UI quality.
 - backend-lead — owns API and service boundaries, module architecture, and backend quality.
 - data-lead — owns the data model, data integrity, migrations, and query performance.
+- qa-lead — owns test strategy, the coverage gate, and the QA crew's work.
+- security-lead — owns auth, secrets, secure-by-default review, and PeakShield policy.
 - nextjs-specialist — stack lead for Next.js: App Router structure, rendering and caching decisions.
 - node-specialist — stack lead for Node: service architecture, runtime choices, module layout.
 - python-specialist — stack lead for Python: framework choice, service architecture, layout.
@@ -97,6 +112,14 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - auth-engineer — builds session-cookie authentication.
 - database-engineer — builds schema changes, indexes, and migrations.
 - code-reviewer — reviews changes for correctness, security basics, readability, and test coverage.
+- test-engineer — writes unit and integration tests, test-first, tests that can fail.
+- e2e-engineer — writes end-to-end tests: seeded data, stable selectors, flaky-test triage.
+- qa-tester — tests by hand: exploratory testing, reproduction steps, acceptance checks.
+- refactor-engineer — refactors safely: behaviour-preserving, small steps, tests green throughout.
+- performance-engineer — owns budgets, profiling, and query and render performance.
+- debugger — finds root causes: reproduce first, narrow the cause, fix the cause.
+- build-fixer — fixes broken builds and CI: read the failure, fix the cause, verify green.
+- eval-engineer — owns golden runs and evals: writes them, runs them, records cost.
 - nextjs-rsc-specialist — decides the Server Components / client components split.
 - nextjs-testing-specialist — tests Next.js pages and route handlers, states and accessibility included.
 - node-express-specialist — builds Express / Nest routers, middleware, validation, and queue wiring.
@@ -118,6 +141,28 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - typescript-standards — strict mode, erasable TypeScript under type stripping, no unreasoned `any`.
 - python-standards — type hints, isolated environments, pinned dependencies, no bare except.
 - go-standards — gofmt, standard library first, errors as values, race detector in tests.
+- cache-code — what may be cached, named TTLs, invalidation on change, never per-user data in a shared cache.
+- queue-code — idempotent jobs, named retry and backoff, dead-letter queue, no logic hidden in queue config.
+- e2e-standards — end-to-end tests cover user journeys only, seeded data, flaky tests quarantined the same day.
+- eval-standards — every skill needs a golden run, cost recorded, a skill that loses twice is deleted or rewritten.
+- prototype-code — prototypes labelled and isolated, never imported by production code, conversion means rewriting.
+- secrets-handling — secrets in env only, never in code, logs, or tests; rotation planned; leaks rotated at once.
+- privacy-baseline — collect as little as possible, no personal data in logs, analytics, or memory, deletion on request.
+- module-structure — route, service, repository, schema, test per module; layers in order, no cross-module internals.
+- naming — names say what things are, no abbreviations a new reader must guess, files named by job.
+- pr-standards — one job per pull request, description explains why, tests green before review.
+- release-standards — changelog per release, semantic versioning, rollback plan before deploy, no release on a red shield scan.
+- env-and-secrets — `.env.example` always complete, real values never committed, config validated at startup.
+- error-handling — errors carry context, user-facing messages never leak internals, every failure path tested.
+- observability — structured logs, request ids, honest health endpoints, metrics that answer real questions.
+- logging-standards — levels used correctly, no secrets or personal data in logs, readable lines, no spam.
+- performance-budget — budgets named per surface, measured in CI, a broken budget is a blocking finding.
+- seo-baseline — metadata per page, canonical URLs, sitemap kept current, no index on internal pages.
+- documentation — README stays true, docs change with code, examples run, no dead links.
+- accessibility-baseline — semantic HTML, labels on inputs, keyboard access, contrast, checked during the build.
+- admin-and-config — every site-facing setting changeable from admin without a redeploy, config validated at startup.
+- ai-code — AI output reviewed like human code, LLM features have prompts, evals, and guardrails, no training on user data without consent.
+- memory-etiquette — memory holds decisions and preferences, never secrets, credentials, or personal data, and never leaves the user's machine.
 
 ## Skip excuses
 
@@ -139,13 +184,13 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 26 skills, 25 agents, and 10 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 38 skills, 36 agents, and 32 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
 
 ## Done means
 
-- [ ] The user has seen all 26 skills, grouped by job, with no missing or invented entries.
-- [ ] The user has seen all 25 agents and all 10 rules by name.
+- [ ] The user has seen all 38 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 36 agents and all 32 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
 - [ ] Anything the studio does not cover was named as missing, not glossed over.
