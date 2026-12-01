@@ -38,6 +38,7 @@ exit 2 on a refused run (dirty tree without --allow-dirty).
 
 import json
 import os
+import secrets
 import shutil
 import subprocess
 import sys
@@ -259,7 +260,6 @@ def check_harness(clone, project, harness, core):
         # hook is installed or executed here (git add runs no hook);
         # the run proves the no-args staged-files fallback the
         # installed hook relies on.
-        import secrets
         hook = os.path.join(clone, "core", "hooks", "studio-check.py")
         run(["git", "init", "-q", project], project)
         planted = os.path.join(project, "planted-secret.py")
