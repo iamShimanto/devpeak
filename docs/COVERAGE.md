@@ -13,7 +13,7 @@ built here and not claimed here.
 | Family | Target | Present | Missing |
 | --- | --- | --- | --- |
 | AI and LLM | 20 | 20 | 0 |
-| Build backend | 30 | 6 | 24 |
+| Build backend | 30 | 30 | 0 |
 | Build frontend | 28 | 5 | 23 |
 | Data | 20 | 3 | 17 |
 | Docs and handover | 16 | 16 | 0 |
@@ -31,9 +31,9 @@ built here and not claimed here.
 | Start and plan | 22 | 4 | 18 |
 | Team views | 10 | 10 | 0 |
 
-Plan-family skills present: **208 of 320 (65.0%)**.
+Plan-family skills present: **232 of 320 (72.5%)**.
 
-Plus 5 skills beyond the plan's families (extras, not counted toward the 320): pentest-run and supply-chain-sign (Security depth, Phase 11) and context-measure, context-pin, context-retrieve (Context Engine, Phase 8). Skills on disk total 203.
+Plus 5 skills beyond the plan's families (extras, not counted toward the 320): pentest-run and supply-chain-sign (Security depth, Phase 11) and context-measure, context-pin, context-retrieve (Context Engine, Phase 8). Skills on disk total 227.
 ## Named skills still missing, per family
 
 The plan names only representatives per family; the rest of each gap is unnamed "+ N more" slots. Only the named ones can be listed exactly.
@@ -41,10 +41,9 @@ The plan names only representatives per family; the rest of each gap is unnamed 
 
 Complete.
 
-### Build backend — 6 of 30 present
+### Build backend — 30 of 30 present
 
-Named and missing: `billing-setup`, `cache-setup`, `email-setup`, `rbac-setup`, `realtime-setup`, `search-setup`, `webhook-setup`.
-Unnamed slots still to name: 17.
+Complete.
 
 ### Build frontend — 5 of 28 present
 
@@ -123,7 +122,7 @@ Unnamed slots still to name: 8.
 | Tier 1 directors (5) | 5 | 4 | `studio-director` |
 | Tier 2 leads (18) | 18 | 6 | `solution-architect`, `api-architect`, `mobile-lead`, `devops-lead`, `cloud-lead`, `ai-lead`, `ml-lead`, `docs-lead`, `dx-lead`, `performance-lead`, `accessibility-lead`, `release-manager` |
 | Build frontend (7) | 7 | 3 | `ux-engineer`, `design-system-engineer`, `animation-engineer`, `state-engineer` |
-| Build backend (9) | 9 | 3 | `payments-engineer`, `queue-engineer`, `realtime-engineer`, `search-engineer`, `email-engineer`, `file-engineer` |
+| Build backend (9) | 9 | 9 | — |
 | Data (6) | 6 | 1 | `cache-engineer`, `migration-engineer`, `analytics-engineer`, `etl-engineer`, `backup-engineer` |
 | Quality (9) | 9 | 9 | — |
 | Security (6) | 6 | 6 | — |
@@ -132,20 +131,19 @@ Unnamed slots still to name: 8.
 | AI + product (6) | 6 | 6 | — |
 | Stacks (40) | 40 | 39 | `php-laravel-framework-specialist` |
 
-Roster seats present: **91 of 120**. Missing seats:
+Roster seats present: **97 of 120**. Missing seats:
 
 - Tier 1 directors (5): `studio-director`.
 - Tier 2 leads (18): `solution-architect`, `api-architect`, `mobile-lead`, `devops-lead`, `cloud-lead`, `ai-lead`, `ml-lead`, `docs-lead`, `dx-lead`, `performance-lead`, `accessibility-lead`, `release-manager`.
 - Build frontend (7): `ux-engineer`, `design-system-engineer`, `animation-engineer`, `state-engineer`.
-- Build backend (9): `payments-engineer`, `queue-engineer`, `realtime-engineer`, `search-engineer`, `email-engineer`, `file-engineer`.
 - Data (6): `cache-engineer`, `migration-engineer`, `analytics-engineer`, `etl-engineer`, `backup-engineer`.
 - Stacks (40): `php-laravel-framework-specialist`.
 
 Agents on disk outside the roster: context-engineer, instinct-reviewer, memory-keeper (Phase 6/8 additions) and laravel-framework-specialist — the PHP/Laravel framework seat, which the roster names php-laravel-framework-specialist. That seat exists; only its name differs.
 ## Totals
 
-- Skills on disk: 203 (198 in plan families + 5 extras).
-- Plan coverage: 208 of 320 (65.0%) counting the 10 Team views as commands.
-- Skills still missing: 112 (36 named in the plan, 76 unnamed slots).
+- Skills on disk: 227 (222 in plan families + 5 extras).
+- Plan coverage: 232 of 320 (72.5%) counting the 10 Team views as commands.
+- Skills still missing: 88 (29 named in the plan, 59 unnamed slots).
 - Agents on disk: 95 (91 roster seats + 4 extras).
 - Commands on disk: 110 (including all 10 Team views).

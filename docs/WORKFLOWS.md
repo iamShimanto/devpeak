@@ -591,6 +591,67 @@ claimed. The gate on the prototype itself returned rebuild
 properly, NOT ship. Proof log + project:
 `workspace/devpeak-live-tests-proof/phase2-slice1-prototype/`.
 
+## Phase 2 remainder — slice 2: Build backend family, the whole server side
+
+Slice 2 finishes the biggest remaining gap: Build backend, 6/30 →
+30/30 (101 agents, 227 skills — coverage 232 of 320, 72.5%). The
+plan names 12 of the 30 (build-api, crud-module, auth-setup,
+rbac-setup, file-upload, email-setup, queue-setup, cache-setup,
+search-setup, realtime-setup, webhook-setup, billing-setup) and
+leaves 18 slots unnamed ("+ 18 more"); one slot was already filled
+by node-queues, and the slice names the other 17 —
+api-versioning, rate-limit, pagination, error-handling,
+request-validation, service-layer, repository-pattern, middleware,
+background-worker, cron-job, event-handler, graphql-api,
+websocket-api, dto-design, cache-layer, connection-pool,
+api-gateway — and records them as slice-named in
+`scripts/validate_data.py` and the coverage audit, never as
+plan-named. The plan's 9 backend agents are now all present: the
+6 that were missing (payments-engineer, queue-engineer,
+realtime-engineer, search-engineer, email-engineer,
+file-engineer) were built in this slice. No new commands: the
+plan names none for this family.
+
+Each skill follows the v6 anatomy, and each states its distinction
+from its near neighbour in its own file — rbac-setup vs auth-setup
+(what a signed-in user may do vs who the user is), email-setup vs
+email-integrate (project-side sending vs one provider),
+cache-setup vs cache-layer (provisioning the store vs the in-code
+layer), search-setup vs search-integrate (own data vs one
+provider), realtime-setup vs websocket-api (the whole system vs
+one endpoint), webhook-setup vs webhook-consume (sending out vs
+receiving), billing-setup vs payment-integrate (the billing domain
+vs one provider), and the rest. The validator enforces all 24
+distinction lines, so a later edit cannot silently drop one. Every
+skill's Context line is measured, not guessed — 24/24 match
+`scripts/peak_context.py measure` exactly. Four skills came in
+over the 2,000-token budget on first measurement (dto-design
+2,052, cache-layer 2,022, connection-pool 2,134, api-gateway
+2,124) and were pruned to at/under budget (1,998 / 1,998 / 2,000
+/ 1,999) instead of excepted — the exception stays reserved for
+studio-help alone, which grew to 11,730 tokens listing the new
+roster.
+
+The proof is a loans API built following only the 24 new skills,
+in a fresh temp repo — versioned routes (api-versioning), RBAC
+(rbac-setup), validation (request-validation), one error shape
+(error-handling), pagination with clamp (pagination), rate limiting
+(rate-limit), service + repository + DTO (service-layer,
+repository-pattern, dto-design), cache with invalidation
+(cache-setup, cache-layer), a 2-connection pool
+(connection-pool), search (search-setup), signed webhooks with
+retries (webhook-setup), email outbox (email-setup), interest-first
+billing (billing-setup), events feeding a worker (event-handler,
+background-worker), a once-a-day cron job (cron-job), a one-shape
+GraphQL executor (graphql-api), a real websocket status channel
+(websocket-api, realtime-setup), and an API gateway at the edge
+(api-gateway). The suite ran 16/16 green in under a second — and
+the run caught three real bugs in the proof code itself (a wrong
+monthly-payment expectation, the gateway not versioning at the
+edge, a process lingering on unclosed sockets), all fixed and
+recorded in the proof log. Proof log + project:
+`workspace/devpeak-live-tests-proof/phase2-slice2-backend/`.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
@@ -672,9 +733,11 @@ published (star counts checked live on 1 Dec 2026), the changelog
 and announcement with the true coverage, and the v1.0.0 tag created
 locally. The Phase 2 remainder has begun — slice 1 finished the
 Prototype family (12/12: the 6 plan-named skills plus 6 slots the
-plan left unnamed, named in the slice), proven by a clickable
-loans prototype built from the 12 new skills alone (13/13 checks
-green). Next slices take the remaining ~112 missing skills family
+plan left unnamed, named in the slice) and slice 2 the Build
+backend family (30/30: the 7 plan-named skills still missing plus
+17 slots the plan left unnamed, named in the slice), proven by a
+loans API built from the 24 new skills alone (16/16 checks green).
+Next slices take the remaining ~88 missing skills family
 by family — then the
 harness waves (Gemini CLI, Qoder, Kimi Code, Zed, then VS
 Code/Copilot, Qwen, Trae, Kiro, then CodeBuddy, Grok, OpenClaw, Pi,

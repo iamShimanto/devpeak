@@ -780,7 +780,7 @@ See [docs/EVALS.md](docs/EVALS.md) for how evals work,
 [docs/EVAL-REPORT.md](docs/EVAL-REPORT.md) for the published report
 — generated from a real run, never hand-written.
 
-Current: 95 agents, 203 skills, 35 rules, 110 commands, 180 templates.
+Current: 101 agents, 227 skills, 35 rules, 110 commands, 180 templates.
 
 - **Coverage audit (new):** `scripts/coverage.py` generates
   `core/skills/INDEX.md`, `core/agents/INDEX.md` and
@@ -949,6 +949,65 @@ plan, 76 unnamed slots).
   rebuild properly, NOT ship — every gate failed, as it should.
   Evals: 203/203 skills + 110/110 commands, all globals PASS;
   studio tests 1014/1014.
+
+## Phase 2 remainder — slice 2: Build backend family (24 skills)
+
+The second slice finishes the biggest remaining gap: Build backend,
+6/30 → 30/30. Current: 101 agents, 227 skills, 35 rules,
+110 commands, 180 templates. Coverage: 232 of 320 (72.5%),
+88 skills still missing (29 named in the plan, 59 unnamed slots).
+
+- **The 24 skills:** the 7 the plan names that were still missing —
+  rbac-setup, email-setup, cache-setup, search-setup,
+  realtime-setup, webhook-setup, billing-setup — plus the 17 slots
+  the plan leaves unnamed ("+ 18 more", one already filled by
+  node-queues), named in this slice: api-versioning, rate-limit,
+  pagination, error-handling, request-validation, service-layer,
+  repository-pattern, middleware, background-worker, cron-job,
+  event-handler, graphql-api, websocket-api, dto-design, cache-layer,
+  connection-pool, api-gateway. The plan's 9 backend agents are now
+  all present — the 6 that were missing (payments-engineer,
+  queue-engineer, realtime-engineer, search-engineer,
+  email-engineer, file-engineer) were built in this slice. No new
+  commands (the plan names none for this family; /api, /crud and
+  /auth already cover it).
+- **Validators extended:** `validate_core.py` gains
+  `check_build_backend()` — the 30 skills, the 9 agents, and 24
+  distinction lines between near neighbours (rbac-setup vs
+  auth-setup, email-setup vs email-integrate, cache-setup vs
+  cache-layer, search-setup vs search-integrate, realtime-setup vs
+  websocket-api, webhook-setup vs webhook-consume, billing-setup
+  vs payment-integrate, and the rest). The coverage audit
+  regenerates with the family at 30/30. `studio-help` lists all
+  24 skills and all 6 agents and grew to 11,730 tokens — still
+  the one context-budget exception, its recorded count updated.
+- **The budget gate bit, and pruning won:** 4 of the new skills
+  came in over the 2,000-token budget on first measurement
+  (dto-design 2,052, cache-layer 2,022, connection-pool 2,134,
+  api-gateway 2,124). All four were pruned to at/under budget
+  (1,998 / 1,998 / 2,000 / 1,999) instead of excepted — the
+  exception stays reserved for studio-help alone. Every Context
+  line matches `peak_context.py measure` exactly (24/24).
+- **Proof run:** a loans API built following only the 24 new
+  skills, in a fresh temp repo (proof log + project saved under
+  `workspace/devpeak-live-tests-proof/phase2-slice2-backend/`):
+  versioned routes, RBAC, validation, one error shape,
+  pagination with clamp, rate limiting, service + repository +
+  DTO, cache with invalidation, a 2-connection pool, search,
+  signed webhooks with retries, email outbox, interest-first
+  billing, events feeding a worker, a once-a-day cron job, a
+  one-shape GraphQL executor, a real websocket status channel,
+  and an API gateway at the edge. The suite ran **16/16 checks
+  green in under a second** — and the run caught three real
+  bugs in the proof code itself (a wrong monthly-payment
+  expectation, the gateway not versioning at the edge, and a
+  process that lingered on unclosed sockets), all fixed and
+  recorded in the proof log. Honest limits are recorded there
+  too: the database is fake behind real pool discipline, mail
+  and webhooks never leave the machine, GraphQL covers one
+  query shape, and the websocket server does text frames only.
+  Evals: 227/227 skills + 110/110 commands, all globals PASS;
+  studio tests 1074/1074.
 
 ## Contributing
 

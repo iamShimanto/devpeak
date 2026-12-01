@@ -20,17 +20,23 @@ it carries (all five are required).
 | api-client-gen | Integrations | Input, Expected output, Pass criteria, Cost, Context |
 | api-docs | Docs and handover | Input, Expected output, Pass criteria, Cost, Context |
 | api-explore | Research | Input, Expected output, Pass criteria, Cost, Context |
+| api-gateway | Build backend | Input, Expected output, Pass criteria, Cost, Context |
+| api-versioning | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | app-release | Mobile | Input, Expected output, Pass criteria, Cost, Context |
 | auth-audit | Security | Input, Expected output, Pass criteria, Cost, Context |
 | auth-setup | Build backend | Input, Expected output, Pass criteria, Cost, Context |
+| background-worker | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | backup-plan | Data | Input, Expected output, Pass criteria, Cost, Context |
 | benchmark-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
+| billing-setup | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | bug-fix | Quality review | Input, Expected output, Pass criteria, Cost, Context |
 | build-api | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | build-component | Build frontend | Input, Expected output, Pass criteria, Cost, Context |
 | build-fix | Quality review | Input, Expected output, Pass criteria, Cost, Context |
 | build-form | Build frontend | Input, Expected output, Pass criteria, Cost, Context |
 | build-page | Build frontend | Input, Expected output, Pass criteria, Cost, Context |
+| cache-layer | Build backend | Input, Expected output, Pass criteria, Cost, Context |
+| cache-setup | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | changelog | Docs and handover | Input, Expected output, Pass criteria, Cost, Context |
 | changelog-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
 | ci-setup | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
@@ -40,6 +46,7 @@ it carries (all five are required).
 | compatibility-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
 | competitor-watch | Growth and product | Input, Expected output, Pass criteria, Cost, Context |
 | compliance-check | Security | Input, Expected output, Pass criteria, Cost, Context |
+| connection-pool | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | context-measure | Context Engine (extra) | Input, Expected output, Pass criteria, Cost, Context |
 | context-pack | Memory and learning | Input, Expected output, Pass criteria, Cost, Context |
 | context-pin | Context Engine (extra) | Input, Expected output, Pass criteria, Cost, Context |
@@ -50,6 +57,7 @@ it carries (all five are required).
 | cost-audit-ai | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
 | cost-monitor | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | cost-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
+| cron-job | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | crud-module | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | cut-scope | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | deep-links | Mobile | Input, Expected output, Pass criteria, Cost, Context |
@@ -67,11 +75,15 @@ it carries (all five are required).
 | docker-setup | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | docs-check | Research | Input, Expected output, Pass criteria, Cost, Context |
 | docs-gap | Research | Input, Expected output, Pass criteria, Cost, Context |
+| dto-design | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | e2e-test | Quality testing | Input, Expected output, Pass criteria, Cost, Context |
 | email-integrate | Integrations | Input, Expected output, Pass criteria, Cost, Context |
+| email-setup | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | encryption-audit | Security | Input, Expected output, Pass criteria, Cost, Context |
 | env-audit | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
+| error-handling | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | eval-set | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
+| event-handler | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | evidence-pack | Research | Input, Expected output, Pass criteria, Cost, Context |
 | example-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
 | experiment | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
@@ -85,6 +97,7 @@ it carries (all five are required).
 | go-cli | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | go-concurrency | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | go-services | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
+| graphql-api | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | guardrails | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
 | handover-doc | Docs and handover | Input, Expected output, Pass criteria, Cost, Context |
 | health-check | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
@@ -112,6 +125,7 @@ it carries (all five are required).
 | maps-integrate | Integrations | Input, Expected output, Pass criteria, Cost, Context |
 | mcp-audit | Security | Input, Expected output, Pass criteria, Cost, Context |
 | memory-search | Memory and learning | Input, Expected output, Pass criteria, Cost, Context |
+| middleware | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | migration | Data | Input, Expected output, Pass criteria, Cost, Context |
 | migration-guide | Docs and handover | Input, Expected output, Pass criteria, Cost, Context |
 | mobile-accessibility | Mobile | Input, Expected output, Pass criteria, Cost, Context |
@@ -137,6 +151,7 @@ it carries (all five are required).
 | offline-sync | Mobile | Input, Expected output, Pass criteria, Cost, Context |
 | on-call-handover | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | onboarding-flow | Growth and product | Input, Expected output, Pass criteria, Cost, Context |
+| pagination | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | pattern-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
 | payment-integrate | Integrations | Input, Expected output, Pass criteria, Cost, Context |
 | pentest-prep | Security | Input, Expected output, Pass criteria, Cost, Context |
@@ -160,14 +175,19 @@ it carries (all five are required).
 | rag-chunking | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
 | rag-retrieval | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
 | rag-setup | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
+| rate-limit | Build backend | Input, Expected output, Pass criteria, Cost, Context |
+| rbac-setup | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | react-native-setup | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | react-patterns | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | readme | Docs and handover | Input, Expected output, Pass criteria, Cost, Context |
+| realtime-setup | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | refactor | Quality review | Input, Expected output, Pass criteria, Cost, Context |
 | release | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | release-notes-writer | Docs and handover | Input, Expected output, Pass criteria, Cost, Context |
 | release-rollout | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | remember | Memory and learning | Input, Expected output, Pass criteria, Cost, Context |
+| repository-pattern | Build backend | Input, Expected output, Pass criteria, Cost, Context |
+| request-validation | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | research-first | Research | Input, Expected output, Pass criteria, Cost, Context |
 | responsive-fix | Build frontend | Input, Expected output, Pass criteria, Cost, Context |
 | restore-runbook | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
@@ -178,10 +198,12 @@ it carries (all five are required).
 | rust-services | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | schema-design | Data | Input, Expected output, Pass criteria, Cost, Context |
 | search-integrate | Integrations | Input, Expected output, Pass criteria, Cost, Context |
+| search-setup | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | secrets-audit | Security | Input, Expected output, Pass criteria, Cost, Context |
 | secrets-rotation | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | security-review | Quality review | Input, Expected output, Pass criteria, Cost, Context |
 | seo-audit | Growth and product | Input, Expected output, Pass criteria, Cost, Context |
+| service-layer | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | session-audit | Security | Input, Expected output, Pass criteria, Cost, Context |
 | session-handover | Memory and learning | Input, Expected output, Pass criteria, Cost, Context |
 | session-summary | Memory and learning | Input, Expected output, Pass criteria, Cost, Context |
@@ -209,7 +231,9 @@ it carries (all five are required).
 | version-tag | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | vue-patterns | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | webhook-consume | Integrations | Input, Expected output, Pass criteria, Cost, Context |
+| webhook-setup | Build backend | Input, Expected output, Pass criteria, Cost, Context |
+| websocket-api | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | wireframe | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | wordpress-setup | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 
-Total: 203 skills.
+Total: 227 skills.

@@ -74,7 +74,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from validate_data import (
-    AI_AGENTS, AI_SKILLS, AI_TEMPLATES, CONTEXT_SKILLS,
+    AI_AGENTS, AI_SKILLS, AI_TEMPLATES, BACKEND_AGENTS,
+    BACKEND_SKILLS, CONTEXT_SKILLS,
     DOCS_AGENTS, DOCS_SKILLS, GROWTH_SKILLS, INTEGRATION_SKILLS,
     MOBILE_SKILLS, MOBILE_TEMPLATES, PROTOTYPE_AGENTS,
     PROTOTYPE_SKILLS, RESEARCH_AGENTS,
@@ -1011,6 +1012,101 @@ class Checker:
                 self.fail("core/skills/%s/SKILL.md: must name %r, so the "
                           "two are never confused" % (skill, other))
 
+    def check_build_backend(self):
+        """Build backend (Phase 2 remainder, slice 2): the 30 family
+        skills exist, the 9 plan-named backend agents exist, and the
+        distinction lines between near-neighbour skills stay visible,
+        so no two are ever confused."""
+        for name in BACKEND_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Build backend family is missing skill %r"
+                          % name)
+        for name in BACKEND_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("Build backend family is missing agent %r"
+                          % name)
+        distinctions = (
+            ("rbac-setup", "auth-setup",
+             "rbac-setup decides what a signed-in user may do; "
+             "auth-setup proves who the user is"),
+            ("email-setup", "email-integrate",
+             "email-setup is the project-side sending workflow; "
+             "email-integrate integrates one provider"),
+            ("cache-setup", "cache-layer",
+             "cache-setup provisions the store and policy; cache-layer "
+             "is the in-code layer"),
+            ("cache-layer", "cache-setup",
+             "cache-layer is the in-code layer; cache-setup provisions "
+             "the store and policy"),
+            ("search-setup", "search-integrate",
+             "search-setup builds search over the project's own data; "
+             "search-integrate integrates one provider"),
+            ("realtime-setup", "websocket-api",
+             "realtime-setup is the whole realtime system; "
+             "websocket-api is one endpoint"),
+            ("websocket-api", "realtime-setup",
+             "websocket-api is one endpoint; realtime-setup is the "
+             "whole realtime system"),
+            ("webhook-setup", "webhook-consume",
+             "webhook-setup sends webhooks out; webhook-consume "
+             "receives them"),
+            ("billing-setup", "payment-integrate",
+             "billing-setup is the project's billing domain; "
+             "payment-integrate integrates one provider"),
+            ("api-versioning", "version-tag",
+             "api-versioning versions the API contract; version-tag "
+             "tags a release"),
+            ("rate-limit", "middleware",
+             "rate-limit is the limiting policy; middleware is the "
+             "pipeline mechanism"),
+            ("pagination", "crud-module",
+             "pagination is the list contract; crud-module builds the "
+             "whole module"),
+            ("error-handling", "middleware",
+             "error-handling is the error shape and mapping; "
+             "middleware is where the handler lives"),
+            ("request-validation", "error-handling",
+             "request-validation rejects bad input; error-handling "
+             "shapes the response"),
+            ("service-layer", "repository-pattern",
+             "service-layer holds business rules; repository-pattern "
+             "holds data access"),
+            ("repository-pattern", "service-layer",
+             "repository-pattern holds data access; service-layer holds "
+             "business rules"),
+            ("middleware", "error-handling",
+             "middleware is the pipeline mechanism; error-handling is "
+             "the error shape one middleware applies"),
+            ("background-worker", "node-queues",
+             "background-worker is the worker process; node-queues is "
+             "one BullMQ job"),
+            ("cron-job", "background-worker",
+             "cron-job runs on a schedule; background-worker runs on "
+             "demand from a queue"),
+            ("event-handler", "webhook-setup",
+             "event-handler handles an internal event; webhook-setup "
+             "delivers an event outside"),
+            ("graphql-api", "build-api",
+             "graphql-api is the GraphQL schema and resolvers; "
+             "build-api is contract-first REST"),
+            ("dto-design", "request-validation",
+             "dto-design shapes the objects; request-validation checks "
+             "the incoming shape"),
+            ("connection-pool", "repository-pattern",
+             "connection-pool owns connections; repository-pattern owns "
+             "queries"),
+            ("api-gateway", "middleware",
+             "api-gateway is the edge for all services; middleware is "
+             "in-process for one service"),
+        )
+        for skill, other, _why in distinctions:
+            path = os.path.join(CORE_SKILLS, skill, "SKILL.md")
+            if os.path.isfile(path) and other not in read_text(path):
+                self.fail("core/skills/%s/SKILL.md: must name %r, so the "
+                          "two are never confused" % (skill, other))
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -1233,6 +1329,7 @@ class Checker:
         self.check_mobile_ai()
         self.check_docs_growth_integrations()
         self.check_prototype()
+        self.check_build_backend()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

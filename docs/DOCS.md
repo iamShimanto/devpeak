@@ -338,7 +338,7 @@ total under 180, and the evals run a template-coverage global.
 - `scripts/validate_core.py` checks the three families, the Docs +
   process roster, the template groups at target, the command
   wirings, and the distinction lines between the close-named skills.
-- `scripts/run_evals.py` runs the per-skill evals for all 203 skills
+- `scripts/run_evals.py` runs the per-skill evals for all 227 skills
   and a template-coverage global: 180 templates in 13 groups, all
   at target.
 - `scripts/peak_shield.py` scans every new file; a BLOCK finding

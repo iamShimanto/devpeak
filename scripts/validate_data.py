@@ -136,6 +136,33 @@ DOCS_AGENTS = (
     "technical-writer", "api-documenter", "scaffolder", "prototyper",
     "estimator")
 
+# Build backend (Phase 2 remainder, slice 2). The plan §8 names 12 skills
+# (build-api, crud-module, auth-setup, rbac-setup, file-upload,
+# email-setup, queue-setup, cache-setup, search-setup, realtime-setup,
+# webhook-setup, billing-setup) and leaves 18 slots unnamed ("+ 18 more").
+# One unnamed slot was already filled by node-queues (Phase 3 remainder);
+# the other 17 were named in slice 2: api-versioning, rate-limit,
+# pagination, error-handling, request-validation, service-layer,
+# repository-pattern, middleware, background-worker, cron-job,
+# event-handler, graphql-api, websocket-api, dto-design, cache-layer,
+# connection-pool, api-gateway. The plan's 9 backend agents are
+# backend-developer, api-developer, auth-engineer, payments-engineer,
+# queue-engineer, realtime-engineer, search-engineer, email-engineer,
+# file-engineer; the first three already exist.
+BACKEND_SKILLS = (
+    "build-api", "crud-module", "auth-setup", "rbac-setup",
+    "file-upload", "email-setup", "queue-setup", "cache-setup",
+    "search-setup", "realtime-setup", "webhook-setup", "billing-setup",
+    "node-queues", "api-versioning", "rate-limit", "pagination",
+    "error-handling", "request-validation", "service-layer",
+    "repository-pattern", "middleware", "background-worker", "cron-job",
+    "event-handler", "graphql-api", "websocket-api", "dto-design",
+    "cache-layer", "connection-pool", "api-gateway")
+BACKEND_AGENTS = (
+    "backend-developer", "api-developer", "auth-engineer",
+    "payments-engineer", "queue-engineer", "realtime-engineer",
+    "search-engineer", "email-engineer", "file-engineer")
+
 # Prototype and explore (Phase 2 remainder, slice 1). The plan §8
 # names 6 skills (prototype, spike, poc-to-production, cut-scope,
 # mvp-scope, experiment) and leaves 6 slots unnamed ("+ 6 more").
@@ -270,9 +297,7 @@ FAMILY_MEMBERS = {
     "Build frontend": (
         "build-page", "build-component", "build-form", "state-setup",
         "responsive-fix"),
-    "Build backend": (
-        "build-api", "crud-module", "auth-setup", "file-upload",
-        "queue-setup", "node-queues"),
+    "Build backend": BACKEND_SKILLS,
     "Data": ("schema-design", "migration", "backup-plan"),
     "Mobile": MOBILE_SKILLS,
     "AI and LLM": AI_SKILLS,

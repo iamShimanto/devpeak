@@ -82,8 +82,32 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - responsive-fix — fix one layout break at its cause, verified at three widths.
 - build-api — build one contract-first non-CRUD endpoint: contract, schema, service, route, test.
 - auth-setup — add session-cookie auth: login, logout, hashed passwords, protected routes.
+- rbac-setup — add role-based access control: roles, permissions, and the check every protected route runs.
 - file-upload — add one file upload: limits, content-type check, safe storage.
+- email-setup — set up the project's own email sending: templates, sending, bounce handling.
 - queue-setup — add one background job: definition, retry policy, visible failures.
+- cache-setup — set up caching: the store, its connection, and the TTL policy.
+- search-setup — build the project's own search: index, query, and ranking.
+- realtime-setup — set up realtime updates: channels, presence, and scale limits.
+- webhook-setup — send webhooks out: signing, delivery, and retries.
+- billing-setup — build the billing domain: plans, invoices, and dunning.
+- api-versioning — version one API: scheme, deprecation rule, and migration path.
+- rate-limit — add rate limiting: limit, key, and the response when exceeded.
+- pagination — define the pagination contract: page or cursor, size, and total.
+- error-handling — define one API's error shape: codes, mapping, and response.
+- request-validation — validate one request's input: shape, types, and rejection.
+- service-layer — build one service layer: business rules, transaction boundary, repository calls.
+- repository-pattern — build one repository: queries, mapping, and the boundary.
+- middleware — build one middleware: what runs before and after the handler.
+- background-worker — run one background worker process: supervision, scale, dead-letter handling.
+- cron-job — add one scheduled job: schedule, idempotency, and failure handling.
+- event-handler — handle one internal domain event: trigger, handler, and failure.
+- graphql-api — build one GraphQL API: schema, resolvers, and error shape.
+- websocket-api — build one websocket endpoint: channel, messages, and close.
+- dto-design — design the data objects that cross a boundary: shape, validation, mapping.
+- cache-layer — build the in-code caching layer: keys, reads and writes, invalidation.
+- connection-pool — set up the database connection pool: size, timeouts, and failure.
+- api-gateway — build the API gateway at the edge: routing, auth, and limits for all services.
 - schema-design — design the data model for one feature: entities, fields, relations, indexes.
 - migration — write one safe forward-only migration, tested on a copy first.
 
@@ -464,6 +488,12 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - form-engineer — builds accessible forms.
 - api-developer — builds non-CRUD API endpoints with their own contract.
 - auth-engineer — builds session-cookie authentication.
+- payments-engineer — handles charges, refunds, and the webhook that confirms them.
+- queue-engineer — queues background work: queues, workers, retries, visible failures.
+- realtime-engineer — builds live updates: channels, presence, and scale limits.
+- search-engineer — builds search over the project's own data: index, query, ranking.
+- email-engineer — sends email: templates, sending, and bounces.
+- file-engineer — handles files: uploads, storage, and retrieval.
 - database-engineer — builds schema changes, indexes, and migrations.
 - code-reviewer — reviews changes for correctness, security basics, readability, and test coverage.
 - test-engineer — writes unit and integration tests, test-first, tests that can fail.
@@ -575,14 +605,14 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 203 skills, 95 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 227 skills, 101 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
 - **Context:** ~11109 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 
-- [ ] The user has seen all 203 skills, grouped by job, with no missing or invented entries.
-- [ ] The user has seen all 95 agents and all 35 rules by name.
+- [ ] The user has seen all 227 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 101 agents and all 35 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
 - [ ] Anything the studio does not cover was named as missing, not glossed over.

@@ -9,18 +9,18 @@
     },
     "test_consistency": {
       "failed": 0,
-      "passed": 105,
-      "total": 105
+      "passed": 111,
+      "total": 111
     },
     "test_context": {
       "failed": 0,
-      "passed": 210,
-      "total": 210
+      "passed": 234,
+      "total": 234
     },
     "test_core": {
       "failed": 0,
-      "passed": 240,
-      "total": 240
+      "passed": 246,
+      "total": 246
     },
     "test_fresh_install": {
       "failed": 0,
@@ -29,8 +29,8 @@
     },
     "test_golden": {
       "failed": 0,
-      "passed": 203,
-      "total": 203
+      "passed": 227,
+      "total": 227
     },
     "test_hooks": {
       "failed": 0,
@@ -53,9 +53,9 @@
       "total": 43
     }
   },
-  "generated_at": "2026-12-01T11:38:25.966742Z",
+  "generated_at": "2026-12-01T11:56:39.605749Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "aaa51ca",
-  "passed": 1014,
-  "total": 1014
+  "git_head": "6cd24fe",
+  "passed": 1074,
+  "total": 1074
 }

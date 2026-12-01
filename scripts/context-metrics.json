@@ -75,6 +75,18 @@
       "over_budget": false
     },
     {
+      "description_tokens": 48,
+      "full_tokens": 1999,
+      "name": "api-gateway",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 1700,
+      "name": "api-versioning",
+      "over_budget": false
+    },
+    {
       "description_tokens": 35,
       "full_tokens": 993,
       "name": "app-release",
@@ -93,6 +105,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 48,
+      "full_tokens": 1969,
+      "name": "background-worker",
+      "over_budget": false
+    },
+    {
       "description_tokens": 43,
       "full_tokens": 1105,
       "name": "backup-plan",
@@ -102,6 +120,12 @@
       "description_tokens": 53,
       "full_tokens": 1146,
       "name": "benchmark-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 1926,
+      "name": "billing-setup",
       "over_budget": false
     },
     {
@@ -138,6 +162,18 @@
       "description_tokens": 43,
       "full_tokens": 1771,
       "name": "build-page",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 51,
+      "full_tokens": 1998,
+      "name": "cache-layer",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1814,
+      "name": "cache-setup",
       "over_budget": false
     },
     {
@@ -192,6 +228,12 @@
       "description_tokens": 42,
       "full_tokens": 913,
       "name": "compliance-check",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 2000,
+      "name": "connection-pool",
       "over_budget": false
     },
     {
@@ -252,6 +294,12 @@
       "description_tokens": 54,
       "full_tokens": 1066,
       "name": "cost-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1939,
+      "name": "cron-job",
       "over_budget": false
     },
     {
@@ -357,6 +405,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 47,
+      "full_tokens": 1998,
+      "name": "dto-design",
+      "over_budget": false
+    },
+    {
       "description_tokens": 43,
       "full_tokens": 971,
       "name": "e2e-test",
@@ -366,6 +420,12 @@
       "description_tokens": 47,
       "full_tokens": 899,
       "name": "email-integrate",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 52,
+      "full_tokens": 1862,
+      "name": "email-setup",
       "over_budget": false
     },
     {
@@ -381,9 +441,21 @@
       "over_budget": false
     },
     {
+      "description_tokens": 42,
+      "full_tokens": 1770,
+      "name": "error-handling",
+      "over_budget": false
+    },
+    {
       "description_tokens": 49,
       "full_tokens": 1014,
       "name": "eval-set",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 1961,
+      "name": "event-handler",
       "over_budget": false
     },
     {
@@ -462,6 +534,12 @@
       "description_tokens": 56,
       "full_tokens": 1833,
       "name": "go-services",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1969,
+      "name": "graphql-api",
       "over_budget": false
     },
     {
@@ -627,6 +705,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 45,
+      "full_tokens": 1964,
+      "name": "middleware",
+      "over_budget": false
+    },
+    {
       "description_tokens": 49,
       "full_tokens": 1544,
       "name": "migration",
@@ -777,6 +861,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 54,
+      "full_tokens": 1798,
+      "name": "pagination",
+      "over_budget": false
+    },
+    {
       "description_tokens": 51,
       "full_tokens": 1099,
       "name": "pattern-scan",
@@ -915,6 +1005,18 @@
       "over_budget": false
     },
     {
+      "description_tokens": 44,
+      "full_tokens": 1822,
+      "name": "rate-limit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 57,
+      "full_tokens": 1884,
+      "name": "rbac-setup",
+      "over_budget": false
+    },
+    {
       "description_tokens": 41,
       "full_tokens": 1529,
       "name": "react-native-setup",
@@ -930,6 +1032,12 @@
       "description_tokens": 49,
       "full_tokens": 865,
       "name": "readme",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1852,
+      "name": "realtime-setup",
       "over_budget": false
     },
     {
@@ -960,6 +1068,18 @@
       "description_tokens": 49,
       "full_tokens": 1151,
       "name": "remember",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1985,
+      "name": "repository-pattern",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 1719,
+      "name": "request-validation",
       "over_budget": false
     },
     {
@@ -1023,6 +1143,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 47,
+      "full_tokens": 1860,
+      "name": "search-setup",
+      "over_budget": false
+    },
+    {
       "description_tokens": 38,
       "full_tokens": 852,
       "name": "secrets-audit",
@@ -1044,6 +1170,12 @@
       "description_tokens": 44,
       "full_tokens": 842,
       "name": "seo-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 54,
+      "full_tokens": 1800,
+      "name": "service-layer",
       "over_budget": false
     },
     {
@@ -1126,7 +1258,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 11109,
+      "full_tokens": 11730,
       "name": "studio-help",
       "over_budget": true
     },
@@ -1206,6 +1338,18 @@
       "description_tokens": 44,
       "full_tokens": 917,
       "name": "webhook-consume",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1884,
+      "name": "webhook-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1946,
+      "name": "websocket-api",
       "over_budget": false
     },
     {

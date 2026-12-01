@@ -138,19 +138,22 @@ pushed repo — do not attempt it until the release is pushed.
 
 **Files:** `scripts/fresh_install_test.py`, `docs/FRESH-INSTALL.md`.
 
-## 9. Build the first Prototype skill
+## 9. Build the first Build frontend skill
 
-**The gap:** the Prototype and explore family is 0/12 — the
-least-built family in the studio, and the first Phase 2 remainder
-work. It has no skill at all, so nothing in the studio proves an
-idea with a working prototype yet.
+**The gap:** the Build frontend family is 5/28 — the least-built
+family left in the studio after the Prototype (12/12) and Build
+backend (30/30) slices, and the next Phase 2 remainder work. Its
+7 plan-named skills still missing are `a11y-check`,
+`animation-pass`, `design-system`, `design-to-code`, `i18n-ready`,
+`seo-page`, `theme-setup`, plus 16 unnamed slots.
 
-**Done means:** pick ONE Prototype skill named in the plan, build
-it to the v6 anatomy (frontmatter, numbered steps, inputs, outputs,
-skip-excuses, red flags, golden run, done-checklist), wire it to an
-existing agent (do not invent a new agent for one skill), and pass
-`validate_core.py` + `run_evals.py`. The family stays 1/12 — honest
-progress, not a padded count.
+**Done means:** pick ONE Build frontend skill named in the plan,
+build it to the v6 anatomy (frontmatter, numbered steps, inputs,
+outputs, skip-excuses, red flags, golden run, done-checklist),
+state its distinction from its near neighbour in its own file, wire
+it to an existing agent (do not invent a new agent for one skill),
+and pass `validate_core.py` + `run_evals.py`. The family moves to
+6/28 — honest progress, not a padded count.
 
 **Files:** `core/skills/<new-skill>/SKILL.md`,
 `scripts/validate_data.py` (family roster).

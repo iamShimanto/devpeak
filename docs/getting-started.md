@@ -59,8 +59,8 @@ every time. The full list of 110 commands lives in
 ## 3. Learn the workflow
 
 [WORKFLOWS.md](WORKFLOWS.md) explains each skill in the loop, what it
-needs and what "done" means. The full skill catalogue is 203 skills
-after the Prototype slice and grows to 320 in the Grand Plan v6; the shape never changes.
+needs and what "done" means. The full skill catalogue is 227 skills
+after the Build backend slice and grows to 320 in the Grand Plan v6; the shape never changes.
 Commands drive the studio on purpose: 110 slash commands in 7 groups after
 Phase 5, each chaining named agents and skills into one run — see
 [COMMANDS.md](COMMANDS.md) for the one-page list. The docs system
@@ -280,7 +280,7 @@ A skill that fails its golden run twice is deleted or rewritten,
 not patched a third time — the two-loss rule, recorded in
 [core/shield/REMOVAL-LOG.md](../core/shield/REMOVAL-LOG.md). The
 full eval system — the golden-run matrix across all three harnesses,
-the 990-check studio-tests suite, the enforced context budget, and
+the 1074-check studio-tests suite, the enforced context budget, and
 the published report with the true counts — is in
 [EVALS.md](EVALS.md).
 
