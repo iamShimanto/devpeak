@@ -62,8 +62,8 @@ The rule that decides almost everything: if the data came from the server, it st
 
 ## Golden run
 
-- **Brief:** a task list feature that shows tasks from the server, lets the user toggle a task complete, and keeps the list in sync — the toggle must survive a reload and roll back if the server rejects it.
-- **Expected output shape:** one cached server query for the task list with a written freshness rule, one mutation for toggling completion with a rollback on failure, local state only for the filter the user picked, and a note stating the state split.
+- **Input:** a task list feature that shows tasks from the server, lets the user toggle a task complete, and keeps the list in sync — the toggle must survive a reload and roll back if the server rejects it.
+- **Expected output:** one cached server query for the task list with a written freshness rule, one mutation for toggling completion with a rollback on failure, local state only for the filter the user picked, and a note stating the state split.
 - **Pass criteria:** toggling a task updates the list and persists after reload; a rejected toggle rolls the UI back to the server's value; navigating away and back reads the list from the cache without a second fetch; no server data is duplicated in local state; lint and type checks pass.
 - **Cost:** low — one feature's state, one query, one mutation.
 - **Context:** ~1990 tokens to load the full skill; ~49 tokens descriptions-first.

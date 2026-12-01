@@ -166,7 +166,7 @@ def list_agents():
     if not os.path.isdir(CORE_AGENTS):
         return agents
     for name in sorted(os.listdir(CORE_AGENTS)):
-        if not name.endswith(".md"):
+        if not name.endswith(".md") or name == "INDEX.md":
             continue
         path = os.path.join(CORE_AGENTS, name)
         text = read_text(path)

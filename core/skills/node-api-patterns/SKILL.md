@@ -62,8 +62,8 @@ The patterns come before the endpoints. An endpoint built before the error shape
 
 ## Golden run
 
-- **Brief/input:** the spec asks for a new Node service in Express with two endpoints, a shared error shape, and a health endpoint; no patterns exist yet.
-- **Expected output shape:** a module-wise layout, a router per module, middleware in a stated order, a shared error shape with one example error response, a schema-validated example module, and a working health endpoint.
+- **Input:** the spec asks for a new Node service in Express with two endpoints, a shared error shape, and a health endpoint; no patterns exist yet.
+- **Expected output:** a module-wise layout, a router per module, middleware in a stated order, a shared error shape with one example error response, a schema-validated example module, and a working health endpoint.
 - **Pass criteria:** the example module's tests pass, lint and type checks pass, a bad request returns a 400 in the shared error shape, and the health endpoint answers without authentication.
 - **Cost:** medium — one focused run, local only, no external calls.
 - **Context:** ~1785 tokens to load the full skill; ~64 tokens descriptions-first.

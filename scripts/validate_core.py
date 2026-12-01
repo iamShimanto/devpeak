@@ -55,6 +55,8 @@ Usage:
 Exit 0 on pass, exit 1 with clear errors on fail. Stdlib only.
 """
 
+import argparse
+import json
 import os
 import re
 import sys
@@ -165,8 +167,13 @@ def has_anatomy_section(body, words):
 
 
 class Checker:
-    def __init__(self):
+    def __init__(self, skip_report_check=False):
+        # skip_report_check: the eval harness regenerates the report
+        # at the end of its own run, so its in-run validate must not
+        # fail on the previous run's report (see run_evals.py). The
+        # standalone run — and CI — always checks the report.
         self.errors = []
+        self.skip_report_check = skip_report_check
         self.counts = {"agents": 0, "skills": 0, "rules": 0, "commands": 0}
 
     def fail(self, message):
@@ -178,7 +185,8 @@ class Checker:
         if not os.path.isdir(CORE_AGENTS):
             self.fail("core/agents/ directory is missing")
             return
-        files = sorted(f for f in os.listdir(CORE_AGENTS) if f.endswith(".md"))
+        files = sorted(f for f in os.listdir(CORE_AGENTS)
+                       if f.endswith(".md") and f != "INDEX.md")
         if not files:
             self.fail("no agent files found in core/agents/")
             return
@@ -207,7 +215,10 @@ class Checker:
         if not os.path.isdir(CORE_SKILLS):
             self.fail("core/skills/ directory is missing")
             return
-        names = sorted(os.listdir(CORE_SKILLS))
+        # INDEX.md is the generated skill index (scripts/coverage.py),
+        # not a skill folder — same convention as the command index.
+        names = sorted(n for n in os.listdir(CORE_SKILLS)
+                       if n != "INDEX.md")
         if not names:
             self.fail("no skill folders found in core/skills/")
             return
@@ -1018,6 +1029,85 @@ class Checker:
                                   % (rel, target,
                                      os.path.relpath(resolved, ROOT)))
 
+    # ------------------------------------------- coverage audit (Phase 13)
+    def check_coverage(self):
+        """The coverage audit is generated and true: the three files
+        scripts/coverage.py writes match a fresh generation, and the
+        budget-exceptions file is valid (every entry has skill, reason
+        and token count; no duplicates). The budget GATE itself (an
+        over-budget skill fails the eval) lives in run_evals.py —
+        this check is only the file's shape."""
+        try:
+            sys.path.insert(0, os.path.join(ROOT, "scripts"))
+            import coverage as coverage_gen
+            outputs = [
+                (os.path.join(CORE_SKILLS, "INDEX.md"),
+                 coverage_gen.build_skills_index()),
+                (os.path.join(CORE_AGENTS, "INDEX.md"),
+                 coverage_gen.build_agents_index()),
+                (os.path.join(ROOT, "docs", "COVERAGE.md"),
+                 coverage_gen.build_coverage_doc()),
+            ]
+            for path, content in outputs:
+                rel = os.path.relpath(path, ROOT)
+                if not os.path.isfile(path):
+                    self.fail("%s is missing — run scripts/coverage.py"
+                              % rel)
+                elif read_text(path) != content:
+                    self.fail("%s is stale — run scripts/coverage.py"
+                              % rel)
+        except Exception as exc:  # noqa: BLE001 — a broken import is a fail
+            self.fail("coverage audit could not be generated: %s" % exc)
+        exceptions_path = os.path.join(ROOT, "scripts",
+                                       "context-budget-exceptions.json")
+        if not os.path.isfile(exceptions_path):
+            self.fail("scripts/context-budget-exceptions.json is missing")
+            return
+        try:
+            data = json.loads(read_text(exceptions_path))
+        except ValueError as exc:
+            self.fail("scripts/context-budget-exceptions.json is not "
+                      "valid JSON: %s" % exc)
+            return
+        seen = set()
+        for entry in data.get("exceptions", []):
+            skill = entry.get("skill")
+            if not skill or not entry.get("reason") \
+                    or not isinstance(entry.get("tokens"), int):
+                self.fail("budget exception entry %r is missing skill, "
+                          "reason or token count" % (entry,))
+            elif skill in seen:
+                self.fail("duplicate budget exception for %s" % skill)
+            seen.add(skill)
+
+    # ------------------------------------------- eval report (Phase 13)
+    def check_eval_report(self):
+        """The published eval report matches the latest runs: it
+        exists, and a fresh render from the current matrix +
+        studio-tests run is identical except for the timestamp line.
+        A render refusal (missing inputs, or matrix and studio tests
+        from different commits) fails here with the refusal's
+        reason — run both on the same commit first."""
+        report_path = os.path.join(ROOT, "docs", "EVAL-REPORT.md")
+        if not os.path.isfile(report_path):
+            self.fail("docs/EVAL-REPORT.md is missing — run "
+                      "scripts/eval_report.py")
+            return
+        try:
+            sys.path.insert(0, os.path.join(ROOT, "scripts"))
+            import eval_report
+            fresh = eval_report.render()
+        except SystemExit as exc:
+            self.fail("docs/EVAL-REPORT.md cannot be rendered: %s" % exc)
+            return
+        except Exception as exc:  # noqa: BLE001 — a broken import is a fail
+            self.fail("docs/EVAL-REPORT.md cannot be rendered: %s" % exc)
+            return
+        if eval_report.normalize(read_text(report_path)) != \
+                eval_report.normalize(fresh):
+            self.fail("docs/EVAL-REPORT.md is stale — run "
+                      "scripts/eval_report.py")
+
     # ------------------------------------------------------------ run
     def run(self):
         print("validate_core: checking core/ ...")
@@ -1035,6 +1125,9 @@ class Checker:
         self.check_no_model_names()
         self.check_names()
         self.check_links()
+        self.check_coverage()
+        if not self.skip_report_check:
+            self.check_eval_report()
         if self.errors:
             print("validate_core: FAILED — %d error(s) "
                   "(%d agents, %d skills, %d rules, %d commands checked)"
@@ -1051,4 +1144,10 @@ class Checker:
 
 
 if __name__ == "__main__":
-    sys.exit(Checker().run())
+    parser = argparse.ArgumentParser(description="Validate the DevPeak core.")
+    parser.add_argument("--skip-report-check", action="store_true",
+                        help="Skip the eval-report freshness check "
+                             "(for the eval harness, which regenerates "
+                             "the report at the end of its own run).")
+    args = parser.parse_args()
+    sys.exit(Checker(skip_report_check=args.skip_report_check).run())

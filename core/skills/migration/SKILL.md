@@ -59,8 +59,8 @@ Forward-only means the migration never rewrites history and never depends on a p
 
 ## Golden run
 
-- **Brief/input:** the reviewed design adds one `status` column to the tasks table, with a default value for existing rows.
-- **Expected output shape:** one migration adding the column with its default, a rollback note stating the column drop and that its values would be lost, copy-test results for the forward run, a second run, and the rollback, and verification steps for the real run.
+- **Input:** the reviewed design adds one `status` column to the tasks table, with a default value for existing rows.
+- **Expected output:** one migration adding the column with its default, a rollback note stating the column drop and that its values would be lost, copy-test results for the forward run, a second run, and the rollback, and verification steps for the real run.
 - **Pass criteria:** the forward run succeeds on the copy, the second run is safe, the rollback run restores the prior schema, the feature's tests pass against the migrated copy, and the verification steps are written down.
 - **Cost:** low — one focused run, one focused run, local only, no external calls.
 - **Context:** ~1547 tokens to load the full skill; ~49 tokens descriptions-first.

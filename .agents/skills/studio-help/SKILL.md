@@ -21,12 +21,13 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 2. Present the skills grouped by job, exactly as listed below. Do not add, rename, or invent entries.
 3. Present the agents and the rules the same way — the same names, no extras.
 4. Recommend one next step based on the user's stage, and name the skill that does it.
-5. If the user asks for something the studio does not cover yet, say so plainly and point at the closest skill that does exist, rather than pretending the gap is covered.
+5. If the user asks for something the studio does not cover yet, say so plainly and point at the closest skill that does exist, rather than pretending the gap is covered. The full list of what is missing lives in `docs/COVERAGE.md` — the coverage audit, family by family — and how the studio measures itself lives in `docs/EVAL-REPORT.md`, the published eval report with the world-best scoreboard. Quote those two files for gaps and for quality claims; never answer either from memory.
 
 ## Outputs
 
 - The studio roster, grouped by job, as shown below.
 - One recommended next step, named explicitly.
+- When the user asks what is missing, or how good the studio is: the answer comes from `docs/COVERAGE.md` (what exists vs the plan's 320, family by family) and `docs/EVAL-REPORT.md` (the golden-run matrix, the studio-tests count, the scoreboard) — the audit and the report, not memory.
 
 ### Skills — grouped by job
 
@@ -562,7 +563,7 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - **Expected output:** the 191 skills, 95 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
-- **Context:** ~10642 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~10792 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

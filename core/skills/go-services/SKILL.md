@@ -62,8 +62,8 @@ The point is the discipline: no web framework added by habit, no config read dee
 
 ## Golden run
 
-- **Brief/input:** the spec asks for a small Go service with one endpoint, `GET /items/{id}`, returning one item or a 404 in the project's error shape, plus a health endpoint.
-- **Expected output shape:** a go.mod with the latest stable toolchain, a package layout with handler, service, and storage apart, a thin handler, middleware in a stated order, environment config validated at startup, a health endpoint, graceful shutdown, and tests covering a found item, a missing item, and a bad id.
+- **Input:** the spec asks for a small Go service with one endpoint, `GET /items/{id}`, returning one item or a 404 in the project's error shape, plus a health endpoint.
+- **Expected output:** a go.mod with the latest stable toolchain, a package layout with handler, service, and storage apart, a thin handler, middleware in a stated order, environment config validated at startup, a health endpoint, graceful shutdown, and tests covering a found item, a missing item, and a bad id.
 - **Pass criteria:** every test passes with the race detector on, vet and lint pass, a bad id returns a 400 in the shared error shape, the health endpoint answers without authentication, and the server drains in-flight requests on shutdown.
 - **Cost:** one focused run, local only, no external calls.
 - **Context:** ~1836 tokens to load the full skill; ~56 tokens descriptions-first.

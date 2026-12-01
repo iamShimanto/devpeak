@@ -59,8 +59,8 @@ Where this skill overlaps with go-services, it does not repeat it: the shape is 
 
 ## Golden run
 
-- **Brief/input:** the spec asks for a service that lists items, creates an item with validation, and returns a 404 for a missing item — with a health endpoint and graceful shutdown.
-- **Expected output shape:** modules with a stated owner for their data, thin handlers, one error type with context, a health endpoint, graceful shutdown, and a test covering success, validation failure, 404, and shutdown.
+- **Input:** the spec asks for a service that lists items, creates an item with validation, and returns a 404 for a missing item — with a health endpoint and graceful shutdown.
+- **Expected output:** modules with a stated owner for their data, thin handlers, one error type with context, a health endpoint, graceful shutdown, and a test covering success, validation failure, 404, and shutdown.
 - **Pass criteria:** the routes behave, errors carry context, the health endpoint answers without authentication, shutdown finishes in-flight work on SIGTERM as well as SIGINT, and all tests pass.
 - **Cost:** medium — one focused run, local only, no external calls.
 - **Context:** ~1522 tokens to load the full skill; ~40 tokens descriptions-first.

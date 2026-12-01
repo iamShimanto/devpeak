@@ -24,13 +24,19 @@ A skill is a claim: "this does the job well." An eval is the proof. Every skill 
 - Why: a skill that works but loads 7,000 tokens to do it is a
   different decision from a skill that loads 1,200. Context is part
   of quality, and what is not measured grows quietly.
-- A full skill loads for at most 2,000 tokens. A skill over budget
-  is listed in the CI report and gets pruned — split, or its long
-  examples moved into a pack it retrieves on demand. The budget is
-  not raised to fit the bloat. The one honest exception is
-  `studio-help`: it lists the whole roster, so its size is the
-  roster itself; it stays over budget with the reason recorded, and
-  its sections are loaded through context-retrieve instead of whole.
+- A full skill loads for at most 2,000 tokens. Since Phase 13 the
+  budget is a gate, not a report: a skill over budget FAILS the
+  eval run, unless it is listed in
+  `scripts/context-budget-exceptions.json` with its reason and its
+  measured token count — and an exception for a skill that is no
+  longer over budget, or whose recorded tokens no longer match the
+  measurement, fails too. The budget is not raised to fit the
+  bloat; an over-budget skill is pruned — split, or its long
+  examples moved into a pack it retrieves on demand. The one honest
+  exception is `studio-help`: it lists the whole roster, so its
+  size is the roster itself; it stays over budget with the reason
+  recorded, and its sections are loaded through context-retrieve
+  instead of whole.
 - The hook warns when a skill's golden run has no `Context:` line.
   A skill that does not say what it costs is a skill whose cost
   nobody is watching.
@@ -39,5 +45,5 @@ A skill is a claim: "this does the job well." An eval is the proof. Every skill 
 
 - A skill that loses its eval twice — fails its golden run on two separate runs after a fair fix attempt — is deleted or rewritten from scratch. It is not patched a third time.
 - Why: a skill that keeps failing after two honest attempts is telling you the approach is wrong. Patching it again spends more effort to keep a bad design alive.
-- Eval losses are published, not hidden. The loss, the input, and the wrong output go into the skill's notes so the next person does not repeat the same mistake.
+- Eval losses are published, not hidden. The loss, the input, and the wrong output go into the skill's notes so the next person does not repeat the same mistake. A deletion or rewrite is recorded in `core/shield/REMOVAL-LOG.md` with the two losing evals and the reason.
 - Why: a hidden failure gets repeated. A published one is a lesson the whole project can learn from once.

@@ -136,7 +136,232 @@ DOCS_AGENTS = (
     "technical-writer", "api-documenter", "scaffolder", "prototyper",
     "estimator")
 
-# Template groups (plan section 12): 13 groups, 180 in total. Each
+# Evals at scale (Phase 13) — coverage audit data.
+#
+# The Grand Plan v6 §8 names 320 skills in 18 families, but only
+# lists representatives per family ("+ N more" for the rest), so the
+# full 320 roster was never enumerated. This table is the audit's
+# assignment: every skill on disk belongs to exactly one family,
+# decided by the plan's named lists first and by best fit second.
+# Two honest findings live here:
+#   * backup-plan belongs to Data (plan §8 names it there) and
+#     load-test belongs to Quality testing (plan §8 names it there);
+#     Phase 9 counted both inside Ship, so Ship is 22/24, not 24/24.
+#   * context-measure, context-pin, context-retrieve (Phase 8) and
+#     pentest-run, supply-chain-sign (Phase 11 depth) are extras
+#     beyond the plan's families — 5 skills the plan never named.
+# The Team views family (10) is commands, not skills: team-frontend,
+# team-backend, team-fullstack, team-qa, team-devops, team-mobile,
+# team-review, team-ai, team-data, team-release — all 10 exist as
+# commands. Four more team commands exist beyond the plan's ten
+# (team-design, team-docs, team-oncall, team-security).
+FAMILY_TARGETS = {
+    "Start and plan": 22,
+    "Research": 16,
+    "Build frontend": 28,
+    "Build backend": 30,
+    "Data": 20,
+    "Mobile": 16,
+    "AI and LLM": 20,
+    "Quality testing": 24,
+    "Quality review": 18,
+    "Security": 18,
+    "Ship and operate": 24,
+    "Docs and handover": 16,
+    "Prototype and explore": 12,
+    "Memory and learning": 10,
+    "Stack deep-dives": 16,
+    "Integrations": 8,
+    "Team views": 10,
+    "Growth and product": 12,
+}
+# Skills the plan names per family (representatives only). Everything
+# the plan names that is not on disk is a named missing skill; the
+# rest of each family's gap is unnamed slots ("+ N more" in the plan).
+FAMILY_PLAN_NAMED = {
+    "Start and plan": (
+        "start", "studio-help", "brainstorm", "project-brief",
+        "spec-writer", "estimate", "task-breakdown", "sprint-plan",
+        "sprint-status", "roadmap", "risk-register", "stakeholder-map",
+        "discovery", "feasibility"),
+    "Research": (
+        "research-first", "docs-check", "compare-options",
+        "source-verify", "api-explore", "benchmark-scan",
+        "changelog-scan", "license-check"),
+    "Build frontend": (
+        "build-page", "build-component", "build-form", "state-setup",
+        "responsive-fix", "a11y-check", "design-to-code", "theme-setup",
+        "animation-pass", "design-system", "seo-page", "i18n-ready"),
+    "Build backend": (
+        "build-api", "crud-module", "auth-setup", "rbac-setup",
+        "file-upload", "email-setup", "queue-setup", "cache-setup",
+        "search-setup", "realtime-setup", "webhook-setup",
+        "billing-setup"),
+    "Data": (
+        "schema-design", "migration", "seed-data", "query-optimise",
+        "backup-plan", "data-import", "data-export", "index-audit",
+        "etl-pipeline", "data-quality"),
+    "Mobile": (
+        "mobile-screen", "mobile-nav", "offline-sync", "push-setup",
+        "store-listing", "app-release", "deep-links"),
+    "AI and LLM": (
+        "llm-feature", "rag-setup", "prompt-design", "agent-build",
+        "eval-set", "model-compare", "cost-audit-ai", "guardrails"),
+    "Quality testing": (
+        "tdd", "unit-test", "integration-test", "e2e-test",
+        "contract-test", "load-test", "smoke-check",
+        "visual-regression", "mutation-test", "flaky-fix"),
+    "Quality review": (
+        "code-review", "security-review", "performance-review",
+        "bug-fix", "refactor", "build-fix", "root-cause", "tech-debt"),
+    "Security": (
+        "threat-model", "auth-audit", "secrets-audit",
+        "dependency-audit", "shield-scan", "pentest-prep",
+        "compliance-check", "incident-plan"),
+    "Ship and operate": (
+        "docker-setup", "ci-setup", "deploy", "deploy-checklist",
+        "env-audit", "logging-setup", "health-check", "rollback-plan",
+        "release", "kubernetes-setup", "monitoring-setup"),
+    "Docs and handover": (
+        "readme", "api-docs", "changelog", "user-guide",
+        "handover-doc", "doc-sync", "adr-writer", "runbook"),
+    "Prototype and explore": (
+        "prototype", "spike", "poc-to-production", "cut-scope",
+        "mvp-scope", "experiment"),
+    "Memory and learning": (
+        "remember", "session-summary", "instinct-create",
+        "instinct-review", "memory-search", "context-pack",
+        "context-prune"),
+    "Stack deep-dives": (
+        "nextjs-upgrade", "django-orm", "go-concurrency",
+        "laravel-queues"),
+    "Integrations": (
+        "payment-integrate", "maps-integrate", "storage-integrate",
+        "oauth-integrate", "webhook-consume", "api-client-gen"),
+    "Team views": (
+        "team-frontend", "team-backend", "team-fullstack", "team-qa",
+        "team-devops", "team-mobile", "team-review", "team-ai",
+        "team-data", "team-release"),
+    "Growth and product": (
+        "analytics-setup", "seo-audit", "landing-optimise",
+        "pricing-page", "onboarding-flow", "feedback-loop"),
+}
+# Audit assignment: every skill on disk, exactly one family. The
+# "extra" families hold the 5 skills no plan family names.
+FAMILY_MEMBERS = {
+    "Start and plan": (
+        "start", "studio-help", "project-brief", "spec-writer"),
+    "Research": RESEARCH_SKILLS,
+    "Build frontend": (
+        "build-page", "build-component", "build-form", "state-setup",
+        "responsive-fix"),
+    "Build backend": (
+        "build-api", "crud-module", "auth-setup", "file-upload",
+        "queue-setup", "node-queues"),
+    "Data": ("schema-design", "migration", "backup-plan"),
+    "Mobile": MOBILE_SKILLS,
+    "AI and LLM": AI_SKILLS,
+    "Quality testing": (
+        "tdd", "unit-test", "integration-test", "e2e-test",
+        "contract-test", "load-test", "smoke-check"),
+    "Quality review": (
+        "code-review", "security-review", "performance-review",
+        "bug-fix", "refactor", "build-fix", "root-cause"),
+    "Security": (
+        "threat-model", "auth-audit", "secrets-audit",
+        "dependency-audit", "shield-scan", "pentest-prep",
+        "compliance-check", "incident-plan", "permission-audit",
+        "mcp-audit", "prompt-injection-review", "supply-chain-audit",
+        "licence-audit", "privacy-audit", "input-validation-audit",
+        "session-audit", "encryption-audit", "incident-response"),
+    "Security depth (extra)": ("pentest-run", "supply-chain-sign"),
+    "Ship and operate": tuple(
+        s for s in SHIP_SKILLS if s not in ("backup-plan", "load-test")),
+    "Docs and handover": DOCS_SKILLS,
+    "Prototype and explore": (),
+    "Memory and learning": (
+        "remember", "session-summary", "instinct-create",
+        "instinct-review", "memory-search", "context-pack",
+        "context-prune", "session-handover", "project-memory",
+        "instinct-prune"),
+    "Context Engine (extra)": CONTEXT_SKILLS[2:],
+    "Stack deep-dives": (
+        "nextjs-app-router", "nextjs-testing", "node-api-patterns",
+        "react-patterns", "vue-patterns", "fastapi-setup",
+        "django-orm", "go-cli", "go-concurrency", "go-services",
+        "laravel-setup", "laravel-queues", "flutter-setup",
+        "react-native-setup", "wordpress-setup", "rust-services"),
+    "Integrations": INTEGRATION_SKILLS,
+    "Growth and product": GROWTH_SKILLS,
+}
+# Team views are commands. The plan's ten, all present on disk.
+TEAM_VIEWS = (
+    "team-frontend", "team-backend", "team-fullstack", "team-qa",
+    "team-devops", "team-mobile", "team-review", "team-ai",
+    "team-data", "team-release")
+# Agent roster (plan §7, 120 seats). The 4 agents on disk outside
+# this roster are context-engineer, instinct-reviewer,
+# memory-keeper (Phase 6/8 additions) and laravel-framework-specialist
+# (the PHP/Laravel framework seat, named differently on disk — the
+# roster calls it php-laravel-framework-specialist).
+AGENT_ROSTER = {
+    "Tier 1 directors (5)": (
+        "studio-director", "technical-director", "producer",
+        "quality-director", "security-director"),
+    "Tier 2 leads (18)": (
+        "solution-architect", "api-architect", "frontend-lead",
+        "backend-lead", "mobile-lead", "data-lead", "qa-lead",
+        "security-lead", "devops-lead", "cloud-lead", "ai-lead",
+        "ml-lead", "docs-lead", "dx-lead", "performance-lead",
+        "accessibility-lead", "release-manager", "research-lead"),
+    "Build frontend (7)": (
+        "frontend-developer", "ui-engineer", "ux-engineer",
+        "design-system-engineer", "animation-engineer",
+        "form-engineer", "state-engineer"),
+    "Build backend (9)": (
+        "backend-developer", "api-developer", "auth-engineer",
+        "payments-engineer", "queue-engineer", "realtime-engineer",
+        "search-engineer", "email-engineer", "file-engineer"),
+    "Data (6)": (
+        "database-engineer", "cache-engineer", "migration-engineer",
+        "analytics-engineer", "etl-engineer", "backup-engineer"),
+    "Quality (9)": (
+        "test-engineer", "e2e-engineer", "qa-tester", "code-reviewer",
+        "refactor-engineer", "performance-engineer", "debugger",
+        "build-fixer", "eval-engineer"),
+    # SECURITY_AGENTS has 7 entries because it also holds
+    # security-director, who is already counted in Tier 1 — the
+    # plan's Security group is the 6 below it.
+    "Security (6)": SECURITY_AGENTS[1:],
+    "Ship + operate (8)": SHIP_AGENTS,
+    "Docs + process (6)": DOCS_AGENTS + ("researcher",),
+    "AI + product (6)": AI_AGENTS,
+    "Stacks (40)": (
+        "nextjs-specialist", "nextjs-rsc-specialist",
+        "nextjs-testing-specialist", "nextjs-deploy-specialist",
+        "react-vue-specialist", "react-vue-framework-specialist",
+        "react-vue-testing-specialist", "react-vue-deploy-specialist",
+        "node-specialist", "node-express-specialist",
+        "node-testing-specialist", "node-deploy-specialist",
+        "wordpress-specialist", "wordpress-theme-specialist",
+        "wordpress-testing-specialist", "wordpress-deploy-specialist",
+        "python-specialist", "python-django-specialist",
+        "python-fastapi-specialist", "python-deploy-specialist",
+        "go-specialist", "go-services-specialist",
+        "go-cli-specialist", "go-deploy-specialist",
+        "php-laravel-specialist", "php-laravel-framework-specialist",
+        "php-laravel-testing-specialist",
+        "php-laravel-deploy-specialist",
+        "react-native-specialist",
+        "react-native-framework-specialist",
+        "react-native-testing-specialist",
+        "react-native-deploy-specialist",
+        "flutter-specialist", "flutter-framework-specialist",
+        "flutter-testing-specialist", "flutter-deploy-specialist",
+        "rust-specialist", "rust-systems-specialist",
+        "rust-testing-specialist", "rust-deploy-specialist"),
+}
+
 # group maps to its target count and its member filenames. Note:
 # release-notes.md was added in Phase 9 and stays listed in
 # SHIP_TEMPLATES as a Phase 9 artefact, but section 12 groups it

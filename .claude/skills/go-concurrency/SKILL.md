@@ -61,8 +61,8 @@ The rule is simple: no shared mutable state without a stated owner. State owned 
 
 ## Golden run
 
-- **Brief/input:** the spec asks for a feature that fetches the details of up to 20 items in parallel, with at most 5 fetches at once, cancelling the rest when any fetch fails or the caller's context is cancelled.
-- **Expected output shape:** an errgroup with SetLimit(5), a context passed to every fetch, results collected through a channel, a written owner list and bounds, and tests covering a full success, a single fetch failure cancelling the rest, and a caller cancellation.
+- **Input:** the spec asks for a feature that fetches the details of up to 20 items in parallel, with at most 5 fetches at once, cancelling the rest when any fetch fails or the caller's context is cancelled.
+- **Expected output:** an errgroup with SetLimit(5), a context passed to every fetch, results collected through a channel, a written owner list and bounds, and tests covering a full success, a single fetch failure cancelling the rest, and a caller cancellation.
 - **Pass criteria:** every test passes with the race detector on, vet and lint pass, no goroutine is left running after the feature finishes, and a cancelled run returns promptly with the context error.
 - **Cost:** one focused run, local only, no external calls.
 - **Context:** ~1830 tokens to load the full skill; ~54 tokens descriptions-first.

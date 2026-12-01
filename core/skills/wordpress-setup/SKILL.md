@@ -56,8 +56,8 @@ The decision that shapes everything is theme versus plugin: presentation lives i
 
 ## Golden run
 
-- **Brief/input:** the spec asks for a feature that lists events — a custom post type with a date field, an archive template, and a single template — with the date shown on both and an empty state when no events exist.
-- **Expected output shape:** a post type with its fields, two templates sharing a template part, the behaviour in a plugin, escaped output everywhere, and a test covering the archive, the single view, and the empty state with realistic content.
+- **Input:** the spec asks for a feature that lists events — a custom post type with a date field, an archive template, and a single template — with the date shown on both and an empty state when no events exist.
+- **Expected output:** a post type with its fields, two templates sharing a template part, the behaviour in a plugin, escaped output everywhere, and a test covering the archive, the single view, and the empty state with realistic content.
 - **Pass criteria:** the templates render, the empty state has been seen working, the theme-versus-plugin decision is written down with its reason, output is escaped, and all tests pass.
 - **Cost:** medium — one focused run, local only, no external calls.
 - **Context:** ~1440 tokens to load the full skill; ~47 tokens descriptions-first.

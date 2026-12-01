@@ -57,8 +57,8 @@ Where this skill overlaps with build-page, it does not repeat it: build-page own
 
 ## Golden run
 
-- **Brief/input:** the spec asks for a screen that lists items, filters them by a search box, and shows an empty state when nothing matches — with the list data fetched from the service layer and an offline state when the connection drops.
-- **Expected output shape:** small components with plain props, a virtualised list, a written state and offline decision, loading, empty, and offline states seen working, a deep link, and a test covering success, empty, loading, error, and offline.
+- **Input:** the spec asks for a screen that lists items, filters them by a search box, and shows an empty state when nothing matches — with the list data fetched from the service layer and an offline state when the connection drops.
+- **Expected output:** small components with plain props, a virtualised list, a written state and offline decision, loading, empty, and offline states seen working, a deep link, and a test covering success, empty, loading, error, and offline.
 - **Pass criteria:** the screen renders, loading, empty, and offline states have been seen working, the state decision is written down with its reason, the deep link opens the screen, and all tests pass.
 - **Cost:** medium — one focused run, local only, no external calls.
 - **Context:** ~1532 tokens to load the full skill; ~41 tokens descriptions-first.

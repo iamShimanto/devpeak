@@ -61,8 +61,8 @@ Passwords are stored as a hash with a salt, never in plain text, and a session i
 
 ## Golden run
 
-- **Brief/input:** the spec asks for session-cookie auth with a 7-day session, a login route, a logout route, and a protected `/api/profile` route; the session secret is supplied as `<SESSION_SECRET>` in the environment.
-- **Expected output shape:** login and logout routes, a session helper, password hashing with a salt, cookie flags per the security rules, `/api/profile` guarded, and tests for login success, login failure, logout, expiry, and unauthenticated denial.
+- **Input:** the spec asks for session-cookie auth with a 7-day session, a login route, a logout route, and a protected `/api/profile` route; the session secret is supplied as `<SESSION_SECRET>` in the environment.
+- **Expected output:** login and logout routes, a session helper, password hashing with a salt, cookie flags per the security rules, `/api/profile` guarded, and tests for login success, login failure, logout, expiry, and unauthenticated denial.
 - **Pass criteria:** every test passes, including the denial test; no plain-text password appears in code, logs, or tests; an expired session is rejected; lint and type checks pass.
 - **Cost:** medium — one focused run, one focused run, local only, no external calls.
 - **Context:** ~1762 tokens to load the full skill; ~53 tokens descriptions-first.

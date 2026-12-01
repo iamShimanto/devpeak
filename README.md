@@ -767,6 +767,69 @@ guide and the template index.
   rule — fix the retrieval or the question, never the expected
   answer. Evals: 191/191 skills + 110/110 commands, 18 globals PASS.
 
+## Phase 13 — Evals at scale
+
+Phase 13 turns the evals into a system and publishes the honest
+count: what exists, what is missing, and what the plan never named.
+See [docs/EVALS.md](docs/EVALS.md) for how evals work,
+[docs/COVERAGE.md](docs/COVERAGE.md) for the coverage audit, and
+[docs/EVAL-REPORT.md](docs/EVAL-REPORT.md) for the published report
+— generated from a real run, never hand-written.
+
+Current: 95 agents, 191 skills, 35 rules, 110 commands, 180 templates.
+
+- **Coverage audit (new):** `scripts/coverage.py` generates
+  `core/skills/INDEX.md`, `core/agents/INDEX.md` and
+  `docs/COVERAGE.md` from the plan's §7 roster and §8 families.
+  True numbers: 196 of 320 skills (61.2%, counting the 10 Team
+  views as commands), 124 skills still missing (42 named in the
+  plan, 82 unnamed slots), 91 of 120 agent seats present. The
+  missing skills are Phase 2 remainder work, scheduled after Phase
+  14 — they are not built here and not claimed here. Two honest
+  findings: Ship is 22 of 24, not 24 of 24 (the plan names
+  `backup-plan` under Data and `load-test` under Quality testing);
+  the Prototype family is empty (0 of 12). The audit also caught
+  its own bug in the same phase: the totals line said "29 named"
+  (the agent missing count, copied across) and one family printed
+  "-1 unnamed slots" — both fixed, and the audit now computes the
+  split instead of hard-coding it.
+- **Golden-run matrix (new):** `scripts/run_evals.py` writes
+  `scripts/eval-matrix.json` — every skill × Claude Code, Codex
+  and Antigravity, with cost tier, context tokens and measured
+  time per cell. The rows are labelled simulated: each cell proves
+  the skill reaches the harness view intact, not a live harness
+  run (no live harness exists on this machine — Codex CLI is not
+  logged in, Claude Code and Antigravity CLIs are absent).
+  191/191 skills static-PASS, 573/573 harness cells PASS.
+- **Context budgets enforced (new):** a skill over the 2,000-token
+  full-load budget now FAILS the eval run, unless it is listed in
+  `scripts/context-budget-exceptions.json` with its reason and its
+  measured token count — and a stale exception fails too. The only
+  exception is `studio-help` (10,792 tokens — it lists the whole
+  roster; its sections load through `context-retrieve` instead of
+  whole).
+- **Studio tests (new):** `studio-tests/` — 971 checks, 0 fail,
+  run by `python3 studio-tests/run_tests.py` (also in CI). One
+  check per item: core structure (240), golden runs (191),
+  consistency (105), sync (43), the hook engine (52), PeakShield
+  (20), Peak Memory (11), the context flows and budget gate (198),
+  commands (111). Each assertion lives in exactly one test file.
+- **Removal log (new):** `core/shield/REMOVAL-LOG.md` — the
+  two-loss rule, published. It starts empty: no skill lost its
+  eval twice in this phase (the 31 golden-run label normalisations
+  were edits, not losses).
+- **World-best scoreboard (new):** `docs/EVAL-REPORT.md` carries
+  the plan §16 scoreboard with honest statuses — parity simulated
+  only, coverage 196/320 red, install timings and head-to-head not
+  yet measured (Phase 14), adoption not yet measured, cost honesty
+  green (per-skill costs + the removal log).
+- **Hook check 20 extended:** the hand-edited-generated-file check
+  now knows the second generator — a file carrying the coverage.py
+  marker is genuinely generated, but only at the three paths
+  coverage.py writes; anywhere else it is still a generated file
+  in the wrong place. The eval-report generator's marker is
+  registered the same way.
+
 ## Contributing
 
 One job per agent, numbered steps per skill, a test for every addition,

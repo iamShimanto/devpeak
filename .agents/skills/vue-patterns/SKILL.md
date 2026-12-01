@@ -58,8 +58,8 @@ Where this skill overlaps with build-component, it does not repeat it: build-com
 
 ## Golden run
 
-- **Brief/input:** the spec asks for a feature that lists items, filters them by a search box, and shows an empty state when nothing matches — with the list data fetched from the service layer.
-- **Expected output shape:** single-file components with plain props and events, one composable for the filter, a written state decision (filter local, list fetched), loading and empty states seen working, and a test covering success, empty, loading, and error.
+- **Input:** the spec asks for a feature that lists items, filters them by a search box, and shows an empty state when nothing matches — with the list data fetched from the service layer.
+- **Expected output:** single-file components with plain props and events, one composable for the filter, a written state decision (filter local, list fetched), loading and empty states seen working, and a test covering success, empty, loading, and error.
 - **Pass criteria:** the feature renders, loading and empty states have been seen working, the state decision is written down with its reason, and all tests, lint, and type checks pass.
 - **Cost:** medium — one focused run, local only, no external calls.
 - **Context:** ~1605 tokens to load the full skill; ~42 tokens descriptions-first.

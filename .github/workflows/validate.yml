@@ -42,6 +42,14 @@ jobs:
         # The generated command index and quick reference are covered too.
         run: git diff --exit-code -- .claude .agents .codex-plugin AGENTS.md CLAUDE.md docs/COMMANDS.md core/commands/INDEX.md
 
+      - name: Coverage audit — generated indexes match the audit
+        # The coverage audit (scripts/coverage.py) generates
+        # core/skills/INDEX.md, core/agents/INDEX.md and
+        # docs/COVERAGE.md from the plan's roster and families. If
+        # this fails, run `python3 scripts/coverage.py` locally and
+        # commit the regenerated files with the change.
+        run: python3 scripts/coverage.py --check
+
       - name: Hook test — planted secret is blocked
         # Contract for core/hooks/studio-check.py: it takes file paths as
         # arguments, exits non-zero to block a write, and exits 0 to pass.
@@ -72,11 +80,29 @@ jobs:
       - name: PeakShield fixture tests — planted holes are caught
         run: python3 scripts/peak_shield.py --test-fixtures
 
+      - name: Studio tests — 600+ checks, 0 fail
+        # The studio-tests suite (studio-tests/): one check per item
+        # — core structure, golden runs, consistency, sync, the hook
+        # engine, PeakShield, Peak Memory, the context budget gate,
+        # commands. It runs before the eval harness so the eval
+        # report regenerated there is built on this run, not an old one.
+        run: python3 studio-tests/run_tests.py
+
       - name: Eval harness — every skill's golden run is present
         # Static eval: structure, references, sync drift, hook and
         # Shield, per skill. It proves the catalogue is sound; a live
         # harness run of each golden run still needs a real harness.
+        # It also writes the golden-run matrix
+        # (scripts/eval-matrix.json) and regenerates the published
+        # report (docs/EVAL-REPORT.md) from it.
         run: python3 scripts/run_evals.py
+
+      - name: Eval report — matches the latest runs
+        # The published report must match a fresh render from the
+        # matrix and the studio-tests run just made (ignoring only
+        # its timestamp line). If this fails, run
+        # `python3 scripts/eval_report.py` locally and commit it.
+        run: python3 scripts/eval_report.py --check
 
       - name: Peak Memory end-to-end — init, fact, session, instinct, search
         # The memory CLI proves its own flow in a fresh temp dir:

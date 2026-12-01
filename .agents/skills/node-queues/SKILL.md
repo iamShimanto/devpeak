@@ -62,8 +62,8 @@ The request enqueues the job and returns; the worker does the work. The job's pa
 
 ## Golden run
 
-- **Brief/input:** the spec asks for a welcome-email job: after signup, the request enqueues a job with the new user's id; the job sends one email, retries up to 3 times with backoff on transient failures, and never retries a missing user.
-- **Expected output shape:** a job definition with an id payload, a queue, a worker, an enqueue call in the signup request, a written retry policy, an idempotency key on the user id, and tests covering success, transient retry, give-up on a missing user, and a double run that sends one email.
+- **Input:** the spec asks for a welcome-email job: after signup, the request enqueues a job with the new user's id; the job sends one email, retries up to 3 times with backoff on transient failures, and never retries a missing user.
+- **Expected output:** a job definition with an id payload, a queue, a worker, an enqueue call in the signup request, a written retry policy, an idempotency key on the user id, and tests covering success, transient retry, give-up on a missing user, and a double run that sends one email.
 - **Pass criteria:** every test passes, lint and type checks pass, a double run sends exactly one email, and a job that gives up is logged with its job id and visible where the team watches.
 - **Cost:** one focused run, local only, no external calls.
 - **Context:** ~1831 tokens to load the full skill; ~54 tokens descriptions-first.

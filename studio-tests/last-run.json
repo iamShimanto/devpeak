@@ -1,0 +1,56 @@
+{
+  "failed": 0,
+  "failures": [],
+  "files": {
+    "test_commands": {
+      "failed": 0,
+      "passed": 111,
+      "total": 111
+    },
+    "test_consistency": {
+      "failed": 0,
+      "passed": 105,
+      "total": 105
+    },
+    "test_context": {
+      "failed": 0,
+      "passed": 198,
+      "total": 198
+    },
+    "test_core": {
+      "failed": 0,
+      "passed": 240,
+      "total": 240
+    },
+    "test_golden": {
+      "failed": 0,
+      "passed": 191,
+      "total": 191
+    },
+    "test_hooks": {
+      "failed": 0,
+      "passed": 52,
+      "total": 52
+    },
+    "test_memory": {
+      "failed": 0,
+      "passed": 11,
+      "total": 11
+    },
+    "test_shield": {
+      "failed": 0,
+      "passed": 20,
+      "total": 20
+    },
+    "test_sync": {
+      "failed": 0,
+      "passed": 43,
+      "total": 43
+    }
+  },
+  "generated_at": "2026-12-01T10:51:09.789268Z",
+  "generated_by": "studio-tests/run_tests.py",
+  "git_head": "c269e37",
+  "passed": 971,
+  "total": 971
+}

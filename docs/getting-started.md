@@ -264,7 +264,27 @@ it from a clean checkout — all green. The README template is
 `core/templates/readme.md`; the full docs system is in
 [DOCS.md](DOCS.md).
 
-## 10. Next steps
+## 10. Prove a skill with /golden
+
+Before you trust a new skill — or before you claim one works — run
+its golden run with `/golden`:
+
+```
+/golden — prove the build-component skill against its golden run
+```
+
+The eval-engineer reads the skill's golden run (fixed input,
+expected output, pass criteria, cost, context), runs the skill
+against the input, and grades the output against the pass criteria.
+A skill that fails its golden run twice is deleted or rewritten,
+not patched a third time — the two-loss rule, recorded in
+[core/shield/REMOVAL-LOG.md](../core/shield/REMOVAL-LOG.md). The
+full eval system — the golden-run matrix across all three harnesses,
+the 969-check studio-tests suite, the enforced context budget, and
+the published report with the true counts — is in
+[EVALS.md](EVALS.md).
+
+## 11. Next steps
 
 - Read the [FAQ](FAQ.md) — including what v1 does not do yet.
 - Read [FUTURE-STUDIOS.md](FUTURE-STUDIOS.md) to see where the studio

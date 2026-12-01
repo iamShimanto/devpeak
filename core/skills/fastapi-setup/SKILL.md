@@ -59,8 +59,8 @@ A FastAPI service has one standard shape, and every service in the project follo
 
 ## Golden run
 
-- **Brief/input:** the spec asks for a small items service with `POST /items` (name required, quantity a non-negative integer) and `GET /items/{id}`, returning 201 on create, 404 for a missing item, and 422 for invalid input, plus a `GET /health` endpoint.
-- **Expected output shape:** the standard layout with request and response schemas, a thin router, a service, a health endpoint, and test-client tests covering a successful create and read, a missing item, and an invalid quantity.
+- **Input:** the spec asks for a small items service with `POST /items` (name required, quantity a non-negative integer) and `GET /items/{id}`, returning 201 on create, 404 for a missing item, and 422 for invalid input, plus a `GET /health` endpoint.
+- **Expected output:** the standard layout with request and response schemas, a thin router, a service, a health endpoint, and test-client tests covering a successful create and read, a missing item, and an invalid quantity.
 - **Pass criteria:** every test passes, lint, format, and type checks pass, and the response for each case matches the contract exactly, including the error shape and the health endpoint's answer.
 - **Cost:** one focused run, local only, no external calls.
 - **Context:** ~1850 tokens to load the full skill; ~60 tokens descriptions-first.

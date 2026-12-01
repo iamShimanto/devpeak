@@ -88,7 +88,7 @@
     },
     {
       "description_tokens": 53,
-      "full_tokens": 1762,
+      "full_tokens": 1759,
       "name": "auth-setup",
       "over_budget": false
     },
@@ -112,13 +112,13 @@
     },
     {
       "description_tokens": 61,
-      "full_tokens": 1795,
+      "full_tokens": 1792,
       "name": "build-api",
       "over_budget": false
     },
     {
       "description_tokens": 40,
-      "full_tokens": 1845,
+      "full_tokens": 1844,
       "name": "build-component",
       "over_budget": false
     },
@@ -130,7 +130,7 @@
     },
     {
       "description_tokens": 40,
-      "full_tokens": 1980,
+      "full_tokens": 1979,
       "name": "build-form",
       "over_budget": false
     },
@@ -298,7 +298,7 @@
     },
     {
       "description_tokens": 72,
-      "full_tokens": 1863,
+      "full_tokens": 1860,
       "name": "django-orm",
       "over_budget": false
     },
@@ -388,7 +388,7 @@
     },
     {
       "description_tokens": 60,
-      "full_tokens": 1850,
+      "full_tokens": 1847,
       "name": "fastapi-setup",
       "over_budget": false
     },
@@ -400,13 +400,13 @@
     },
     {
       "description_tokens": 46,
-      "full_tokens": 1624,
+      "full_tokens": 1621,
       "name": "file-upload",
       "over_budget": false
     },
     {
       "description_tokens": 39,
-      "full_tokens": 1433,
+      "full_tokens": 1430,
       "name": "flutter-setup",
       "over_budget": false
     },
@@ -424,19 +424,19 @@
     },
     {
       "description_tokens": 38,
-      "full_tokens": 1483,
+      "full_tokens": 1480,
       "name": "go-cli",
       "over_budget": false
     },
     {
       "description_tokens": 54,
-      "full_tokens": 1830,
+      "full_tokens": 1827,
       "name": "go-concurrency",
       "over_budget": false
     },
     {
       "description_tokens": 56,
-      "full_tokens": 1836,
+      "full_tokens": 1833,
       "name": "go-services",
       "over_budget": false
     },
@@ -520,13 +520,13 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 1338,
+      "full_tokens": 1335,
       "name": "laravel-queues",
       "over_budget": false
     },
     {
       "description_tokens": 41,
-      "full_tokens": 1389,
+      "full_tokens": 1386,
       "name": "laravel-setup",
       "over_budget": false
     },
@@ -604,7 +604,7 @@
     },
     {
       "description_tokens": 49,
-      "full_tokens": 1547,
+      "full_tokens": 1544,
       "name": "migration",
       "over_budget": false
     },
@@ -700,25 +700,25 @@
     },
     {
       "description_tokens": 69,
-      "full_tokens": 1966,
+      "full_tokens": 1963,
       "name": "nextjs-app-router",
       "over_budget": false
     },
     {
       "description_tokens": 59,
-      "full_tokens": 1865,
+      "full_tokens": 1862,
       "name": "nextjs-testing",
       "over_budget": false
     },
     {
       "description_tokens": 64,
-      "full_tokens": 1785,
+      "full_tokens": 1782,
       "name": "node-api-patterns",
       "over_budget": false
     },
     {
       "description_tokens": 54,
-      "full_tokens": 1831,
+      "full_tokens": 1828,
       "name": "node-queues",
       "over_budget": false
     },
@@ -838,7 +838,7 @@
     },
     {
       "description_tokens": 52,
-      "full_tokens": 1757,
+      "full_tokens": 1754,
       "name": "queue-setup",
       "over_budget": false
     },
@@ -862,13 +862,13 @@
     },
     {
       "description_tokens": 41,
-      "full_tokens": 1532,
+      "full_tokens": 1529,
       "name": "react-native-setup",
       "over_budget": false
     },
     {
       "description_tokens": 38,
-      "full_tokens": 1581,
+      "full_tokens": 1578,
       "name": "react-patterns",
       "over_budget": false
     },
@@ -916,7 +916,7 @@
     },
     {
       "description_tokens": 60,
-      "full_tokens": 1917,
+      "full_tokens": 1915,
       "name": "responsive-fix",
       "over_budget": false
     },
@@ -952,13 +952,13 @@
     },
     {
       "description_tokens": 40,
-      "full_tokens": 1522,
+      "full_tokens": 1519,
       "name": "rust-services",
       "over_budget": false
     },
     {
       "description_tokens": 45,
-      "full_tokens": 1588,
+      "full_tokens": 1585,
       "name": "schema-design",
       "over_budget": false
     },
@@ -1042,7 +1042,7 @@
     },
     {
       "description_tokens": 49,
-      "full_tokens": 1990,
+      "full_tokens": 1988,
       "name": "state-setup",
       "over_budget": false
     },
@@ -1060,7 +1060,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 10642,
+      "full_tokens": 10792,
       "name": "studio-help",
       "over_budget": true
     },
@@ -1132,7 +1132,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 1605,
+      "full_tokens": 1602,
       "name": "vue-patterns",
       "over_budget": false
     },
@@ -1144,7 +1144,7 @@
     },
     {
       "description_tokens": 47,
-      "full_tokens": 1440,
+      "full_tokens": 1437,
       "name": "wordpress-setup",
       "over_budget": false
     }

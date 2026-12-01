@@ -62,8 +62,8 @@ The work is not done when the reported width looks right. It is done when the la
 
 ## Golden run
 
-- **Brief:** a dashboard header with a title, a search field, and three action buttons overflows horizontally at 360px — the buttons are pushed off-screen and cannot be reached.
-- **Expected output shape:** one layout change that lets the header wrap or stack at narrow widths, verified at 360px, 768px, and 1280px, with a note of the failing width range and the layout rule that changed.
+- **Input:** a dashboard header with a title, a search field, and three action buttons overflows horizontally at 360px — the buttons are pushed off-screen and cannot be reached.
+- **Expected output:** one layout change that lets the header wrap or stack at narrow widths, verified at 360px, 768px, and 1280px, with a note of the failing width range and the layout rule that changed.
 - **Pass criteria:** no horizontal scrolling at any of the three widths; every button reachable by keyboard at every width; a longer title does not re-break the layout; the change follows the project's existing responsive conventions; lint and type checks pass.
 - **Cost:** low — one layout break, one fix, three widths verified.
 - **Context:** ~1917 tokens to load the full skill; ~60 tokens descriptions-first.

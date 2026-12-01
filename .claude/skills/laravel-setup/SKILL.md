@@ -57,8 +57,8 @@ Where this skill overlaps with crud-module, it does not repeat it: crud-module o
 
 ## Golden run
 
-- **Brief/input:** the spec asks for a feature that lists items with pagination, creates an item with validation, and shows a 404 for a missing item — with the list query-counted.
-- **Expected output shape:** routes, a thin controller, a service, models with eager loading, a forward-only migration tested on a copy, and a test covering success, validation failure, 404, and the list query count.
+- **Input:** the spec asks for a feature that lists items with pagination, creates an item with validation, and shows a 404 for a missing item — with the list query-counted.
+- **Expected output:** routes, a thin controller, a service, models with eager loading, a forward-only migration tested on a copy, and a test covering success, validation failure, 404, and the list query count.
 - **Pass criteria:** the routes behave, the list fires a bounded number of queries, validation failures return the shared error shape, and all tests pass.
 - **Cost:** medium — one focused run, local only, no external calls.
 - **Context:** ~1389 tokens to load the full skill; ~41 tokens descriptions-first.

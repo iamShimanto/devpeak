@@ -56,8 +56,8 @@ The rule that shapes everything is that widgets render state and never fetch it:
 
 ## Golden run
 
-- **Brief/input:** the spec asks for a screen that lists items, filters them by a search box, and shows an empty state when nothing matches — with the list data fetched from the service layer and an offline state when the connection drops.
-- **Expected output shape:** small widgets rendering state, a controller holding the logic, a written state and offline decision, loading, empty, and offline states seen working, and a widget test covering success, empty, loading, error, and offline.
+- **Input:** the spec asks for a screen that lists items, filters them by a search box, and shows an empty state when nothing matches — with the list data fetched from the service layer and an offline state when the connection drops.
+- **Expected output:** small widgets rendering state, a controller holding the logic, a written state and offline decision, loading, empty, and offline states seen working, and a widget test covering success, empty, loading, error, and offline.
 - **Pass criteria:** the screen renders, loading, empty, and offline states have been seen working, the state decision is written down with its reason, and all tests pass.
 - **Cost:** medium — one focused run, local only, no external calls.
 - **Context:** ~1433 tokens to load the full skill; ~39 tokens descriptions-first.

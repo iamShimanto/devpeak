@@ -63,8 +63,8 @@ A component that only works with the exact content in the mock is not finished. 
 
 ## Golden run
 
-- **Brief:** a `StatusBadge` component for a list page, taking a status of `active`, `paused`, or `archived`, rendering a labelled badge with a distinct colour per status, and handling an unknown status by rendering a neutral badge instead of crashing.
-- **Expected output shape:** one component file, one test file covering all three statuses plus the unknown-status case, and a usage note with an import example and the prop list.
+- **Input:** a `StatusBadge` component for a list page, taking a status of `active`, `paused`, or `archived`, rendering a labelled badge with a distinct colour per status, and handling an unknown status by rendering a neutral badge instead of crashing.
+- **Expected output:** one component file, one test file covering all three statuses plus the unknown-status case, and a usage note with an import example and the prop list.
 - **Pass criteria:** all four tests pass; the badge renders at 360px, 768px, and 1280px without overflow; the badge text is readable by a screen reader; lint and type checks pass.
 - **Cost:** low — one small component, one run.
 - **Context:** ~1845 tokens to load the full skill; ~40 tokens descriptions-first.

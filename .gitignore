@@ -24,3 +24,7 @@ build/
 
 __pycache__/
 *.pyc
+
+# Local tool state (Peak Memory, Context Engine, Ship, RAG index) —
+# regenerated from the repo on demand, never committed.
+.devpeak/
