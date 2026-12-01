@@ -51,9 +51,12 @@ Gemini-specific notes:
 
 ## Agents
 
+- **accessibility-lead** — Use when accessibility needs an owner — WCAG, keyboard, screen readers, and the audit that proves it — before a page ships.
 - **agent-engineer** — Use when a job needs an agent instead of a script — the loop, the tools, the stop rules, and the handoff when it stops or escalates.
+- **ai-lead** — Use when an AI feature needs an owner — prompts, evals, guardrails, cost, and the failure runbook — before the model is called.
 - **analytics-engineer** — Use when a product needs its analytics data owned — the event and metric models, the transforms that feed dashboards, and the definitions everyone agrees on.
 - **animation-engineer** — Use when a feature needs motion owned — transitions, micro-interactions, animation performance, and reduced-motion support — so movement helps instead of distracting.
+- **api-architect** — Use when an API needs its shape owned across services — contracts, versioning, error shape, and the rules every endpoint follows — before any endpoint is built.
 - **api-developer** — Use when an approved spec needs a non-CRUD API endpoint — a search, a calculation, a webhook, or any endpoint with its own contract and error shape.
 - **api-documenter** — Use when an API needs its reference written — every endpoint, its parameters, its responses, and its errors — true against the router, not the spec.
 - **auth-engineer** — Use when a project needs session-cookie authentication — login, logout, password storage, session expiry, or protecting routes from unauthenticated access.
@@ -63,6 +66,7 @@ Gemini-specific notes:
 - **build-fixer** — Use when a build or CI run is red: read the actual failure, fix its cause, keep the fix minimal, and verify green.
 - **cache-engineer** — Use when a feature needs caching owned — which data is cached, its TTLs, its invalidation rules, and the proof the cache never serves stale data.
 - **ci-engineer** — Use when a project needs its continuous-integration pipeline — the steps every change must pass, and the proof that a red step blocks the merge.
+- **cloud-lead** — Use when the cloud needs an owner — architecture, cost, and the running shape of the services — before anything is provisioned.
 - **code-reviewer** — Use when a change is finished and needs review before merge: scope, correctness, security basics, readability, and test coverage.
 - **compliance-engineer** — Use when a feature must meet rules: privacy, data handling, licences, and the project's own baselines.
 - **context-engineer** — Use when a run needs its context engineered — packs, pin lists, pruning, and metrics — or when a skill is over its token budget and needs splitting or pruning.
@@ -73,7 +77,10 @@ Gemini-specific notes:
 - **dependency-auditor** — Use when dependencies need watching: vulnerable versions, pins, lockfiles, and the supply chain.
 - **design-system-engineer** — Use when the design system needs owning — tokens, components, documentation, versioning, and deprecation — so every page draws from one system.
 - **devops-engineer** — Use when a service needs to ship or keep running — deploys, rollbacks, environments, and the release checklist — or when the deploy itself needs an owner.
+- **devops-lead** — Use when delivery needs an owner — pipelines, environments, deploys, and rollbacks — before a release reaches users.
 - **docker-engineer** — Use when a service needs to run as a container — image, compose file, build, and the health proof inside the container.
+- **docs-lead** — Use when documentation needs an owner — structure, truth, and the docs crew's work — before a release ships its docs.
+- **dx-lead** — Use when developer experience needs an owner — onboarding, tooling, and the friction in building — before the team grows around a rough setup.
 - **e2e-engineer** — Use when a user journey needs an end-to-end test: seeded data, stable selectors, the real app running, and flaky-test triage.
 - **email-engineer** — Use when a feature needs email sent — templates, sending, and bounces — so mail reaches the inbox and failures are visible.
 - **estimator** — Use when a feature or a project needs an estimate — tasks, sizes, assumptions, and the confidence range — before anyone commits to a date.
@@ -95,10 +102,11 @@ Gemini-specific notes:
 - **incident-engineer** — Use when production is broken — run the incident: stop the bleeding, restore service, communicate, and hand the cause to the debugger.
 - **instinct-reviewer** — Use when a proposed instinct needs judging — evidence, scope, conflicts, and guardrails checked — before the user approves, edits, or rejects it.
 - **kubernetes-engineer** — Use when a service needs to run on a cluster — manifests, probes, rollout, and the undo that brings the old version back.
-- **laravel-framework-specialist** — Use when a Laravel feature needs its framework pattern decided — routing, Eloquent models and queries, jobs and queues, or the service layer for one feature.
 - **llm-engineer** — Use when an LLM-powered feature is designed or built — prompt, evals, guardrails, endpoint, and the model choice — or when an AI feature fails and needs an owner.
 - **memory-keeper** — Use when the studio needs its memory kept — session summaries, project facts, and handovers written, searched, and kept true, with no secret ever recorded.
 - **migration-engineer** — Use when a schema change needs its rollout owned — versioning, rollout order, zero-downtime changes, a rollback for each one, and the test-on-a-copy rule.
+- **ml-lead** — Use when machine learning needs an owner — data, training, evaluation, and the model in production — before a model is trained.
+- **mobile-lead** — Use when mobile work needs an owner — apps, releases, and quality across the mobile crew — before the specialists start building.
 - **monitoring-engineer** — Use when a service needs watching — signals, dashboards, alerts, and the on-call rotation behind them — or when an alert fires and nobody knows why.
 - **nextjs-deploy-specialist** — Use when a Next.js app needs to ship — the production build, hosting, cache and revalidation, environment values, and the live check that proves the deploy worked.
 - **nextjs-rsc-specialist** — Use when a Next.js page or component needs its rendering split decided — Server Components first, client components only where interactivity genuinely needs them, with data fetching, streaming, and suspense boundaries done right.
@@ -111,7 +119,9 @@ Gemini-specific notes:
 - **payments-engineer** — Use when a feature needs payments handled — charges, refunds, and the webhook that confirms them — with money handled safely and testably.
 - **pentest-engineer** — Use when a feature needs a penetration test prepared or coordinated: scope, accounts, data rules, findings triage.
 - **performance-engineer** — Use when a page, API, or query is slow or needs a budget: profiling, concrete fixes, and load checks that prove the improvement.
+- **performance-lead** — Use when performance needs an owner — budgets, profiling, and the proof that things got faster — before a slow page ships.
 - **php-laravel-deploy-specialist** — Use when a PHP or Laravel service needs to ship — the deploy, migrations, queue workers, cache warming, and the live check that proves the deploy worked.
+- **php-laravel-framework-specialist** — Use when a Laravel feature needs its framework pattern decided — routing, Eloquent models and queries, jobs and queues, or the service layer for one feature.
 - **php-laravel-specialist** — Use when PHP or Laravel work needs an owner — framework choice, service structure, routing and the data layer, or the quality of PHP work across the project.
 - **php-laravel-testing-specialist** — Use when PHP or Laravel work needs its tests written or fixed — unit tests for services, feature tests for routes, queue-job tests, or deciding what "tested" means for a service.
 - **producer** — Use when a user has a goal in plain language and needs it turned into a brief, milestones, and a task list before any code is written.
@@ -137,6 +147,7 @@ Gemini-specific notes:
 - **react-vue-testing-specialist** — Use when React or Vue work needs its tests written or fixed — component tests, interaction tests, state tests, or deciding what "tested" means for a screen.
 - **realtime-engineer** — Use when a feature needs live updates — channels, presence, and the scale limits — so clients see changes as they happen.
 - **refactor-engineer** — Use when a module needs restructuring without changing behaviour: small behaviour-preserving moves, tests green throughout, cleaner structure at the end.
+- **release-manager** — Use when a release needs an owner — version, checklist, rollout, and the rollback that works — before anything reaches users.
 - **research-lead** — Use when a plan touches something unfamiliar and needs the evidence standard owned — what counts as a citation, what is stale, and when a plan is refused for missing one.
 - **researcher** — Use when a plan needs checking against the world — current official docs, sources, benchmarks, licences, and costs — before the spec cites anything.
 - **rust-deploy-specialist** — Use when a Rust service or binary needs to ship — the release build, the binary, the service unit, and the live check that proves the deploy worked.
@@ -150,7 +161,9 @@ Gemini-specific notes:
 - **security-director** — Use when a project needs its threat posture owned: PeakShield policy, release-gate verdicts, exceptions, and incident response.
 - **security-lead** — Use when a change touches auth, secrets, user data, or dependencies, or when a project needs its PeakShield policy set and enforced.
 - **shield-engineer** — Use when PeakShield itself needs work: the scanner, its fixtures, the CI gate, or a scan of a user project.
+- **solution-architect** — Use when a feature needs its solution shape decided — how the pieces fit, what each one owns, and which choices are expensive to reverse — before the spec is written.
 - **state-engineer** — Use when a feature needs its client state owned — what lives where, what survives a restart, cache keys, and sync rules — so the UI never shows stale or lost data.
+- **studio-director** — Use when a goal needs a studio-level owner — direction, crew, plan, and the final call on what ships — before the producer turns it into a brief.
 - **support-engineer** — Use when a user reports a problem with a running service — reproduce it, fix it or route it, and tell the user what happened.
 - **technical-director** — Use when a brief needs to become a technical spec, a data model, and an API contract, or when a technical risk or trade-off needs a decision.
 - **technical-writer** — Use when a project needs its documentation written or kept true — README, guides, reference, and runbooks — so a stranger can run it and a maintainer can keep it.

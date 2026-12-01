@@ -459,14 +459,15 @@ from `core/` by `scripts/sync_harnesses.py` — never edit it by hand; change
 
 Work flows down the chain and results flow back up. Each agent has one job.
 
-producer -> technical-director -> leads -> specialists -> code-reviewer -> quality-director -> release
+studio-director -> producer -> technical-director -> leads -> specialists -> code-reviewer -> quality-director -> release
 
-1. **producer** turns a goal in plain language into a brief, milestones and a task list.
-2. **technical-director** owns the architecture and turns the brief into a spec, data model and API contract.
-3. **leads** split the work across specialists, who build it task by task — routes, services, pages, tests — one module at a time.
-4. **code-reviewer** reviews every change before it merges: correctness, security basics, readability, test coverage.
-5. **quality-director** makes the final shippable-or-not call: tests, reviews, evals and golden runs weighed together.
-6. **release** prepares the changelog, version and deploy checklist, and ships.
+1. **studio-director** owns the studio: takes the goal, picks the crew and the plan, and hands the goal to the producer.
+2. **producer** turns a goal in plain language into a brief, milestones and a task list.
+3. **technical-director** owns the architecture and turns the brief into a spec, data model and API contract.
+4. **leads** split the work across specialists, who build it task by task — routes, services, pages, tests — one module at a time.
+5. **code-reviewer** reviews every change before it merges: correctness, security basics, readability, test coverage.
+6. **quality-director** makes the final shippable-or-not call: tests, reviews, evals and golden runs weighed together.
+7. **release** prepares the changelog, version and deploy checklist, and ships.
 
 No agent talks to everyone; each tier has one job, so a broken step is easy to find.
 

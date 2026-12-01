@@ -813,7 +813,7 @@ See [docs/EVALS.md](docs/EVALS.md) for how evals work,
 [docs/EVAL-REPORT.md](docs/EVAL-REPORT.md) for the published report
 — generated from a real run, never hand-written.
 
-Current: 110 agents, 316 skills, 35 rules, 110 commands, 180 templates.
+Current: 123 agents, 316 skills, 35 rules, 110 commands, 180 templates.
 
 - **Coverage audit (new):** `scripts/coverage.py` generates
   `core/skills/INDEX.md`, `core/agents/INDEX.md` and

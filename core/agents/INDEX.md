@@ -11,7 +11,7 @@ disk that are outside the roster.
 
 | Agent | Status |
 | --- | --- |
-| studio-director | MISSING |
+| studio-director | present |
 | technical-director | present |
 | producer | present |
 | quality-director | present |
@@ -21,23 +21,23 @@ disk that are outside the roster.
 
 | Agent | Status |
 | --- | --- |
-| solution-architect | MISSING |
-| api-architect | MISSING |
+| solution-architect | present |
+| api-architect | present |
 | frontend-lead | present |
 | backend-lead | present |
-| mobile-lead | MISSING |
+| mobile-lead | present |
 | data-lead | present |
 | qa-lead | present |
 | security-lead | present |
-| devops-lead | MISSING |
-| cloud-lead | MISSING |
-| ai-lead | MISSING |
-| ml-lead | MISSING |
-| docs-lead | MISSING |
-| dx-lead | MISSING |
-| performance-lead | MISSING |
-| accessibility-lead | MISSING |
-| release-manager | MISSING |
+| devops-lead | present |
+| cloud-lead | present |
+| ai-lead | present |
+| ml-lead | present |
+| docs-lead | present |
+| dx-lead | present |
+| performance-lead | present |
+| accessibility-lead | present |
+| release-manager | present |
 | research-lead | present |
 
 ## Build frontend (7)
@@ -166,7 +166,7 @@ disk that are outside the roster.
 | go-cli-specialist | present |
 | go-deploy-specialist | present |
 | php-laravel-specialist | present |
-| php-laravel-framework-specialist | MISSING |
+| php-laravel-framework-specialist | present |
 | php-laravel-testing-specialist | present |
 | php-laravel-deploy-specialist | present |
 | react-native-specialist | present |
@@ -186,7 +186,6 @@ disk that are outside the roster.
 
 - context-engineer
 - instinct-reviewer
-- laravel-framework-specialist
 - memory-keeper
 
-Total: 106 of 120 roster seats present, 14 missing, 4 agents on disk outside the roster.
+Total: 120 of 120 roster seats present, 0 missing, 3 agents on disk outside the roster.

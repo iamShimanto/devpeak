@@ -73,22 +73,7 @@ count is not.
 
 **Files:** `docs/COVERAGE.md`, `core/rules/`.
 
-## 5. Rename `laravel-framework-specialist` to its roster name
-
-**The gap:** the agent on disk is `laravel-framework-specialist`,
-but the plan's roster names the seat
-`php-laravel-framework-specialist`. The coverage audit counts it as
-an extra holding a plan-named seat. One name should win.
-
-**Done means:** the agent is renamed (file, frontmatter, every
-reference in `core/` and docs, plus the generated views re-synced),
-or the roster is updated to the on-disk name with the reason
-recorded — and `scripts/coverage.py --check` still passes.
-
-**Files:** `core/agents/laravel-framework-specialist.md`,
-`scripts/validate_data.py`, `docs/COVERAGE.md`.
-
-## 6. Make the RAG eval robust to new docs
+## 5. Make the RAG eval robust to new docs
 
 **The gap:** twice now (Phases 12 and 13), a new doc outranked the
 intended source for a RAG eval question, and the eval had to be
@@ -104,7 +89,7 @@ must still be 10/10.
 **Files:** `core/ai/rag-eval-set.json`, `scripts/peak_rag.py`,
 `studio-tests/test_context.py`.
 
-## 7. Shrink `studio-help` under the context budget
+## 6. Shrink `studio-help` under the context budget
 
 **The gap:** `studio-help` is the one skill over the 2,000-token
 full-load budget (11,109 tokens — it lists the whole roster) and
@@ -123,7 +108,7 @@ issue as "won't fix, by design" with the reason.
 `scripts/context-budget-exceptions.json`,
 `scripts/context-metrics.json`.
 
-## 8. Re-measure the fresh install over a real network clone
+## 7. Re-measure the fresh install over a real network clone
 
 **The gap:** `docs/FRESH-INSTALL.md` is measured from a local clone
 (a stranger cloning over the network waits on their connection, not
@@ -138,7 +123,7 @@ pushed repo — do not attempt it until the release is pushed.
 
 **Files:** `scripts/fresh_install_test.py`, `docs/FRESH-INSTALL.md`.
 
-## 9. Build the first Build frontend skill
+## 8. Build the first Build frontend skill
 
 **The gap:** the Build frontend family is 5/28 — the least-built
 family left in the studio after the Prototype (12/12) and Build
@@ -158,7 +143,7 @@ and pass `validate_core.py` + `run_evals.py`. The family moves to
 **Files:** `core/skills/<new-skill>/SKILL.md`,
 `scripts/validate_data.py` (family roster).
 
-## 10. Decide the installed-hook layout for Claude Code / Antigravity
+## 9. Decide the installed-hook layout for Claude Code / Antigravity
 
 **The gap:** `.claude/settings.json` and `.agents/hooks.json` wire the
 hook as `python3 core/hooks/studio-check.py`, which resolves only when
@@ -179,7 +164,7 @@ fine; a silently dead hook is not.
 `adapters/antigravity/`, `docs/INSTALL-CLAUDE-CODE.md`,
 `docs/INSTALL-ANTIGRAVITY.md`.
 
-## 11. Verify the Cursor install end to end
+## 10. Verify the Cursor install end to end
 
 **The gap:** the Cursor / OpenCode install shares the `.agents/`
 view with Antigravity and is documented in one short section of the

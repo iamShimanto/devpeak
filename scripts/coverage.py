@@ -266,7 +266,7 @@ def build_coverage_doc():
             lines.append("- %s: %s."
                          % (group, ", ".join("`%s`" % s for s in missing)))
     lines.append("")
-    lines.append("Agents on disk outside the roster: context-engineer, instinct-reviewer, memory-keeper (Phase 6/8 additions) and laravel-framework-specialist — the PHP/Laravel framework seat, which the roster names php-laravel-framework-specialist. That seat exists; only its name differs.")
+    lines.append("Agents on disk outside the roster: context-engineer, instinct-reviewer, memory-keeper (Phase 6/8 additions).")
     lines.append("## Totals")
     lines.append("")
     extras = sum(len(FAMILY_MEMBERS[f]) for f in

@@ -114,8 +114,8 @@ Complete.
 
 | Group | Seats | Present | Missing |
 | --- | --- | --- | --- |
-| Tier 1 directors (5) | 5 | 4 | `studio-director` |
-| Tier 2 leads (18) | 18 | 6 | `solution-architect`, `api-architect`, `mobile-lead`, `devops-lead`, `cloud-lead`, `ai-lead`, `ml-lead`, `docs-lead`, `dx-lead`, `performance-lead`, `accessibility-lead`, `release-manager` |
+| Tier 1 directors (5) | 5 | 5 | — |
+| Tier 2 leads (18) | 18 | 18 | — |
 | Build frontend (7) | 7 | 7 | — |
 | Build backend (9) | 9 | 9 | — |
 | Data (6) | 6 | 6 | — |
@@ -124,20 +124,17 @@ Complete.
 | Ship + operate (8) | 8 | 8 | — |
 | Docs + process (6) | 6 | 6 | — |
 | AI + product (6) | 6 | 6 | — |
-| Stacks (40) | 40 | 39 | `php-laravel-framework-specialist` |
+| Stacks (40) | 40 | 40 | — |
 
-Roster seats present: **106 of 120**. Missing seats:
+Roster seats present: **120 of 120**. Missing seats:
 
-- Tier 1 directors (5): `studio-director`.
-- Tier 2 leads (18): `solution-architect`, `api-architect`, `mobile-lead`, `devops-lead`, `cloud-lead`, `ai-lead`, `ml-lead`, `docs-lead`, `dx-lead`, `performance-lead`, `accessibility-lead`, `release-manager`.
-- Stacks (40): `php-laravel-framework-specialist`.
 
-Agents on disk outside the roster: context-engineer, instinct-reviewer, memory-keeper (Phase 6/8 additions) and laravel-framework-specialist — the PHP/Laravel framework seat, which the roster names php-laravel-framework-specialist. That seat exists; only its name differs.
+Agents on disk outside the roster: context-engineer, instinct-reviewer, memory-keeper (Phase 6/8 additions).
 ## Totals
 
 - Skills on disk: 316 (310 in plan families + 6 extras).
 - Plan coverage: 320 of 320 (100.0%) counting the 10 Team views as commands.
 - Skills still missing toward the 320: 0 (0 named in the plan, 0 unnamed slots).
 - Plan-named skills missing although their family is at target (an extra holds the seat): 0.
-- Agents on disk: 110 (106 roster seats + 4 extras).
+- Agents on disk: 123 (120 roster seats + 3 extras).
 - Commands on disk: 110 (including all 10 Team views).

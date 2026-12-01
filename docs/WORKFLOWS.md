@@ -119,10 +119,10 @@ see [EVALS.md](EVALS.md).
 Work flows down the chain and results flow back up:
 
 ```text
-producer -> technical-director -> developers -> code-reviewer -> quality-director -> release
+studio-director -> producer -> technical-director -> developers -> code-reviewer -> quality-director -> release
 ```
 
-The producer owns the brief, the technical director owns the spec, the
+The studio-director owns the direction, crew, and plan, the producer owns the brief, the technical director owns the spec, the
 developers own the build, the code reviewer owns the quality gate, the
 quality-director owns the final shippable-or-not call, and the release
 skill prepares the ship. No agent talks to everyone; each tier has one job,

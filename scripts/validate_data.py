@@ -486,11 +486,11 @@ TEAM_VIEWS = (
     "team-frontend", "team-backend", "team-fullstack", "team-qa",
     "team-devops", "team-mobile", "team-review", "team-ai",
     "team-data", "team-release")
-# Agent roster (plan §7, 120 seats). The 4 agents on disk outside
-# this roster are context-engineer, instinct-reviewer,
-# memory-keeper (Phase 6/8 additions) and laravel-framework-specialist
-# (the PHP/Laravel framework seat, named differently on disk — the
-# roster calls it php-laravel-framework-specialist).
+# Agent roster (plan §7, 120 seats). The 3 agents on disk outside
+# this roster are context-engineer, instinct-reviewer and
+# memory-keeper (Phase 6/8 additions). The PHP/Laravel framework
+# seat was renamed to its roster name php-laravel-framework-specialist
+# in the agents-roster rebuild (2026-12-02).
 AGENT_ROSTER = {
     "Tier 1 directors (5)": (
         "studio-director", "technical-director", "producer",

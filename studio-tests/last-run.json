@@ -9,8 +9,8 @@
     },
     "test_consistency": {
       "failed": 0,
-      "passed": 120,
-      "total": 120
+      "passed": 133,
+      "total": 133
     },
     "test_context": {
       "failed": 0,
@@ -19,8 +19,8 @@
     },
     "test_core": {
       "failed": 0,
-      "passed": 255,
-      "total": 255
+      "passed": 268,
+      "total": 268
     },
     "test_fresh_install": {
       "failed": 0,
@@ -53,9 +53,9 @@
       "total": 83
     }
   },
-  "generated_at": "2026-12-01T18:34:44.165433Z",
+  "generated_at": "2026-12-01T18:44:48.194027Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "7b32cb5",
-  "passed": 1330,
-  "total": 1330
+  "git_head": "6dbe615",
+  "passed": 1356,
+  "total": 1356
 }

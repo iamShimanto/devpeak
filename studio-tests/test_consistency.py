@@ -31,14 +31,14 @@ from helpers import (ROOT, list_agent_names, list_command_names,
                      list_rule_names, list_skill_names, list_template_names,
                      read_text, run_cli)
 
-EXPECTED_AGENTS = 110
+EXPECTED_AGENTS = 123
 EXPECTED_SKILLS = 316
 EXPECTED_RULES = 35
 EXPECTED_COMMANDS = 110
 EXPECTED_TEMPLATES = 180
 # The current-counts line the README must carry (added in Phase 13;
 # update it in the same step as the roster).
-CURRENT_COUNTS_LINE = ("Current: 110 agents, 316 skills, 35 rules, "
+CURRENT_COUNTS_LINE = ("Current: 123 agents, 316 skills, 35 rules, "
                        "110 commands, 180 templates.")
 PHASE_STEP_NAME_RE = re.compile(r"(phase|step)[-_ ]?\d", re.IGNORECASE)
 TREE_DIRS = ("core", "scripts", "docs", "studio-tests", "examples")

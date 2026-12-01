@@ -527,6 +527,7 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 
 **Directors**
 
+- studio-director — owns the studio: direction, crew, plan, and the final call on what ships.
 - producer — turns goals into briefs, milestones, tasks, and status.
 - technical-director — owns the spec, architecture, and technical risk.
 - quality-director — owns the quality gate: tests, reviews, evals, and the shippable-or-not verdict.
@@ -535,11 +536,23 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 
 **Leads**
 
+- solution-architect — owns the solution shape: components, boundaries, and the decisions that are expensive to reverse.
+- api-architect — owns the API shape across services: contracts, versioning, and the error shape.
 - frontend-lead — owns frontend architecture, the component system, and UI quality.
 - backend-lead — owns API and service boundaries, module architecture, and backend quality.
+- mobile-lead — owns mobile work: apps, releases, and quality across the mobile crew.
 - data-lead — owns the data model, data integrity, migrations, and query performance.
 - qa-lead — owns test strategy, the coverage gate, and the QA crew's work.
 - security-lead — owns auth, secrets, secure-by-default review, and PeakShield policy.
+- devops-lead — owns delivery: pipelines, environments, deploys, and rollbacks.
+- cloud-lead — owns the cloud: architecture, cost, and the running shape of the services.
+- ai-lead — owns AI features: prompts, evals, guardrails, cost, and the failure runbook.
+- ml-lead — owns machine learning: data, training, evaluation, and the model in production.
+- docs-lead — owns documentation: structure, truth, and the docs crew's work.
+- dx-lead — owns developer experience: onboarding, tooling, and the friction in building.
+- performance-lead — owns performance: budgets, profiling, and the proof that things got faster.
+- accessibility-lead — owns accessibility: WCAG, keyboard, screen readers, and the audit that proves it.
+- release-manager — owns releases: version, checklist, rollout, and the rollback that works.
 - nextjs-specialist — stack lead for Next.js: App Router structure, rendering and caching decisions.
 - node-specialist — stack lead for Node: service architecture, runtime choices, module layout.
 - python-specialist — stack lead for Python: framework choice, service architecture, layout.
@@ -619,7 +632,7 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - wordpress-theme-specialist — builds WordPress themes and plugins: templates, post types, blocks, hooks.
 - wordpress-testing-specialist — tests WordPress sites: templates, plugin hooks, content model, realistic content.
 - wordpress-deploy-specialist — ships WordPress sites: staging, updates, backups, live check.
-- laravel-framework-specialist — builds Laravel features: routes, Eloquent, services, queue jobs.
+- php-laravel-framework-specialist — builds Laravel features: routes, Eloquent, services, queue jobs.
 - php-laravel-testing-specialist — tests PHP and Laravel services: services, routes, queue jobs, query counts.
 - php-laravel-deploy-specialist — ships PHP and Laravel services: migrations, workers, caches, live check.
 - react-native-framework-specialist — builds React Native screens: navigation, lists, forms, offline, native modules.
