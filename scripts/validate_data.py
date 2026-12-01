@@ -163,6 +163,34 @@ BACKEND_AGENTS = (
     "payments-engineer", "queue-engineer", "realtime-engineer",
     "search-engineer", "email-engineer", "file-engineer")
 
+# Build frontend (Phase 2 remainder, slice 3). The plan §8 names 12 skills
+# (build-page, build-component, build-form, state-setup, responsive-fix,
+# a11y-check, design-to-code, theme-setup, animation-pass, design-system,
+# seo-page, i18n-ready) and leaves 16 slots unnamed ("+ 16 more").
+# Five of the named skills already exist (build-page, build-component,
+# build-form, state-setup, responsive-fix); the other 7 were built in
+# slice 3, along with the 16 unnamed slots, named in slice 3:
+# component-library, form-validation, client-routing, data-fetching,
+# loading-states, error-states, navigation, data-table, modal-dialog,
+# dark-mode, image-optimise, font-setup, css-architecture,
+# toast-notifications, charts-ui, keyboard-navigation. The plan's 7
+# frontend agents are frontend-developer, ui-engineer, ux-engineer,
+# design-system-engineer, animation-engineer, form-engineer,
+# state-engineer; the first, second and sixth already exist.
+FRONTEND_SKILLS = (
+    "build-page", "build-component", "build-form", "state-setup",
+    "responsive-fix", "a11y-check", "design-to-code", "theme-setup",
+    "animation-pass", "design-system", "seo-page", "i18n-ready",
+    "component-library", "form-validation", "client-routing",
+    "data-fetching", "loading-states", "error-states", "navigation",
+    "data-table", "modal-dialog", "dark-mode", "image-optimise",
+    "font-setup", "css-architecture", "toast-notifications",
+    "charts-ui", "keyboard-navigation")
+FRONTEND_AGENTS = (
+    "frontend-developer", "ui-engineer", "ux-engineer",
+    "design-system-engineer", "animation-engineer", "form-engineer",
+    "state-engineer")
+
 # Prototype and explore (Phase 2 remainder, slice 1). The plan §8
 # names 6 skills (prototype, spike, poc-to-production, cut-scope,
 # mvp-scope, experiment) and leaves 6 slots unnamed ("+ 6 more").
@@ -294,9 +322,7 @@ FAMILY_MEMBERS = {
     "Start and plan": (
         "start", "studio-help", "project-brief", "spec-writer"),
     "Research": RESEARCH_SKILLS,
-    "Build frontend": (
-        "build-page", "build-component", "build-form", "state-setup",
-        "responsive-fix"),
+    "Build frontend": FRONTEND_SKILLS,
     "Build backend": BACKEND_SKILLS,
     "Data": ("schema-design", "migration", "backup-plan"),
     "Mobile": MOBILE_SKILLS,

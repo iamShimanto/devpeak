@@ -75,7 +75,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from validate_data import (
     AI_AGENTS, AI_SKILLS, AI_TEMPLATES, BACKEND_AGENTS,
-    BACKEND_SKILLS, CONTEXT_SKILLS,
+    BACKEND_SKILLS, CONTEXT_SKILLS, FRONTEND_AGENTS,
+    FRONTEND_SKILLS,
     DOCS_AGENTS, DOCS_SKILLS, GROWTH_SKILLS, INTEGRATION_SKILLS,
     MOBILE_SKILLS, MOBILE_TEMPLATES, PROTOTYPE_AGENTS,
     PROTOTYPE_SKILLS, RESEARCH_AGENTS,
@@ -1107,6 +1108,161 @@ class Checker:
                 self.fail("core/skills/%s/SKILL.md: must name %r, so the "
                           "two are never confused" % (skill, other))
 
+    def check_build_frontend(self):
+        """Build frontend (Phase 2 remainder, slice 3): the 28 family
+        skills exist, the 7 plan-named frontend agents exist, and the
+        distinction lines between near-neighbour skills stay visible,
+        so no two are ever confused."""
+        for name in FRONTEND_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Build frontend family is missing skill %r"
+                          % name)
+        for name in FRONTEND_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("Build frontend family is missing agent %r"
+                          % name)
+        distinctions = (
+            ("a11y-check", "mobile-accessibility",
+             "a11y-check audits a web page; mobile-accessibility "
+             "builds a native screen"),
+            ("a11y-check", "keyboard-navigation",
+             "a11y-check audits accessibility; keyboard-navigation "
+             "implements the keyboard support"),
+            ("keyboard-navigation", "a11y-check",
+             "keyboard-navigation implements keyboard support; "
+             "a11y-check audits it"),
+            ("animation-pass", "build-component",
+             "animation-pass checks finished UI; build-component "
+             "builds one component"),
+            ("animation-pass", "design-system",
+             "animation-pass checks motion against the tokens; "
+             "design-system defines them"),
+            ("design-system", "component-library",
+             "design-system defines tokens and rules; "
+             "component-library is the built library"),
+            ("component-library", "design-system",
+             "component-library is the built library; design-system "
+             "defines tokens and rules"),
+            ("design-system", "theme-setup",
+             "design-system is the whole system; theme-setup is the "
+             "theme tokens alone"),
+            ("theme-setup", "design-system",
+             "theme-setup is the theme tokens alone; design-system is "
+             "the whole system"),
+            ("design-to-code", "build-page",
+             "design-to-code translates a design into code; "
+             "build-page builds a page from the spec"),
+            ("design-to-code", "build-component",
+             "design-to-code maps elements to components; "
+             "build-component builds one component"),
+            ("i18n-ready", "build-page",
+             "i18n-ready restructures a page for translation; "
+             "build-page builds the page"),
+            ("i18n-ready", "seo-page",
+             "i18n-ready is translation structure; seo-page is "
+             "one page's search tags"),
+            ("seo-page", "seo-audit",
+             "seo-page implements one page's SEO; seo-audit audits "
+             "the whole site"),
+            ("seo-page", "landing-optimise",
+             "seo-page is one page's search tags; landing-optimise "
+             "is conversion"),
+            ("theme-setup", "dark-mode",
+             "theme-setup defines the tokens and light base; "
+             "dark-mode adds the switch"),
+            ("dark-mode", "theme-setup",
+             "dark-mode adds the switch on top of theme-setup's "
+             "tokens"),
+            ("theme-setup", "mobile-theming",
+             "theme-setup is the web theme; mobile-theming is the "
+             "native theme"),
+            ("dark-mode", "mobile-theming",
+             "dark-mode is the web switch; mobile-theming is the "
+             "native theme"),
+            ("form-validation", "build-form",
+             "form-validation decides what counts as valid; "
+             "build-form builds the form"),
+            ("form-validation", "input-validation-audit",
+             "form-validation is client UX validation; "
+             "input-validation-audit is the security audit"),
+            ("client-routing", "deep-links",
+             "client-routing is web routes; deep-links open native "
+             "screens from outside"),
+            ("client-routing", "navigation",
+             "client-routing is the route map; navigation is the UI "
+             "on top of it"),
+            ("navigation", "client-routing",
+             "navigation is the UI on top of the route map; "
+             "client-routing is the map"),
+            ("data-fetching", "api-client-gen",
+             "data-fetching is the runtime pattern; api-client-gen "
+             "generates the typed client"),
+            ("data-fetching", "mobile-api-client",
+             "data-fetching is the web pattern; mobile-api-client is "
+             "the native client"),
+            ("loading-states", "error-states",
+             "loading-states is what shows while loading may succeed; "
+             "error-states is what shows once it has failed"),
+            ("error-states", "loading-states",
+             "error-states is what shows once loading has failed; "
+             "loading-states is what shows while it may succeed"),
+            ("error-states", "mobile-error-states",
+             "error-states is the web version; mobile-error-states "
+             "is the native version"),
+            ("navigation", "mobile-nav",
+             "navigation is web navigation; mobile-nav is native "
+             "navigation"),
+            ("data-table", "build-component",
+             "data-table is one complex component built end to end; "
+             "build-component builds one component"),
+            ("data-table", "pagination",
+             "data-table is the table consuming the contract; "
+             "pagination is the contract itself"),
+            ("modal-dialog", "build-component",
+             "modal-dialog is one dialog built end to end; "
+             "build-component builds one component"),
+            ("modal-dialog", "toast-notifications",
+             "modal-dialog stops the user and waits; "
+             "toast-notifications informs and leaves"),
+            ("toast-notifications", "modal-dialog",
+             "toast-notifications informs and leaves; modal-dialog "
+             "stops the user and waits"),
+            ("toast-notifications", "mobile-notifications",
+             "toast-notifications is web in-app feedback; "
+             "mobile-notifications is native notifications"),
+            ("image-optimise", "build-page",
+             "image-optimise works on the images inside a page; "
+             "build-page builds the page"),
+            ("image-optimise", "seo-page",
+             "image-optimise owns image performance; seo-page owns "
+             "the search-facing decisions"),
+            ("font-setup", "theme-setup",
+             "font-setup loads the named fonts; theme-setup names "
+             "them in the type scale"),
+            ("font-setup", "design-system",
+             "font-setup is the loading side of the type scale; "
+             "design-system defines the scale"),
+            ("css-architecture", "design-system",
+             "css-architecture organises where rules live; "
+             "design-system defines the tokens"),
+            ("css-architecture", "theme-setup",
+             "css-architecture decides file layout and cascade; "
+             "theme-setup defines token values"),
+            ("charts-ui", "data-table",
+             "charts-ui is the picture of the data; data-table is "
+             "the exact read"),
+            ("charts-ui", "build-component",
+             "charts-ui decides what the chart honestly shows; "
+             "build-component decides how the component is shaped"),
+        )
+        for skill, other, _why in distinctions:
+            path = os.path.join(CORE_SKILLS, skill, "SKILL.md")
+            if os.path.isfile(path) and other not in read_text(path):
+                self.fail("core/skills/%s/SKILL.md: must name %r, so the "
+                          "two are never confused" % (skill, other))
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -1330,6 +1486,7 @@ class Checker:
         self.check_docs_growth_integrations()
         self.check_prototype()
         self.check_build_backend()
+        self.check_build_frontend()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

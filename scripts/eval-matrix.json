@@ -1,8 +1,8 @@
 {
   "budget_tokens": 2000,
-  "generated_at": "2026-12-01T11:59:55.206234Z",
+  "generated_at": "2026-12-01T12:19:37.626061Z",
   "generated_by": "scripts/run_evals.py",
-  "git_head": "fc6e059",
+  "git_head": "5042bf2",
   "harnesses": [
     "claude-code",
     "codex",
@@ -11,6 +11,32 @@
   "mode": "simulated",
   "note": "Simulated harness runs: each cell proves the skill reaches the harness view intact (generated view matches core). No live harness was run \u2014 Codex CLI is not logged in, Claude Code and Antigravity CLIs are absent on this machine.",
   "skills": [
+    {
+      "cost": "low",
+      "description_tokens": 61,
+      "full_tokens": 1959,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "a11y-check",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.001
+    },
     {
       "cost": "medium",
       "description_tokens": 49,
@@ -35,7 +61,7 @@
       "name": "activation-metric",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0008
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -246,6 +272,32 @@
       "static_eval_seconds": 0.0002
     },
     {
+      "cost": "low",
+      "description_tokens": 56,
+      "full_tokens": 1907,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "animation-pass",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0005
+    },
+    {
       "cost": "medium",
       "description_tokens": 54,
       "full_tokens": 891,
@@ -347,7 +399,7 @@
       "name": "api-gateway",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "medium",
@@ -399,7 +451,7 @@
       "name": "app-release",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "high",
@@ -477,7 +529,7 @@
       "name": "background-worker",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -486,7 +538,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "claude-code": {
@@ -503,7 +555,7 @@
       "name": "backup-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -517,7 +569,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -581,7 +633,7 @@
       "name": "bug-fix",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -642,12 +694,12 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -659,7 +711,7 @@
       "name": "build-fix",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -737,7 +789,7 @@
       "name": "cache-layer",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "medium",
@@ -789,7 +841,7 @@
       "name": "changelog",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -798,7 +850,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "claude-code": {
@@ -816,6 +868,32 @@
       "over_budget": false,
       "static_eval": "PASS",
       "static_eval_seconds": 0.0003
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 55,
+      "full_tokens": 1828,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "charts-ui",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -868,6 +946,32 @@
       "over_budget": false,
       "static_eval": "PASS",
       "static_eval_seconds": 0.0003
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 46,
+      "full_tokens": 1991,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "client-routing",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -959,7 +1063,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -997,7 +1101,33 @@
       "name": "compliance-check",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "high",
+      "description_tokens": 65,
+      "full_tokens": 1876,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0003,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "component-library",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -1101,7 +1231,7 @@
       "name": "context-pin",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -1338,6 +1468,32 @@
       "static_eval_seconds": 0.0004
     },
     {
+      "cost": "medium",
+      "description_tokens": 59,
+      "full_tokens": 1928,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "css-architecture",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
+    },
+    {
       "cost": "low",
       "description_tokens": 46,
       "full_tokens": 1004,
@@ -1361,7 +1517,85 @@
       "name": "cut-scope",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 46,
+      "full_tokens": 1970,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "dark-mode",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0005
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 49,
+      "full_tokens": 1996,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "data-fetching",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 51,
+      "full_tokens": 1979,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "data-table",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -1544,6 +1778,58 @@
       "over_budget": false,
       "static_eval": "PASS",
       "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "high",
+      "description_tokens": 64,
+      "full_tokens": 1888,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "design-system",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 55,
+      "full_tokens": 1925,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "design-to-code",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "high",
@@ -1751,7 +2037,7 @@
       "name": "docs-gap",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -1933,6 +2219,32 @@
       "name": "error-handling",
       "over_budget": false,
       "static_eval": "PASS",
+      "static_eval_seconds": 0.0003
+    },
+    {
+      "cost": "low",
+      "description_tokens": 62,
+      "full_tokens": 1999,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "error-states",
+      "over_budget": false,
+      "static_eval": "PASS",
       "static_eval_seconds": 0.0004
     },
     {
@@ -1959,7 +2271,7 @@
       "name": "eval-set",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -1985,7 +2297,7 @@
       "name": "event-handler",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -2167,7 +2479,7 @@
       "name": "file-upload",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -2196,9 +2508,9 @@
       "static_eval_seconds": 0.0003
     },
     {
-      "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 835,
+      "cost": "low",
+      "description_tokens": 60,
+      "full_tokens": 1900,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2216,10 +2528,62 @@
           "status": "PASS"
         }
       },
+      "name": "font-setup",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
+    },
+    {
+      "cost": "low",
+      "description_tokens": 62,
+      "full_tokens": 1995,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "form-validation",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 42,
+      "full_tokens": 835,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
       "name": "funnel-analysis",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -2323,7 +2687,7 @@
       "name": "go-services",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -2375,7 +2739,7 @@
       "name": "guardrails",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -2401,7 +2765,7 @@
       "name": "handover-doc",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -2427,7 +2791,59 @@
       "name": "health-check",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 59,
+      "full_tokens": 1942,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "i18n-ready",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
+    },
+    {
+      "cost": "low",
+      "description_tokens": 55,
+      "full_tokens": 1913,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "image-optimise",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "medium",
@@ -2571,7 +2987,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "codex": {
@@ -2636,6 +3052,32 @@
       "over_budget": false,
       "static_eval": "PASS",
       "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 62,
+      "full_tokens": 1996,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "keyboard-navigation",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "high",
@@ -2791,7 +3233,7 @@
       "name": "licence-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -2831,7 +3273,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "codex": {
@@ -2843,7 +3285,7 @@
       "name": "llm-caching",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -2940,14 +3382,40 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "load-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
+    },
+    {
+      "cost": "low",
+      "description_tokens": 64,
+      "full_tokens": 1934,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "loading-states",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -2956,7 +3424,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "claude-code": {
@@ -3018,7 +3486,7 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
@@ -3077,7 +3545,7 @@
       "name": "middleware",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -3129,7 +3597,7 @@
       "name": "migration-guide",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -3155,7 +3623,7 @@
       "name": "mobile-accessibility",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -3398,7 +3866,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0004,
           "status": "PASS"
         },
         "claude-code": {
@@ -3415,7 +3883,33 @@
       "name": "mobile-theming",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "low",
+      "description_tokens": 51,
+      "full_tokens": 1993,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "modal-dialog",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -3467,7 +3961,7 @@
       "name": "model-fallback",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -3519,7 +4013,33 @@
       "name": "mvp-scope",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 49,
+      "full_tokens": 1994,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "navigation",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -3571,7 +4091,7 @@
       "name": "nextjs-testing",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -3597,7 +4117,7 @@
       "name": "node-api-patterns",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -3857,7 +4377,7 @@
       "name": "pentest-run",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -3871,7 +4391,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "codex": {
@@ -4022,7 +4542,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "claude-code": {
@@ -4039,7 +4559,7 @@
       "name": "project-brief",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -4058,14 +4578,14 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
       "name": "project-memory",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -4169,7 +4689,7 @@
       "name": "prototype",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4195,7 +4715,7 @@
       "name": "prototype-measure",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -4533,7 +5053,7 @@
       "name": "refactor",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -4611,7 +5131,7 @@
       "name": "release-rollout",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -4663,7 +5183,7 @@
       "name": "repository-pattern",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0007
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -4689,7 +5209,7 @@
       "name": "request-validation",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -4975,7 +5495,7 @@
       "name": "search-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0006
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -5080,6 +5600,32 @@
       "over_budget": false,
       "static_eval": "PASS",
       "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "low",
+      "description_tokens": 52,
+      "full_tokens": 1877,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "seo-page",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -5261,7 +5807,7 @@
       "name": "source-verify",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -5313,7 +5859,7 @@
       "name": "spike",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -5339,7 +5885,7 @@
       "name": "start",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -5448,7 +5994,7 @@
     {
       "cost": "low",
       "description_tokens": 42,
-      "full_tokens": 11730,
+      "full_tokens": 12262,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5457,7 +6003,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0004,
           "status": "PASS"
         },
         "codex": {
@@ -5469,7 +6015,7 @@
       "name": "studio-help",
       "over_budget": true,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0026
+      "static_eval_seconds": 0.0035
     },
     {
       "cost": "high",
@@ -5521,7 +6067,7 @@
       "name": "supply-chain-sign",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -5547,7 +6093,7 @@
       "name": "support-docs",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -5576,6 +6122,32 @@
       "static_eval_seconds": 0.0002
     },
     {
+      "cost": "medium",
+      "description_tokens": 63,
+      "full_tokens": 1823,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "theme-setup",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
+    },
+    {
       "cost": "high",
       "description_tokens": 46,
       "full_tokens": 1097,
@@ -5600,6 +6172,32 @@
       "over_budget": false,
       "static_eval": "PASS",
       "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "low",
+      "description_tokens": 61,
+      "full_tokens": 1905,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "toast-notifications",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -5703,7 +6301,7 @@
       "name": "uptime-slo",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -5743,19 +6341,19 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         }
       },
       "name": "version-tag",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -5885,7 +6483,7 @@
       "name": "wireframe",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -5915,13 +6513,13 @@
     }
   ],
   "summary": {
-    "harness_cells": 681,
-    "harness_pass": 681,
+    "harness_cells": 750,
+    "harness_pass": 750,
     "over_budget": [
       "studio-help"
     ],
-    "skills": 227,
-    "static_pass": 227,
-    "total_seconds": 0.135
+    "skills": 250,
+    "static_pass": 250,
+    "total_seconds": 0.153
   }
 }

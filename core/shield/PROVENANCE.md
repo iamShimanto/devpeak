@@ -4,6 +4,7 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 
 | Skill | Author | Licence | Golden run | Static eval | Harness limits |
 | --- | --- | --- | --- | --- | --- |
+| a11y-check | DevPeak | MIT | yes | PASS | none declared |
 | activation-metric | DevPeak | MIT | yes | PASS | none declared |
 | adr-writer | DevPeak | MIT | yes | PASS | none declared |
 | agent-build | DevPeak | MIT | yes | PASS | none declared |
@@ -13,6 +14,7 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | ai-privacy | DevPeak | MIT | yes | PASS | none declared |
 | ai-telemetry | DevPeak | MIT | yes | PASS | none declared |
 | analytics-setup | DevPeak | MIT | yes | PASS | none declared |
+| animation-pass | DevPeak | MIT | yes | PASS | none declared |
 | api-client-gen | DevPeak | MIT | yes | PASS | none declared |
 | api-docs | DevPeak | MIT | yes | PASS | none declared |
 | api-explore | DevPeak | MIT | yes | PASS | none declared |
@@ -35,13 +37,16 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | cache-setup | DevPeak | MIT | yes | PASS | none declared |
 | changelog | DevPeak | MIT | yes | PASS | none declared |
 | changelog-scan | DevPeak | MIT | yes | PASS | none declared |
+| charts-ui | DevPeak | MIT | yes | PASS | none declared |
 | ci-setup | DevPeak | MIT | yes | PASS | none declared |
 | clickable-prototype | DevPeak | MIT | yes | PASS | none declared |
+| client-routing | DevPeak | MIT | yes | PASS | none declared |
 | code-review | DevPeak | MIT | yes | PASS | none declared |
 | compare-options | DevPeak | MIT | yes | PASS | none declared |
 | compatibility-scan | DevPeak | MIT | yes | PASS | none declared |
 | competitor-watch | DevPeak | MIT | yes | PASS | none declared |
 | compliance-check | DevPeak | MIT | yes | PASS | none declared |
+| component-library | DevPeak | MIT | yes | PASS | none declared |
 | connection-pool | DevPeak | MIT | yes | PASS | none declared |
 | context-measure | DevPeak | MIT | yes | PASS | none declared |
 | context-pack | DevPeak | MIT | yes | PASS | none declared |
@@ -55,7 +60,11 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | cost-scan | DevPeak | MIT | yes | PASS | none declared |
 | cron-job | DevPeak | MIT | yes | PASS | none declared |
 | crud-module | DevPeak | MIT | yes | PASS | none declared |
+| css-architecture | DevPeak | MIT | yes | PASS | none declared |
 | cut-scope | DevPeak | MIT | yes | PASS | none declared |
+| dark-mode | DevPeak | MIT | yes | PASS | none declared |
+| data-fetching | DevPeak | MIT | yes | PASS | none declared |
+| data-table | DevPeak | MIT | yes | PASS | none declared |
 | deep-links | DevPeak | MIT | yes | PASS | none declared |
 | demo-prototype | DevPeak | MIT | yes | PASS | none declared |
 | dependency-audit | DevPeak | MIT | yes | PASS | none declared |
@@ -63,6 +72,8 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | deploy | DevPeak | MIT | yes | PASS | none declared |
 | deploy-checklist | DevPeak | MIT | yes | PASS | none declared |
 | deploy-verification | DevPeak | MIT | yes | PASS | none declared |
+| design-system | DevPeak | MIT | yes | PASS | none declared |
+| design-to-code | DevPeak | MIT | yes | PASS | none declared |
 | disaster-recovery | DevPeak | MIT | yes | PASS | none declared |
 | django-orm | DevPeak | MIT | yes | PASS | none declared |
 | doc-review | DevPeak | MIT | yes | PASS | none declared |
@@ -78,6 +89,7 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | encryption-audit | DevPeak | MIT | yes | PASS | none declared |
 | env-audit | DevPeak | MIT | yes | PASS | none declared |
 | error-handling | DevPeak | MIT | yes | PASS | none declared |
+| error-states | DevPeak | MIT | yes | PASS | none declared |
 | eval-set | DevPeak | MIT | yes | PASS | none declared |
 | event-handler | DevPeak | MIT | yes | PASS | none declared |
 | evidence-pack | DevPeak | MIT | yes | PASS | none declared |
@@ -88,6 +100,8 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | feedback-loop | DevPeak | MIT | yes | PASS | none declared |
 | file-upload | DevPeak | MIT | yes | PASS | none declared |
 | flutter-setup | DevPeak | MIT | yes | PASS | none declared |
+| font-setup | DevPeak | MIT | yes | PASS | none declared |
+| form-validation | DevPeak | MIT | yes | PASS | none declared |
 | funnel-analysis | DevPeak | MIT | yes | PASS | none declared |
 | glossary-writer | DevPeak | MIT | yes | PASS | none declared |
 | go-cli | DevPeak | MIT | yes | PASS | none declared |
@@ -97,6 +111,8 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | guardrails | DevPeak | MIT | yes | PASS | none declared |
 | handover-doc | DevPeak | MIT | yes | PASS | none declared |
 | health-check | DevPeak | MIT | yes | PASS | none declared |
+| i18n-ready | DevPeak | MIT | yes | PASS | none declared |
+| image-optimise | DevPeak | MIT | yes | PASS | none declared |
 | incident-comms | DevPeak | MIT | yes | PASS | none declared |
 | incident-plan | DevPeak | MIT | yes | PASS | none declared |
 | incident-response | DevPeak | MIT | yes | PASS | none declared |
@@ -105,6 +121,7 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | instinct-prune | DevPeak | MIT | yes | PASS | none declared |
 | instinct-review | DevPeak | MIT | yes | PASS | none declared |
 | integration-test | DevPeak | MIT | yes | PASS | none declared |
+| keyboard-navigation | DevPeak | MIT | yes | PASS | none declared |
 | kubernetes-setup | DevPeak | MIT | yes | PASS | none declared |
 | landing-optimise | DevPeak | MIT | yes | PASS | none declared |
 | laravel-queues | DevPeak | MIT | yes | PASS | none declared |
@@ -117,6 +134,7 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | llm-feature | DevPeak | MIT | yes | PASS | none declared |
 | llm-streaming | DevPeak | MIT | yes | PASS | none declared |
 | load-test | DevPeak | MIT | yes | PASS | none declared |
+| loading-states | DevPeak | MIT | yes | PASS | none declared |
 | logging-setup | DevPeak | MIT | yes | PASS | none declared |
 | maps-integrate | DevPeak | MIT | yes | PASS | none declared |
 | mcp-audit | DevPeak | MIT | yes | PASS | none declared |
@@ -135,10 +153,12 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | mobile-state | DevPeak | MIT | yes | PASS | none declared |
 | mobile-testing | DevPeak | MIT | yes | PASS | none declared |
 | mobile-theming | DevPeak | MIT | yes | PASS | none declared |
+| modal-dialog | DevPeak | MIT | yes | PASS | none declared |
 | model-compare | DevPeak | MIT | yes | PASS | none declared |
 | model-fallback | DevPeak | MIT | yes | PASS | none declared |
 | monitoring-setup | DevPeak | MIT | yes | PASS | none declared |
 | mvp-scope | DevPeak | MIT | yes | PASS | none declared |
+| navigation | DevPeak | MIT | yes | PASS | none declared |
 | nextjs-app-router | DevPeak | MIT | yes | PASS | none declared |
 | nextjs-testing | DevPeak | MIT | yes | PASS | none declared |
 | node-api-patterns | DevPeak | MIT | yes | PASS | none declared |
@@ -199,6 +219,7 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | secrets-rotation | DevPeak | MIT | yes | PASS | none declared |
 | security-review | DevPeak | MIT | yes | PASS | none declared |
 | seo-audit | DevPeak | MIT | yes | PASS | none declared |
+| seo-page | DevPeak | MIT | yes | PASS | none declared |
 | service-layer | DevPeak | MIT | yes | PASS | none declared |
 | session-audit | DevPeak | MIT | yes | PASS | none declared |
 | session-handover | DevPeak | MIT | yes | PASS | none declared |
@@ -218,7 +239,9 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | supply-chain-sign | DevPeak | MIT | yes | PASS | none declared |
 | support-docs | DevPeak | MIT | yes | PASS | none declared |
 | tdd | DevPeak | MIT | yes | PASS | none declared |
+| theme-setup | DevPeak | MIT | yes | PASS | none declared |
 | threat-model | DevPeak | MIT | yes | PASS | none declared |
+| toast-notifications | DevPeak | MIT | yes | PASS | none declared |
 | tutorial-writer | DevPeak | MIT | yes | PASS | none declared |
 | unit-test | DevPeak | MIT | yes | PASS | none declared |
 | upgrade-scan | DevPeak | MIT | yes | PASS | none declared |

@@ -80,6 +80,29 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - build-form — build one accessible form: labels, field errors, both validation layers.
 - state-setup — set up state for one feature: server state cached, client state local.
 - responsive-fix — fix one layout break at its cause, verified at three widths.
+- a11y-check — audit one finished page for accessibility, findings by severity.
+- design-to-code — translate an approved design into code, element by element.
+- theme-setup — set up the project's theme tokens, light theme as the base.
+- animation-pass — run one motion pass over finished UI, fixing findings in place.
+- design-system — define the design system: tokens, component rules, docs, versioning.
+- seo-page — implement on-page SEO for one page, verified in a real render.
+- i18n-ready — make one page or feature translation-ready, no hard-coded copy.
+- component-library — build and maintain the shared component library.
+- form-validation — define and wire client-side validation for one form.
+- client-routing — define one web app's client routing: map, guards, redirects.
+- data-fetching — wire data fetching: states, cache keys, dedup, revalidation.
+- loading-states — design and build loading states: skeletons, progressive loading.
+- error-states — design and build every failure state for one page or feature.
+- navigation — build one web app's navigation: sidebar, top bar, breadcrumbs, tabs.
+- data-table — build one data table: sorting, filters, pagination, selection.
+- modal-dialog — build one modal flow: focus trap, escape, focus return.
+- dark-mode — implement the light/dark switch, persisted, no flash on load.
+- image-optimise — optimise images on one page: sizes, formats, no layout shift.
+- font-setup — set up webfonts: choice, loading strategy, matched fallbacks.
+- css-architecture — decide how the project's CSS is organised.
+- toast-notifications — build the in-app toast system: types, stack, announcements.
+- charts-ui — build one dashboard chart, with a data-table fallback.
+- keyboard-navigation — implement keyboard support for one page or feature.
 - build-api — build one contract-first non-CRUD endpoint: contract, schema, service, route, test.
 - auth-setup — add session-cookie auth: login, logout, hashed passwords, protected routes.
 - rbac-setup — add role-based access control: roles, permissions, and the check every protected route runs.
@@ -485,6 +508,10 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - frontend-developer — builds pages, components, forms, and state.
 - backend-developer — builds API routes, services, and database access.
 - ui-engineer — builds reusable components and design-system pieces.
+- ux-engineer — owns user experience: flows, usability, the journey from entry to done.
+- design-system-engineer — owns the design system: tokens, components, docs, versioning.
+- animation-engineer — owns motion: transitions, micro-interactions, reduced motion.
+- state-engineer — owns client state: what lives where, cache keys, sync rules.
 - form-engineer — builds accessible forms.
 - api-developer — builds non-CRUD API endpoints with their own contract.
 - auth-engineer — builds session-cookie authentication.
@@ -605,14 +632,14 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 227 skills, 101 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 250 skills, 105 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
 - **Context:** ~11109 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 
-- [ ] The user has seen all 227 skills, grouped by job, with no missing or invented entries.
-- [ ] The user has seen all 101 agents and all 35 rules by name.
+- [ ] The user has seen all 250 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 105 agents and all 35 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
 - [ ] Anything the studio does not cover was named as missing, not glossed over.

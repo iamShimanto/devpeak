@@ -46,11 +46,11 @@ disk that are outside the roster.
 | --- | --- |
 | frontend-developer | present |
 | ui-engineer | present |
-| ux-engineer | MISSING |
-| design-system-engineer | MISSING |
-| animation-engineer | MISSING |
+| ux-engineer | present |
+| design-system-engineer | present |
+| animation-engineer | present |
 | form-engineer | present |
-| state-engineer | MISSING |
+| state-engineer | present |
 
 ## Build backend (9)
 
@@ -189,4 +189,4 @@ disk that are outside the roster.
 - laravel-framework-specialist
 - memory-keeper
 
-Total: 97 of 120 roster seats present, 23 missing, 4 agents on disk outside the roster.
+Total: 101 of 120 roster seats present, 19 missing, 4 agents on disk outside the roster.

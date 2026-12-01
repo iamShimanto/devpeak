@@ -3,6 +3,12 @@
   "estimate": "characters divided by 4",
   "skills": [
     {
+      "description_tokens": 61,
+      "full_tokens": 1959,
+      "name": "a11y-check",
+      "over_budget": false
+    },
+    {
       "description_tokens": 49,
       "full_tokens": 879,
       "name": "activation-metric",
@@ -54,6 +60,12 @@
       "description_tokens": 52,
       "full_tokens": 873,
       "name": "analytics-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 56,
+      "full_tokens": 1907,
+      "name": "animation-pass",
       "over_budget": false
     },
     {
@@ -189,6 +201,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 55,
+      "full_tokens": 1828,
+      "name": "charts-ui",
+      "over_budget": false
+    },
+    {
       "description_tokens": 60,
       "full_tokens": 1321,
       "name": "ci-setup",
@@ -198,6 +216,12 @@
       "description_tokens": 49,
       "full_tokens": 1097,
       "name": "clickable-prototype",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1991,
+      "name": "client-routing",
       "over_budget": false
     },
     {
@@ -228,6 +252,12 @@
       "description_tokens": 42,
       "full_tokens": 913,
       "name": "compliance-check",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 65,
+      "full_tokens": 1876,
+      "name": "component-library",
       "over_budget": false
     },
     {
@@ -309,9 +339,33 @@
       "over_budget": false
     },
     {
+      "description_tokens": 59,
+      "full_tokens": 1928,
+      "name": "css-architecture",
+      "over_budget": false
+    },
+    {
       "description_tokens": 46,
       "full_tokens": 1004,
       "name": "cut-scope",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1970,
+      "name": "dark-mode",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1996,
+      "name": "data-fetching",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 51,
+      "full_tokens": 1979,
+      "name": "data-table",
       "over_budget": false
     },
     {
@@ -354,6 +408,18 @@
       "description_tokens": 43,
       "full_tokens": 1186,
       "name": "deploy-verification",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 64,
+      "full_tokens": 1888,
+      "name": "design-system",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 55,
+      "full_tokens": 1925,
+      "name": "design-to-code",
       "over_budget": false
     },
     {
@@ -447,6 +513,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 62,
+      "full_tokens": 1999,
+      "name": "error-states",
+      "over_budget": false
+    },
+    {
       "description_tokens": 49,
       "full_tokens": 1014,
       "name": "eval-set",
@@ -507,6 +579,18 @@
       "over_budget": false
     },
     {
+      "description_tokens": 60,
+      "full_tokens": 1900,
+      "name": "font-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 62,
+      "full_tokens": 1995,
+      "name": "form-validation",
+      "over_budget": false
+    },
+    {
       "description_tokens": 42,
       "full_tokens": 835,
       "name": "funnel-analysis",
@@ -561,6 +645,18 @@
       "over_budget": false
     },
     {
+      "description_tokens": 59,
+      "full_tokens": 1942,
+      "name": "i18n-ready",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 55,
+      "full_tokens": 1913,
+      "name": "image-optimise",
+      "over_budget": false
+    },
+    {
       "description_tokens": 34,
       "full_tokens": 1195,
       "name": "incident-comms",
@@ -606,6 +702,12 @@
       "description_tokens": 41,
       "full_tokens": 978,
       "name": "integration-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 62,
+      "full_tokens": 1996,
+      "name": "keyboard-navigation",
       "over_budget": false
     },
     {
@@ -678,6 +780,12 @@
       "description_tokens": 47,
       "full_tokens": 1207,
       "name": "load-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 64,
+      "full_tokens": 1934,
+      "name": "loading-states",
       "over_budget": false
     },
     {
@@ -789,6 +897,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 51,
+      "full_tokens": 1993,
+      "name": "modal-dialog",
+      "over_budget": false
+    },
+    {
       "description_tokens": 48,
       "full_tokens": 949,
       "name": "model-compare",
@@ -810,6 +924,12 @@
       "description_tokens": 38,
       "full_tokens": 1007,
       "name": "mvp-scope",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1994,
+      "name": "navigation",
       "over_budget": false
     },
     {
@@ -1173,6 +1293,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 52,
+      "full_tokens": 1877,
+      "name": "seo-page",
+      "over_budget": false
+    },
+    {
       "description_tokens": 54,
       "full_tokens": 1800,
       "name": "service-layer",
@@ -1258,7 +1384,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 11730,
+      "full_tokens": 12262,
       "name": "studio-help",
       "over_budget": true
     },
@@ -1287,9 +1413,21 @@
       "over_budget": false
     },
     {
+      "description_tokens": 63,
+      "full_tokens": 1823,
+      "name": "theme-setup",
+      "over_budget": false
+    },
+    {
       "description_tokens": 46,
       "full_tokens": 1097,
       "name": "threat-model",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 61,
+      "full_tokens": 1905,
+      "name": "toast-notifications",
       "over_budget": false
     },
     {

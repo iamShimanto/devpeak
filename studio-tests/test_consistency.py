@@ -2,7 +2,7 @@
 
 Cross-file invariants — the generated views agree with core/, the
 docs state the true counts, and the house rules hold:
-- every agent is listed in AGENTS.md (101 checks);
+- every agent is listed in AGENTS.md (105 checks);
 - no file name carries a phase/step name;
 - no harness model name appears anywhere in core/;
 - the README states the current counts;
@@ -12,7 +12,7 @@ docs state the true counts, and the house rules hold:
   a stale report (the harness regenerates the report at the end of
   its own run); without the flag, the same stale report fails.
 
-Total: 101 + 10 = 111 checks.
+Total: 105 + 10 = 115 checks.
 """
 import os
 import re
@@ -30,14 +30,14 @@ from helpers import (ROOT, list_agent_names, list_command_names,
                      list_rule_names, list_skill_names, list_template_names,
                      read_text, run_cli)
 
-EXPECTED_AGENTS = 101
-EXPECTED_SKILLS = 227
+EXPECTED_AGENTS = 105
+EXPECTED_SKILLS = 250
 EXPECTED_RULES = 35
 EXPECTED_COMMANDS = 110
 EXPECTED_TEMPLATES = 180
 # The current-counts line the README must carry (added in Phase 13;
 # update it in the same step as the roster).
-CURRENT_COUNTS_LINE = ("Current: 101 agents, 227 skills, 35 rules, "
+CURRENT_COUNTS_LINE = ("Current: 105 agents, 250 skills, 35 rules, "
                        "110 commands, 180 templates.")
 PHASE_STEP_NAME_RE = re.compile(r"(phase|step)[-_ ]?\d", re.IGNORECASE)
 TREE_DIRS = ("core", "scripts", "docs", "studio-tests", "examples")
@@ -104,12 +104,12 @@ class TestDocsStateTrueCounts(unittest.TestCase):
             len([n for n in FAMILY_PLAN_NAMED.get(f, ())
                  if n not in on_disk])
             for f in FAMILY_TARGETS if f != "Team views")
-        missing = 320 - 232  # 232 present (222 skills + 10 Team views)
-        self.assertEqual(missing_named, 29)
-        self.assertEqual(missing - missing_named, 59)
-        self.assertIn("232 of 320", text,
+        missing = 320 - 255  # 255 present (245 skills + 10 Team views)
+        self.assertEqual(missing_named, 22)
+        self.assertEqual(missing - missing_named, 43)
+        self.assertIn("255 of 320", text,
                       "docs/COVERAGE.md must state the true skill "
-                      "coverage (232 of 320)")
+                      "coverage (255 of 320)")
         self.assertIn(
             "- Skills still missing: %d (%d named in the plan, %d "
             "unnamed slots)." % (missing, missing_named,

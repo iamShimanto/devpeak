@@ -166,7 +166,7 @@ def build_coverage_doc():
     on_disk = {d for d in os.listdir(SKILLS_DIR)
                if os.path.isdir(os.path.join(SKILLS_DIR, d))}
     on_disk_agents = {f[:-3] for f in os.listdir(AGENTS_DIR)
-                      if f.endswith(".md")}
+                      if f.endswith(".md") and f != "INDEX.md"}
     on_disk_commands = {f[:-3] for f in os.listdir(COMMANDS_DIR)
                         if f.endswith(".md") and f != "INDEX.md"}
     lines = [GENERATED_MARKER,
@@ -283,7 +283,11 @@ def build_coverage_doc():
                  "%d unnamed slots)."
                  % (plan_missing, missing_named_total,
                     plan_missing - missing_named_total))
-    lines.append("- Agents on disk: 95 (91 roster seats + 4 extras).")
+    roster_seats = {a for seats in AGENT_ROSTER.values() for a in seats}
+    roster_present = len(on_disk_agents & roster_seats)
+    extras = len(on_disk_agents - roster_seats)
+    lines.append("- Agents on disk: %d (%d roster seats + %d extras)."
+                 % (len(on_disk_agents), roster_present, extras))
     lines.append("- Commands on disk: 110 (including all 10 Team views).")
     lines.append("")
     return "\n".join(lines)

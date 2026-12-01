@@ -780,7 +780,7 @@ See [docs/EVALS.md](docs/EVALS.md) for how evals work,
 [docs/EVAL-REPORT.md](docs/EVAL-REPORT.md) for the published report
 — generated from a real run, never hand-written.
 
-Current: 101 agents, 227 skills, 35 rules, 110 commands, 180 templates.
+Current: 105 agents, 250 skills, 35 rules, 110 commands, 180 templates.
 
 - **Coverage audit (new):** `scripts/coverage.py` generates
   `core/skills/INDEX.md`, `core/agents/INDEX.md` and
@@ -1008,6 +1008,69 @@ The second slice finishes the biggest remaining gap: Build backend,
   query shape, and the websocket server does text frames only.
   Evals: 227/227 skills + 110/110 commands, all globals PASS;
   studio tests 1074/1074.
+
+## Phase 2 remainder — slice 3: Build frontend family (23 skills + 4 agents)
+
+The third slice finishes the second-biggest remaining gap: Build
+frontend, 5/28 → 28/28. Current: 105 agents, 250 skills, 35 rules,
+110 commands, 180 templates. Coverage: 255 of 320 (79.7%),
+65 skills still missing (22 named in the plan, 43 unnamed slots).
+
+- **The 23 skills:** the 7 the plan names that were still missing —
+  a11y-check (audit a finished page for accessibility: WCAG,
+  keyboard path, screen-reader labels, contrast, focus order),
+  animation-pass (one motion pass over finished UI: transitions,
+  micro-interactions, reduced-motion support, performance),
+  design-system (the project's tokens, component rules, usage docs,
+  versioning — one shared visual language), design-to-code
+  (translate an approved design into working code, flagging what
+  has no component), i18n-ready (strings out of code, locale
+  routing, date/number/currency formatting, RTL readiness),
+  seo-page (on-page SEO: title, meta, canonical, Open Graph,
+  structured data, verified in a real render), theme-setup (the
+  theme tokens every page reads) — plus the 16 slots the plan leaves
+  unnamed ("+ 23 more", 5 already filled), named in this slice and
+  recorded as slice-named, never as plan-named:
+  component-library, form-validation, client-routing,
+  data-fetching, loading-states, error-states, navigation,
+  data-table, modal-dialog, dark-mode, image-optimise, font-setup,
+  css-architecture, toast-notifications, charts-ui,
+  keyboard-navigation. The plan's 7 frontend agents are now all
+  present — the 4 that were missing (ux-engineer,
+  design-system-engineer, animation-engineer, state-engineer) were
+  built in this slice. No new commands (the plan names none for
+  this family). Each skill states its distinction from its near
+  neighbour in its own file; `validate_core.py` gains
+  `check_build_frontend()` enforcing all 44 distinction lines.
+  Every Context line matches `peak_context.py measure` exactly
+  (23/23) — none of the new skills came in over the 2,000-token
+  budget, though two sit within 4 tokens of it (error-states 1999,
+  keyboard-navigation 1996), so any later edit re-measures first.
+  `studio-help` lists all 23 skills and all 4 agents and grew
+  11,730 → 12,262 tokens — still the one budget exception, its
+  recorded count updated.
+- **Proof run:** a loans dashboard built following only the 23 new
+  skills, in a fresh temp repo (Node 24 stdlib only, no
+  dependencies) and rendered in a real browser
+  (chrome-headless-shell 159.0.8154.6): 6 loan rows with BDT
+  amounts and due dates, sortable/filterable/paginated table, dark
+  mode with no flash on load, error state with Retry, chart with a
+  data-table fallback, skeleton loading, modal dialog, toasts.
+  Contract tests 8/8 green; rendered checks 13/13 green,
+  including document scrollWidth 375 ≤ innerWidth 390 at 390px.
+  The run caught three real bugs in the proof code itself (a dialog
+  made always-visible by `display: flex` beating `[hidden]` — the
+  DOM checks passed and only the screenshot caught it; the page
+  620px wide at 390px because `align-items: flex-start` sized
+  `main` to its content's max-content; overflow on the table
+  element itself not containing its anonymous table box in Chrome),
+  all fixed and recorded in the proof log, with the honest limits
+  (framework-free, so the Next.js parts are exercised as
+  equivalents, not a Next.js build; fake API behind the real
+  table contract; i18n structural with one locale). Proof saved at
+  `workspace/devpeak-live-tests-proof/phase2-slice3-frontend/`.
+  Evals: 250/250 skills + 110/110 commands, all globals PASS;
+  studio tests 1128/1128.
 
 ## Contributing
 

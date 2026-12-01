@@ -27,7 +27,7 @@ from helpers import (ROOT, agent_path, command_path, has_done_checklist,
                      list_rule_names, list_skill_names, parse_frontmatter,
                      read_text)
 
-EXPECTED_AGENTS = 101
+EXPECTED_AGENTS = 105
 EXPECTED_COMMANDS = 110
 EXPECTED_RULES = 35
 CHAIN_REF_RE = re.compile(r"\b(agent|skill):([A-Za-z0-9][A-Za-z0-9\-]*)")

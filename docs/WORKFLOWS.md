@@ -652,6 +652,51 @@ edge, a process lingering on unclosed sockets), all fixed and
 recorded in the proof log. Proof log + project:
 `workspace/devpeak-live-tests-proof/phase2-slice2-backend/`.
 
+## Phase 2 remainder — slice 3: Build frontend family, the whole client side
+
+Slice 3 finishes the second-biggest remaining gap: Build frontend,
+5/28 → 28/28 (105 agents, 250 skills — coverage 255 of 320,
+79.7%). The plan names 12 of the 28 (build-page, build-component,
+build-form, state-setup, responsive-fix, a11y-check,
+animation-pass, design-system, design-to-code, i18n-ready,
+seo-page, theme-setup) and leaves 16 slots unnamed ("+ 23 more",
+5 already filled by build-page, build-component, build-form,
+state-setup, responsive-fix); the slice names the other 16 —
+component-library, form-validation, client-routing, data-fetching,
+loading-states, error-states, navigation, data-table, modal-dialog,
+dark-mode, image-optimise, font-setup, css-architecture,
+toast-notifications, charts-ui, keyboard-navigation — and records
+them as slice-named in `scripts/validate_data.py` and the coverage
+audit, never as plan-named. The plan's 7 frontend agents are now
+all present: the 4 that were missing (ux-engineer,
+design-system-engineer, animation-engineer, state-engineer) were
+built in this slice. No new commands (the plan names none for this
+family). The proof is a loans dashboard built following only the
+23 new skills, in a fresh temp repo (Node 24 stdlib only), and
+rendered in a real browser (chrome-headless-shell 159.0.8154.6):
+tokens driving every colour, one shared component library, hash
+routing with the URL as the source of truth, stale-while-revalidate
+fetching, a sortable/filterable/paginated table with skeleton
+loading and an error state with Retry, a focus-trapped modal,
+stacked toasts, dark mode with a pre-paint script (no flash), a
+chart with a data-table fallback, validation errors next to the
+field, keyboard support (`/` focuses search, Escape closes the
+dialog), one h1 with labels on every input, title/meta/canonical/
+Open Graph/JSON-LD, strings in one messages object with `Intl`
+formatting, and images with reserved sizes (lazy below the fold).
+Contract tests 8/8 green; rendered checks 13/13 green, including
+document scrollWidth 375 ≤ innerWidth 390 at 390px. The run caught
+three real bugs in the proof code itself: a dialog made
+always-visible by `display: flex` beating `[hidden]` (the DOM
+checks passed — only the screenshot caught it); the page 620px
+wide at 390px because `align-items: flex-start` sized `main` to
+its content's max-content (`min-width: 0` sets the floor, not the
+ceiling — the ≤640px query now sets `align-items: stretch`); and
+overflow on the table element itself not containing its anonymous
+table box in Chrome (fixed with a `.table-scroll` wrapper div).
+All fixed and recorded in the proof log. Proof log + project:
+`workspace/devpeak-live-tests-proof/phase2-slice3-frontend/`.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
@@ -733,11 +778,15 @@ published (star counts checked live on 1 Dec 2026), the changelog
 and announcement with the true coverage, and the v1.0.0 tag created
 locally. The Phase 2 remainder has begun — slice 1 finished the
 Prototype family (12/12: the 6 plan-named skills plus 6 slots the
-plan left unnamed, named in the slice) and slice 2 the Build
+plan left unnamed, named in the slice), slice 2 the Build
 backend family (30/30: the 7 plan-named skills still missing plus
 17 slots the plan left unnamed, named in the slice), proven by a
-loans API built from the 24 new skills alone (16/16 checks green).
-Next slices take the remaining ~88 missing skills family
+loans API built from the 24 new skills alone (16/16 checks green),
+and slice 3 the Build frontend family (28/28: the 7 plan-named
+skills still missing plus 16 slots the plan left unnamed, named in
+the slice), proven by a loans dashboard built from the 23 new
+skills alone and rendered in a real browser (8/8 contract tests,
+13/13 rendered checks). Next slices take the remaining ~65 missing skills family
 by family — then the
 harness waves (Gemini CLI, Qoder, Kimi Code, Zed, then VS
 Code/Copilot, Qwen, Trae, Kiro, then CodeBuddy, Grok, OpenClaw, Pi,
