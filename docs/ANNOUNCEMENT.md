@@ -35,8 +35,8 @@ in `core/` and adapted per harness, never rewritten three times.
   cells, 990 studio tests green. Cost per skill per harness is
   published beside the result.
 - **Fresh-install proof:** clone to installed in seconds per
-  harness (slowest 0.8 s against a 5-minute budget), the full gate
-  green inside a fresh clone in 47 s. The numbers are in
+  harness (slowest 1.0 s against a 5-minute budget), the full gate
+  green inside a fresh clone in 54 s. The numbers are in
   `docs/FRESH-INSTALL.md`, generated from the run.
 - **12 worked examples**, each runnable from its own README, each
   passing the security review.

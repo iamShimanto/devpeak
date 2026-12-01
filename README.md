@@ -849,9 +849,9 @@ for the release announcement (draft — not published anywhere yet).
   the clone (validate, sync drift, 990 studio tests, eval harness,
   report check, Shield, coverage audit), then installs each harness
   view into a fresh empty project the way this README says to.
-  Measured on 1 Dec 2026: clone 3.2 s, gate 47.2 s, all four
-  installs PASS (Claude Code 0.3 s, Codex 0.8 s, Antigravity 0.2 s,
-  Cursor/OpenCode 0.2 s) against the 5-minute budget. The results
+  Measured on 1 Dec 2026: clone 4.5 s, gate 54.2 s, all four
+  installs PASS (Claude Code 0.4 s, Codex 1.0 s, Antigravity 0.3 s,
+  Cursor/OpenCode 0.3 s) against the 5-minute budget. The results
   are committed (`scripts/fresh-install-results.json`,
   `docs/FRESH-INSTALL.md`); `validate_core.py` checks the record
   exists, passed, and matches a fresh render. What it is not: a

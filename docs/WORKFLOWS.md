@@ -512,9 +512,9 @@ ships v1.0.0 with the scope stated plainly. The fresh-install test
 (`scripts/fresh_install_test.py`) clones the repo into a fresh temp
 dir, runs the full gate inside the clone, then installs each harness
 view into a fresh empty project the way the README says to — timed,
-against the 5-minute budget. Measured 1 Dec 2026: clone 3.2 s, gate
-47.2 s, all four installs PASS (Claude Code 0.3 s, Codex 0.8 s,
-Antigravity 0.2 s, Cursor/OpenCode 0.2 s). The results are committed
+against the 5-minute budget. Measured 1 Dec 2026: clone 4.5 s, gate
+54.2 s, all four installs PASS (Claude Code 0.4 s, Codex 1.0 s,
+Antigravity 0.3 s, Cursor/OpenCode 0.3 s). The results are committed
 (`scripts/fresh-install-results.json`, `docs/FRESH-INSTALL.md`,
 generated from the run) and checked by `validate_core.py`; the
 harness rows test the generated views, not a live harness run, and
@@ -613,8 +613,8 @@ repo. Phase 13 then made evals at scale: the coverage audit (196 of
 573 simulated cells), the context budget as a gate (only exception:
 studio-help), the 990-check studio-tests suite, the removal log, and
 the published eval report with the scoreboard. Phase 14 then made
-the release: the fresh-install test (clone 3.2 s, gate 47.2 s, all
-four harness installs PASS, slowest 0.8 s against the 5-minute
+the release: the fresh-install test (clone 4.5 s, gate 54.2 s, all
+four harness installs PASS, slowest 1.0 s against the 5-minute
 budget), the Codex pre-commit no-op fixed, all 12 examples cleaned
 and re-run (84 tests, 0 fail), the community files, the head-to-head
 published (star counts checked live on 1 Dec 2026), the changelog
