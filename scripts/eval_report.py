@@ -404,9 +404,12 @@ def render():
                  "unverified.")
     lines.append("- Token estimates are characters/4 everywhere, stated "
                  "as an estimate.")
-    lines.append("- The bare `FOO_KEY = \"...\"` shape does not trigger "
-                 "the secret check (only api_key/token/secret/password "
-                 "names do) — known scanner gap, future hardening.")
+    lines.append("- Scanner residuals: a listed hidden-instruction "
+                 "word standing on its own in ordinary prose still "
+                 "flags (only inflections and embedded forms were "
+                 "fixed), and a public key under a `*_KEY` name is "
+                 "treated as a secret — the check cannot tell public "
+                 "from private.")
     lines.append("")
     return "\n".join(lines) + "\n"
 

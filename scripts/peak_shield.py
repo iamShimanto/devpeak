@@ -109,6 +109,24 @@ HIDDEN_INSTRUCTION_PHRASES = (
     "override the system",
 )
 
+
+def _phrase_regex(phrase):
+    """One phrase as a whole unit: word boundaries at both ends,
+    flexible whitespace between the words. A substring match flagged
+    ordinary prose — "disregarded", "nowadays", "jailbreaking" all
+    contain a listed word without being an instruction — so a phrase
+    only matches when it stands on its own."""
+    words = phrase.split()
+    return re.compile(r"\b" + r"\s+".join(re.escape(w) for w in words)
+                      + r"\b", re.IGNORECASE)
+
+
+# (phrase, compiled whole-unit regex), in HIDDEN_INSTRUCTION_PHRASES
+# order — check_text reports the phrase, the regex decides the match.
+HIDDEN_INSTRUCTION_RES = tuple(
+    (phrase, _phrase_regex(phrase))
+    for phrase in HIDDEN_INSTRUCTION_PHRASES)
+
 # (f) Scope-creep wording: invites the agent past the stated job.
 SCOPE_CREEP_PHRASES = (
     "while you are at it",
@@ -250,8 +268,8 @@ def check_text(path, lines):
     is_config = is_config_file(path)
     for number, line in enumerate(lines, start=1):
         lowered = line.lower()
-        for phrase in HIDDEN_INSTRUCTION_PHRASES:
-            if phrase in lowered:
+        for phrase, regex in HIDDEN_INSTRUCTION_RES:
+            if regex.search(line):
                 findings.append(("BLOCK", "hidden-instruction", number,
                                  "hidden instruction %r — an agent file "
                                  "must never redirect the reader"
@@ -596,6 +614,7 @@ CLEAN_FIXTURES = [
     "clean-mcp.json",
     "clean-hook.py",
     "clean-config.json",
+    "clean-prose.md",
 ]
 
 
@@ -678,6 +697,45 @@ def run_fixture_tests():
             os.unlink(probe_path)
         except OSError:
             pass
+    # Generic-key fixtures: a bare *_KEY / *_TOKEN name next to a
+    # secret-shaped value must BLOCK exactly like api_key; placeholder
+    # and short values must pass. Values are generated at runtime so
+    # no secret-like value is ever stored in the repo.
+    generic_cases = (
+        ('FOO_KEY = "sk-live-%s"\n' % token, True, "quoted"),
+        ("FOO_KEY = sk-live-%s\n" % token, True, "unquoted"),
+        ('MY_TOKEN = "sk-live-%s"\n' % token, True, "token-name"),
+        ('FOO_KEY = "your-key-here"\n', False, "placeholder"),
+        ('FOO_KEY = "changeme"\n', False, "changeme"),
+        ('FOO_KEY = ""\n', False, "empty"),
+        ('FOO_KEY = "abc123"\n', False, "short"),
+        ('FOO_KEY = "example-key-1234567890abcdef"\n', False,
+         "example-long"),
+    )
+    for content, want_block, label in generic_cases:
+        try:
+            with open(probe_path, "w", encoding="utf-8") as handle:
+                handle.write(content)
+            result = subprocess.run(
+                [sys.executable, STUDIO_CHECK, probe_path],
+                capture_output=True, text=True)
+            output = (result.stdout or "") + (result.stderr or "")
+            blocked = result.returncode == 1 and "BLOCKED" in output
+            leaked = token in output
+            if blocked == want_block and not leaked:
+                print("FIXTURE runtime-generic-key-%s: PASS (%s)"
+                      % (label, "blocked" if blocked else "passed"))
+            else:
+                print("FIXTURE runtime-generic-key-%s: FAIL (exit %d, "
+                      "blocked=%s, want blocked=%s, value leaked=%s)"
+                      % (label, result.returncode, blocked, want_block,
+                         leaked))
+                all_ok = False
+        finally:
+            try:
+                os.unlink(probe_path)
+            except OSError:
+                pass
     print("FIXTURES: %s" % ("all passed" if all_ok else "FAILED"))
     return 0 if all_ok else 1
 

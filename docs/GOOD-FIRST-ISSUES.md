@@ -10,7 +10,12 @@ New here? Read `CONTRIBUTING.md` first, and ask in
 anything is unclear. The test gate for every change is the four
 commands in `CONTRIBUTING.md` ("Before every pull request").
 
-## 1. The secret check misses bare `FOO_KEY = "..."`
+## 1. [DONE] The secret check misses bare `FOO_KEY = "..."`
+
+**Closed 2026-12-01** by the Shield hardening: the hook's secret-name
+list gained the generic `*_KEY` / `*_TOKEN` shape, `clean-prose.md`
+plus 8 runtime generic-key fixtures prove it, and the existing
+fixtures still pass. The gap text below is kept as the record.
 
 **The gap:** `core/hooks/studio-check.py` catches a secret assignment
 only when the variable name looks like `api_key`, `token`, `secret`

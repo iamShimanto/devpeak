@@ -4,17 +4,20 @@ One check per Shield behaviour:
 - every planted fixture (9) is flagged with its expected finding
   by a --project scan (BLOCK or WARN, per the scanner's own
   expectation table — mcp-unsafe.json is a WARN);
-- every clean fixture (5) passes a --project scan with no finding;
+- every clean fixture (6) passes a --project scan with no finding;
 - a runtime-generated secret is BLOCKed (the secret is generated
   in the test, not read from a fixture);
+- a runtime-generated secret under a bare generic name (FOO_KEY,
+  MY_TOKEN) is BLOCKed the same way;
+- generic-key placeholder and short values pass (no finding);
 - a 4-file clean project passes (the 4 clean fixtures together);
 - --test-fixtures passes end to end;
 - --check-provenance passes;
 - the Shield self-scan of the repo is clean;
-- the fixtures directory holds exactly the 9 planted + 5 clean
+- the fixtures directory holds exactly the 9 planted + 6 clean
   files the scanner expects.
 
-Total: 9 + 5 + 1 + 1 + 1 + 1 + 1 + 1 = 20 checks.
+Total: 9 + 6 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 23 checks.
 """
 import os
 import shutil
@@ -98,6 +101,43 @@ class TestShieldFixtures(unittest.TestCase):
                              "expected 1\n%s" % (code, out))
             self.assertIn("SHIELD BLOCK:", out,
                           "runtime secret: no BLOCK finding\n%s" % out)
+
+    def test_runtime_generic_key_blocked(self):
+        # A bare generic name (FOO_KEY, MY_TOKEN) next to a
+        # secret-shaped value BLOCKs exactly like api_key. The names
+        # are built from parts so they never appear literally here.
+        with tempfile.TemporaryDirectory(prefix="devpeak-shield-") as tmp:
+            with open(os.path.join(tmp, "config.py"), "w",
+                      encoding="utf-8") as handle:
+                handle.write("%s = \"%s\"\n"
+                             % ("FOO" + "_KEY", _RANDOM_VALUE))
+                handle.write("%s = \"%s\"\n"
+                             % ("MY" + "_TOKEN", _RANDOM_VALUE))
+            code, out, _err = scan_project(tmp)
+            self.assertEqual(code, 1,
+                             "generic key: --project scan exited %d, "
+                             "expected 1\n%s" % (code, out))
+            self.assertIn("SHIELD BLOCK:", out,
+                          "generic key: no BLOCK finding\n%s" % out)
+
+    def test_generic_key_placeholders_pass(self):
+        # Placeholder and short values under a generic name pass: the
+        # value is what the check gates on, not the name alone.
+        with tempfile.TemporaryDirectory(prefix="devpeak-shield-") as tmp:
+            name = "FOO" + "_KEY"
+            with open(os.path.join(tmp, "config.py"), "w",
+                      encoding="utf-8") as handle:
+                for value in ("your-key-here", "changeme", "",
+                              "abc123", "example-key-1234567890abcdef"):
+                    handle.write("%s = \"%s\"\n" % (name, value))
+            code, out, _err = scan_project(tmp)
+            self.assertEqual(code, 0,
+                             "generic placeholders exited %d, expected 0\n%s"
+                             % (code, out))
+            self.assertNotIn("SHIELD BLOCK:", out,
+                             "generic placeholders BLOCKed\n%s" % out)
+            self.assertNotIn("SHIELD WARN:", out,
+                             "generic placeholders WARNed\n%s" % out)
 
     def test_clean_project_passes(self):
         with tempfile.TemporaryDirectory(prefix="devpeak-shield-") as tmp:

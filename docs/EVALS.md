@@ -170,7 +170,7 @@ file:
 | `test_sync.py` | 43 | Sync idempotent, views match core/, adapters resolve every tier, plugin lists match disk, clean-checkout simulation |
 | `test_hooks.py` | 55 | Every hook check (1–25): a planted file trips it, a clean file does not — triggers built from fragments so the test file itself never matches — plus the staged fallback: no files and nothing on stdin checks the staged files |
 | `test_fresh_install.py` | 16 | The fresh-install record exists and passed, the gate steps all exit 0, the four harness installs are within budget, the doc matches the render |
-| `test_shield.py` | 20 | Every Shield fixture flagged with its expected finding (mcp-unsafe.json is a WARN), clean fixtures pass, runtime secret blocked, self-scan clean |
+| `test_shield.py` | 23 | Every Shield fixture flagged with its expected finding (mcp-unsafe.json is a WARN), clean fixtures pass (incl. ordinary prose with "disregarded"/"nowadays"), runtime secret blocked, generic-key secret blocked, placeholders pass, self-scan clean |
 | `test_memory.py` | 11 | Peak Memory flows in a fresh temp dir (pending instincts are never searchable) |
 | `test_context.py` | 320 | The budget gate per skill (313) + pack/prune/retrieve/record/report flows |
 | `test_commands.py` | 111 | Every command in the generated index and the quick reference |

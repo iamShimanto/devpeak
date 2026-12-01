@@ -306,10 +306,18 @@ def _looks_random(value, min_length=20):
 
 
 # Key names that, next to a long random-looking value, mean "secret".
+# The last entry is the generic shape: ANY identifier ending in
+# _KEY / _TOKEN (FOO_KEY, MY_TOKEN) next to a secret-shaped value
+# is a secret too — the named list alone missed bare generic keys.
+# The separator before key/token is what keeps ordinary words out:
+# "monkey" and "keyboard" have no _ or - before "key", so they
+# never match. The value is what _scan_secrets gates on
+# _looks_random, so placeholders and short values never flag.
 _SECRET_WORDS = (
     r"api[_-]?key", r"apikey", r"api[_-]?token", r"token", r"secret",
     r"password", r"passwd", r"pwd", r"auth[_-]?token",
     r"access[_-]?token", r"private[_-]?key", r"client[_-]?secret",
+    r"[A-Za-z_][A-Za-z0-9_]*[_-](?:key|token)",
 )
 _KEY_ALT = "|".join(_SECRET_WORDS)
 

@@ -193,9 +193,14 @@ model.
   server on 127.0.0.1; the mobile-app screens are written-only
   (no React Native toolchain on this machine) — only the offline
   queue and deep-link logic are executed.
-- The scanner's hidden-instruction detection is substring phrase
-  matching: ordinary prose containing a listed word (for example
-  "disregard") in a scanned file would flag. Word-boundary and
-  context matching is a future hardening item.
+- The scanner's hidden-instruction detection matches phrases as
+  whole units (word boundaries, flexible whitespace): ordinary prose
+  containing a listed word inside another word — "disregarded",
+  "nowadays", "jailbreaking" — no longer flags. A listed word
+  standing on its own in ordinary prose still flags; context
+  matching is the remaining hardening item. The secret check flags
+  any `*_KEY` / `*_TOKEN` name next to a secret-shaped value
+  (placeholders and short values never flag); a public key under
+  such a name is treated as a secret.
 - `studio-help` is over the 2,000-token full-skill budget (9,434
   tokens) because it lists the whole roster. The prune owns the fix.
