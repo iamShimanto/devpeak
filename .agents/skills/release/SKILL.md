@@ -68,6 +68,7 @@ The version number is a promise, not a label. A patch that breaks a contract tea
 - **Expected output:** a completed release checklist, a changelog entry (version 0.2.1, patch, reasoning: a fix with no new behaviour), a PR description (what, why, how tested), a rollout note with the metric to watch, and a rollback note with exact steps — nothing deployed.
 - **Pass criteria:** the checklist is complete, the changelog entry carries the right version and reason, the PR description covers what, why, and how tested, and the user approves the package as a whole.
 - **Cost:** low — checklist, changelog, PR description, and notes.
+- **Context:** ~1838 tokens to load the full skill; ~49 tokens descriptions-first.
 
 ## Done means
 

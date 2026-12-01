@@ -57,6 +57,7 @@ A recurring failure is a symptom with an unfixed cause. Each occurrence was patc
 - **Expected output:** a chain of whys reaching the cause (validation after the write leaves a half-written record), a fix moving validation first, a regression test, a guard test.
 - **Pass criteria:** every link has evidence, the fix is at the cause, the guard fires when the condition returns.
 - **Cost:** medium — one recurring failure, local only.
+- **Context:** ~935 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

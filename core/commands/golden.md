@@ -19,6 +19,7 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | 1 | agent:eval-engineer | Owns golden runs: writes them, runs them, records cost. |
 | 2 | skill:unit-test | Provides the test the golden run is judged by. |
 | 3 | skill:tdd | Keeps the golden run test-first where it builds behaviour. |
+| 4 | skill:context-measure | Records the context the golden run used, full load and descriptions-first. |
 
 ## Inputs
 

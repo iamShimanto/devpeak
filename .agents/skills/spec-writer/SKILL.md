@@ -69,6 +69,7 @@ Write the spec for the builder who will read it, not for the user who approved i
 - **Expected output:** `design/spec.md` with entities Loan and Book (fields typed, required fields marked), an API contract with inputs, outputs, and errors per action, tasks in dependency order one module each, risks with mitigations, a done-checklist, and open questions with owner and date.
 - **Pass criteria:** every task traces back to the brief, and a developer can build the first task without asking a question.
 - **Cost:** medium — one full design pass over the milestone.
+- **Context:** ~1716 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

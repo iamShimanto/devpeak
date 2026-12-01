@@ -66,6 +66,7 @@ Passwords are stored as a hash with a salt, never in plain text, and a session i
 - **Expected output shape:** login and logout routes, a session helper, password hashing with a salt, cookie flags per the security rules, `/api/profile` guarded, and tests for login success, login failure, logout, expiry, and unauthenticated denial.
 - **Pass criteria:** every test passes, including the denial test; no plain-text password appears in code, logs, or tests; an expired session is rejected; lint and type checks pass.
 - **Cost:** medium — one focused run, one focused run, local only, no external calls.
+- **Context:** ~1762 tokens to load the full skill; ~53 tokens descriptions-first.
 
 ## Done means
 

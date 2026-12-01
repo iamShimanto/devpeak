@@ -53,6 +53,7 @@ An input-validation audit reads every boundary where untrusted data enters one f
 - **Expected output:** both flagged with input, path, and fix (parameterised query, size ceiling); every other input verified validated at the boundary.
 - **Pass criteria:** every input listed including the quiet ones, every input validated at the boundary or flagged, failure path safe.
 - **Cost:** high — one full boundary walk.
+- **Context:** ~783 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 

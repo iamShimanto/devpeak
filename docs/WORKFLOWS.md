@@ -145,10 +145,14 @@ command documents its chain, its cost tier, its model tier, and what
 | Memory + docs (12) | `/remember` `/recall` `/instincts` `/summary` `/context` `/readme` `/docs` `/api-docs` `/handover` `/adr` `/onboarding` `/faq` | Records what the studio knows and writes what readers need | Facts recorded, docs true, examples runnable |
 | Team (14) | `/team-frontend` `/team-backend` `/team-fullstack` `/team-qa` `/team-devops` `/team-mobile` `/team-review` `/team-ai` `/team-data` `/team-release` `/team-security` `/team-docs` `/team-design` `/team-oncall` | Runs a whole crew for one job, with one owner per side | The crew finished, tests pass, handed to review |
 
-Three commands are honest front doors for systems that do not exist yet:
-`/context` fronts the Context Engine (Phase 8); `/research` fronts the
-Research system (Phase 8); `/docker` and `/ci` front container and
-pipeline skills that do not exist yet and verify by hand until they do.
+Two commands are still honest front doors for systems that do not
+exist yet: `/docker` and `/ci` front container and pipeline skills
+that do not exist yet and verify by hand until they do. `/context`
+and `/research` used to front the Context Engine and the Research
+system the same way — since Phase 8 they are wired: `/context`
+chains the context crew (`context-engineer`) and the context skills,
+`/research` chains the research crew (`research-lead`, `researcher`)
+and the research skills, and their `Requires` notes are gone.
 `/remember`, `/recall` and `/instincts` used to front Peak Memory the
 same way — since Phase 6 they are wired: their chains point at the
 memory crew (`memory-keeper`, `instinct-reviewer`) and the memory skills,
@@ -212,6 +216,54 @@ scanned belongs in the scanner, a change to what happens after a
 finding belongs in the skill. Provenance (`core/shield/PROVENANCE.md`)
 is checked before a skill is installed, not only after.
 
+## Phase 8 — Context Engine + Research, load less, check first
+
+Phase 8 adds the Context Engine and the Research system. The Context
+Engine is the token discipline: descriptions first (roughly 40–60
+tokens), full skills only on a match, files summarised into packs
+instead of pasted whole, decisions/contracts/test results pinned,
+exploration filed and retrieved on demand, and every golden run
+recording the context it used — see
+[CONTEXT-ENGINE.md](CONTEXT-ENGINE.md). The Research system is the
+evidence discipline: research first, code second; the Plan stage must
+cite current official docs, version-checked at build time, before
+implementation starts — see [RESEARCH.md](RESEARCH.md).
+
+| Skill | Agent | What it does | Done means |
+| --- | --- | --- | --- |
+| `research-first` | research-lead | Decides what the plan must check before the spec cites it, writes the research brief, assembles the citation pack | The brief lists every unfamiliar item with a question, and the pack holds its citations |
+| `docs-check` | researcher | Checks the current official docs for one item, version-checked at build time | The spec may cite what was checked, and the docs' silence is recorded as a gap |
+| `compare-options` | researcher | Compares two or more options on the same criteria, agreed before scoring | The decision names the criteria, the scores, and the reversal cost |
+| `source-verify` | researcher | Verifies one claim against its source, word for word where it matters | The claim is marked verified or unverified with its source |
+| `api-explore` | researcher | Explores one unfamiliar API — endpoints, auth, errors, limits, pagination — from the official docs | The contract the build may rely on is written from the docs, not memory |
+| `benchmark-scan` | researcher | Scans published benchmarks for one option — what was measured, on what, by whom | A number is reported with its conditions, never bare |
+| `changelog-scan` | researcher | Reads the release notes between the version in use and the target | Every breaking change and deprecation the upgrade must handle is listed |
+| `license-check` | researcher | Compares the licences of candidate libraries before one is adopted, from each project's own licence text | The comparison names what each licence allows, forbids, and requires |
+| `dependency-scan` | researcher | Checks what a candidate package really pulls in before adoption | Every transitive dependency the new package brings is named |
+| `pattern-scan` | researcher | Finds the idiomatic shape for the job in the official docs and the project's examples | The spec names the pattern and its source |
+| `upgrade-scan` | researcher | Maps the path from the version in use to the version the spec needs | Every breaking change that affects the spec is named, with its migration step |
+| `docs-gap` | researcher | Records what the official docs do not answer as open questions with owners and dates | A gap is a record with an owner and a date, never a guess in the spec |
+| `example-scan` | researcher | Vets official examples — each must run against the cited version | A vetted example is one that ran, not one that looked right |
+| `cost-scan` | researcher | Prices the option: licence, compute, storage, the cost of leaving | The cost is a number with a source, not a feeling |
+| `compatibility-scan` | researcher | Checks a candidate against the project's stack, versions, and platforms | The matrix says which pairs work, with the versions named |
+| `evidence-pack` | researcher | Assembles the citation pack for a spec's claims — source URL, version, date checked, verifying skill | A claim enters the pack only with all three parts |
+
+| Skill | Agent | What it does | Done means |
+| --- | --- | --- | --- |
+| `context-pack` | context-engineer | Builds a context-pack for a run: pins, summaries, filed items, left out, history | The pack builds inside its budget and every item names its source |
+| `context-prune` | context-engineer | Prunes a pack: drops exploration, keeps pinned | Pinned items are intact after the prune, checked, not assumed |
+| `context-measure` | context-engineer | Measures the context a run used and records it in `metrics/runs.jsonl` | The run's context is a number, visible in CI |
+| `context-pin` | context-engineer | Decides what stays pinned in a run — decisions, contracts, test results | The pin list is short and each item has a source |
+| `context-retrieve` | context-engineer | Fetches one filed item on demand | One item retrieved, never the whole filing cabinet |
+
+The research-first gate is a refusal, not a warning: a spec whose
+unfamiliar items lack a citation (source URL + version + date checked)
+is refused, and a citation older than 90 days is stale. The gate runs
+in `/spec` and `/plan`, and `scripts/peak_research.py gate` runs it on
+a spec file directly. A prune that removes a pinned item is a bug, not
+a prune: `scripts/peak_context.py` checks the pinned list before and
+after, and refuses a prune that moved one.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
@@ -232,7 +284,7 @@ Phase 2 added the build-frontend, build-backend and data families,
 Phase 3 added the stacks: 4 stack leads, 8 stack specialists, 8
 per-stack skills, 4 stack docs, and the 3 language rules. Phase 4
 added the quality system: 11 quality agents, 12 quality skills, all
-32 rules, the hook engine to 24 checks, PeakShield, and the eval
+32 rules, the hook engine (now 25 checks), PeakShield, and the eval
 harness. The Phase 3 remainder then finished all 10 stacks: 28 more
 agents (the 6 remaining stacks at 4 roles each, plus the 4 missing
 deploy specialists), 9 more skills, the php-standards and
@@ -249,8 +301,14 @@ templates, `scripts/peak_memory.py`, and the `/remember` `/recall`
 user-project scan mode (`--project`), the full provenance record, the
 fixture suite grown to 15 checks, and the release gate made real —
 `/release` runs it, the release-standards rule states it, and CI runs it
-on every tag. Next comes the Context Engine and the Research system
-(Phase 8), and the rest of the Grand Plan v6. Each new skill follows
+on every tag. Phase 8 then added the Context Engine and the Research
+system: 16 Research skills and 5 context skills, the research-lead,
+researcher and context-engineer agents, the research-standards rule
+(35 rules total, three over the plan's 32), the research-first gate in
+`/spec` and `/plan`, the context-pack format and
+`scripts/peak_context.py` and `scripts/peak_research.py`, the `/context`
+and `/research` commands wired, and the hook grown to 25 checks. Next
+comes Phase 9 — Ship and operate — and the rest of the Grand Plan v6. Each new skill follows
 the same shape — see
 `CONTRIBUTING.md` for the rules on adding one, and the "Adding a command"
 section there for commands.

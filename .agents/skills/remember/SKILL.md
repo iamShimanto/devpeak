@@ -82,6 +82,7 @@ search memory (that is memory-search).
 - **Pass criteria:** the fact is in `facts.md` with reason and date, a
   search finds it, and no secret or personal data was recorded.
 - **Cost:** low — one fact, one file, one search.
+- **Context:** ~1151 tokens to load the full skill; ~49 tokens descriptions-first.
 
 ## Done means
 

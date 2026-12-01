@@ -55,6 +55,7 @@ An incident plan is written before an incident, when there is time to think. It 
 - **Expected output:** a plan: severities with examples, detection, containment, recovery, communication, review feeding memory, owners per step, drill date set.
 - **Pass criteria:** every severity defined with an example, every step owned, review feeds memory, drill date set.
 - **Cost:** medium — one service read plus plan writing.
+- **Context:** ~834 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

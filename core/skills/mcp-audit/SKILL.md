@@ -53,6 +53,7 @@ An MCP audit reads every server in a Model Context Protocol config and asks what
 - **Expected output:** all three flagged with server, risk, and fix: key moved to the environment, flag narrowed with justification, reach trimmed; the clean server passes.
 - **Pass criteria:** every server listed, every finding has a fix, the clean server passes.
 - **Cost:** medium — one config read, server by server.
+- **Context:** ~812 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

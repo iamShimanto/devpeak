@@ -246,9 +246,9 @@ chain resolves: each `agent:` and `skill:` a command names exists in
 says so honestly instead of pretending the system exists — `/remember`,
 `/recall` and `/instincts` are the front door for Peak Memory (Phase 6)
 and record to the session log and memory files until then; `/context`
-fronts the Context Engine (Phase 8); `/research` fronts the Research
-system (Phase 8); `/docker` and `/ci` front container and pipeline skills
-that do not exist yet and verify by hand until they do.
+and `/research` are wired since Phase 8 (see below); `/docker` and
+`/ci` front container and pipeline skills that do not exist yet and
+verify by hand until they do.
 
 Sync ships commands into every harness view (`.claude/commands/`,
 `.agents/commands/`, the Codex plugin manifest), generates
@@ -367,6 +367,74 @@ the user's own project (`.devpeak/memory/`), never a hosted backend.
   all four, re-scan clean (0 BLOCK, 0 WARN), exit 0 — the release gate
   refuses on red and passes on green. The studio's own scan stays
   clean (330 files, 0 BLOCK/WARN). See [docs/SHIELD.md](docs/SHIELD.md).
+
+## Phase 8 — Context Engine + Research
+
+- **Context Engine (`core/context/POLICY.md` + `scripts/peak_context.py`,
+  stdlib only):** three rules — load less (descriptions first,
+  roughly 40–60 tokens, full skills only on a match), keep what
+  matters (decisions, contracts, test results pinned; exploration
+  filed and retrieved on demand), measure it (every golden run
+  records the context it used). Packs live as plain files under
+  `.devpeak/context/packs/`, with a budget (default 4,000 tokens)
+  the build refuses to exceed. A full skill has a 2,000-token budget
+  for its load; only `studio-help` exceeds it, honestly, because it
+  lists the whole roster — its sections are loaded through
+  context-retrieve instead of whole. The CI report lists the top
+  users and flags what is over budget.
+- **5 context skills (94 total):** `context-pack`, `context-prune`,
+  `context-measure`, `context-pin`, `context-retrieve`. A prune
+  never removes a pinned item — the tool checks the pinned list
+  before and after — and never deletes a filed file.
+- **Research system (`core/rules/research-standards.md` +
+  `scripts/peak_research.py`, stdlib only):** research first, code
+  second. The Plan stage must cite current official documentation,
+  version-checked at build time, before implementation starts. The
+  research-first gate is a refusal, not a warning: a spec whose
+  unfamiliar items lack a citation (source URL + version + date
+  checked) is refused, and a citation older than 90 days is stale.
+- **16 Research skills (94 total):** `research-first`, `docs-check`,
+  `compare-options`, `source-verify`, `api-explore`,
+  `benchmark-scan`, `changelog-scan`, `license-check`,
+  `dependency-scan`, `pattern-scan`, `upgrade-scan`, `docs-gap`,
+  `example-scan`, `cost-scan`, `compatibility-scan`,
+  `evidence-pack`. `license-check` compares candidate licences
+  before adopting one; `licence-audit` (Phase 7) scans what the
+  project already ships — the two name each other so the line stays
+  visible.
+- **3 agents (76 total):** `research-lead` (strong; owns the
+  evidence standard and the gate), `researcher` (does the checking),
+  `context-engineer` (owns the Context Engine: packs, pins, pruning,
+  metrics, budgets).
+- **1 rule (35 total):** `research-standards` — the gate, what counts
+  as a citation, staleness, gaps, ownership. The `eval-standards`
+  rule now says every golden run records its context, and the hook
+  warns when a skill's golden run has no `Context:` line (check 25).
+- **10 templates (30 total):** research-brief, docs-check-report,
+  compare-options, source-verify-report, benchmark-scan,
+  changelog-scan, context-pack, research-handover, evidence-pack,
+  research-report.
+- **Commands wired:** `/context` (context-engineer + the context
+  skills) and `/research` (research-lead + research-first +
+  docs-check + evidence-pack) no longer carry their Phase 5
+  `Requires` notes. `/compare` chains `compare-options`; `/spec`
+  and `/plan` carry the research-first gate; `/golden` records the
+  context used. No new commands in this phase.
+- **Validators extended:** `validate_core.py` checks the Research
+  and context families, the roster, the context format, the gate
+  wiring, and the licence-check/licence-audit line; `run_evals.py`
+  runs both new self-tests as globals and checks
+  `scripts/context-metrics.json` covers all 94 skills and matches
+  what `measure` produces now; the hook grows to 25 checks.
+- Proof run: the same golden runs, measured both ways — the old way
+  (full skills + whole files pasted) vs the new way (descriptions +
+  pack) — 4,059 tokens down to 393, a 90.3% saving, for the same PASS
+  (research-first + docs-check + evidence-pack, evals 94/94 + 110/110);
+  a spec with no citation is refused by the gate, a stale citation is
+  refused naming the entry (183 days old), and a pruned pack keeps
+  every pinned item (3/3) while the filed entry is dropped and the
+  filed file stays on disk. See [docs/CONTEXT-ENGINE.md](docs/CONTEXT-ENGINE.md) and
+  [docs/RESEARCH.md](docs/RESEARCH.md).
 
 ## Contributing
 

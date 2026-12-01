@@ -27,6 +27,15 @@ Checks:
     core/memory/instinct-schema.md exist with the sections and fields the
     format promises, the 6 memory templates exist with when-to-use notes,
     the worked examples exist, and scripts/peak_memory.py exists
+  - the Context Engine and the Research system are complete: the 16
+    Research-family skills and the 5 context skills exist, the
+    research-lead / researcher / context-engineer agents exist,
+    core/context/POLICY.md and PACK-FORMAT.md exist with the sections
+    the policy promises, the 10 research + reports templates exist with
+    when-to-use notes, the research-standards rule states the
+    research-first gate, /spec and /plan chain the gate, /context and
+    /research chain the new crew and carry no Requires note, and
+    scripts/peak_context.py and scripts/peak_research.py exist
   - no harness model names anywhere in core/ (opus, sonnet, haiku, gemini,
     carbon, neon, hydrogen, gpt-4, gpt-5, claude -- case-insensitive).
     The word "claude" is allowed only in adapters/ and scripts/, never
@@ -74,6 +83,25 @@ SECURITY_AGENTS = (
     "security-director", "security-auditor", "pentest-engineer",
     "secrets-engineer", "dependency-auditor", "compliance-engineer",
     "shield-engineer")
+
+RESEARCH_SKILLS = (
+    "research-first", "docs-check", "compare-options", "source-verify",
+    "api-explore", "benchmark-scan", "changelog-scan", "license-check",
+    "dependency-scan", "pattern-scan", "upgrade-scan", "docs-gap",
+    "example-scan", "cost-scan", "compatibility-scan", "evidence-pack")
+CONTEXT_SKILLS = (
+    "context-pack", "context-prune", "context-measure", "context-pin",
+    "context-retrieve")
+RESEARCH_AGENTS = (
+    "research-lead", "researcher", "context-engineer")
+RESEARCH_TEMPLATES = (
+    "research-brief.md", "docs-check-report.md", "compare-options.md",
+    "source-verify-report.md", "benchmark-scan.md", "changelog-scan.md",
+    "context-pack.md", "research-handover.md", "evidence-pack.md",
+    "research-report.md")
+CORE_CONTEXT = os.path.join(CORE, "context")
+PEAK_CONTEXT_SCRIPT = os.path.join(ROOT, "scripts", "peak_context.py")
+PEAK_RESEARCH_SCRIPT = os.path.join(ROOT, "scripts", "peak_research.py")
 PROVENANCE_PATH = os.path.join(CORE, "shield", "PROVENANCE.md")
 
 VALID_GROUPS = {"start-plan", "build", "quality", "security", "ship",
@@ -440,6 +468,141 @@ class Checker:
         if not os.path.isfile(PEAK_MEMORY_SCRIPT):
             self.fail("scripts/peak_memory.py is missing")
 
+    # ------------------------------------------- context + research
+    def check_research(self):
+        """Context Engine + Research system: families, crew, format,
+        the research-first gate, and the command wiring."""
+        for name in RESEARCH_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Research family is missing skill %r" % name)
+        for name in CONTEXT_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Context family is missing skill %r" % name)
+        for name in RESEARCH_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("Research roster is missing agent %r" % name)
+        if not os.path.isdir(CORE_CONTEXT):
+            self.fail("core/context/ directory is missing")
+            return
+        policy_path = os.path.join(CORE_CONTEXT, "POLICY.md")
+        if not os.path.isfile(policy_path):
+            self.fail("core/context/POLICY.md is missing")
+        else:
+            _fm, body = parse_frontmatter(read_text(policy_path))
+            for section in ("budgets", "pinning", "pruning", "metrics",
+                            "layout"):
+                if not has_section(body, section):
+                    self.fail("core/context/POLICY.md: missing %r section"
+                              % section)
+        format_path = os.path.join(CORE_CONTEXT, "PACK-FORMAT.md")
+        if not os.path.isfile(format_path):
+            self.fail("core/context/PACK-FORMAT.md is missing")
+        else:
+            _fm, body = parse_frontmatter(read_text(format_path))
+            for section in ("pinned", "summaries", "filed", "left out",
+                            "history"):
+                if not has_section(body, section):
+                    self.fail("core/context/PACK-FORMAT.md: missing %r "
+                              "section" % section)
+        for example in ("context-pack-example.md", "metrics-example.md"):
+            if not os.path.isfile(os.path.join(CORE_CONTEXT, "examples",
+                                               example)):
+                self.fail("core/context/examples/%s is missing" % example)
+        for template in RESEARCH_TEMPLATES:
+            path = os.path.join(CORE_TEMPLATES, template)
+            if not os.path.isfile(path):
+                self.fail("core/templates/%s is missing" % template)
+                continue
+            if "When to use:" not in read_text(path):
+                self.fail("core/templates/%s: missing when-to-use note"
+                          % template)
+        # The research-first gate: the rule states it, /spec and /plan
+        # chain it, and the eval rule records context with it.
+        rule_path = os.path.join(CORE_RULES, "research-standards.md")
+        if not os.path.isfile(rule_path):
+            self.fail("core/rules/research-standards.md is missing")
+        else:
+            rule_text = read_text(rule_path)
+            if "research-first gate" not in rule_text \
+                    or "refused" not in rule_text:
+                self.fail("core/rules/research-standards.md: the gate is "
+                          "not stated — it must say a plan with a missing "
+                          "citation is refused")
+        eval_path = os.path.join(CORE_RULES, "eval-standards.md")
+        if os.path.isfile(eval_path):
+            eval_text = read_text(eval_path)
+            if "Context:" not in eval_text \
+                    or "context-metrics.json" not in eval_text:
+                self.fail("core/rules/eval-standards.md: the context "
+                          "rule is missing — golden runs must record "
+                          "context, in context-metrics.json")
+        chains = {}
+        for command in ("spec", "plan", "context", "research", "compare",
+                        "golden"):
+            path = os.path.join(CORE_COMMANDS, command + ".md")
+            if not os.path.isfile(path):
+                self.fail("core/commands/%s.md is missing" % command)
+                continue
+            _fm, body = parse_frontmatter(read_text(path))
+            chains[command] = self.chain_section(body)
+        for command in ("spec", "plan"):
+            chain = chains.get(command, "")
+            if "agent:research-lead" not in chain:
+                self.fail("core/commands/%s.md: the research-first gate "
+                          "is missing — its Chain must name "
+                          "agent:research-lead" % command)
+            if "skill:research-first" not in chain:
+                self.fail("core/commands/%s.md: its Chain must name "
+                          "skill:research-first" % command)
+        chain = chains.get("context", "")
+        for ref in ("agent:context-engineer", "skill:context-pack",
+                    "skill:context-prune", "skill:context-measure"):
+            if ref not in chain:
+                self.fail("core/commands/context.md: its Chain must name "
+                          "%s" % ref)
+        chain = chains.get("research", "")
+        for ref in ("agent:research-lead", "skill:research-first",
+                    "skill:docs-check", "skill:evidence-pack"):
+            if ref not in chain:
+                self.fail("core/commands/research.md: its Chain must "
+                          "name %s" % ref)
+        if "skill:compare-options" not in chains.get("compare", ""):
+            self.fail("core/commands/compare.md: its Chain must name "
+                      "skill:compare-options")
+        if "skill:context-measure" not in chains.get("golden", ""):
+            self.fail("core/commands/golden.md: its Chain must name "
+                      "skill:context-measure")
+        # /context and /research no longer front a later phase: their
+        # Requires notes are gone.
+        for command in ("context", "research"):
+            path = os.path.join(CORE_COMMANDS, command + ".md")
+            if os.path.isfile(path):
+                _fm, body = parse_frontmatter(read_text(path))
+                if re.search(r"(?m)^## Requires\b", body):
+                    self.fail("core/commands/%s.md: still carries a "
+                              "Requires note — the system it fronted is "
+                              "built now" % command)
+        # The licence line: research-time comparison vs release-time audit.
+        check_path = os.path.join(CORE_SKILLS, "license-check", "SKILL.md")
+        audit_path = os.path.join(CORE_SKILLS, "licence-audit", "SKILL.md")
+        if os.path.isfile(check_path) \
+                and "licence-audit" not in read_text(check_path):
+            self.fail("core/skills/license-check/SKILL.md: must name "
+                      "licence-audit, so the line between comparing "
+                      "candidates and auditing what ships stays visible")
+        if os.path.isfile(audit_path) \
+                and "license-check" not in read_text(audit_path):
+            self.fail("core/skills/licence-audit/SKILL.md: must name "
+                      "license-check, so the line between auditing what "
+                      "ships and comparing candidates stays visible")
+        if not os.path.isfile(PEAK_CONTEXT_SCRIPT):
+            self.fail("scripts/peak_context.py is missing")
+        if not os.path.isfile(PEAK_RESEARCH_SCRIPT):
+            self.fail("scripts/peak_research.py is missing")
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -535,6 +698,7 @@ class Checker:
         self.check_commands()
         self.check_shield()
         self.check_memory()
+        self.check_research()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

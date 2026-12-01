@@ -17,7 +17,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:technical-director | Scores each option on the same criteria: fit, cost, risk, reversibility. |
-| 2 | skill:spec-writer | Records the comparison and the decision in the spec. |
+| 2 | skill:compare-options | Scores every option on the agreed criteria, in one table, and records the decision with its reversal cost. |
+| 3 | skill:spec-writer | Records the comparison and the decision in the spec. |
 
 ## Inputs
 

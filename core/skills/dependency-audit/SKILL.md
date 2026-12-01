@@ -55,6 +55,7 @@ A dependency audit reads one project's dependency list the way the project reads
 - **Expected output:** all three listed — vulnerable version with fix version and date, unpinned version with its pin, unused package listed for removal — re-run clean.
 - **Pass criteria:** every dependency checked from the lockfile, every item has a fix and a date, re-run clean.
 - **Cost:** medium — one dependency list plus advisory check.
+- **Context:** ~813 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

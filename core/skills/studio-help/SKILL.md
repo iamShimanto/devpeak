@@ -36,6 +36,25 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - project-brief — turn a goal into a one-page brief.
 - spec-writer — turn an approved brief into a buildable spec.
 
+**Research**
+
+- research-first — research first, code second: what the plan must check before the spec cites it, and the citation pack the spec may use.
+- docs-check — check the current official docs for one item: version and date recorded, claims with URLs, gaps listed.
+- compare-options — compare options on the same criteria, agreed before scoring, decision with its reversal cost.
+- source-verify — verify one claim against its source: verified or unverified, with the mismatch named.
+- api-explore — explore one unfamiliar API before the spec uses it: endpoints, auth, errors, limits, pagination.
+- benchmark-scan — scan published benchmarks: numbers with their conditions, never a bare number.
+- changelog-scan — read the release notes between two versions: breaking changes, deprecations, migration notes.
+- license-check — compare candidate licences before adopting one: what each allows, forbids, and requires.
+- dependency-scan — evaluate one candidate dependency before adopting it: size, transitive deps, maintenance, licence.
+- pattern-scan — find the idiomatic pattern for one problem in the official docs before inventing a shape.
+- upgrade-scan — research the upgrade path between two versions: breaking changes, codemods, order, rollback.
+- docs-gap — record what the docs did not answer as open questions with owners, never as guesses.
+- example-scan — find and vet official examples: do they run against the cited version, and what do they leave out.
+- cost-scan — research the cost of one option: tokens, time, money, maintenance, with the numbers and their conditions.
+- compatibility-scan — check one candidate against the project's stack, versions, and platforms: the matrix, the conflicts.
+- evidence-pack — assemble the citation pack the spec cites: one entry per claim, source URL, version, date checked.
+
 **Build**
 
 - crud-module — build one CRUD module: route, service, repository, schema, test.
@@ -118,6 +137,11 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - instinct-create — propose one behaviour rule from a repeated correction, into pending — never straight to approved.
 - instinct-review — review proposed instincts and record the user's approve, edit, or reject decision.
 - instinct-prune — prune approved instincts on a schedule: stale, duplicated, superseded — each removal the user's call.
+- context-pack — build a context pack for one run: summarise the files, pin what matters, file the rest, within budget.
+- context-prune — prune a pack or a bloated skill: drop the filed output, keep every pinned item, record the prune.
+- context-measure — measure the context a run or a skill used: record it per run, report the top users, flag over-budget.
+- context-pin — decide what stays pinned in a run: decisions, contracts, test results, each with its source.
+- context-retrieve — retrieve one filed item on demand: load only that item, never the whole filing cabinet.
 
 **Ship**
 
@@ -266,6 +290,7 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - technical-director — owns the spec, architecture, and technical risk.
 - quality-director — owns the quality gate: tests, reviews, evals, and the shippable-or-not verdict.
 - security-director — owns the threat posture: PeakShield policy, release-gate verdicts, exceptions, and incident response.
+- research-lead — owns the evidence standard: what counts as a citation, what is stale, and the research-first gate.
 
 **Leads**
 
@@ -305,6 +330,8 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - eval-engineer — owns golden runs and evals: writes them, runs them, records cost.
 - memory-keeper — keeps the studio's memory: session summaries, project facts, handovers, search — no secret ever recorded.
 - instinct-reviewer — judges proposed instincts: evidence, testability, scope, conflicts — the user decides.
+- researcher — runs the research skills: docs, sources, benchmarks, licences, costs — findings with sources attached.
+- context-engineer — owns the Context Engine: packs, pin lists, pruning, metrics, and the token budgets.
 - nextjs-rsc-specialist — decides the Server Components / client components split.
 - nextjs-testing-specialist — tests Next.js pages and route handlers, states and accessibility included.
 - node-express-specialist — builds Express / Nest routers, middleware, validation, and queue wiring.
@@ -372,6 +399,7 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - admin-and-config — every site-facing setting changeable from admin without a redeploy, config validated at startup.
 - ai-code — AI output reviewed like human code, LLM features have prompts, evals, and guardrails, no training on user data without consent.
 - memory-etiquette — memory holds decisions and preferences, never secrets, credentials, or personal data, and never leaves the user's machine.
+- research-standards — research first, code second: the spec cites version-checked official docs, and the gate refuses a plan with a missing citation.
 
 ## Skip excuses
 
@@ -393,13 +421,14 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 73 skills, 73 agents, and 34 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 94 skills, 76 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
+- **Context:** ~7549 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 
-- [ ] The user has seen all 73 skills, grouped by job, with no missing or invented entries.
-- [ ] The user has seen all 66 agents and all 34 rules by name.
+- [ ] The user has seen all 94 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 76 agents and all 35 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
 - [ ] Anything the studio does not cover was named as missing, not glossed over.

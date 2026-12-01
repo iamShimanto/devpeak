@@ -14,6 +14,27 @@ A skill is a claim: "this does the job well." An eval is the proof. Every skill 
 - Why: a skill that works but costs ten times what it should is a different decision from a skill that works cheaply. Cost is part of quality.
 - If a skill's cost jumps sharply after a change, that change is reviewed before it merges, the same as a failing test would be.
 
+## Context is recorded
+
+- Every golden run records the context it used: the tokens to load
+  the full skill and the tokens descriptions-first, in the skill's
+  golden run as a `Context:` line, and in
+  `scripts/context-metrics.json` as the live measurement. The
+  estimate is characters divided by 4, the same rule everywhere.
+- Why: a skill that works but loads 7,000 tokens to do it is a
+  different decision from a skill that loads 1,200. Context is part
+  of quality, and what is not measured grows quietly.
+- A full skill loads for at most 2,000 tokens. A skill over budget
+  is listed in the CI report and gets pruned — split, or its long
+  examples moved into a pack it retrieves on demand. The budget is
+  not raised to fit the bloat. The one honest exception is
+  `studio-help`: it lists the whole roster, so its size is the
+  roster itself; it stays over budget with the reason recorded, and
+  its sections are loaded through context-retrieve instead of whole.
+- The hook warns when a skill's golden run has no `Context:` line.
+  A skill that does not say what it costs is a skill whose cost
+  nobody is watching.
+
 ## Losing an eval twice
 
 - A skill that loses its eval twice — fails its golden run on two separate runs after a fair fix attempt — is deleted or rewritten from scratch. It is not patched a third time.

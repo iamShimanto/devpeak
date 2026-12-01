@@ -55,6 +55,7 @@ Unit tests prove each module works alone. Integration tests prove the modules wo
 - **Expected output:** a happy-path test writing and reading back a real row, error-path tests, and a rollback test.
 - **Pass criteria:** every test runs on a real database, each shown to fail, database reset between tests.
 - **Cost:** medium — one flow, one real test database, local only.
+- **Context:** ~978 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

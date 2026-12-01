@@ -55,6 +55,7 @@ A privacy audit traces every personal-data field through one feature: where it i
 - **Expected output:** the unused phone field flagged, the analytics copy flagged as a deletion gap, the rest traced end to end with retention and deletion stories.
 - **Pass criteria:** every field traced end to end, every gap has a fix and an owner, sharing fully named.
 - **Cost:** high — one full data-flow trace.
+- **Context:** ~775 tokens to load the full skill; ~31 tokens descriptions-first.
 
 ## Done means
 

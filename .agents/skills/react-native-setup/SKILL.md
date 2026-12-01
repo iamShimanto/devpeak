@@ -61,6 +61,7 @@ Where this skill overlaps with build-page, it does not repeat it: build-page own
 - **Expected output shape:** small components with plain props, a virtualised list, a written state and offline decision, loading, empty, and offline states seen working, a deep link, and a test covering success, empty, loading, error, and offline.
 - **Pass criteria:** the screen renders, loading, empty, and offline states have been seen working, the state decision is written down with its reason, the deep link opens the screen, and all tests pass.
 - **Cost:** medium — one focused run, local only, no external calls.
+- **Context:** ~1532 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

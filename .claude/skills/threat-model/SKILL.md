@@ -55,6 +55,7 @@ A threat model reads one feature the way an attacker would: what is worth taking
 - **Expected output:** assets and actors listed, entry points mapped, the threat that any signed-in user can read any loan named with its fix (an ownership check), and the remaining risks accepted in writing with owners.
 - **Pass criteria:** every asset names its actors, every entry point names its threats, every threat has a mitigation or a written accepted risk with an owner.
 - **Cost:** high — one full feature read plus threat walk.
+- **Context:** ~967 tokens to load the full skill; ~46 tokens descriptions-first.
 
 ## Done means
 

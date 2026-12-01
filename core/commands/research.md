@@ -16,12 +16,10 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:technical-director | Owns the evidence standard: version-checked official documentation before implementation. |
-| 2 | skill:spec-writer | Records the findings and the version checked in the spec. |
-
-## Requires
-
-The full Research system is Phase 8; until then this command is the manual research step — the version check and the citation are done by hand, and the note is what makes them reviewable.
+| 1 | agent:research-lead | Owns the evidence standard and the research-first gate: what counts as a citation, what is stale. |
+| 2 | skill:research-first | Writes the research brief for the unfamiliar items: one question each, with a pass line. |
+| 3 | skill:docs-check | Checks the current official docs: version and date recorded, claims with URLs, gaps listed. |
+| 4 | skill:evidence-pack | Assembles the citation pack the spec cites: source URL, version, and date per claim. |
 
 ## Inputs
 
@@ -41,3 +39,5 @@ Done: research note written — what was checked, which version, what the spec m
 - [ ] Every claim cites the official documentation and the version checked.
 - [ ] No API is cited from memory alone.
 - [ ] Gaps the docs did not answer are listed, not guessed.
+- [ ] The evidence pack carries source URL, version, and date for every claim.
+- [ ] The research-lead signed the pack, or named what is missing before it can be signed.

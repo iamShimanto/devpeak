@@ -61,6 +61,7 @@ The rule that shapes everything is that widgets render state and never fetch it:
 - **Expected output shape:** small widgets rendering state, a controller holding the logic, a written state and offline decision, loading, empty, and offline states seen working, and a widget test covering success, empty, loading, error, and offline.
 - **Pass criteria:** the screen renders, loading, empty, and offline states have been seen working, the state decision is written down with its reason, and all tests pass.
 - **Cost:** medium — one focused run, local only, no external calls.
+- **Context:** ~1433 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

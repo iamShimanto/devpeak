@@ -30,7 +30,13 @@ generated views .claude/, .agents/ and .codex-plugin/ to prove
 zero drift), core/hooks/studio-check.py over the repo, and
 scripts/peak_shield.py (without --write-provenance), plus the Shield
 fixture suite (--test-fixtures), the provenance check
-(--check-provenance), and a per-skill provenance coverage check.
+(--check-provenance), a per-skill provenance coverage check, the
+Peak Context self-test (scripts/peak_context.py self-test), the
+Peak Research self-test (scripts/peak_research.py self-test), and
+the context-metrics check: scripts/context-metrics.json must match
+what peak_context.py measure produces now, cover every skill on
+disk, and the top context users are printed so a bloated skill is
+visible in CI.
 
 This is a STATIC eval, stated honestly: it proves structure,
 references and drift, not that a skill performs well when a real
@@ -47,10 +53,12 @@ with a failure reason on FAIL lines, then a summary
 """
 
 import hashlib
+import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, "core")
@@ -62,6 +70,8 @@ SYNC_HARNESSES = os.path.join(ROOT, "scripts", "sync_harnesses.py")
 STUDIO_CHECK = os.path.join(CORE, "hooks", "studio-check.py")
 PEAK_SHIELD = os.path.join(ROOT, "scripts", "peak_shield.py")
 PEAK_MEMORY = os.path.join(ROOT, "scripts", "peak_memory.py")
+PEAK_CONTEXT = os.path.join(ROOT, "scripts", "peak_context.py")
+PEAK_RESEARCH = os.path.join(ROOT, "scripts", "peak_research.py")
 
 VALID_INVOKED_BY = {"user", "model", "both"}
 VALID_COST = {"low", "medium", "high"}
@@ -391,6 +401,62 @@ def main():
     if ok:
         print("EVAL global: PASS (peak_memory.py self-test)")
     global_ok = global_ok and ok
+
+    ok, _out = run_step("peak_context.py self-test",
+                        [sys.executable, PEAK_CONTEXT, "self-test"])
+    if ok:
+        print("EVAL global: PASS (peak_context.py self-test)")
+    global_ok = global_ok and ok
+
+    ok, _out = run_step("peak_research.py self-test",
+                        [sys.executable, PEAK_RESEARCH, "self-test"])
+    if ok:
+        print("EVAL global: PASS (peak_research.py self-test)")
+    global_ok = global_ok and ok
+
+    # Context metrics: the committed table must match what measure
+    # produces now (measure is deterministic — no date in the file),
+    # cover every skill on disk, and the top users are printed so a
+    # bloated skill is visible. Over-budget is reported, not failed:
+    # the prune owns the fix.
+    metrics_path = os.path.join(ROOT, "scripts", "context-metrics.json")
+    with tempfile.TemporaryDirectory(prefix="devpeak-context-") as tmp:
+        fresh = os.path.join(tmp, "context-metrics.json")
+        ok, _out = run_step(
+            "peak_context.py measure",
+            [sys.executable, PEAK_CONTEXT, "--root", ROOT, "measure",
+             "--out", fresh])
+        if not ok:
+            global_ok = False
+        elif not os.path.isfile(metrics_path):
+            print("EVAL global: FAIL (scripts/context-metrics.json is "
+                  "missing — run peak_context.py measure)")
+            global_ok = False
+        elif read_text(metrics_path) != read_text(fresh):
+            print("EVAL global: FAIL (scripts/context-metrics.json is "
+                  "stale — run peak_context.py measure and commit it)")
+            global_ok = False
+        else:
+            data = json.loads(read_text(metrics_path))
+            rows = sorted(data.get("skills", []),
+                          key=lambda row: -row["full_tokens"])
+            on_disk = {d for d in os.listdir(CORE_SKILLS)
+                       if os.path.isdir(os.path.join(CORE_SKILLS, d))}
+            covered = {row["name"] for row in rows}
+            if covered != on_disk:
+                print("EVAL global: FAIL (context metrics cover %d "
+                      "skills, %d on disk)"
+                      % (len(covered), len(on_disk)))
+                global_ok = False
+            else:
+                over = [row for row in rows if row["over_budget"]]
+                print("EVAL global: PASS (context metrics cover all %d "
+                      "skills; top: %s; %d over budget)"
+                      % (len(rows),
+                         ", ".join("%s %d" % (row["name"],
+                                             row["full_tokens"])
+                                   for row in rows[:5]),
+                         len(over)))
 
     ok, _out = run_step("peak_shield.py --test-fixtures",
                         [sys.executable, PEAK_SHIELD, "--test-fixtures"])

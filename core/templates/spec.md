@@ -47,6 +47,31 @@ In build order — one module or one page per task:
 2. <Task>
 3. <Task>
 
+## Dependencies
+
+<The libraries, APIs, and tools this milestone uses, with the
+versions pinned. Every unfamiliar item needs a citation in the
+Sources section below — the research-first gate refuses a spec
+whose unfamiliar items have none. Mark an item the studio has
+already used at this version with `(known)`; everything else needs
+a citation.>
+
+- `<Library>` <version>
+- `<Library>` <version> (known)
+
+## Sources (research-first gate)
+
+Every unfamiliar library, API, or pattern in this spec needs one
+entry here: the claim, the source URL, the version checked, and the
+date checked. The entries come from the evidence pack; the spec
+cites the pack by entry, never from memory. A citation older than
+90 days is stale — re-check it before the build starts, or mark it
+stale with an owner and a re-check date.
+
+| Claim | Source URL | Version | Date checked | Evidence pack entry |
+| ----- | ---------- | ------- | ------------ | ------------------- |
+| <What this milestone relies on, in one sentence> | <Official docs URL> | <version> | <YYYY-MM-DD> | <entry> |
+
 ## Risks
 
 | Risk | Mitigation |

@@ -71,6 +71,26 @@ jobs:
         # secret planted in a memory write is refused.
         run: python3 scripts/peak_memory.py self-test
 
+      - name: Peak Context end-to-end — pack, prune, retrieve, metrics
+        # The context CLI proves its own flow in a fresh temp dir:
+        # a pack builds within budget and is refused over it, a prune
+        # keeps pinned items, a filed item retrieves, a secret file
+        # is refused, and the per-skill table is deterministic.
+        run: python3 scripts/peak_context.py self-test
+
+      - name: Peak Research gate — citations, staleness, coverage
+        # The research-first gate proves itself in a fresh temp dir:
+        # a spec with complete citations passes, and a spec with no
+        # Sources section, a missing date, a stale citation, or an
+        # uncovered dependency is refused, naming what is missing.
+        run: python3 scripts/peak_research.py self-test
+
+      - name: Context metrics — top users and over-budget skills
+        # The per-skill context table is committed; the eval harness
+        # above already fails if it is stale. This step prints the
+        # table so a bloated skill is visible on every PR.
+        run: python3 scripts/peak_context.py report --metrics scripts/context-metrics.json
+
   release-gate:
     # The release gate: on every tag, the full Shield suite must be
     # green or the tag build fails. A red Shield result blocks the

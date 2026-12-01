@@ -55,6 +55,7 @@ A secrets audit sweeps one repo or change for anything that must never be writte
 - **Expected output:** the planted key found, kind and location named, value never repeated, rotation plan written (revoke, replace, owner, date), re-run clean.
 - **Pass criteria:** full scope swept including history, every find has a rotation plan, no value repeated anywhere, re-run zero.
 - **Cost:** medium — one sweep plus history check.
+- **Context:** ~852 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

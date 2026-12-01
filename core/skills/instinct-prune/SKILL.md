@@ -87,6 +87,7 @@ again.
   carries its reason and date, nothing was deleted outright, and the
   approved folder holds only live, evidenced rules.
 - **Cost:** medium — one review pass over the approved folder.
+- **Context:** ~1258 tokens to load the full skill; ~47 tokens descriptions-first.
 
 ## Done means
 

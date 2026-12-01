@@ -55,6 +55,7 @@ A smoke check is the fastest proof a change or deploy did not break the obvious:
 - **Expected output:** health answering healthy, four pages loading, login and logout working, core action working, zero console errors, a recorded result naming the build.
 - **Pass criteria:** every item was run, every item passed, record names the build.
 - **Cost:** low — a few minutes, local or staging, no external calls.
+- **Context:** ~971 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

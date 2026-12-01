@@ -9,6 +9,13 @@ cost: low
 
 A licence audit reads every licence a project ships under: its dependencies, its own licence file, and its content. A dependency with no licence is a dependency the project has no right to use; a licence that conflicts with the project's own is a conflict that only gets louder after release. The audit ends with each licence named, and each conflict decided in writing.
 
+This is the scan of what the project already ships, run before
+every release. It is not the license-check skill: license-check
+compares the licences of candidate libraries before one is adopted,
+so the choice is made with the licence in the room. Audit what is
+shipped; check before adopting — the two skills name each other so
+the line between them stays visible.
+
 ## Inputs
 
 - The dependency list with each package's licence.
@@ -52,6 +59,7 @@ A licence audit reads every licence a project ships under: its dependencies, its
 - **Expected output:** both problem dependencies listed with written decisions (replace one, remove the other); own licence confirmed; content confirmed.
 - **Pass criteria:** every dependency listed with its licence, every conflict decided in writing, own licence and content confirmed.
 - **Cost:** low — one dependency list plus licence check.
+- **Context:** ~814 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

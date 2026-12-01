@@ -85,6 +85,7 @@ the summary instead of repeating it.
   question, the stopping point is precise, and the waiting decision names
   its decider.
 - **Cost:** low — one page, written from the log.
+- **Context:** ~1215 tokens to load the full skill; ~51 tokens descriptions-first.
 
 ## Done means
 

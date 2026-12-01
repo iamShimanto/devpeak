@@ -54,6 +54,7 @@ An encryption audit reads how one feature protects sensitive data: in transit, a
 - **Expected output:** both flagged with field and fix (protect the field at rest, move the key to the environment with rotation); transport and backups verified.
 - **Pass criteria:** every sensitive field checked in transit and at rest, keys checked, backups checked, findings have fixes.
 - **Cost:** high — one full data-protection read.
+- **Context:** ~765 tokens to load the full skill; ~29 tokens descriptions-first.
 
 ## Done means
 

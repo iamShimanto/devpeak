@@ -64,6 +64,7 @@ Where this skill overlaps with the build-page skill, it does not repeat it: buil
 - **Expected output shape:** a route group with a shared layout, two pages, a loading state and an error state per route, Metadata API metadata on each page, a written caching decision (dashboard dynamic with revalidation on save, settings static where it can be), data fetched in Server Components through the service layer, and a test covering the success, empty, loading, and error states.
 - **Pass criteria:** the route renders, loading and error states have been seen working, the caching decision is written down with its reason, metadata is set per route, and all tests, lint, and type checks pass.
 - **Cost:** medium — one focused run, local only, no external calls.
+- **Context:** ~1966 tokens to load the full skill; ~69 tokens descriptions-first.
 
 ## Done means
 

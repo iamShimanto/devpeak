@@ -63,6 +63,7 @@ A FastAPI service has one standard shape, and every service in the project follo
 - **Expected output shape:** the standard layout with request and response schemas, a thin router, a service, a health endpoint, and test-client tests covering a successful create and read, a missing item, and an invalid quantity.
 - **Pass criteria:** every test passes, lint, format, and type checks pass, and the response for each case matches the contract exactly, including the error shape and the health endpoint's answer.
 - **Cost:** one focused run, local only, no external calls.
+- **Context:** ~1850 tokens to load the full skill; ~60 tokens descriptions-first.
 
 ## Done means
 

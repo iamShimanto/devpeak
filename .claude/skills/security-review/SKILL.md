@@ -57,6 +57,7 @@ A security review reads one change the way an attacker would: where untrusted in
 - **Expected output:** findings by severity with a fix per blocking finding, verdict BLOCKED (no ownership check: any signed-in user can read any loan) — or APPROVED if clean.
 - **Pass criteria:** every input traced, every route's auth checked, no secret repeated, verdict matches findings.
 - **Cost:** high — one full diff read plus input tracing.
+- **Context:** ~1098 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

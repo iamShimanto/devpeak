@@ -60,6 +60,7 @@ A CLI tool is used by scripts and by people, and both need it to be honest: a su
 - **Expected output shape:** two thin commands calling a shared service, a written exit-code contract, results on standard output, errors on standard error, and a test covering each command's success and failure cases with exit codes.
 - **Pass criteria:** `list` prints valid JSON, `add` with a missing flag exits 2, a failed write exits 1, errors go to standard error, and all tests pass.
 - **Cost:** medium — one focused run, local only, no external calls.
+- **Context:** ~1483 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

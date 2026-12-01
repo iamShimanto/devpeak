@@ -66,6 +66,7 @@ A component that only works with the exact content in the mock is not finished. 
 - **Expected output shape:** one component file, one test file covering all three statuses plus the unknown-status case, and a usage note with an import example and the prop list.
 - **Pass criteria:** all four tests pass; the badge renders at 360px, 768px, and 1280px without overflow; the badge text is readable by a screen reader; lint and type checks pass.
 - **Cost:** low — one small component, one run.
+- **Context:** ~1845 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

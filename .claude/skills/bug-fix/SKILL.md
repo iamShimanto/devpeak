@@ -56,6 +56,7 @@ A bug fix repairs one reported failure, at its cause, and proves the repair. The
 - **Expected output:** a written reproduction, a diagnosis (validation runs after the update), a regression test failing before and passing after, a minimal fix, the report verified resolved.
 - **Pass criteria:** the reproduction is reliable, the fix is at the cause, the test fails before and passes after, the case now returns 400.
 - **Cost:** medium — one bug, one reproduction, local only.
+- **Context:** ~998 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

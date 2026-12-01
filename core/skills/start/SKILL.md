@@ -67,6 +67,7 @@ Ask questions one round at a time, not one message per question. A user who answ
 - **Expected output:** `design/project-brief.md` with the goal in the user's words, stack Next.js + Node (marked assumed), first milestone "record a loan and see overdue books", constraints and out-of-scope items listed, and the next step named.
 - **Pass criteria:** the brief names the goal, the stack, the first milestone, the constraints, and the next step, and the user confirms it in one read.
 - **Cost:** low — one short conversation and one page.
+- **Context:** ~1733 tokens to load the full skill; ~45 tokens descriptions-first.
 
 ## Done means
 

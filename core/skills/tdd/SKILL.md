@@ -55,6 +55,7 @@ Test-driven development builds behaviour in a tight loop: a failing test first, 
 - **Expected output:** a failing test for the empty-name case; minimal validation making it pass; the suite green.
 - **Pass criteria:** the test failed before the code and passes after, the code is minimal, nothing else broke.
 - **Cost:** medium — one behaviour, one loop, local only.
+- **Context:** ~976 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

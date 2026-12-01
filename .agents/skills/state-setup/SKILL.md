@@ -66,6 +66,7 @@ The rule that decides almost everything: if the data came from the server, it st
 - **Expected output shape:** one cached server query for the task list with a written freshness rule, one mutation for toggling completion with a rollback on failure, local state only for the filter the user picked, and a note stating the state split.
 - **Pass criteria:** toggling a task updates the list and persists after reload; a rejected toggle rolls the UI back to the server's value; navigating away and back reads the list from the cache without a second fetch; no server data is duplicated in local state; lint and type checks pass.
 - **Cost:** low — one feature's state, one query, one mutation.
+- **Context:** ~1990 tokens to load the full skill; ~49 tokens descriptions-first.
 
 ## Done means
 

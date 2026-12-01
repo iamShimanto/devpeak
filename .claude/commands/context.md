@@ -17,17 +17,16 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:technical-director | Decides what stays pinned: decisions, contracts, test results. |
-| 2 | skill:spec-writer | Keeps the pack tied to the spec sections it serves. |
-
-## Requires
-
-The Context Engine is Phase 8; until then this command packs context by hand, following the same rule: pin what matters, file the rest.
+| 1 | agent:context-engineer | Owns the pack: decides the pin list with skill:context-pin — decisions, contracts, test results. |
+| 2 | skill:context-pack | Builds the pack from the files, within its budget, in the pack format. |
+| 3 | skill:context-prune | Prunes the filed exploration output before a long run, pinned items intact. |
+| 4 | skill:context-measure | Records the context the run used, so the cost is on the record. |
 
 ## Inputs
 
 - The run and what it needs to know.
 - The decisions, contracts and test results that matter.
+- The pack budget (default 4,000 tokens).
 
 ## Done output
 
@@ -42,3 +41,5 @@ Done: context pack written — pinned decisions, contracts and test results; the
 - [ ] Decisions, contracts and test results stay pinned.
 - [ ] Exploration output is filed, not pasted whole.
 - [ ] The pack says what it left out and where it lives.
+- [ ] The pack is within its budget.
+- [ ] The context the run used is recorded.

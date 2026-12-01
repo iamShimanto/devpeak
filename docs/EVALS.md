@@ -23,15 +23,28 @@ For every skill in `core/skills/`, without running any AI harness:
    exists.
 6. Every relative `.md` link resolves.
 
-Then four global checks, run as subprocesses:
+Then the global checks, run as subprocesses:
 
 - `scripts/validate_core.py` — structure, naming, links, no harness
   model names in `core/`.
 - `scripts/sync_harnesses.py` twice — the generated views
   (`.claude/`, `.agents/`, `.codex-plugin/`, plus `AGENTS.md` and
   `CLAUDE.md`) must hash identically, proving zero sync drift.
-- `core/hooks/studio-check.py` over the repo — the 24 hook checks.
+- `core/hooks/studio-check.py` over the repo — the 25 hook checks.
 - `scripts/peak_shield.py` — the studio scans itself clean.
+- `scripts/peak_memory.py self-test` — the memory CLI proves its own
+  flow in a fresh temp dir.
+- `scripts/peak_context.py self-test` — the context CLI proves its
+  own flow in a fresh temp dir.
+- `scripts/peak_research.py self-test` — the research-first gate
+  proves itself in a fresh temp dir.
+- The context-metrics check — `scripts/context-metrics.json` must
+  match what `peak_context.py measure` produces now, cover every
+  skill on disk, and the top context users are printed so a bloated
+  skill is visible in CI.
+- `scripts/peak_shield.py --test-fixtures`, `--check-provenance`,
+  and a per-skill provenance coverage check.
+- `docs/COMMANDS.md` lists all 110 commands.
 
 ## Usage
 
@@ -44,13 +57,19 @@ with a failure reason on FAIL lines — then the global lines and a
 summary, `EVALS: X/Y skills passed`. Exit 1 on any failure.
 Standard library only.
 
-## Cost
+## Cost and context
 
 Every eval run records the skill's `cost` tier beside its result.
 Cost is part of quality: a skill that works but costs ten times what
 it should is a different decision from a skill that works cheaply.
-The full cost record — tokens and time per harness — comes with the
-live-harness evals in Phase 13.
+Since Phase 8, every golden run also records the context it used —
+the tokens to load the full skill, and the tokens descriptions-first —
+in a `Context:` line, and the per-skill table lives in
+`scripts/context-metrics.json`, checked by the harness. A skill over
+the 2,000-token full-load budget is listed in the CI report, not
+deleted on the spot: the prune owns the fix. The full cost record —
+tokens and time per harness — comes with the live-harness evals in
+Phase 13.
 
 ## The two-loss rule
 

@@ -54,6 +54,7 @@ A compliance check reads one feature against the rules it must meet — the priv
 - **Expected output:** each applicable rule checked with evidence; the missing deletion story flagged as a gap with fix and owner; verdict gapped with the list.
 - **Pass criteria:** every applicable rule checked with evidence, every gap has a fix and an owner, verdict matches the evidence.
 - **Cost:** high — one feature read against every applicable rule.
+- **Context:** ~748 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

@@ -17,9 +17,11 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:technical-director | Orders the work by dependency and risk, hardest first where it de-risks the rest. |
-| 2 | skill:spec-writer | Keeps the plan tied to the spec sections it comes from. |
-| 3 | agent:producer | Turns the order into milestones and a task list the team can follow. |
+| 1 | agent:research-lead | Runs the research-first gate: every unfamiliar item in the spec has a citation (source URL, version, date checked), none stale — a plan with a missing citation is refused. |
+| 2 | skill:research-first | Assembles the evidence pack for the plan's unfamiliar items, so the gate has citations to check. |
+| 3 | agent:technical-director | Orders the work by dependency and risk, hardest first where it de-risks the rest. |
+| 4 | skill:spec-writer | Keeps the plan tied to the spec sections it comes from. |
+| 5 | agent:producer | Turns the order into milestones and a task list the team can follow. |
 
 ## Inputs
 
@@ -39,3 +41,4 @@ Done: plan written — milestones in order, dependencies stated, first task name
 - [ ] Tasks are ordered by dependency, not by enthusiasm.
 - [ ] Every milestone maps to spec sections.
 - [ ] The first task is small enough to finish in one run.
+- [ ] The research-first gate passed: every unfamiliar item in the spec has a citation, none stale.

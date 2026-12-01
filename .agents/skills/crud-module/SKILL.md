@@ -72,6 +72,7 @@ Build the layers in the order the template lists them: schema, repository, servi
 - **Expected output:** route, service, repository, schema, and test; 201 on create, 200 on read/update, 204 on delete, 400 on invalid input, 404 on a missing record; tests pass; lint and type checks pass; handed to code-review.
 - **Pass criteria:** every item under Done means checks out, including no direct database call from the route and no concatenated SQL.
 - **Cost:** medium — five files plus tests, one review handoff.
+- **Context:** ~1938 tokens to load the full skill; ~45 tokens descriptions-first.
 
 ## Done means
 

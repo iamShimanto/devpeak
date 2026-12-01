@@ -91,6 +91,7 @@ a plan follows it.
   real corrections, the file is pending only, and a duplicate proposal for
   the same rule is refused.
 - **Cost:** low — one correction, one file, one proposal.
+- **Context:** ~1292 tokens to load the full skill; ~48 tokens descriptions-first.
 
 ## Done means
 

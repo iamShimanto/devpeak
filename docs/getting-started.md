@@ -51,23 +51,23 @@ every time.
 ## 3. Learn the workflow
 
 [WORKFLOWS.md](WORKFLOWS.md) explains each skill in the loop, what it
-needs and what "done" means. The full skill catalogue is 73 skills after
-Phase 7 and grows to 320 in the Grand Plan v6; the shape never changes.
+needs and what "done" means. The full skill catalogue is 94 skills after
+Phase 8 and grows to 320 in the Grand Plan v6; the shape never changes.
 Commands drive the studio on purpose: 110 slash commands in 7 groups after
 Phase 5, each chaining named agents and skills into one run — see
 [COMMANDS.md](COMMANDS.md) for the one-page list.
 
 ## 4. Know the rules
 
-Thirty-four rules are always on after the Phase 3 remainder: coding-standards,
+Thirty-five rules are always on after Phase 8: coding-standards,
 test-standards, security-baseline, git-workflow, frontend-code, api-code,
 database-code, typescript-standards, python-standards, go-standards, php-standards, rust-standards,
 cache-code, queue-code, e2e-standards, eval-standards, prototype-code,
 secrets-handling, privacy-baseline, module-structure, naming,
 pr-standards, release-standards, env-and-secrets, error-handling,
 observability, logging-standards, performance-budget, seo-baseline,
-documentation, accessibility-baseline, admin-and-config, ai-code, and
-memory-etiquette.
+documentation, accessibility-baseline, admin-and-config, ai-code,
+memory-etiquette, and research-standards.
 They live in `core/rules/` and are copied into every
 harness view. No agent may override them.
 
@@ -117,7 +117,47 @@ The next session reads it before planning — with `/recall` — so it does
 not re-argue the decisions or re-make the mistakes. That is Peak Memory;
 see [MEMORY.md](MEMORY.md) for the full guide.
 
-## 6. Next steps
+## 6. Research before you build, pack before a long run
+
+Before a spec cites anything the studio has not used, run `/research`:
+
+```
+/research — a queue for the task tracker: BullMQ or a Postgres table?
+```
+
+The research-lead writes the brief (one question per unfamiliar item),
+the researcher checks the current official docs (docs-check), and
+evidence-pack assembles the citation pack the spec may cite — source
+URL, version, date checked, verifying skill. The spec then cites the
+pack, never memory. A spec whose unfamiliar items have no citations is
+refused by the research-first gate — run it on a spec file directly:
+
+```bash
+python3 scripts/peak_research.py gate --spec design/spec.md
+```
+
+Before a long run, pack the context it needs with `/context` instead of
+pasting whole files into the run:
+
+```bash
+python3 scripts/peak_context.py pack build \
+  --files design/spec.md src/tasks/service.ts \
+  --pin-text "Decision: deploys go through git pull on the server only" \
+  --budget 4000 --slug tasks
+```
+
+The pack holds pins (decisions, contracts, test results), summaries
+(one per file), filed exploration output, and what was left out. The
+old way — full skills plus whole files pasted — costs far more for the
+same answer: for the three research skills above, descriptions-first
+costs 176 tokens against 3,583 for full loads, and the pack costs 217
+against 476 for the two files pasted whole — 4,059 tokens down to 393,
+a 90.3% saving, measured by `peak_context.py compare` in the Phase 8
+proof run. Prune on a schedule and before every long run — a prune keeps
+every pinned item and records itself in the pack's history. See
+[CONTEXT-ENGINE.md](CONTEXT-ENGINE.md) and [RESEARCH.md](RESEARCH.md).
+
+## 7. Next steps
 
 - Read the [FAQ](FAQ.md) — including what v1 does not do yet.
 - Read [FUTURE-STUDIOS.md](FUTURE-STUDIOS.md) to see where the studio

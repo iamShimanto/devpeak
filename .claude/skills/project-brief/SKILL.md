@@ -68,6 +68,7 @@ One round of questions is the limit. If five questions do not pin the goal down,
 - **Expected output:** an approved `design/project-brief.md`, one page, with the goal in the user's words, first milestone "one service, one bookable slot, tested", out-of-scope listing accounts and payments, and assumed answers marked.
 - **Pass criteria:** the brief is one page, names the goal, the first milestone, the out-of-scope items, and the assumed answers, and the user approves in at most one correction round.
 - **Cost:** low — one question round and one page.
+- **Context:** ~1758 tokens to load the full skill; ~48 tokens descriptions-first.
 
 ## Done means
 

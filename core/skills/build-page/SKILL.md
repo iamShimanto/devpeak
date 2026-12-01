@@ -68,6 +68,7 @@ One page per run, like one module per run. A page that tries to cover two screen
 - **Expected output:** one Server Component page with loading and error states, data via the loan service, built-in image and link components, keyboard-usable, lint and type checks passing, handed to code-review.
 - **Pass criteria:** loading and error states seen working, every form field labelled, the page covers exactly one screen.
 - **Cost:** medium — one page plus its states and components, one review handoff.
+- **Context:** ~1771 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

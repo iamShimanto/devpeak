@@ -64,6 +64,7 @@ The upload's metadata — who uploaded it, what it is, where it is stored — be
 - **Expected output shape:** an upload route with size and content-type validation, a server-generated stored name, a containment check on the storage path, metadata recorded, and tests for a valid image, an oversized file, a non-image file, a lying extension, and a traversal filename.
 - **Pass criteria:** every test passes, including all bad-file tests; no file is stored under a user-supplied name; no path escapes the upload directory; lint and type checks pass.
 - **Cost:** medium — one focused run, one focused run, local only, no external calls.
+- **Context:** ~1624 tokens to load the full skill; ~46 tokens descriptions-first.
 
 ## Done means
 

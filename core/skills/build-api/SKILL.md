@@ -63,6 +63,7 @@ The layering is the same as the crud-module skill: the schema validates, the ser
 - **Expected output shape:** a contract note with one example request and response, a schema, a service, a thin route, and tests covering a successful search, an empty result, an invalid `limit`, and a missing `query`.
 - **Pass criteria:** every test passes, lint and type checks pass, and the response for each case matches the contract exactly, including the error shape.
 - **Cost:** medium — one focused run, one focused run, local only, no external calls.
+- **Context:** ~1795 tokens to load the full skill; ~61 tokens descriptions-first.
 
 ## Done means
 

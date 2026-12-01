@@ -91,6 +91,7 @@ rubber stamp, and a rubber-stamped rule is a rule nobody believes in.
   the statuses, the rejection carries its reason, and nothing was
   bulk-approved.
 - **Cost:** low — two files, two decisions, one summary.
+- **Context:** ~1294 tokens to load the full skill; ~53 tokens descriptions-first.
 
 ## Done means
 
