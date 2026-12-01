@@ -67,7 +67,11 @@ a parity check, not a live harness run. The in-run validate skips
 the report-freshness check — the report is regenerated at the end
 of this run — and the regenerated report is verified with
 `--check` before the run exits, so a stale report left by a
-failed run can no longer trap the next run.
+failed run can no longer trap the next run. It also skips the
+fresh-install check: the fresh-install record is produced by the
+fresh-install test, whose gate runs this harness in a clone, so a
+failed or stale committed record must not trap the run that is
+about to replace it.
 
 Usage:
     python3 scripts/run_evals.py        (run from the repo root)
@@ -615,10 +619,17 @@ def main():
     # fail a run that is about to regenerate it (a stale report
     # after a failed run trapped the next run). The report is
     # verified below, after regeneration, and the standalone
-    # validate (and CI) always checks it.
+    # validate (and CI) always checks it. It also skips the
+    # fresh-install check for the same reason in the other
+    # direction: the fresh-install record is produced by the
+    # fresh-install test, whose gate runs this harness in a clone —
+    # a failed or stale committed record must not trap the run that
+    # is about to replace it. The standalone validate (and CI)
+    # always checks the record.
     ok, _out = run_step("validate_core.py",
                         [sys.executable, VALIDATE_CORE,
-                         "--skip-report-check"])
+                         "--skip-report-check",
+                         "--skip-fresh-install-check"])
     if ok:
         print("EVAL global: PASS (validate_core.py)")
     global_ok = global_ok and ok

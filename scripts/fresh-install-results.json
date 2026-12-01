@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-01T11:00:25Z",
-  "commit": "a7d5c71ad744e6380d2091364f6f0dae0b1c5aa4",
+  "generated_at": "2026-12-01T11:01:26Z",
+  "commit": "22165609850c21f753beff41fe5c13a7410407fb",
   "dirty": false,
-  "clone_seconds": 2.7,
+  "clone_seconds": 0.8,
   "gate": [
     {
       "step": "validate_core",
-      "seconds": 0.6,
+      "seconds": 0.5,
       "exit": 0
     },
     {
@@ -21,11 +21,16 @@
     },
     {
       "step": "studio_tests",
-      "seconds": 13.4,
+      "seconds": 13.3,
+      "exit": 0
+    },
+    {
+      "step": "run_evals",
+      "seconds": 27.6,
       "exit": 1
     }
   ],
-  "gate_seconds": 14.3,
+  "gate_seconds": 41.7,
   "harnesses": [],
   "install_seconds_max": 0.0,
   "install_budget_s": 300,

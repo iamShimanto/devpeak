@@ -2,9 +2,9 @@
 
 # Fresh-install test
 
-Generated: 2026-12-01T11:00:25Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
+Generated: 2026-12-01T11:01:26Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
 
-What this is: a clone of DevPeak at commit `a7d5c71ad744e6380d2091364f6f0dae0b1c5aa4` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
+What this is: a clone of DevPeak at commit `22165609850c21f753beff41fe5c13a7410407fb` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
 
 What this is NOT: a live harness run. No live harness exists on the machine that ran this (Codex CLI is not logged in; Claude Code and Antigravity CLIs are absent), so the harness rows test the generated VIEWS — the files a harness reads — not a run through a harness. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
 
@@ -12,11 +12,12 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 
 | Step | Seconds | Exit |
 | --- | --- | --- |
-| validate_core | 0.6 | 0 |
+| validate_core | 0.5 | 0 |
 | sync_harnesses | 0.2 | 0 |
 | sync_drift | 0.1 | 0 |
-| studio_tests | 13.4 | 1 |
-| **Total** | **14.3** | — |
+| studio_tests | 13.3 | 0 |
+| run_evals | 27.6 | 1 |
+| **Total** | **41.7** | — |
 
 ## Harness installs — budget 5 minutes each
 
@@ -25,5 +26,5 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 
 ## Verdict
 
-**FAIL** — clone 2.7 s, gate 14.3 s, slowest harness install 0.0 s (budget 300 s).
+**FAIL** — clone 0.8 s, gate 41.7 s, slowest harness install 0.0 s (budget 300 s).
 
