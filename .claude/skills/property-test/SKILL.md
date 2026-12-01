@@ -10,7 +10,7 @@ cost: medium
 
 An example test proves one input behaves. A property test proves the rule behind the behaviour holds for every input the generator can produce: hundreds of random loans, amounts, dates, and rates, each checked against the same invariant. The bugs example tests miss are the ones hiding in the input nobody thought to write down — a zero-month term, an amount one paisa over the limit, a rate that rounds the wrong way. Generated inputs find them because the generator does not share the author's blind spots.
 
-A property is a statement that must stay true, not a single expected answer. "The total repaid is never less than the principal" is a property; "a ৳120,000 loan at 12% over 12 months repays ৳127,680" is an example. The property test runs the statement against every generated case, and when a case breaks it, the shrinker reduces it to the smallest input that still fails — the one-line reproduction a human can read.
+A property is a statement that must stay true, not a single expected answer. "The total repaid is never less than the principal" is a property; "a ৳120,000 loan at 12% flat over 12 months repays ৳134,400" is an example. The property test runs the statement against every generated case, and when a case breaks it, the shrinker reduces it to the smallest input that still fails — the one-line reproduction a human can read.
 
 The neighbours draw the boundary of this skill. unit-test proves chosen examples: one input, one expected output, written by hand. property-test proves the invariant across generated inputs, and an example test is what a shrunk failure becomes once the bug is understood. integration-test proves behaviour across module boundaries — route, service, repository — against a real database; property-test proves a rule inside one unit of logic, and it runs without the database, the network, or the rest of the system.
 
@@ -24,7 +24,7 @@ The neighbours draw the boundary of this skill. unit-test proves chosen examples
 
 ## Steps
 
-1. State the property in one sentence, in plain words, before writing any code. "Monthly instalment times term is never less than the principal" is a property; "the instalment is ৳10,640" is an example. If the sentence needs an example to make sense, the property is not stated yet.
+1. State the property in one sentence, in plain words, before writing any code. "Monthly instalment times term is never less than the principal" is a property; "the instalment is ৳11,200" is an example. If the sentence needs an example to make sense, the property is not stated yet.
 2. List the invariants, not just one: no negative amounts, no negative interest, totals that add up, rounding that never loses a paisa, ordering that never inverts. One property per test; a test asserting five invariants hides which one failed.
 3. Choose the generators: amounts from ৳0 to ৳5,000,000 including the boundaries, rates from 0% to 36%, terms from 1 to 60 months, dates across month ends and leap years. Include the edges deliberately — a generator that never produces zero never tests zero.
 4. Write the property test: generate a case, run the function, assert every invariant. Run at least 100 cases per property by default, 1,000 for money maths. A property run on 5 cases is an example test with extra steps.
@@ -65,7 +65,7 @@ The neighbours draw the boundary of this skill. unit-test proves chosen examples
 - **Expected output:** a property test generating 1,000 random loans (principal ৳0–৳5,000,000, rate 0–36%, term 1–60 months), all invariants holding, plus a shrunk case and a derived example test if any case fails.
 - **Pass criteria:** every generated case satisfies every invariant, the generator covers zero and the boundaries, any failure shrinks to a readable case and replays from its recorded seed, and the derived example test is in the unit suite.
 - **Cost:** medium — one module, generators, a 1,000-case run, local only, no external calls.
-- **Context:** ~1780 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1781 tokens to load the full skill; ~55 tokens descriptions-first.
 
 ## Done means
 
