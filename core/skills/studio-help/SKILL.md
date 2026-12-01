@@ -150,6 +150,23 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - api-gateway — build the API gateway at the edge: routing, auth, and limits for all services.
 - schema-design — design the data model for one feature: entities, fields, relations, indexes.
 - migration — write one safe forward-only migration, tested on a copy first.
+- seed-data — seed a database with fixed demo and test rows: realistic, repeatable, idempotent, never real user data.
+- query-optimise — make one slow query fast with evidence: measure first, fix, then measure again.
+- data-import — load real external data into the database once: format, mapping, validation, counts reconciled.
+- data-export — extract data out of the database for a named use: format, scope, counts, personal data handled.
+- index-audit — audit the indexes against the real queries: missing, unused, duplicate.
+- etl-pipeline — build one repeatable extract-transform-load pipeline: source, transform, load, schedule, failure handling.
+- data-quality — check one dataset against its rules and report what fails.
+- schema-review — review one proposed schema change before it is applied: correctness, compatibility, migration need, index impact.
+- query-plan — read one query's EXPLAIN ANALYZE plan and say where its time goes.
+- data-dictionary — write and keep the data dictionary: every field, what it means, who owns it.
+- audit-log — add an audit log that records who changed which row, when, and from what to what.
+- soft-delete — implement soft-delete for one table: flag, query rules, restore path, real delete.
+- multi-tenant-data — design data isolation for one multi-tenant feature: tenant key, query scoping.
+- data-retention — set the retention rule for one dataset: how long rows live, when they are deleted, proof it ran.
+- replication-setup — set up read replicas and replication: what replicates, read routing, lag, failover.
+- data-partition — partition one large table: key, boundary rule, query pruning, migration that splits it.
+- data-anonymise — anonymise or pseudonymise personal data for non-production use, with the proof no real person remains.
 
 **Stacks**
 
@@ -539,6 +556,11 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - email-engineer — sends email: templates, sending, and bounces.
 - file-engineer — handles files: uploads, storage, and retrieval.
 - database-engineer — builds schema changes, indexes, and migrations.
+- cache-engineer — owns caching for data: what is cached, TTLs, invalidation, stale-data proof.
+- migration-engineer — owns migrations end to end: versioning, rollout, zero-downtime, rollback, test on a copy.
+- analytics-engineer — owns analytics data: event and metric models, transforms, agreed definitions.
+- etl-engineer — owns data pipelines in production: sources, transforms, schedules, reconciliation.
+- backup-engineer — owns backups and restores: schedule, copies, restore proof, retention.
 - code-reviewer — reviews changes for correctness, security basics, readability, and test coverage.
 - test-engineer — writes unit and integration tests, test-first, tests that can fail.
 - e2e-engineer — writes end-to-end tests: seeded data, stable selectors, flaky-test triage.
@@ -652,7 +674,7 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - **Expected output:** the 250 skills, 105 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
-- **Context:** ~11109 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~13319 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

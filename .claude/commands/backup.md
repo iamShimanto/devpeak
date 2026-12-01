@@ -17,7 +17,7 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:devops-engineer | Owns the backup schedule and the copies. |
+| 1 | agent:backup-engineer | Owns the backup schedule and the copies. |
 | 2 | skill:backup-plan | Writes the plan — what is copied, how often, where it lives. |
 | 3 | skill:restore-runbook | Proves the copy restores, on a safe copy first. |
 

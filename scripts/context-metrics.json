@@ -111,6 +111,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 49,
+      "full_tokens": 1714,
+      "name": "audit-log",
+      "over_budget": false
+    },
+    {
       "description_tokens": 43,
       "full_tokens": 877,
       "name": "auth-audit",
@@ -381,9 +387,51 @@
       "over_budget": false
     },
     {
+      "description_tokens": 56,
+      "full_tokens": 1799,
+      "name": "data-anonymise",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 51,
+      "full_tokens": 1646,
+      "name": "data-dictionary",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1560,
+      "name": "data-export",
+      "over_budget": false
+    },
+    {
       "description_tokens": 49,
       "full_tokens": 1996,
       "name": "data-fetching",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1604,
+      "name": "data-import",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 54,
+      "full_tokens": 1678,
+      "name": "data-partition",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 53,
+      "full_tokens": 1611,
+      "name": "data-quality",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1731,
+      "name": "data-retention",
       "over_budget": false
     },
     {
@@ -561,6 +609,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 43,
+      "full_tokens": 1696,
+      "name": "etl-pipeline",
+      "over_budget": false
+    },
+    {
       "description_tokens": 49,
       "full_tokens": 1014,
       "name": "eval-set",
@@ -720,6 +774,12 @@
       "description_tokens": 34,
       "full_tokens": 888,
       "name": "incident-response",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1604,
+      "name": "index-audit",
       "over_budget": false
     },
     {
@@ -981,6 +1041,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 49,
+      "full_tokens": 1714,
+      "name": "multi-tenant-data",
+      "over_budget": false
+    },
+    {
       "description_tokens": 38,
       "full_tokens": 1007,
       "name": "mvp-scope",
@@ -1161,6 +1227,18 @@
       "over_budget": false
     },
     {
+      "description_tokens": 40,
+      "full_tokens": 1549,
+      "name": "query-optimise",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 53,
+      "full_tokens": 1640,
+      "name": "query-plan",
+      "over_budget": false
+    },
+    {
       "description_tokens": 52,
       "full_tokens": 1754,
       "name": "queue-setup",
@@ -1251,6 +1329,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 51,
+      "full_tokens": 1675,
+      "name": "replication-setup",
+      "over_budget": false
+    },
+    {
       "description_tokens": 42,
       "full_tokens": 1985,
       "name": "repository-pattern",
@@ -1329,6 +1413,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 55,
+      "full_tokens": 1757,
+      "name": "schema-review",
+      "over_budget": false
+    },
+    {
       "description_tokens": 52,
       "full_tokens": 916,
       "name": "search-integrate",
@@ -1356,6 +1446,12 @@
       "description_tokens": 44,
       "full_tokens": 1098,
       "name": "security-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1573,
+      "name": "seed-data",
       "over_budget": false
     },
     {
@@ -1404,6 +1500,12 @@
       "description_tokens": 41,
       "full_tokens": 971,
       "name": "smoke-check",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 53,
+      "full_tokens": 1740,
+      "name": "soft-delete",
       "over_budget": false
     },
     {
@@ -1480,7 +1582,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 12747,
+      "full_tokens": 13319,
       "name": "studio-help",
       "over_budget": true
     },

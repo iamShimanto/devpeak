@@ -71,11 +71,11 @@ disk that are outside the roster.
 | Agent | Status |
 | --- | --- |
 | database-engineer | present |
-| cache-engineer | MISSING |
-| migration-engineer | MISSING |
-| analytics-engineer | MISSING |
-| etl-engineer | MISSING |
-| backup-engineer | MISSING |
+| cache-engineer | present |
+| migration-engineer | present |
+| analytics-engineer | present |
+| etl-engineer | present |
+| backup-engineer | present |
 
 ## Quality (9)
 
@@ -189,4 +189,4 @@ disk that are outside the roster.
 - laravel-framework-specialist
 - memory-keeper
 
-Total: 101 of 120 roster seats present, 19 missing, 4 agents on disk outside the roster.
+Total: 106 of 120 roster seats present, 14 missing, 4 agents on disk outside the roster.

@@ -15,7 +15,7 @@ built here and not claimed here.
 | AI and LLM | 20 | 20 | 0 |
 | Build backend | 30 | 30 | 0 |
 | Build frontend | 28 | 28 | 0 |
-| Data | 20 | 3 | 17 |
+| Data | 20 | 20 | 0 |
 | Docs and handover | 16 | 16 | 0 |
 | Growth and product | 12 | 12 | 0 |
 | Integrations | 8 | 8 | 0 |
@@ -31,9 +31,9 @@ built here and not claimed here.
 | Start and plan | 22 | 22 | 0 |
 | Team views | 10 | 10 | 0 |
 
-Plan-family skills present: **273 of 320 (85.3%)**.
+Plan-family skills present: **290 of 320 (90.6%)**.
 
-Plus 5 skills beyond the plan's families (extras, not counted toward the 320): pentest-run and supply-chain-sign (Security depth, Phase 11) and context-measure, context-pin, context-retrieve (Context Engine, Phase 8). Skills on disk total 268.
+Plus 5 skills beyond the plan's families (extras, not counted toward the 320): pentest-run and supply-chain-sign (Security depth, Phase 11) and context-measure, context-pin, context-retrieve (Context Engine, Phase 8). Skills on disk total 285.
 ## Named skills still missing, per family
 
 The plan names only representatives per family; the rest of each gap is unnamed "+ N more" slots. Only the named ones can be listed exactly.
@@ -49,10 +49,9 @@ Complete.
 
 Complete.
 
-### Data — 3 of 20 present
+### Data — 20 of 20 present
 
-Named and missing: `data-export`, `data-import`, `data-quality`, `etl-pipeline`, `index-audit`, `query-optimise`, `seed-data`.
-Unnamed slots still to name: 10.
+Complete.
 
 ### Docs and handover — 16 of 16 present
 
@@ -121,7 +120,7 @@ Complete.
 | Tier 2 leads (18) | 18 | 6 | `solution-architect`, `api-architect`, `mobile-lead`, `devops-lead`, `cloud-lead`, `ai-lead`, `ml-lead`, `docs-lead`, `dx-lead`, `performance-lead`, `accessibility-lead`, `release-manager` |
 | Build frontend (7) | 7 | 7 | — |
 | Build backend (9) | 9 | 9 | — |
-| Data (6) | 6 | 1 | `cache-engineer`, `migration-engineer`, `analytics-engineer`, `etl-engineer`, `backup-engineer` |
+| Data (6) | 6 | 6 | — |
 | Quality (9) | 9 | 9 | — |
 | Security (6) | 6 | 6 | — |
 | Ship + operate (8) | 8 | 8 | — |
@@ -129,18 +128,17 @@ Complete.
 | AI + product (6) | 6 | 6 | — |
 | Stacks (40) | 40 | 39 | `php-laravel-framework-specialist` |
 
-Roster seats present: **101 of 120**. Missing seats:
+Roster seats present: **106 of 120**. Missing seats:
 
 - Tier 1 directors (5): `studio-director`.
 - Tier 2 leads (18): `solution-architect`, `api-architect`, `mobile-lead`, `devops-lead`, `cloud-lead`, `ai-lead`, `ml-lead`, `docs-lead`, `dx-lead`, `performance-lead`, `accessibility-lead`, `release-manager`.
-- Data (6): `cache-engineer`, `migration-engineer`, `analytics-engineer`, `etl-engineer`, `backup-engineer`.
 - Stacks (40): `php-laravel-framework-specialist`.
 
 Agents on disk outside the roster: context-engineer, instinct-reviewer, memory-keeper (Phase 6/8 additions) and laravel-framework-specialist — the PHP/Laravel framework seat, which the roster names php-laravel-framework-specialist. That seat exists; only its name differs.
 ## Totals
 
-- Skills on disk: 268 (263 in plan families + 5 extras).
-- Plan coverage: 273 of 320 (85.3%) counting the 10 Team views as commands.
-- Skills still missing: 47 (12 named in the plan, 35 unnamed slots).
-- Agents on disk: 105 (101 roster seats + 4 extras).
+- Skills on disk: 285 (280 in plan families + 5 extras).
+- Plan coverage: 290 of 320 (90.6%) counting the 10 Team views as commands.
+- Skills still missing: 30 (5 named in the plan, 25 unnamed slots).
+- Agents on disk: 110 (106 roster seats + 4 extras).
 - Commands on disk: 110 (including all 10 Team views).

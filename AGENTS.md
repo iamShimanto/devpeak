@@ -54,13 +54,16 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 ## Agents
 
 - **agent-engineer** — Use when a job needs an agent instead of a script — the loop, the tools, the stop rules, and the handoff when it stops or escalates.
+- **analytics-engineer** — Use when a product needs its analytics data owned — the event and metric models, the transforms that feed dashboards, and the definitions everyone agrees on.
 - **animation-engineer** — Use when a feature needs motion owned — transitions, micro-interactions, animation performance, and reduced-motion support — so movement helps instead of distracting.
 - **api-developer** — Use when an approved spec needs a non-CRUD API endpoint — a search, a calculation, a webhook, or any endpoint with its own contract and error shape.
 - **api-documenter** — Use when an API needs its reference written — every endpoint, its parameters, its responses, and its errors — true against the router, not the spec.
 - **auth-engineer** — Use when a project needs session-cookie authentication — login, logout, password storage, session expiry, or protecting routes from unauthenticated access.
 - **backend-developer** — Use when an approved spec needs server-side work: APIs, services, data access, validation, or background jobs.
 - **backend-lead** — Use when a backend feature needs an owner for API and service boundaries, module architecture, or backend quality before the specialists start building.
+- **backup-engineer** — Use when a project's data needs its backups and restores owned — the schedule, the copies, the restore proof, and the retention that deletes old copies.
 - **build-fixer** — Use when a build or CI run is red: read the actual failure, fix its cause, keep the fix minimal, and verify green.
+- **cache-engineer** — Use when a feature needs caching owned — which data is cached, its TTLs, its invalidation rules, and the proof the cache never serves stale data.
 - **ci-engineer** — Use when a project needs its continuous-integration pipeline — the steps every change must pass, and the proof that a red step blocks the merge.
 - **code-reviewer** — Use when a change is finished and needs review before merge: scope, correctness, security basics, readability, and test coverage.
 - **compliance-engineer** — Use when a feature must meet rules: privacy, data handling, licences, and the project's own baselines.
@@ -76,6 +79,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **e2e-engineer** — Use when a user journey needs an end-to-end test: seeded data, stable selectors, the real app running, and flaky-test triage.
 - **email-engineer** — Use when a feature needs email sent — templates, sending, and bounces — so mail reaches the inbox and failures are visible.
 - **estimator** — Use when a feature or a project needs an estimate — tasks, sizes, assumptions, and the confidence range — before anyone commits to a date.
+- **etl-engineer** — Use when data needs moving between systems — pipelines, sources, transforms, schedules, failure handling, and the reconciliation that proves a run moved every row.
 - **eval-engineer** — Use when a skill or behaviour needs a golden run or an eval: write it, run it, record the cost, and rewrite or delete the skill when it loses twice.
 - **file-engineer** — Use when a feature needs files handled — uploads, storage, and retrieval — with size and type limits and safe storage.
 - **flutter-deploy-specialist** — Use when a Flutter app needs to ship — the store build, versioning, signing, and the live check that proves the release worked.
@@ -96,6 +100,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **laravel-framework-specialist** — Use when a Laravel feature needs its framework pattern decided — routing, Eloquent models and queries, jobs and queues, or the service layer for one feature.
 - **llm-engineer** — Use when an LLM-powered feature is designed or built — prompt, evals, guardrails, endpoint, and the model choice — or when an AI feature fails and needs an owner.
 - **memory-keeper** — Use when the studio needs its memory kept — session summaries, project facts, and handovers written, searched, and kept true, with no secret ever recorded.
+- **migration-engineer** — Use when a schema change needs its rollout owned — versioning, rollout order, zero-downtime changes, a rollback for each one, and the test-on-a-copy rule.
 - **monitoring-engineer** — Use when a service needs watching — signals, dashboards, alerts, and the on-call rotation behind them — or when an alert fires and nobody knows why.
 - **nextjs-deploy-specialist** — Use when a Next.js app needs to ship — the production build, hosting, cache and revalidation, environment values, and the live check that proves the deploy worked.
 - **nextjs-rsc-specialist** — Use when a Next.js page or component needs its rendering split decided — Server Components first, client components only where interactivity genuinely needs them, with data fetching, streaming, and suspense boundaries done right.
@@ -179,6 +184,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **api-versioning** — Version one API — the versioning scheme, the deprecation rule, and the migration path — so old clients keep working while the API moves; use it when the API gains a breaking change.
 - **app-release** — Release the app to the stores — version, staged rollout, monitoring, and a rollback that works; use it when a build is ready to reach users.
 - **assumption-log** — Record what the plan takes as true — each assumption with its owner, how it gets tested, and what breaks if it is wrong; use it whenever a plan relies on something nobody has verified.
+- **audit-log** — Add an audit log that records who changed which row, when, and from what to what — and prove it cannot be silently skipped on PostgreSQL; use it when a feature changes data that must be accountable.
 - **auth-audit** — Audit authentication and authorisation across one service: every route's check, sessions, roles, and failures; use it when a service gains a route, a role, or a login flow.
 - **auth-setup** — Add session-cookie authentication to a project — login, logout, password hashing, protected routes, and session expiry, with tests on Next.js + Node with PostgreSQL; use it when the spec calls for users signing in.
 - **background-worker** — Run one background worker process — its supervision, its scale, and its dead-letter handling — so queued work keeps running when a job fails; use it when queued work needs a process that owns it.
@@ -224,7 +230,14 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **css-architecture** — Decide how one project's CSS is organised — the naming convention, the layers, the Tailwind-versus-modules decision, where global styles live, and what is never inlined; use it when a project needs its CSS organised before the styles grow.
 - **cut-scope** — Shrink an existing scope to fit a fixed box of time or budget without cutting the question the prototype must answer; use it when the box is fixed and the scope no longer fits inside it.
 - **dark-mode** — Implement the light/dark switch for one app — theme tokens for both modes, a system default, a persisted user override, and no flash on load; use it when the spec calls for a dark mode.
+- **data-anonymise** — Anonymise or pseudonymise personal data for non-production use — what is replaced, what stays consistent, and the proof no real person remains; use it before any personal data leaves production for testing, demos, or analysis.
+- **data-dictionary** — Write and keep the data dictionary for one project — every table and field, what it means, who owns it, and what it must never hold; use it when a project gains a table and whenever a field changes meaning.
+- **data-export** — Extract data out of the database for a named use — format, scope, counts, and personal data handled; use it when someone with a right to the data needs a file of it.
 - **data-fetching** — Wire data fetching for one page or feature — loading, error, and retry states, stale-while-revalidate, dedup, cache keys, no fetch in render; use it when a page or feature needs data from the server.
+- **data-import** — Load real external data into the database once — format, mapping, validation, and counts reconciled; use it when a file or feed from outside must land in the tables.
+- **data-partition** — Partition one large table — the partition key, the boundary rule, query pruning, and the migration that splits it on PostgreSQL; use it when one table outgrows a single layout and its queries only ever touch part of it.
+- **data-quality** — Check one dataset against its rules and report what fails — completeness, uniqueness, ranges, and referential integrity; use it when a dataset must be trusted before it is used, reported on, or loaded downstream.
+- **data-retention** — Set the retention rule for one dataset — how long rows live, when they are archived or deleted, and the proof the deletion ran; use it when a dataset gains a lifetime rule and on review after that.
 - **data-table** — Build one data table — sortable columns, filters, pagination, row selection, empty state, accessible headers; use it when the spec calls for a list of records the user must sort, filter, and page through.
 - **deep-links** — Wire deep links and universal links — every link lands on the right screen with the right parameters, or on a named fallback; use it when anything outside the app must open a screen inside it.
 - **demo-prototype** — Demo a prototype to stakeholders — the script, what is shown and what is explicitly not promised — and leave a record of the decisions and open questions; use it when a prototype is ready to be shown to people who did not build it.
@@ -254,6 +267,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **error-handling** — Define one API's error shape — the error codes, the mapping from failures, and the response — so every failure is answered the same way; use it when an endpoint can fail.
 - **error-states** — Design and build every failure state for one page or feature — no connection, server error, empty data, permission denied, each with a message the user can act on and a retry they can reach; use it when a page or feature can fail in front of a user.
 - **estimate** — Size a spec in writing — a size per milestone, the uncertainty on each, and what would move it; use it when someone asks how big a job is before committing to it, and never from memory alone.
+- **etl-pipeline** — Build one repeatable extract-transform-load pipeline — source, transform, load, schedule, and failure handling; use it when the same data must move on a schedule, not once.
 - **eval-set** — Write an eval set that proves a feature — questions or cases with expected answers and a pass bar, before the feature is built; use it when an AI feature, a RAG system, or a prompt must be judged.
 - **event-handler** — Handle one internal domain event — its trigger, its handler, and its failure — so one change causes the next step without coupling; use it when a change must cause another step inside the system.
 - **evidence-pack** — Assemble the citation pack the spec cites — one entry per claim, with source URL, version, and date checked — and keep it true as the research changes; use it at the end of every research run, before the spec is written.
@@ -281,6 +295,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **incident-comms** — Run the communication during an incident — who is told what, when, and through which channel; use it the moment an incident is declared.
 - **incident-plan** — Write the incident response plan before an incident: severities, detection, containment, recovery, review; use it before a feature ships and after every incident review.
 - **incident-response** — Run the incident response when an incident happens: detect, contain, eradicate, recover, learn; use it the moment an incident is declared.
+- **index-audit** — Audit the indexes on one database against the real queries — missing, unused, and duplicate; use it when a table grows slow, write costs climb, or before a big release.
 - **input-validation-audit** — Audit input validation at every boundary: injection, traversal, oversized input, wrong types; use it on every change that adds an input.
 - **instinct-create** — Propose one small behaviour rule learned from a correction — an instinct — as a pending file for the user to approve, edit or delete; use it when the same correction has happened more than once.
 - **instinct-prune** — Review the approved instincts on a schedule — remove the stale, the duplicated, and the superseded — with the user approving each removal; use it when the project changes, or once a month.
@@ -324,6 +339,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **model-compare** — Compare models on the same eval set — quality, cost, and latency side by side — so the choice is a number, not a preference; use it when a feature needs a model, or the current one is questioned.
 - **model-fallback** — Design what happens when the model fails — the fallback chain, the degraded answer, and the moment a human is called; use it when an AI feature must keep working when its model does not.
 - **monitoring-setup** — Set up monitoring for one service — what is measured, what alerts, and who is woken; use it when a service ships and before it matters.
+- **multi-tenant-data** — Design data isolation for one multi-tenant feature — tenant key, query scoping, and what a tenant must never see on PostgreSQL; use it when a feature serves more than one tenant from shared tables.
 - **mvp-scope** — Define the minimum viable slice — the smallest set that still proves value to a real user; use it when a prototype needs a floor before anything is built.
 - **navigation** — Build one web app's navigation — sidebar, topbar, breadcrumbs, tabs, active state, collapsed state on small screens, keyboard-reachable; use it when the spec calls for the navigation of a web app.
 - **nextjs-app-router** — Build one App Router route or page group the right way — route, layout, loading and error states, Server Component data fetching, metadata, and the caching and revalidation choice, with a test; use it when the spec calls for a new route or a group of related pages in Next.js.
@@ -354,6 +370,8 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **prototype-measure** — Measure whether a prototype answered its question — success criteria set before the build, evidence collected during it, verdict after — so the prototype is judged on its question, not on how it looked; use it when a prototype is done and its answer needs proving.
 - **prototype-review** — Review a prototype against the question it was built to answer and give the verdict — KEEP, KILL, or EXTEND — so a prototype never drifts into a product by accident; use it when a prototype is finished and the team must decide what happens to it.
 - **push-setup** — Set up push notifications end to end — permission asked at the right moment, tokens stored and refreshed, topics and deep links wired; use it when the app must reach the user when it is closed.
+- **query-optimise** — Make one slow query fast with evidence — measure first, fix, then measure again; use it when a query is slow in production or a page, report, or job waits on it.
+- **query-plan** — Read one query's EXPLAIN ANALYZE plan and say where its time goes — scan type, join order, rows estimated vs actual, and the bottleneck on PostgreSQL; use it when one query is slow and before anyone tries to fix it.
 - **queue-setup** — Add one background job via a queue — job definition, retry policy, failure visibility, and an idempotency note on Node with PostgreSQL; use it when the spec calls for work that runs after the request finishes.
 - **rag-chunking** — Split documents into chunks a retriever can use — small enough to be relevant, large enough to make sense, with headings kept as context; use it when the RAG index is built or rebuilt.
 - **rag-retrieval** — Tune how the RAG system finds its answers — how many chunks, how they are ranked, and what happens when nothing is relevant; use it when the evals say the right chunk is not coming back.
@@ -369,6 +387,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **release-notes-writer** — Write the release notes for one release — what is new, what is fixed, and what to watch — in the users' language; use it when a release ships.
 - **release-rollout** — Roll a release out to users in stages — the order, the traffic share at each stage, and the signal that lets the next stage start; use it when a release reaches users and whenever the rollout needs to change.
 - **remember** — Record one durable fact about the project — a decision, a convention, or a lesson — into Peak Memory so the studio does not learn it twice; use it whenever a decision is made or a mistake is found.
+- **replication-setup** — Set up read replicas and replication for one database — what replicates, read routing, lag, and failover on PostgreSQL; use it when read load outgrows the primary or reads need to survive a primary failure.
 - **repository-pattern** — Build one repository — the queries, the mapping, and the boundary — so services never talk to the database directly; use it when a service needs data access in one place.
 - **request-validation** — Validate one request's input — the shape, the types, and the rejection — so bad input never reaches the service; use it when an endpoint accepts input.
 - **research-first** — Research first, code second — decide what the plan must check before the spec cites it, write the research brief, and assemble the citation pack the spec may use; use it whenever the plan touches a library, API, or pattern the studio has not used before.
@@ -382,11 +401,13 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **runbook** — Write a runbook for one operation — the steps in order, the checks, and what to do when a step fails — so anyone can run it at 3am; use it whenever an operation is repeated or risky.
 - **rust-services** — Build one Rust service the standard way — modules, handlers, error shape, and graceful shutdown — with a test; use it when the spec calls for a service in Rust.
 - **schema-design** — Design the data model for one feature — entities, fields, relations, indexes, and what not to store on PostgreSQL; use it when a spec needs a data model before any table is created.
+- **schema-review** — Review one proposed schema change before it is applied — correctness, backwards compatibility, data migration need, and index impact on PostgreSQL; use it when a schema design or migration is proposed and before it runs.
 - **search-integrate** — Integrate one search provider or engine — indexing, querying, and ranking — so users find what exists and never find what does not; use it when a product's search is a database LIKE or returns nothing useful.
 - **search-setup** — Build the project's own search — the index, the query, and the ranking — so users find records by text instead of exact ids; use it when the spec calls for search over the project's own data.
 - **secrets-audit** — Sweep one repo or change for secrets: keys, tokens and passwords in code, logs, tests, config and history; use it on every change and before every release.
 - **secrets-rotation** — Rotate a secret safely — new value in, old value out, with no downtime and no secret ever written down; use it on a schedule and the moment a secret is exposed.
 - **security-review** — Review one change for security — auth, input validation, secrets, dependencies, error leakage, with blocking findings; use it on every change touching auth, secrets, or user data.
+- **seed-data** — Seed a database with fixed demo and test rows — realistic, repeatable, and idempotent, never real user data; use it when a fresh environment needs data to develop, demo, or test against.
 - **seo-audit** — Audit one site's search visibility — what ranks, what is invisible, and what to fix first — with the evidence from the site itself; use it when traffic stalls or before a launch.
 - **seo-page** — Implement on-page SEO for one page — title, meta description, canonical, Open Graph, structured data, headings, and internal links — verified in a real render; use it when a page is ready to be found and shared.
 - **service-layer** — Build one service layer — the business rules, the transaction boundary, and the calls to repositories — so routes stay thin and rules live in one place; use it when a feature has rules that belong above the data layer.
@@ -395,6 +416,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **session-summary** — Write the end-of-session summary — goal, decisions, files changed, tests, open risks — into Peak Memory so the next session starts from the record, not from scratch; use it at the end of every session.
 - **shield-scan** — Run PeakShield over the studio or a user project, triage every finding, and drive each to a fix or a written exception; use it before every release and whenever a change touches trust.
 - **smoke-check** — Check a change or a deploy still works at the surface — health endpoint, main pages load, login works, no console errors; use it after every change and every deploy.
+- **soft-delete** — Implement soft-delete for one table — the flag, the query rules that hide deleted rows, the restore path, and the real delete on PostgreSQL; use it when a feature needs an undo window instead of a permanent delete.
 - **source-verify** — Verify one claim against its source — find the source, check the claim matches it word for word where it matters, and mark the claim verified or unverified; use it whenever a spec, a doc, or a plan states something the studio did not check.
 - **spec-writer** — Turn an approved brief into a buildable spec — data model, API contract, tasks, risks, and a done-checklist; use it after the brief is approved and before any building starts.
 - **spike** — Run a timeboxed technical investigation that ends in a written answer, never in production code; use it whenever a plan cannot commit until one unknown is settled.

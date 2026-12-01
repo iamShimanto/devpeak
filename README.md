@@ -780,7 +780,7 @@ See [docs/EVALS.md](docs/EVALS.md) for how evals work,
 [docs/EVAL-REPORT.md](docs/EVAL-REPORT.md) for the published report
 — generated from a real run, never hand-written.
 
-Current: 105 agents, 268 skills, 35 rules, 110 commands, 180 templates.
+Current: 110 agents, 285 skills, 35 rules, 110 commands, 180 templates.
 
 - **Coverage audit (new):** `scripts/coverage.py` generates
   `core/skills/INDEX.md`, `core/agents/INDEX.md` and
@@ -1131,6 +1131,77 @@ The fourth slice finishes the biggest remaining gap: Start and plan,
   has not confirmed the rounding against the real spreadsheet), M2/M3
   planned but not built, no live harness run. Evals: 268/268 skills
   + 110/110 commands, all globals PASS; studio tests 1164/1164.
+
+## Phase 2 remainder — slice 5: Data family (17 skills + 5 agents)
+
+The fifth slice finishes the Data family: 3/20 → 20/20.
+Current: 110 agents, 285 skills, 35 rules, 110 commands, 180
+templates. Coverage: 290 of 320 (90.6%), 30 skills still missing
+(5 named in the plan, 25 unnamed slots).
+
+- **The 17 skills:** the 7 the plan names that were still missing —
+  seed-data (small, realistic, idempotent seed data from the data
+  model), query-optimise (read the plan, fix the query or the
+  index, prove the improvement with measured timings),
+  data-import (one real external file into the tables, with a dry
+  run, validation, and counts reconciled), data-export (a named
+  extract with format, scope, counts, and personal data handled),
+  index-audit (the indexes a workload actually uses, the ones it
+  never touches, and the ones missing), etl-pipeline (a repeatable
+  nightly load with schedule, failure handling, and a reconciliation
+  that proves every row moved), data-quality (the rules a dataset
+  must pass before it is trusted, with a verdict that blocks use) —
+  plus the 10 slots the plan leaves unnamed ("+ 10 more"), named in
+  this slice and recorded as slice-named, never as plan-named:
+  schema-review, query-plan, data-dictionary, audit-log,
+  soft-delete, multi-tenant-data, data-retention,
+  replication-setup, data-partition, data-anonymise. **The 5
+  agents:** the plan's Data group, all missing until now —
+  cache-engineer, migration-engineer, analytics-engineer,
+  etl-engineer, backup-engineer (database-engineer already
+  existed). The plan names no new commands for this family; /backup
+  is now owned by backup-engineer instead of devops-engineer, and
+  /seed now chains seed-data instead of migration. No new commands
+  invented. Each skill states its distinction from its near
+  neighbour in its own file; `validate_core.py` gains
+  `check_data()` enforcing all 49 distinction lines. Every Context
+  line matches `peak_context.py measure` exactly (17/17) — none
+  came in over the 2,000-token budget (the largest is 1,799), so no
+  pruning was needed. `studio-help` lists all 17 skills and all 5
+  agents and grew 12,747 → 13,319 tokens — still the one budget
+  exception, its recorded count updated. Its own Context line said
+  ~11,109, stale since at least Phase 13 — corrected to ~13,319
+  in the same step.
+- **Proof run:** the whole Data loop run on a real local
+  PostgreSQL 16 (`slice5_loans`, 480,005 loans) — migration 001
+  applied, rolled back, and re-applied; the seed run twice with
+  identical counts (3 borrowers, 5 loans); a data-quality check
+  that caught 3 planted bad rows (1 NULL due_date, 1 negative
+  amount, 1 dangling borrower) and passed clean after the fix,
+  after which migration 002 added the borrower foreign key and a
+  dangling insert was refused by the database; an index audit on
+  480,000 loans that found the overdue query doing a parallel
+  sequential scan (58.2 ms) and fixed it with one composite index
+  (0.45 ms, ~130× faster, 312 overdue rows); an export + import
+  round-trip that preserved all 480,005 rows; a 1,200-row partner
+  import reconciled exactly (1,184 created, 12 duplicates skipped,
+  4 rejected — and a second run created 0 rows); a nightly ETL load
+  of 12,400 payments into 124 branch-day totals, re-run loading 0
+  new rows, with the sums reconciled to the taka (32,227,200 =
+  32,227,200); an audit-log trigger that recorded the actor and the
+  before/after of a status change and refused an UPDATE against the
+  log itself; soft-delete hiding, restoring, and purging a loan;
+  three multi-tenant leak tests returning 0 rows; a retention purge
+  (1,290 → 50 activity logs); a monthly partition of payments with
+  pruning proved by the plan; an anonymised copy with zero real
+  phones, national IDs, or emails surviving; a pg_dump backup
+  restored with identical counts (480,006 loans); and a streaming
+  standby on port 5433 (state `streaming`, async) that served reads
+  (480,006 loans) and, after the primary was stopped, promoted in
+  4 seconds and accepted a write. Proof saved at
+  `workspace/devpeak-live-tests-proof/phase2-slice5-data/`. Evals:
+  285/285 skills + 110/110 commands, all globals PASS; studio
+  tests 1208/1208.
 
 ## Contributing
 

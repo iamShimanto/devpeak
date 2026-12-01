@@ -18,7 +18,7 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:database-engineer | Writes the seed from the data model. |
-| 2 | skill:migration | Keeps the seed with the migration flow so it stays repeatable. |
+| 2 | skill:seed-data | Writes the seed from the data model, idempotent by natural key, and keeps it with the migration flow so it stays repeatable. |
 
 ## Inputs
 

@@ -1,6 +1,6 @@
 """Studio tests: Context Engine + the budget gate (Phase 13).
 
-One check per skill (268): the skill's full-load context is
+One check per skill (285): the skill's full-load context is
 within the 2,000-token budget, OR it is listed in
 scripts/context-budget-exceptions.json with its reason and a
 token count that matches the measurement. Plus the engine flows,
@@ -15,7 +15,7 @@ proved in a fresh temp dir per check:
 - a prune drops filed entries and leaves pinned items intact;
 - a recorded run is reported back.
 
-Total: 268 + 7 = 275 checks.
+Total: 285 + 7 = 292 checks.
 """
 import json
 import os

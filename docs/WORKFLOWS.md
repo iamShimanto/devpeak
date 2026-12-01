@@ -734,6 +734,52 @@ float trap the fixtures were designed to catch (10010 × 9% / 12 =
 Proof log + project:
 `workspace/devpeak-live-tests-proof/phase2-slice4-start-plan/`.
 
+## Phase 2 remainder — slice 5: Data family, the whole loop on a real database
+
+Slice 5 finishes the Data family: 3/20 → 20/20 (110 agents, 285
+skills — coverage 290 of 320, 90.6%). The plan names 10 of the 20
+(schema-design, migration, seed-data, query-optimise, backup-plan,
+data-import, data-export, index-audit, etl-pipeline, data-quality)
+and leaves 10 slots unnamed ("+ 10 more"); the slice names the
+other 10 — schema-review, query-plan, data-dictionary, audit-log,
+soft-delete, multi-tenant-data, data-retention, replication-setup,
+data-partition, data-anonymise. The plan's Data agent group was
+missing 5 of 6 — cache-engineer, migration-engineer,
+analytics-engineer, etl-engineer, backup-engineer — all five now
+exist (database-engineer already did). The plan names no new
+commands for this family; /backup moves from devops-engineer to
+backup-engineer and /seed now chains seed-data instead of
+migration. No new commands invented. Each skill states its
+distinction from its near neighbour in its own file;
+`validate_core.py` gains `check_data()` enforcing all 49
+distinction lines. Every Context line matches `peak_context.py
+measure` exactly (17/17) — none over the 2,000-token budget, the
+largest at 1,799 tokens, so no pruning was needed; `studio-help`
+grew 12,747 → 13,319 tokens, still the one budget exception, its
+recorded count updated (its own Context line said ~11,109, stale
+since at least Phase 13 — corrected in the same step). Proof: the
+whole Data loop on a real local PostgreSQL 16 — migration 001
+applied, rolled back, re-applied; seed run twice, counts identical;
+a data-quality check catching 3 planted bad rows, clean after the
+fix, then the foreign key added and a dangling insert refused; an
+index audit finding the overdue query at 58.2 ms on a sequential
+scan and fixing it to 0.45 ms with one composite index; an export +
+import round-trip preserving all 480,005 rows; a 1,200-row partner
+import reconciled exactly (1,184 + 12 + 4) and idempotent on a
+second run; a nightly ETL load of 12,400 payments into 124
+branch-day totals, re-run loading 0 rows, sums reconciled
+(32,227,200 = 32,227,200); an audit-log trigger recording actor
+and before/after and refusing edits to the log; soft-delete hide,
+restore, and purge; three multi-tenant leak tests returning 0 rows;
+a retention purge (1,290 → 50); a monthly partition with pruning
+proved by the plan; an anonymised copy with zero real values
+surviving; a pg_dump backup restored with identical counts; and a
+streaming standby (port 5433, state `streaming`, async) that served
+reads and, after the primary was stopped, promoted in 4 seconds and
+accepted a write. Proof
+log + project:
+`workspace/devpeak-live-tests-proof/phase2-slice5-data/`.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
@@ -827,7 +873,14 @@ skills alone and rendered in a real browser (8/8 contract tests,
 (22/22: the 10 plan-named skills still missing plus 8 slots the plan
 left unnamed, named in the slice), proven by the full Start-and-plan
 loop run on monthly statements and one sprint executed end to end
-(8/8 tests green). Next slices take the remaining ~47 missing skills family
+(8/8 tests green), and slice 5 the Data family
+(20/20: the 7 plan-named skills still missing plus 10 slots the plan
+left unnamed, named in the slice, plus the 5 missing Data agents),
+proven by the whole Data loop on a real local PostgreSQL 16
+(migration + rollback + re-apply, seed twice, quality gate catching
+3 planted bad rows, index audit 58.2 ms → 0.45 ms, import
+reconciled 1,184 + 12 + 4, ETL sums reconciled, backup restored
+with identical counts, failover rehearsal 4 s). Next slices take the remaining ~30 missing skills family
 by family — then the
 harness waves (Gemini CLI, Qoder, Kimi Code, Zed, then VS
 Code/Copilot, Qwen, Trae, Kiro, then CodeBuddy, Grok, OpenClaw, Pi,

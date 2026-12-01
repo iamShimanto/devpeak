@@ -9,7 +9,7 @@ One check per item, via subTests:
 - every rule: the file exists, is non-empty, has a title heading.
 
 Pinned counts (update deliberately when the roster grows):
-105 agents + 110 commands + 35 rules = 250 checks.
+110 agents + 110 commands + 35 rules = 255 checks.
 """
 import os
 import re
@@ -27,7 +27,7 @@ from helpers import (ROOT, agent_path, command_path, has_done_checklist,
                      list_rule_names, list_skill_names, parse_frontmatter,
                      read_text)
 
-EXPECTED_AGENTS = 105
+EXPECTED_AGENTS = 110
 EXPECTED_COMMANDS = 110
 EXPECTED_RULES = 35
 CHAIN_REF_RE = re.compile(r"\b(agent|skill):([A-Za-z0-9][A-Za-z0-9\-]*)")

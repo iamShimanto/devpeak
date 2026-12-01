@@ -214,6 +214,32 @@ START_PLAN_SKILLS = (
 START_PLAN_AGENTS = (
     "producer", "technical-director", "estimator")
 
+# Data (Phase 2 remainder, slice 5). The plan §8 names 10 skills
+# (schema-design, migration, seed-data, query-optimise, backup-plan,
+# data-import, data-export, index-audit, etl-pipeline, data-quality)
+# and leaves 10 slots unnamed ("+ 10 more"). Three of the named
+# skills already exist (schema-design, migration, backup-plan); the
+# other 7 were built in slice 5, along with the 10 unnamed slots,
+# named in slice 5: schema-review, query-plan, data-dictionary,
+# audit-log, soft-delete, multi-tenant-data, data-retention,
+# replication-setup, data-partition, data-anonymise. The plan's 6
+# Data agents are database-engineer, cache-engineer,
+# migration-engineer, analytics-engineer, etl-engineer,
+# backup-engineer; the first already exists, the other 5 were built
+# in slice 5. The plan also names backup-plan under Data and
+# load-test under Quality testing — both are counted in their plan
+# family here, not in Ship (see the audit note below).
+DATA_SKILLS = (
+    "schema-design", "migration", "seed-data", "query-optimise",
+    "backup-plan", "data-import", "data-export", "index-audit",
+    "etl-pipeline", "data-quality", "schema-review", "query-plan",
+    "data-dictionary", "audit-log", "soft-delete",
+    "multi-tenant-data", "data-retention", "replication-setup",
+    "data-partition", "data-anonymise")
+DATA_AGENTS = (
+    "database-engineer", "cache-engineer", "migration-engineer",
+    "analytics-engineer", "etl-engineer", "backup-engineer")
+
 # Prototype and explore (Phase 2 remainder, slice 1). The plan §8
 # names 6 skills (prototype, spike, poc-to-production, cut-scope,
 # mvp-scope, experiment) and leaves 6 slots unnamed ("+ 6 more").
@@ -346,7 +372,7 @@ FAMILY_MEMBERS = {
     "Research": RESEARCH_SKILLS,
     "Build frontend": FRONTEND_SKILLS,
     "Build backend": BACKEND_SKILLS,
-    "Data": ("schema-design", "migration", "backup-plan"),
+    "Data": DATA_SKILLS,
     "Mobile": MOBILE_SKILLS,
     "AI and LLM": AI_SKILLS,
     "Quality testing": (

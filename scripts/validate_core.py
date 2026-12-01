@@ -75,8 +75,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from validate_data import (
     AI_AGENTS, AI_SKILLS, AI_TEMPLATES, BACKEND_AGENTS,
-    BACKEND_SKILLS, CONTEXT_SKILLS, FRONTEND_AGENTS,
-    FRONTEND_SKILLS,
+    BACKEND_SKILLS, CONTEXT_SKILLS, DATA_AGENTS, DATA_SKILLS,
+    FRONTEND_AGENTS, FRONTEND_SKILLS,
     DOCS_AGENTS, DOCS_SKILLS, GROWTH_SKILLS, INTEGRATION_SKILLS,
     MOBILE_SKILLS, MOBILE_TEMPLATES, PROTOTYPE_AGENTS,
     PROTOTYPE_SKILLS, RESEARCH_AGENTS,
@@ -732,7 +732,7 @@ class Checker:
             "incident": ("agent:incident-engineer",
                          "skill:incident-response", "skill:incident-comms",
                          "skill:postmortem"),
-            "backup": ("agent:devops-engineer", "skill:backup-plan",
+            "backup": ("agent:backup-engineer", "skill:backup-plan",
                        "skill:restore-runbook"),
             "restore": ("skill:restore-runbook",
                         "skill:deploy-verification"),
@@ -1397,6 +1397,166 @@ class Checker:
                 self.fail("core/skills/%s/SKILL.md: must name %r, so the "
                           "two are never confused" % (skill, other))
 
+    def check_data(self):
+        """Data (Phase 2 remainder, slice 5): the 20 family skills
+        exist, the 6 Data agents exist, and the distinction lines
+        between near-neighbour skills stay visible, so no two are
+        ever confused. backup-plan belongs to Data and load-test to
+        Quality testing per the plan — neither is re-counted here."""
+        for name in DATA_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Data family is missing skill %r" % name)
+        for name in DATA_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("Data family is missing agent %r" % name)
+        distinctions = (
+            ("seed-data", "migration",
+             "seed-data fills rows; migration changes the schema"),
+            ("seed-data", "data-import",
+             "seed-data is fixed demo rows; data-import loads real "
+             "external data"),
+            ("seed-data", "data-quality",
+             "seed-data fills rows; data-quality checks the values"),
+            ("query-optimise", "query-plan",
+             "query-optimise fixes what the plan finds; query-plan "
+             "reads the plan"),
+            ("query-optimise", "index-audit",
+             "query-optimise fixes one measured query; index-audit "
+             "reviews every index"),
+            ("query-optimise", "schema-design",
+             "query-optimise works with the schema as it is; "
+             "schema-design shapes the model"),
+            ("data-import", "data-export",
+             "data-import brings data in; data-export takes it out"),
+            ("data-import", "etl-pipeline",
+             "data-import is one load; etl-pipeline is the repeatable "
+             "pipeline"),
+            ("data-import", "seed-data",
+             "data-import loads real data; seed-data is fixed demo "
+             "rows"),
+            ("data-export", "data-import",
+             "data-export takes data out; data-import brings it in"),
+            ("data-export", "backup-plan",
+             "data-export is data for use; backup-plan is a copy for "
+             "restore"),
+            ("data-export", "data-anonymise",
+             "data-export moves data out; data-anonymise makes "
+             "personal data safe to share"),
+            ("index-audit", "query-optimise",
+             "index-audit reviews every index; query-optimise fixes "
+             "one measured query"),
+            ("index-audit", "schema-design",
+             "index-audit reviews indexes against real queries; "
+             "schema-design chooses the initial ones"),
+            ("index-audit", "data-partition",
+             "index-audit reviews indexes; data-partition changes "
+             "which indexes are needed"),
+            ("etl-pipeline", "data-import",
+             "etl-pipeline is the repeatable pipeline; data-import "
+             "is one load"),
+            ("etl-pipeline", "data-quality",
+             "etl-pipeline moves the data; data-quality checks it"),
+            ("etl-pipeline", "data-export",
+             "etl-pipeline is the whole pipeline; data-export is "
+             "one extract"),
+            ("data-quality", "etl-pipeline",
+             "data-quality checks the data; etl-pipeline moves it"),
+            ("data-quality", "audit-log",
+             "data-quality checks values; audit-log records who "
+             "changed them"),
+            ("data-quality", "seed-data",
+             "data-quality checks values; seed-data fills rows that "
+             "must pass the checks"),
+            ("schema-review", "schema-design",
+             "schema-review judges a proposed change; schema-design "
+             "proposes it"),
+            ("schema-review", "migration",
+             "schema-review judges the change; migration applies it"),
+            ("schema-review", "index-audit",
+             "schema-review checks the index impact of a change; "
+             "index-audit checks indexes in production"),
+            ("query-plan", "query-optimise",
+             "query-plan reads the plan; query-optimise fixes what "
+             "it finds"),
+            ("query-plan", "index-audit",
+             "query-plan shows which index was used; index-audit "
+             "decides which should exist"),
+            ("data-dictionary", "schema-design",
+             "data-dictionary documents what fields mean; "
+             "schema-design writes the tables"),
+            ("data-dictionary", "data-quality",
+             "data-dictionary defines the rules; data-quality "
+             "checks them"),
+            ("audit-log", "logging-setup",
+             "audit-log records who changed which row; "
+             "logging-setup records service events"),
+            ("audit-log", "data-quality",
+             "audit-log records changes; data-quality checks values"),
+            ("audit-log", "soft-delete",
+             "audit-log records the delete; soft-delete keeps the "
+             "row"),
+            ("soft-delete", "migration",
+             "soft-delete is the pattern; migration adds the column"),
+            ("soft-delete", "data-retention",
+             "soft-delete keeps the row for the undo window; "
+             "data-retention decides when it is really deleted"),
+            ("soft-delete", "audit-log",
+             "soft-delete keeps the row; audit-log records the "
+             "delete"),
+            ("multi-tenant-data", "rbac-setup",
+             "multi-tenant-data isolates whose data it is; "
+             "rbac-setup controls who may do what"),
+            ("multi-tenant-data", "data-partition",
+             "multi-tenant-data is logical isolation; "
+             "data-partition is physical layout"),
+            ("multi-tenant-data", "schema-design",
+             "multi-tenant-data decides how tenants share tables; "
+             "schema-design writes the tables"),
+            ("data-retention", "backup-plan",
+             "data-retention deletes originals; backup-plan keeps "
+             "copies"),
+            ("data-retention", "soft-delete",
+             "data-retention decides when a row is really deleted; "
+             "soft-delete keeps it for the undo window"),
+            ("data-retention", "data-anonymise",
+             "data-retention deletes the row; data-anonymise keeps "
+             "the shape without the person"),
+            ("replication-setup", "backup-plan",
+             "replication-setup is a live copy for reads; "
+             "backup-plan is a point-in-time copy for restore"),
+            ("replication-setup", "connection-pool",
+             "replication-setup adds read endpoints; "
+             "connection-pool reuses connections"),
+            ("replication-setup", "disaster-recovery",
+             "replication-setup keeps the service up; "
+             "disaster-recovery brings it back"),
+            ("data-partition", "index-audit",
+             "data-partition changes which indexes are needed; "
+             "index-audit reviews the indexes"),
+            ("data-partition", "schema-design",
+             "data-partition changes the physical layout; "
+             "schema-design chooses the shape"),
+            ("data-partition", "query-optimise",
+             "data-partition prunes rows before the query sees "
+             "them; query-optimise rewrites the query"),
+            ("data-anonymise", "data-export",
+             "data-anonymise makes personal data safe to share; "
+             "data-export moves data out"),
+            ("data-anonymise", "ai-privacy",
+             "data-anonymise scrubs data for non-production use; "
+             "ai-privacy keeps personal data out of AI calls"),
+            ("data-anonymise", "data-retention",
+             "data-anonymise keeps the shape without the person; "
+             "data-retention deletes the row"),
+        )
+        for skill, other, _why in distinctions:
+            path = os.path.join(CORE_SKILLS, skill, "SKILL.md")
+            if os.path.isfile(path) and other not in read_text(path):
+                self.fail("core/skills/%s/SKILL.md: must name %r, so the "
+                          "two are never confused" % (skill, other))
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -1622,6 +1782,7 @@ class Checker:
         self.check_build_backend()
         self.check_build_frontend()
         self.check_start_plan()
+        self.check_data()
         self.check_no_model_names()
         self.check_names()
         self.check_links()
