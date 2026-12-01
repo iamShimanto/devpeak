@@ -64,7 +64,7 @@ Over budget: **1** — studio-help (10792 tokens, excepted: It lists the whole r
 | --- | --- | --- | --- |
 | 1 | Harness parity | 100% in all 3 harnesses | SIMULATED — 573/573 cells pass as parity checks; no live harness run yet |
 | 2 | Test suite | 600+ tests, 0 fail | GREEN — 990 checks, 0 fail |
-| 3 | Install + first win | 5 min / 10 min | MEASURED — fresh clone 4.5 s, gate 54.2 s, slowest harness install 1.0 s (budget 300 s); run on commit b6347ab; first win proved separately by the Phase 12 stranger test |
+| 3 | Install + first win | 5 min / 10 min | MEASURED — fresh clone 3.2 s, gate 45.7 s, slowest harness install 0.8 s (budget 300 s); run on commit 471e61c; first win proved separately by the Phase 12 stranger test |
 | 4 | Coverage | 120 agents / 320 skills / 110 commands / 32 rules | RED — 91/120 agents, 196/320 skills, 110/110 commands, 35/32 rules |
 | 5 | Head-to-head | vs ECC and Game Studios | PUBLISHED — docs/HEAD-TO-HEAD.md |
 | 6 | Adoption | real users, over months | NOT YET MEASURED — no stars/users tracked yet |
