@@ -21,10 +21,10 @@ printed next to the wins.
 | Templates | 180 | — | 62 | — |
 | Stars (1 Dec 2026) | 0 | 314,005 | 41,645 | 27 |
 | Licence | MIT | MIT (Pro tier $19/seat/mo) | MIT | README claims MIT; licence field reads NOASSERTION |
-| Harnesses | Claude Code, Codex, Antigravity, Gemini CLI, Qoder, Cursor, OpenCode | Claude Code, Codex, Kimi Code native; 14+ adapters | Claude Code (+ template) | Google Antigravity / Gemini |
-| Parity | One core, generated views; 1,580/1,580 simulated parity cells (no live harness run yet) | Capability-limited adapters by its own description — Antigravity is experimental, rules copied by hand | Claude Code native | Hooks, model pins, tool restrictions and per-agent effort do not survive the move — documented as loss |
+| Harnesses | Claude Code, Codex, Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Cursor, OpenCode | Claude Code, Codex, Kimi Code native; 14+ adapters | Claude Code (+ template) | Google Antigravity / Gemini |
+| Parity | One core, generated views; 1,896/1,896 simulated parity cells (no live harness run yet) | Capability-limited adapters by its own description — Antigravity is experimental, rules copied by hand | Claude Code native | Hooks, model pins, tool restrictions and per-agent effort do not survive the move — documented as loss |
 | Install | Clone + copy the view (<1 s per harness after a 3.2 s local clone; full gate 47.2 s — see `docs/FRESH-INSTALL.md`) | `npx ecc-universal@2.2.3 setup` guided installer; profiles (minimal/core/full) | Clone a whole project scaffold — does not compose with an existing codebase | Clone; 2 commits, already one upstream version behind |
-| Proof per skill | Golden run per skill, published matrix (`docs/EVAL-REPORT.md`); 1,310 studio tests, 0 fail | No per-skill evidence found — quality asserted by catalogue size and release process | `studio-tests/` with per-category rubrics and behavioural specs — framework testing, not per-skill evidence against a fixed task | Specs carried over as reference fixtures, not re-run; README invites issue reports for Gemini differences |
+| Proof per skill | Golden run per skill, published matrix (`docs/EVAL-REPORT.md`); 1,330 studio tests, 0 fail | No per-skill evidence found — quality asserted by catalogue size and release process | `studio-tests/` with per-category rubrics and behavioural specs — framework testing, not per-skill evidence against a fixed task | Specs carried over as reference fixtures, not re-run; README invites issue reports for Gemini differences |
 | Cost honesty | Token + time cost per skill per harness in the matrix; removal log published (0 removals) | Not published per skill | Not published per skill | Not published per skill |
 | Install + first win measured | Install measured (above); first win proved by the Phase 12 stranger test, not timed live | Not measured here | Not measured here | Not measured here |
 
@@ -43,9 +43,11 @@ printed next to the wins.
   not live harness runs. The claim becomes real when the matrix is
   run through real harnesses (needs a logged-in Codex CLI and
   Claude/Antigravity CLIs, none of which exist on the build
-  machine; Gemini CLI is installed there, 0.71.1, but not
-  authenticated; Qoder CLI is installed there, 1.1.103, but not
-  logged in).
+  machine; Gemini CLI ran its golden run there on the real model
+  (API key, 2026-12-01); Qoder CLI is installed there, 1.1.103, but not
+  logged in; Kimi Code CLI ran its golden run there via LLMSwitch +
+  Step-5-Preview (2026-12-01) — harness mechanics proved, not the
+  Kimi model).
 - **Proof per skill is the second differentiator.** Every DevPeak
   skill carries a golden run with pass criteria and a recorded cost.
   ECC asserts quality by catalogue size; Game Studios tests its

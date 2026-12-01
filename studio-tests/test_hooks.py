@@ -576,5 +576,107 @@ class TestQoderHookMode(unittest.TestCase):
                                  % (code, _err))
 
 
+class TestKimiHookMode(unittest.TestCase):
+    """--qoder-hook, fed Kimi Code CLI PreToolUse events (Wave 1 Kimi).
+
+    Kimi Code has no project-level hook file, so the hook reaches
+    it as a snippet the user appends to ~/.kimi-code/config.toml
+    (adapters/kimi/hooks-config.toml.tmpl) — and it reuses the
+    --qoder-hook mode verbatim, because Kimi's PreToolUse JSON
+    shape (hook_event_name, session_id, client_type, cwd,
+    tool_name, tool_input) and its exit-2-blocks / exit-0-allows
+    protocol match Qoder's exactly. The one difference is the
+    target field: Kimi's Write takes `path`, not `file_path`,
+    and its Edit takes `path`, `old_string`, `new_string`
+    (official tools reference, 2026-12-01). _read_hook_event
+    accepts `path` as the fallback — without it these events
+    would resolve no path and be allowed, so the hook would
+    silently never fire for Kimi. The planted secret is built
+    from fragments at runtime, so no trigger appears literally
+    in this file.
+    """
+
+    def _run_kimi_hook(self, event_text, tmp):
+        proc = subprocess.run(
+            [python(), HOOK, "--qoder-hook"], cwd=tmp,
+            input=event_text, capture_output=True, text=True,
+            timeout=60)
+        return proc.returncode, proc.stdout, proc.stderr
+
+    @staticmethod
+    def _event(tool_name, tool_input):
+        # Kimi's event shape: no transcript_path, client_type
+        # present, and the target field is `path`.
+        return {
+            "session_id": "studio-test",
+            "client_type": "cli",
+            "cwd": "/tmp",
+            "hook_event_name": "PreToolUse",
+            "tool_name": tool_name,
+            "tool_input": tool_input,
+        }
+
+    def test_kimi_hook_mode(self):
+        planted = ("api_" + "key" + " = \"sk-live-"
+                   + secrets.token_hex(24) + "\"\n")
+        with tempfile.TemporaryDirectory(
+                prefix="devpeak-hook-kimi-") as tmp:
+            target = os.path.join(tmp, "config.py")
+            with open(target, "w", encoding="utf-8") as handle:
+                handle.write("x = 1\n")
+            cases = (
+                ("write-secret-blocks", "Write",
+                 {"path": os.path.join(tmp, "new.py"),
+                  "content": planted}, 2),
+                ("write-clean-allows", "Write",
+                 {"path": os.path.join(tmp, "new.py"),
+                  "content": "print(\"hello devpeak\")\n"}, 0),
+                ("edit-secret-blocks", "Edit",
+                 {"path": target, "old_string": "x = 1\n",
+                  "new_string": planted}, 2),
+            )
+            for name, tool, tool_input, want in cases:
+                with self.subTest(case=name):
+                    code, out, err = self._run_kimi_hook(
+                        json.dumps(self._event(tool, tool_input)), tmp)
+                    self.assertEqual(code, want,
+                                     "%s exited %d, expected %d:\n%s"
+                                     % (name, code, want, err))
+                    self.assertEqual(out, "",
+                                     "%s printed on stdout:\n%s"
+                                     % (name, out))
+                    if want == 2:
+                        self.assertIn("generic-secret-assignment", err,
+                                      "%s blocked but stderr did not name "
+                                      "the check:\n%s" % (name, err))
+            with self.subTest(case="malformed-json-allows"):
+                code, out, _err = self._run_kimi_hook("not json {", tmp)
+                self.assertEqual(code, 0,
+                                 "malformed event exited %d, expected 0:\n%s"
+                                 % (code, _err))
+            with self.subTest(case="non-string-content-allows"):
+                # A Write event whose content is not a string must
+                # not crash the hook — allow, exit 0.
+                event = self._event("Write",
+                                    {"path": os.path.join(tmp, "new.py"),
+                                     "content": 42})
+                code, out, _err = self._run_kimi_hook(
+                    json.dumps(event), tmp)
+                self.assertEqual(code, 0,
+                                 "non-string content exited %d, expected 0:\n%s"
+                                 % (code, _err))
+            with self.subTest(case="file_path-still-works"):
+                # The fallback must not break the Qoder shape: an
+                # event carrying file_path still resolves and blocks.
+                event = self._event("Write",
+                                    {"file_path": os.path.join(tmp, "new.py"),
+                                     "content": planted})
+                code, _out, err = self._run_kimi_hook(
+                    json.dumps(event), tmp)
+                self.assertEqual(code, 2,
+                                 "file_path event exited %d, expected 2:\n%s"
+                                 % (code, err))
+
+
 if __name__ == "__main__":
     unittest.main()

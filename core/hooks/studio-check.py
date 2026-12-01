@@ -31,19 +31,18 @@ the hook allows and says so on stderr. Only BLOCK findings deny;
 WARN findings never block a write.
 
 Qoder hook mode (--qoder-hook): the same check, for Qoder CLI's
-PreToolUse event — same JSON shape on stdin (tool_name, tool_input,
-cwd), but Qoder's tool names (Write / Edit, not write_file /
-replace) and Qoder's blocking protocol: exit 2 with the reason on
-stderr blocks the tool, exit 0 allows it, and stdout stays silent.
-Write carries the new content, Edit carries old_string and
-new_string and the hook applies the replacement in memory first.
-Same allow-on-doubt rule as the JSON mode: a malformed event, an
-unknown tool, a missing file, or non-string content never blocks.
-Only BLOCK findings block; WARN findings never block a write.
-VERIFY AT BUILD TIME: Edit's tool_input shape (old_string /
-new_string) is assumed from the hook event documentation — it is
-not yet confirmed against a live Qoder session, because no Qoder
-login exists on the build machine.
+and Kimi Code CLI's PreToolUse event — same JSON shape on stdin
+(tool_name, tool_input, cwd), but their tool names (Write / Edit,
+not write_file / replace) and their blocking protocol: exit 2
+with the reason on stderr blocks the tool, exit 0 allows it, and
+stdout stays silent. Write carries the new content, Edit carries
+old_string and new_string and the hook applies the replacement in
+memory first. Same allow-on-doubt rule as the JSON mode: a
+malformed event, an unknown tool, a missing file, or non-string
+content never blocks. Only BLOCK findings block; WARN findings
+never block a write. Kimi's Write/Edit name the target `path`,
+not `file_path` (official tools reference, 2026-12-01) — the
+reader accepts both. Edit's shape is docs-only, not live-proved.
 
 BLOCK findings print a BLOCKED line and exit 1. The secret value
 itself is never printed. WARN findings print a WARN line and do not
@@ -872,8 +871,8 @@ def _json_allow():
 def _read_hook_event(flag):
     """Read one hook JSON event from stdin.
 
-    Returns (tool_name, tool_input, cwd), or None when the input
-    is not a usable event — the caller allows in that case.
+    Returns (tool_name, tool_input, path), or None when unusable
+    (the caller allows). path is file_path, or `path` for Kimi.
     """
     try:
         event = json.loads(sys.stdin.read())
@@ -887,7 +886,7 @@ def _read_hook_event(flag):
     if not isinstance(tool_input, dict):
         return None
     cwd = event.get("cwd") or os.getcwd()
-    path = tool_input.get("file_path", "")
+    path = tool_input.get("file_path") or tool_input.get("path", "")
     if not path:
         return None
     if not os.path.isabs(path):
@@ -956,12 +955,13 @@ def _json_hook_main():
 def _qoder_hook_main():
     """PreToolUse JSON hook mode (--qoder-hook).
 
-    Reads one Qoder CLI PreToolUse JSON event on stdin, checks the
-    PROPOSED content, and answers by exit code — Qoder's blocking
-    protocol: exit 2 with the reason on stderr blocks the tool,
-    exit 0 allows it, and stdout stays silent. Write carries the
-    new content, Edit carries old_string and new_string (applied
-    in memory first, like the JSON mode's replace).
+    Reads one Qoder CLI / Kimi Code CLI PreToolUse JSON event on
+    stdin, checks the PROPOSED content, and answers by exit code —
+    their shared blocking protocol: exit 2 with the reason on
+    stderr blocks the tool, exit 0 allows it, stdout stays silent.
+    Write carries the new content, Edit carries old_string and
+    new_string (applied in memory first, like the JSON mode's
+    replace).
     """
     parsed = _read_hook_event("--qoder-hook")
     if parsed is None:

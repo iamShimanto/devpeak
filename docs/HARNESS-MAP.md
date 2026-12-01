@@ -15,6 +15,7 @@ else — the words inside every agent and skill — stays identical.
 | Google Antigravity (v1, primary) | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | carbon / neon / hydrogen | `.agents/hooks.json`, PreToolUse Write/Edit |
 | Gemini CLI (Wave 1, first) | `.gemini/skills/` | `.gemini/agents/` | `GEMINI.md` (+ `AGENTS.md`) | gemini-2.5-pro / gemini-3.5-flash / gemini-3.1-flash-lite | `.gemini/settings.json`, BeforeTool write_file/replace |
 | Qoder (Wave 1, second) | `.qoder/skills/` | `.qoder/agents/` | `AGENTS.md` (read natively) | Ultimate / Auto / Efficient | `.qoder/settings.json`, PreToolUse Write/Edit |
+| Kimi Code CLI (Wave 1, third) | `.kimi-code/skills/` | `.kimi-code/agents/` | `AGENTS.md` (read natively) | kimi-code/k3 / kimi-code/kimi-for-coding / kimi-code/kimi-for-coding-highspeed | `~/.kimi-code/config.toml`, PreToolUse Write/Edit |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -39,6 +40,7 @@ else — the words inside every agent and skill — stays identical.
 | `adapters/antigravity/` | `.agents/` mapping (shared), Gemini tier names, `hooks.json` template |
 | `adapters/gemini/` | `.gemini/` mapping, Gemini CLI model names, `settings.json` template, `GEMINI.md` template, command TOML generation |
 | `adapters/qoder/` | `.qoder/` mapping, Qoder routing tiers, `settings.json` template (no main-file template — Qoder reads `AGENTS.md` natively) |
+| `adapters/kimi/` | `.kimi-code/` mapping, Kimi Code model names, `hooks-config.toml.tmpl` for the user's config (no main-file template, no commands — Kimi reads `AGENTS.md` natively and has no custom slash-command directory) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -97,11 +99,51 @@ official model-selector page 2026-12-01. The hook is wired in
 speaks Qoder's exit-code protocol: exit 2 with the reason on
 stderr blocks the call, exit 0 allows it.
 
+### Kimi Code — why it gets its own copies
+
+Kimi Code CLI gets its own skill and agent copies on the same
+treatment Gemini CLI and Qoder CLI need: the shared `.agents/`
+copies start with the HTML generated header, and a frontmatter
+parser anchored at the start of the file would not parse past it.
+The copies were proved live by the golden run (2026-12-01):
+real Kimi Code CLI 2.8.1 discovered `.kimi-code/skills/`,
+invoked `/skill:start`, and read
+`.kimi-code/skills/project-brief/SKILL.md`. Whether the shared
+`.agents/` copies (leading HTML header) would also be
+discovered is still untested — the run used the `.kimi-code/`
+copies — so the copies keep the safe treatment: the core files
+with the generated marker as a YAML comment inside the frontmatter,
+exactly like the Gemini and Qoder copies. **Golden run PASS
+2026-12-01** (full loop, loans M1, 43/43 tests) — through
+LLMSwitch + Step-5-Preview, so it proves harness mechanics, not
+the Kimi model; proof in
+`workspace/devpeak-live-tests-proof/wave1-kimi/`. Commands are the one
+place Kimi differs from both: Kimi Code has no custom
+slash-command directory, so there is no `.kimi-code/commands/` —
+skills take on the command role (the 16 commands whose names
+match a skill are invoked as `/skill:<name>`; the other 94 are
+run by asking the model to follow
+`.agents/commands/<name>.md`). Kimi reads `AGENTS.md` natively
+from the project root, so there is no `KIMI.md`. Its models are
+fixed names from the official config example: strong maps to
+`kimi-code/k3` (1M context), default to
+`kimi-code/kimi-for-coding` (262K), fast to
+`kimi-code/kimi-for-coding-highspeed` (262K) — re-check against
+`kimi --list-models` once the CLI is installed. The hook has no
+project-level file at all: it ships as
+`adapters/kimi/hooks-config.toml.tmpl`, a `[[hooks]]` snippet the
+user appends to `~/.kimi-code/config.toml`, event PreToolUse,
+matcher `Write|Edit`, timeout 30 s. It reuses the hook's
+`--qoder-hook` mode verbatim — Kimi's PreToolUse JSON shape and
+its exit-2-blocks protocol match Qoder's exactly; the only
+difference is Kimi's Write/Edit take `path`, not `file_path`,
+which the hook reader accepts as a fallback.
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
-`AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.kimi-code/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 

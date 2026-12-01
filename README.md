@@ -11,7 +11,7 @@ tests, reviews and ships real development work.
 You describe a goal in plain language. The studio breaks it into a plan,
 writes the code, tests it, reviews it and prepares the release — following
 your rules at every step. It works in Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Cursor and OpenCode, from one shared core: agents and skills
+Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Cursor and OpenCode, from one shared core: agents and skills
 are written once in `core/` and adapted per harness, never rewritten per harness.
 
 Coding and development first. Worldwide target, English only in v1.
@@ -69,6 +69,12 @@ Auto / Efficient): [docs/INSTALL-QODER.md](docs/INSTALL-QODER.md).
 No live Qoder run has happened on the studio's own machine yet —
 the CLI is installed (1.1.103) but not logged in there, so the
 Qoder rows are adapter-verified, not live-run.
+
+### Kimi Code CLI
+
+Copy `.kimi-code/` and `AGENTS.md` into your project root, then open the project in Kimi Code CLI. Skills live in `.kimi-code/skills/`, agents in `.kimi-code/agents/`, rules in `.kimi-code/rules/`, and there is no commands directory — Kimi Code has no custom slash-command mechanism; skills take on the command role (the 16 commands whose names match a skill run as `/skill:<name>`, the rest by asking the model to follow `.agents/commands/<name>.md`). The secret-scan hook is NOT wired in the project: Kimi Code has no project-level hook file, so the wiring ships as `adapters/kimi/hooks-config.toml.tmpl`, a `[[hooks]]` snippet you append to `~/.kimi-code/config.toml` (PreToolUse on `Write|Edit`, exit 2 blocks). Kimi reads `AGENTS.md` natively, so there is no separate main file.
+Full steps, install, auth (`/login` or API key) and the model tiers (k3 / kimi-for-coding / kimi-for-coding-highspeed): [docs/INSTALL-KIMI-CODE.md](docs/INSTALL-KIMI-CODE.md).
+**Golden run PASS 2026-12-01** (full loop, loans M1, 43/43 tests) — through LLMSwitch + Step-5-Preview, so it proves harness mechanics, not the Kimi model; proof in `workspace/devpeak-live-tests-proof/wave1-kimi/`.
 
 ### Cursor / OpenCode
 

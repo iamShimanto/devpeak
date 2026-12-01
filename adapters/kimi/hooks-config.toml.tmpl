@@ -1,0 +1,19 @@
+# DevPeak secret-scan hook for Kimi Code CLI — append this snippet to
+# ~/.kimi-code/config.toml (your USER config). Kimi Code has no
+# project-level hook file: hooks live only in the user config, so a
+# checked-out project can never inject hook definitions.
+#
+# The command is run from the session's project directory, so the
+# relative path resolves when the project is the DevPeak repo (or
+# when core/hooks/ has been copied into the project). It reuses the
+# hook's --qoder-hook mode verbatim: Kimi's PreToolUse JSON shape and
+# its exit-2-blocks / exit-0-allows protocol match Qoder's exactly
+# (the only difference is Kimi's Write/Edit take `path`, not
+# `file_path` — the hook reader accepts both). A BLOCK finding exits
+# 2 with the reason on stderr; the CLI feeds stderr back to the
+# agent and blocks the call.
+[[hooks]]
+event = "PreToolUse"
+matcher = "Write|Edit"
+command = "python3 core/hooks/studio-check.py --qoder-hook"
+timeout = 30

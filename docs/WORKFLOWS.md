@@ -1021,7 +1021,80 @@ that was possible without auth is proved in
 `workspace/devpeak-live-tests-proof/wave1-qoder/` (installed
 version, the list-models refusal, the `qoder -p` refusal, the
 skills/agents discovery output, the hook's PreToolUse runs).
-What remains in Wave 1: Kimi Code, Zed, one at a time.
+
+Kimi Code CLI is the third Wave 1 harness. The adapter
+(`adapters/kimi/`) maps the three tiers to fixed model names
+from the official config example — strong to `kimi-code/k3`
+(1M context), default to `kimi-code/kimi-for-coding` (262K),
+fast to `kimi-code/kimi-for-coding-highspeed` (262K) — checked
+2026-12-01 from the kimi.com config-files page, with the fourth
+model ID `k3-256k` recorded as an alternative. Sync generates
+a `.kimi-code/` view: 316 skills, 110 agents, 35 rules — and no
+commands directory and no settings file, because Kimi Code has
+neither mechanism. Kimi reads `AGENTS.md` natively from the
+project root, so there is no `KIMI.md`.
+
+Kimi Code CLI gets its own copies on the same treatment Gemini
+CLI and Qoder CLI need: the shared `.agents/` copies start with
+the HTML generated header, and a frontmatter parser anchored at
+the start of the file would not parse past it. Whether Kimi's
+parser actually fails on a leading HTML comment is UNTESTED
+directly — the golden run (2026-12-01) used the `.kimi-code/`
+copies, which proved live — so the copies carry the same safe
+treatment until the shared copies are probed: the core files
+with the generated marker as a YAML comment inside the
+frontmatter (the file still starts with `---`), exactly like
+the Gemini and Qoder copies. Commands are the one
+place Kimi differs from both: there is no custom slash-command
+directory, so skills take on the command role — the 16 commands
+whose names match a skill are invoked as `/skill:<name>`, and
+the other 94 are run by asking the model to follow
+`.agents/commands/<name>.md` step by step. The eval matrix
+grows with it: 316 skills × 6 harnesses, 1,896 simulated parity
+cells, and `eval_matrix.py` checks the Kimi copy against exactly
+what sync writes, with a studio test asserting the two agree.
+
+The hook has no project-level file at all: it ships as
+`adapters/kimi/hooks-config.toml.tmpl`, a `[[hooks]]` snippet
+the user appends to `~/.kimi-code/config.toml` — Kimi Code
+hooks live only in the user config, so a checked-out project
+can never inject hook definitions. The snippet wires PreToolUse
+on `Write|Edit` to `core/hooks/studio-check.py --qoder-hook`,
+reused verbatim: Kimi's PreToolUse JSON shape and its
+exit-2-blocks protocol match Qoder's exactly. The one
+difference is the target field — Kimi's Write takes `path`,
+not `file_path`, and its Edit takes `path`, `old_string`,
+`new_string` (official tools reference, 2026-12-01) — and the
+hook reader accepts `path` as a fallback, so the same mode
+blocks Kimi writes without growing `core/hooks/studio-check.py`
+by a single line (it stays at 1,047 lines, still self-WARNing
+`file-over-1000-lines`). The fresh-install test proves the
+wiring the harness actually uses: the template parses as TOML
+with exactly one `[[hooks]]` table (event PreToolUse, matcher
+`Write|Edit`, timeout 30), and Kimi-shaped events are blocked
+or allowed exactly like Qoder's — planted-secret Write exits 2,
+clean Write exits 0, Edit carrying the secret in `new_string`
+exits 2. The same test also proves the Qoder shape still works
+(`file_path` events still block). Discovery is proved live by
+the golden run: real Kimi Code CLI 2.8.1 invoked `/skill:start`
+and read the project-brief skill; the hook's live block was
+proved the same run (a realistic fake key planted via `Write`
+was denied, `isError: true`, no file landed).
+
+The golden run PASSED 2026-12-01: the full loop on the loans
+feature (M1), 43/43 tests green, through LLMSwitch +
+Step-5-Preview — harness mechanics proved, NOT the Kimi model.
+(Sir chose the LLMSwitch path; no Kimi account, device-code
+login, or Kimi API key was used.) The run's evidence lives in
+`workspace/devpeak-live-tests-proof/wave1-kimi/` (PROOF-LOG.md
+GOLDEN RUN section + `golden-run/` prompts, transcripts, relay
+log, run tooling, loans repo). Two incidents are recorded
+there honestly: a VM restart wiped `/tmp` (relay, wrappers, the
+CLI binary, all `/tmp` scratch trees) and the spec step needed
+three attempts. A run on the real Kimi model still needs
+`/login` OAuth with a Kimi account or an API key from the Kimi
+Code console.
+What remains in Wave 1: Zed, the last harness of the wave, one at a time.
 
 ## Working rules
 

@@ -3,7 +3,7 @@
 
 DevPeak is an open-source AI development studio: one shared core of agents,
 skills, rules and templates, shipped to Claude Code, Codex, Google
-Antigravity, Cursor and OpenCode through thin adapters.
+Antigravity, Gemini CLI, Qoder, Kimi Code, Cursor and OpenCode through thin adapters.
 
 ## Source of truth
 

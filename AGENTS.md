@@ -3,7 +3,7 @@
 
 DevPeak is an open-source AI development studio. One shared core of agents,
 skills, rules and templates is written once in `core/` and shipped, through
-thin adapters, to Claude Code, Codex, Google Antigravity, Gemini CLI, Qoder,
+thin adapters, to Claude Code, Codex, Google Antigravity, Gemini CLI, Qoder, Kimi Code,
 Cursor and OpenCode. This file is the constitution every harness reads. It is generated
 from `core/` by `scripts/sync_harnesses.py` — never edit it by hand; change
 `core/` and re-run sync.

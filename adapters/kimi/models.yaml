@@ -1,0 +1,23 @@
+# Kimi Code CLI model mapping: model_tier (core) -> Kimi Code model.
+# Checked 2026-12-01 from the official configuration example at
+# https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html
+# (default_model = "kimi-code/k3"; models kimi-code/k3 with
+# max_context_size 1048576 and capabilities thinking, always_thinking,
+# image_in, video_in, tool_use, support_efforts low/high/max with
+# default_effort max; kimi-code/kimi-for-coding and
+# kimi-code/kimi-for-coding-highspeed, both 262144; [secondary_model]
+# default_model = "kimi-code/kimi-for-coding-highspeed"). The CLI is
+# NOT installed on this machine (install needs Sir's go), so the names
+# below are the docs', not the CLI's output — re-check them against
+# `kimi --list-models` (or /models in the TUI) once the CLI is
+# installed and logged in. Change a model name here, never in core/.
+# Core files name only the tier.
+# K3 is Moonshot's agentic coding model; kimi-for-coding is the
+# coding-specialised model and kimi-for-coding-highspeed its
+# low-latency variant. A fourth model ID, k3-256k, is listed in
+# Moonshot's own model-surface note as a 256K-context variant of K3 —
+# it is not in the config example, so it is recorded here as an
+# alternative, not a tier.
+strong: kimi-code/k3
+default: kimi-code/kimi-for-coding
+fast: kimi-code/kimi-for-coding-highspeed

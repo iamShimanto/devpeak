@@ -15,11 +15,17 @@ run: no live harness exists on this machine (Codex CLI is not logged
 in; Claude Code and Antigravity CLIs are absent; Gemini CLI 0.71.1
 is installed but not authenticated — no API key or Google sign-in
 here; Qoder CLI 1.1.103 is installed but not logged in — no Qoder
-account here). The report says so plainly, and nothing here is presented
+account here; Kimi Code CLI is not installed at all — its install
+needs Sir's go). The report says so plainly, and nothing here is presented
 as a run through a harness. For Gemini CLI the install test proves
 the generated view + the hook's BeforeTool JSON protocol, not a
 live Gemini run. For Qoder CLI it proves the generated view + the
-hook's PreToolUse exit-code protocol, not a live Qoder run.
+hook's PreToolUse exit-code protocol, not a live Qoder run. For
+Kimi Code CLI it proves the generated view + the hook template
+(a valid TOML PreToolUse snippet for the user's config) + the
+hook's PreToolUse exit-code protocol fed with Kimi-shaped events
+(Kimi's Write/Edit take `path`, not `file_path`), not a live
+Kimi run.
 
 Usage:
     python3 scripts/fresh_install_test.py [--keep] [--allow-dirty]
@@ -50,6 +56,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import tomllib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS_PATH = os.path.join(ROOT, "scripts", "fresh-install-results.json")
@@ -144,6 +151,31 @@ HARNESSES = (
         "hook_mode": "qoder-settings",
         "hook_wiring": ".qoder/settings.json",
     },
+    {
+        "name": "Kimi Code CLI",
+        "copies": [(".kimi-code", ".kimi-code"), ("AGENTS.md", "AGENTS.md"),
+                   ("adapters/kimi/hooks-config.toml.tmpl",
+                    "hooks-config.toml.tmpl")],
+        "counts": [(".kimi-code/skills", "SKILL.md"),
+                   (".kimi-code/agents", ".md"),
+                   (".kimi-code/rules", ".md")],
+        # Kimi Code has no project-level hook file: the hook ships
+        # as adapters/kimi/hooks-config.toml.tmpl, a [[hooks]]
+        # snippet the user appends to ~/.kimi-code/config.toml
+        # (copied here as hooks-config.toml.tmpl so the test can
+        # read it). The template wires the hook to PreToolUse in
+        # --qoder-hook mode — Kimi's PreToolUse JSON shape and
+        # exit-2-blocks protocol match Qoder's exactly (the only
+        # difference is Kimi's Write/Edit take `path`, not
+        # `file_path`, which the hook reader accepts). The TOML
+        # parse + exit-code test below proves the wiring this
+        # harness actually uses, with Kimi-shaped events. Kimi
+        # reads AGENTS.md natively, so there is no KIMI.md to
+        # copy. No commands: Kimi Code has no custom slash-command
+        # directory, so there is no commands count to check.
+        "hook_mode": "kimi-config",
+        "hook_wiring": "hooks-config.toml.tmpl",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -159,6 +191,7 @@ GATE_STEPS = (
     ("sync_harnesses", ["python3", "scripts/sync_harnesses.py"]),
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
+                    ".kimi-code",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
@@ -243,16 +276,19 @@ def check_harness(clone, project, harness, core):
                 ".agents/skills": core["skills"],
                 ".gemini/skills": core["skills"],
                 ".qoder/skills": core["skills"],
+                ".kimi-code/skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
                 ".gemini/agents": core["agents"],
                 ".qoder/agents": core["agents"],
+                ".kimi-code/agents": core["agents"],
                 ".claude/commands": core["commands"],
                 ".agents/commands": core["commands"],
                 ".gemini/commands": core["commands"],
                 ".qoder/commands": core["commands"],
                 ".agents/rules": core["rules"],
-                ".qoder/rules": core["rules"]}
+                ".qoder/rules": core["rules"],
+                ".kimi-code/rules": core["rules"]}
     for rel, suffix in harness["counts"]:
         got = count_files(os.path.join(project, rel), suffix)
         checks[rel] = got
@@ -382,6 +418,96 @@ def check_harness(clone, project, harness, core):
                 failures.append("Qoder hook blocked the %s event but "
                                 "its stderr did not name the check"
                                 % label)
+    elif harness["hook_mode"] == "kimi-config":
+        # The Kimi hook wiring is a TOML snippet, not a settings
+        # file: the user appends it to ~/.kimi-code/config.toml
+        # (Kimi Code has no project-level hook file). It must parse
+        # as TOML, carry exactly one [[hooks]] table with event
+        # PreToolUse, matcher Write|Edit, timeout 30, and name
+        # core/hooks/studio-check.py --qoder-hook — the mode Kimi
+        # reuses, because its PreToolUse JSON shape and exit-2
+        # protocol match Qoder's exactly. The hook test below feeds
+        # Kimi-shaped events (tool_input.path, not file_path;
+        # hook_event_name, session_id, client_type, cwd) — a Write
+        # carrying a planted secret must exit 2, a clean Write
+        # exit 0, and an Edit carrying the secret in new_string
+        # exit 2. This also proves the `path` fallback the hook
+        # reader added for Kimi: without it the events would
+        # resolve no path and be allowed.
+        try:
+            with open(wiring, "rb") as handle:
+                template = tomllib.load(handle)
+        except (ValueError, OSError) as exc:
+            failures.append("hook template %s does not parse as TOML: %s"
+                            % (harness["hook_wiring"], exc))
+            template = None
+        if template is not None:
+            checks["hook_wiring"] = harness["hook_wiring"]
+            hooks = template.get("hooks")
+            if not isinstance(hooks, list) or len(hooks) != 1:
+                failures.append("hook template %s must carry exactly one "
+                                "[[hooks]] table" % harness["hook_wiring"])
+            else:
+                hook_table = hooks[0]
+                if hook_table.get("event") != "PreToolUse":
+                    failures.append("hook template event is %r, not "
+                                    "'PreToolUse'"
+                                    % hook_table.get("event"))
+                if hook_table.get("matcher") != "Write|Edit":
+                    failures.append("hook template matcher is %r, not "
+                                    "'Write|Edit'"
+                                    % hook_table.get("matcher"))
+                if hook_table.get("timeout") != 30:
+                    failures.append("hook template timeout is %r, not 30"
+                                    % hook_table.get("timeout"))
+                if "core/hooks/studio-check.py --qoder-hook" not in \
+                        str(hook_table.get("command", "")):
+                    failures.append("hook template %s does not name "
+                                    "core/hooks/studio-check.py --qoder-hook"
+                                    % harness["hook_wiring"])
+        hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        planted = os.path.join(project, "planted-secret.py")
+        # The Edit event applies old_string -> new_string to the
+        # on-disk file in memory, so the file must exist with the
+        # old content for the Edit case to reach the check.
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write('print("hello devpeak")\n')
+        for tool_name, tool_input, want_code, label in (
+                ("Write",
+                 {"path": planted,
+                  "content": 'api_key = "sk-live-%s"\n'
+                             % secrets.token_hex(24)},
+                 2, "secret"),
+                ("Write",
+                 {"path": planted,
+                  "content": 'print("hello devpeak")\n'},
+                 0, "clean"),
+                ("Edit",
+                 {"path": planted,
+                  "old_string": 'print("hello devpeak")\n',
+                  "new_string": 'api_key = "sk-live-%s"\n'
+                                % secrets.token_hex(24)},
+                 2, "edit-secret")):
+            event = {
+                "session_id": "fresh-install-test",
+                "client_type": "cli",
+                "cwd": project,
+                "hook_event_name": "PreToolUse",
+                "tool_name": tool_name,
+                "tool_input": tool_input,
+            }
+            code, _secs, tail = run(
+                ["python3", hook, "--qoder-hook"], project,
+                stdin_text=json.dumps(event))
+            checks["hook_kimi_%s" % label] = code
+            if code != want_code:
+                failures.append("Kimi hook exited %d for the %s %s "
+                                "event, want %d"
+                                % (code, label, tool_name, want_code))
+            if want_code == 2 and "generic-secret-assignment" not in tail:
+                failures.append("Kimi hook blocked the %s event but "
+                                "its stderr did not name the check"
+                                % label)
     elif harness["hook_mode"] == "precommit":
         # The manifest must list the whole roster — the name sets,
         # not just the counts (a manifest with the right count but
@@ -488,14 +614,22 @@ def render_doc(results):
              "`python3 scripts/fresh_install_test.py`." %
              results["commit"],
              "",
-             "What this is NOT: a live harness run. No live harness "
-             "exists on the machine that ran this (Codex CLI is not "
-             "logged in; Claude Code and Antigravity CLIs are absent; "
-             "Gemini CLI 0.71.1 is installed but not authenticated), "
-             "so the harness rows test the generated VIEWS — the files "
-             "a harness reads — not a run through a harness. For Gemini "
+             "What this is NOT: a live harness run. This test itself "
+             "runs no harness — the harness rows test the generated "
+             "VIEWS (the files a harness reads), not a run through a "
+             "harness. Live runs are proved separately: the Gemini CLI "
+             "golden run PASSED 2026-12-01 on the real model (API key), "
+             "and the Kimi Code CLI golden run PASSED 2026-12-01 via "
+             "LLMSwitch + Step-5-Preview (harness mechanics, not the "
+             "Kimi model). Qoder CLI 1.1.103 is installed but not logged "
+             "in; Codex CLI is not logged in; Claude Code and "
+             "Antigravity CLIs are absent. For Gemini "
              "CLI the install test proves the generated view + the "
              "hook's BeforeTool JSON protocol, not a live Gemini run. "
+             "For Qoder and Kimi Code the install tests prove the "
+             "generated view + the hook's PreToolUse exit-code "
+             "protocol (Kimi's with Kimi-shaped events, since its "
+             "Write/Edit take `path`), not a live run. "
              "The first win (a shipped feature in 10 minutes) is proved "
              "separately by the Phase 12 stranger test, which shipped "
              "a feature using only the public docs.",
