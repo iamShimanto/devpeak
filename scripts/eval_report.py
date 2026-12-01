@@ -233,19 +233,23 @@ def render():
     lines.append("## Golden-run matrix (simulated)")
     lines.append("")
     lines.append("Every skill × Claude Code, Codex, Antigravity, "
-                 "Gemini CLI and Qoder CLI. A "
+                 "Gemini CLI, Qoder CLI, Kimi Code CLI and Qwen Code CLI. A "
                  "cell passes when the skill reaches that harness's "
                  "generated view intact (the view file is the core file "
-                 "with the generated header prepended — for Gemini CLI "
-                 "and Qoder CLI the marker is a YAML comment inside the "
-                 "frontmatter, see scripts/eval_matrix.py). This is a "
-                 "parity check, not a live harness run: no live harness "
-                 "exists on this machine — Codex CLI is not logged in, "
-                 "Claude Code and Antigravity CLIs are absent, Gemini CLI "
-                 "0.71.1 is installed but not authenticated (no API key "
-                 "or Google sign-in on this machine), and Qoder CLI "
-                 "1.1.103 is installed but not logged in (no Qoder "
-                 "account on this machine). A simulated run is labelled "
+                 "with the generated header prepended — for Gemini CLI, "
+                 "Qoder CLI, Kimi Code CLI and Qwen Code CLI the marker "
+                 "is a YAML comment inside the frontmatter, see "
+                 "scripts/eval_matrix.py). This is a "
+                 "parity check, not a live harness run: live runs so far "
+                 "are Gemini CLI (real model, PASS 2026-12-01), Kimi Code "
+                 "CLI (via LLMSwitch, PASS 2026-12-01 — harness mechanics, "
+                 "not the Kimi model), Codex CLI (real CLI, loop complete "
+                 "2026-12-02, release BLOCKED on a real validation bug) "
+                 "and Qwen Code CLI (via LLMSwitch, in progress "
+                 "2026-12-02). Claude Code and Antigravity CLIs are "
+                 "absent, and Qoder CLI 1.1.103 is installed but not "
+                 "logged in (no Qoder account on this machine). A "
+                 "simulated run is labelled "
                  "simulated everywhere, never presented as a live harness "
                  "run.")
     lines.append("")
@@ -371,9 +375,14 @@ def render():
     lines.append("")
     lines.append("## Honest limits")
     lines.append("")
-    lines.append("- No live harness run anywhere yet. The matrix is a "
-                 "parity check, not a run through Claude Code, Codex, "
-                 "Antigravity, Gemini CLI or Qoder CLI.")
+    lines.append("- Live harness runs so far: Gemini CLI (real model, "
+                 "PASS 2026-12-01), Kimi Code CLI (via LLMSwitch, PASS "
+                 "2026-12-01 — harness mechanics, not the Kimi model), "
+                 "Codex CLI (real CLI, loop complete 2026-12-02, release "
+                 "BLOCKED on a real validation bug), Qwen Code CLI (via "
+                 "LLMSwitch, in progress 2026-12-02). The matrix is still "
+                 "a parity check, not a run through Claude Code, "
+                 "Antigravity or Qoder CLI.")
     lines.append("- The fresh-install clone is from the local repo path, "
                  "not over the network — a stranger cloning over the "
                  "network waits on their connection, not on the clone "

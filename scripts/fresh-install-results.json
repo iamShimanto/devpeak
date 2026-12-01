@@ -1,59 +1,59 @@
 {
-  "generated_at": "2026-12-01T19:17:26Z",
-  "commit": "8bd36e60300bc267d79bdba12a9c0642768d9085",
+  "generated_at": "2026-12-01T18:49:22Z",
+  "commit": "f93e945d0bedf962e380898da7a45bac1a05bc98",
   "dirty": false,
-  "clone_seconds": 2.0,
+  "clone_seconds": 13.5,
   "gate": [
     {
       "step": "validate_core",
-      "seconds": 0.5,
+      "seconds": 1.4,
       "exit": 0
     },
     {
       "step": "sync_harnesses",
-      "seconds": 0.3,
+      "seconds": 3.4,
       "exit": 0
     },
     {
       "step": "sync_drift",
-      "seconds": 0.0,
+      "seconds": 0.3,
       "exit": 0
     },
     {
       "step": "studio_tests",
-      "seconds": 25.2,
+      "seconds": 62.1,
       "exit": 0
     },
     {
       "step": "run_evals",
-      "seconds": 34.8,
+      "seconds": 55.1,
       "exit": 0
     },
     {
       "step": "eval_report_check",
-      "seconds": 0.1,
+      "seconds": 0.3,
       "exit": 0
     },
     {
       "step": "peak_shield",
-      "seconds": 2.0,
+      "seconds": 4.3,
       "exit": 0
     },
     {
       "step": "coverage_check",
-      "seconds": 0.1,
+      "seconds": 0.2,
       "exit": 0
     }
   ],
-  "gate_seconds": 63.0,
+  "gate_seconds": 127.1,
   "harnesses": [
     {
       "harness": "Claude Code",
-      "install_seconds": 0.3,
+      "install_seconds": 0.9,
       "within_budget": true,
       "checks": {
         ".claude/skills": 316,
-        ".claude/agents": 123,
+        ".claude/agents": 110,
         ".claude/commands": 110,
         "hook_wiring": ".claude/settings.json",
         "hook_blocked_secret": true,
@@ -63,11 +63,11 @@
     },
     {
       "harness": "Codex",
-      "install_seconds": 0.9,
+      "install_seconds": 1.3,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
-        ".agents/agents": 123,
+        ".agents/agents": 110,
         ".agents/commands": 110,
         "hook_wiring": ".codex-plugin/plugin.json",
         "hook_precommit_blocked_secret": true,
@@ -83,7 +83,7 @@
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
-        ".agents/agents": 123,
+        ".agents/agents": 110,
         ".agents/rules": 35,
         "hook_wiring": ".agents/hooks.json",
         "hook_blocked_secret": true,
@@ -93,11 +93,11 @@
     },
     {
       "harness": "Cursor / OpenCode",
-      "install_seconds": 0.3,
+      "install_seconds": 0.5,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
-        ".agents/agents": 123,
+        ".agents/agents": 110,
         "hook_wiring": "AGENTS.md",
         "hook_blocked_secret": true,
         "hook_passed_clean": true
@@ -106,12 +106,12 @@
     },
     {
       "harness": "Gemini CLI",
-      "install_seconds": 0.5,
+      "install_seconds": 1.1,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
         ".gemini/skills": 316,
-        ".gemini/agents": 123,
+        ".gemini/agents": 110,
         ".gemini/commands": 110,
         "hook_wiring": ".gemini/settings.json",
         "hook_gemini_secret": "deny",
@@ -123,11 +123,11 @@
     },
     {
       "harness": "Qoder CLI",
-      "install_seconds": 0.6,
+      "install_seconds": 1.3,
       "within_budget": true,
       "checks": {
         ".qoder/skills": 316,
-        ".qoder/agents": 123,
+        ".qoder/agents": 110,
         ".qoder/commands": 110,
         ".qoder/rules": 35,
         "hook_wiring": ".qoder/settings.json",
@@ -141,11 +141,11 @@
     },
     {
       "harness": "Kimi Code CLI",
-      "install_seconds": 0.5,
+      "install_seconds": 1.2,
       "within_budget": true,
       "checks": {
         ".kimi-code/skills": 316,
-        ".kimi-code/agents": 123,
+        ".kimi-code/agents": 110,
         ".kimi-code/rules": 35,
         "hook_wiring": "hooks-config.toml.tmpl",
         "hook_kimi_secret": 2,
@@ -157,43 +157,26 @@
       "failures": []
     },
     {
-      "harness": "Zed",
-      "install_seconds": 0.7,
+      "harness": "Qwen Code CLI",
+      "install_seconds": 0.9,
       "within_budget": true,
       "checks": {
-        ".zed/skills": 316,
-        "hook_wiring": ".zed/settings.json",
-        "hook_precommit_installed": true,
-        "hook_precommit_blocked_secret": true,
-        "hook_precommit_installed_clean": true,
-        "hook_precommit_passed_clean": true,
-        "hook_blocked_secret": true,
-        "hook_passed_clean": true
-      },
-      "failures": []
-    },
-    {
-      "harness": "VS Code / Copilot",
-      "install_seconds": 1.4,
-      "within_budget": true,
-      "checks": {
-        ".github/skills": 316,
-        ".github/agents": 123,
-        ".github/prompts": 110,
-        ".github/instructions": 35,
-        "hook_wiring": ".github/hooks/devpeak.json",
-        "hook_vscode_secret": "deny",
-        "hook_vscode_clean": null,
-        "hook_vscode_edit-secret": "deny",
-        "hook_vscode_camelcase-create-secret": "deny",
-        "hook_vscode_bash": null,
+        ".qwen/skills": 316,
+        ".qwen/agents": 110,
+        ".qwen/commands": 110,
+        ".qwen/rules": 35,
+        "hook_wiring": ".qwen/settings.json",
+        "hook_qwen_secret": 2,
+        "hook_qwen_clean": 0,
+        "hook_qwen_edit-secret": 2,
+        "hook_qwen_replace-secret": 2,
         "hook_blocked_secret": true,
         "hook_passed_clean": true
       },
       "failures": []
     }
   ],
-  "install_seconds_max": 1.4,
+  "install_seconds_max": 1.3,
   "install_budget_s": 300,
   "pass": true
 }

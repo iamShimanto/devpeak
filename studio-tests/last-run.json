@@ -1,15 +1,6 @@
 {
-  "failed": 2,
-  "failures": [
-    {
-      "error": "Traceback (most recent call last):\n  File \"/home/hatch/.tmp-devpeak-qwen-rebuild/studio-tests/test_fresh_install.py\", line 89, in test_doc_matches_render\n    self.assertEqual(\nAssertionError: \"<!--[860 chars]I is not logged in; Claude Code and Antigravit[2913 chars]).\\n\" != \"<!--[860 chars]I is logged in (ChatGPT, 2026-12-01) and its g[3335 chars]).\\n\"\nDiff is 7314 characters long. Set self.maxDiff to None to see it. : docs/FRESH-INSTALL.md is stale \u2014 run scripts/fresh_install_test.py\n",
-      "test": "test_fresh_install.TestFreshInstallRecord.test_doc_matches_render"
-    },
-    {
-      "error": "Traceback (most recent call last):\n  File \"/home/hatch/.tmp-devpeak-qwen-rebuild/studio-tests/test_fresh_install.py\", line 58, in test_record_exists_and_passed\n    self.assertEqual(len(results.get(\"harnesses\", [])), 8,\nAssertionError: 7 != 8 : the record must cover all 8 harness installs\n",
-      "test": "test_fresh_install.TestFreshInstallRecord.test_record_exists_and_passed"
-    }
-  ],
+  "failed": 0,
+  "failures": [],
   "files": {
     "test_commands": {
       "failed": 0,
@@ -32,9 +23,9 @@
       "total": 255
     },
     "test_fresh_install": {
-      "failed": 2,
-      "passed": 17,
-      "total": 19
+      "failed": 0,
+      "passed": 20,
+      "total": 20
     },
     "test_golden": {
       "failed": 0,
@@ -62,9 +53,9 @@
       "total": 97
     }
   },
-  "generated_at": "2026-12-01T18:44:53.169272Z",
+  "generated_at": "2026-12-01T18:51:17.974169Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "6dbe615",
-  "passed": 1351,
-  "total": 1353
+  "git_head": "f93e945",
+  "passed": 1354,
+  "total": 1354
 }
