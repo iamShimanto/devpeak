@@ -1,6 +1,6 @@
 ---
 name: incident-engineer
-description: Use when production is broken — run the incident: stop the bleeding, restore service, communicate, and hand the cause to the debugger.
+description: "Use when production is broken — run the incident: stop the bleeding, restore service, communicate, and hand the cause to the debugger."
 model_tier: default
 ---
 

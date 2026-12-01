@@ -1,6 +1,6 @@
 ---
 name: backend-developer
-description: Use when an approved spec needs server-side work: APIs, services, data access, validation, or background jobs.
+description: "Use when an approved spec needs server-side work: APIs, services, data access, validation, or background jobs."
 model_tier: default
 ---
 

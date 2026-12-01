@@ -1,6 +1,6 @@
 ---
 name: permission-audit
-description: Audit permissions end to end: workflow permissions, plugin permissions, MCP server scopes, file modes, service accounts; use it when permissions change and before every release.
+description: "Audit permissions end to end: workflow permissions, plugin permissions, MCP server scopes, file modes, service accounts; use it when permissions change and before every release."
 invoked-by: both
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: debugger
-description: Use when something is broken and the cause is unknown: reproduce it first, narrow the cause with evidence, fix the cause not the symptom.
+description: "Use when something is broken and the cause is unknown: reproduce it first, narrow the cause with evidence, fix the cause not the symptom."
 model_tier: default
 ---
 

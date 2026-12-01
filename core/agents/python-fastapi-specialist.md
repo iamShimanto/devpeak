@@ -1,6 +1,6 @@
 ---
 name: python-fastapi-specialist
-description: Use when an approved spec needs FastAPI work: routers, Pydantic models, dependencies, async endpoints, or tests with the test client.
+description: "Use when an approved spec needs FastAPI work: routers, Pydantic models, dependencies, async endpoints, or tests with the test client."
 model_tier: default
 ---
 

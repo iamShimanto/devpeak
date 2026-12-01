@@ -1,6 +1,6 @@
 ---
 name: shield-engineer
-description: Use when PeakShield itself needs work: the scanner, its fixtures, the CI gate, or a scan of a user project.
+description: "Use when PeakShield itself needs work: the scanner, its fixtures, the CI gate, or a scan of a user project."
 model_tier: default
 ---
 

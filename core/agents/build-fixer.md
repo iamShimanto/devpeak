@@ -1,6 +1,6 @@
 ---
 name: build-fixer
-description: Use when a build or CI run is red: read the actual failure, fix its cause, keep the fix minimal, and verify green.
+description: "Use when a build or CI run is red: read the actual failure, fix its cause, keep the fix minimal, and verify green."
 model_tier: default
 ---
 

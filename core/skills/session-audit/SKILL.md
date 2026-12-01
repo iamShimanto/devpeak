@@ -1,6 +1,6 @@
 ---
 name: session-audit
-description: Audit sessions, cookies, and tokens: expiry, rotation, fixation, storage, and logout; use it when a login or session flow changes.
+description: "Audit sessions, cookies, and tokens: expiry, rotation, fixation, storage, and logout; use it when a login or session flow changes."
 invoked-by: both
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: python-django-specialist
-description: Use when an approved spec needs Django work: apps, models and the ORM, migrations, views and serializers, the admin, or Django tests.
+description: "Use when an approved spec needs Django work: apps, models and the ORM, migrations, views and serializers, the admin, or Django tests."
 model_tier: default
 ---
 

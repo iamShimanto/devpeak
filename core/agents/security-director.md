@@ -1,6 +1,6 @@
 ---
 name: security-director
-description: Use when a project needs its threat posture owned: PeakShield policy, release-gate verdicts, exceptions, and incident response.
+description: "Use when a project needs its threat posture owned: PeakShield policy, release-gate verdicts, exceptions, and incident response."
 model_tier: strong
 ---
 

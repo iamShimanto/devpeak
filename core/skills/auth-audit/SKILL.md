@@ -1,6 +1,6 @@
 ---
 name: auth-audit
-description: Audit authentication and authorisation across one service: every route's check, sessions, roles, and failures; use it when a service gains a route, a role, or a login flow.
+description: "Audit authentication and authorisation across one service: every route's check, sessions, roles, and failures; use it when a service gains a route, a role, or a login flow."
 invoked-by: both
 cost: high
 ---

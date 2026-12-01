@@ -1,6 +1,6 @@
 ---
 name: test-engineer
-description: Use when a module needs unit or integration tests written test-first: a failing test before the code, minimal code to green, tests that can fail.
+description: "Use when a module needs unit or integration tests written test-first: a failing test before the code, minimal code to green, tests that can fail."
 model_tier: default
 ---
 

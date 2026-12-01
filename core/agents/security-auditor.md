@@ -1,6 +1,6 @@
 ---
 name: security-auditor
-description: Use when a service or feature needs a security audit end to end: threats, auth, permissions, inputs, with evidence and a verdict.
+description: "Use when a service or feature needs a security audit end to end: threats, auth, permissions, inputs, with evidence and a verdict."
 model_tier: strong
 ---
 

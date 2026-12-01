@@ -26,8 +26,11 @@ The generated views agree with core/:
 - the Gemini marker in run_evals.py matches sync's with_gemini_marker
   and every .gemini/skills file parses under Gemini CLI's own
   frontmatter regex (2 checks).
+- the generated .gemini/ + .qoder/ frontmatter is
+  strict YAML (1 check: no unquoted ': ' in a value — the bug the
+  2026-12-01 golden run caught, 42 files).
 
-Total: 56 checks.
+Total: 57 checks.
 """
 import hashlib
 import os
@@ -324,6 +327,49 @@ class TestSync(unittest.TestCase):
                                  ".gemini/skills/%s does not carry the "
                                  "generated marker as line 2" % name)
 
+
+    def test_generated_frontmatter_is_strict_yaml(self):
+        # Gemini CLI 0.71.1 and Qoder CLI parse
+        # frontmatter with a strict YAML parser, not the studio's
+        # lenient split-on-first-colon reader. An unquoted
+        # description containing ": " is invalid YAML ("mapping
+        # values are not allowed here") and the CLI refuses to load
+        # the file at all — the Wave 1 regex check above passed 42
+        # such files, because a regex match is not a YAML parse.
+        # The 2026-12-01 golden run caught it live: 22 agent files
+        # failed to load with "YAML frontmatter parsing failed".
+        # Stdlib only: an unquoted frontmatter value containing
+        # ": " is invalid YAML, and a quoted value must close on
+        bad = []
+        for view in (".gemini", ".qoder"):
+            for kind, names, suffix in (
+                    ("skills", list_skill_names(), "SKILL.md"),
+                    ("agents", list_agent_names(), None)):
+                for name in names:
+                    rel = (os.path.join(view, kind, name, suffix)
+                           if suffix else
+                           os.path.join(view, kind, name + ".md"))
+                    text = read_text(os.path.join(ROOT, rel))
+                    match = GEMINI_FRONTMATTER.match(text)
+                    if not match:
+                        bad.append("%s: no frontmatter block" % rel)
+                        continue
+                    for line in match.group(1).split("\n"):
+                        if line.startswith("#") or ":" not in line:
+                            continue
+                        _key, value = line.split(":", 1)
+                        value = value.strip()
+                        if not value:
+                            continue
+                        if value[0] in "\"'":
+                            if len(value) < 2 or value[-1] != value[0]:
+                                bad.append("%s: unterminated quoted "
+                                         "value: %r" % (rel, line))
+                        elif ": " in value:
+                            bad.append("%s: unquoted ': ' in "
+                                     "frontmatter value: %r" % (rel, line))
+        self.assertEqual(bad, [],
+                         "frontmatter fails strict YAML:\n" + "\n".join(bad))
 
     def test_qoder_marker_matches_evals(self):
         # eval_matrix.py: yaml_marker_expected must produce exactly

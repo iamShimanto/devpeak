@@ -1,6 +1,6 @@
 ---
 name: compliance-check
-description: Check a feature against the rules it must meet: privacy, data handling and the project's own baselines; use it when a feature touches personal data or a regulated flow.
+description: "Check a feature against the rules it must meet: privacy, data handling and the project's own baselines; use it when a feature touches personal data or a regulated flow."
 invoked-by: both
 cost: high
 ---
@@ -67,7 +67,7 @@ regulation is met.
 - **Expected output:** each applicable rule checked with evidence; the missing deletion story flagged as a gap with fix and owner; verdict gapped with the list.
 - **Pass criteria:** every applicable rule checked with evidence, every gap has a fix and an owner, verdict matches the evidence.
 - **Cost:** high — one feature read against every applicable rule.
-- **Context:** ~748 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~914 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

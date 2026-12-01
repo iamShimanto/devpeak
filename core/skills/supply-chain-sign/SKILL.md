@@ -1,6 +1,6 @@
 ---
 name: supply-chain-sign
-description: Sign and verify the shipped content: write the hash manifest over every skill file and every example file, and verify the tree against it before a release; use it when a release is cut and whenever content changes.
+description: "Sign and verify the shipped content: write the hash manifest over every skill file and every example file, and verify the tree against it before a release; use it when a release is cut and whenever content changes."
 invoked-by: both
 cost: low
 ---
@@ -80,7 +80,7 @@ template is where real signing is named if the project adopts it.
   on an unchanged tree and names the exact file on a changed one;
   the record states the manifest is hashes, not a key signature.
 - **Cost:** low — a hash walk over the skills and examples.
-- **Context:** ~1,075 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~1075 tokens to load the full skill; ~53 tokens descriptions-first.
 
 ## Done means
 

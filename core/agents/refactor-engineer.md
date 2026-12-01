@@ -1,6 +1,6 @@
 ---
 name: refactor-engineer
-description: Use when a module needs restructuring without changing behaviour: small behaviour-preserving moves, tests green throughout, cleaner structure at the end.
+description: "Use when a module needs restructuring without changing behaviour: small behaviour-preserving moves, tests green throughout, cleaner structure at the end."
 model_tier: default
 ---
 

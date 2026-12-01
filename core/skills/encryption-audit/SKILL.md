@@ -1,6 +1,6 @@
 ---
 name: encryption-audit
-description: Audit encryption: in transit, at rest, key management, and algorithms; use it when sensitive data is stored or sent.
+description: "Audit encryption: in transit, at rest, key management, and algorithms; use it when sensitive data is stored or sent."
 invoked-by: both
 cost: high
 ---

@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Use when a change is finished and needs review before merge: scope, correctness, security basics, readability, and test coverage.
+description: "Use when a change is finished and needs review before merge: scope, correctness, security basics, readability, and test coverage."
 model_tier: strong
 ---
 

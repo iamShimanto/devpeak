@@ -1,6 +1,6 @@
 ---
 name: mcp-audit
-description: Audit MCP server configs: what each server can do, what it can reach, and what secrets it holds; use it when an MCP server is added or changed and before every release.
+description: "Audit MCP server configs: what each server can do, what it can reach, and what secrets it holds; use it when an MCP server is added or changed and before every release."
 invoked-by: both
 cost: medium
 ---
@@ -53,7 +53,7 @@ An MCP audit reads every server in a Model Context Protocol config and asks what
 - **Expected output:** all three flagged with server, risk, and fix: key moved to the environment, flag narrowed with justification, reach trimmed; the clean server passes.
 - **Pass criteria:** every server listed, every finding has a fix, the clean server passes.
 - **Cost:** medium — one config read, server by server.
-- **Context:** ~812 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~813 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

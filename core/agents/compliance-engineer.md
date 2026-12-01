@@ -1,6 +1,6 @@
 ---
 name: compliance-engineer
-description: Use when a feature must meet rules: privacy, data handling, licences, and the project's own baselines.
+description: "Use when a feature must meet rules: privacy, data handling, licences, and the project's own baselines."
 model_tier: default
 ---
 

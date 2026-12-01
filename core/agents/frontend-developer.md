@@ -1,6 +1,6 @@
 ---
 name: frontend-developer
-description: Use when an approved spec needs user-facing work: pages, components, forms, state, or accessible UI in Next.js.
+description: "Use when an approved spec needs user-facing work: pages, components, forms, state, or accessible UI in Next.js."
 model_tier: default
 ---
 

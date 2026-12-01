@@ -1,6 +1,6 @@
 ---
 name: dependency-auditor
-description: Use when dependencies need watching: vulnerable versions, pins, lockfiles, and the supply chain.
+description: "Use when dependencies need watching: vulnerable versions, pins, lockfiles, and the supply chain."
 model_tier: default
 ---
 

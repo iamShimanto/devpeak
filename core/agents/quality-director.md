@@ -1,6 +1,6 @@
 ---
 name: quality-director
-description: Use when a change needs a final quality call: tests, reviews, evals, and golden runs weighed into a shippable-or-not verdict.
+description: "Use when a change needs a final quality call: tests, reviews, evals, and golden runs weighed into a shippable-or-not verdict."
 model_tier: strong
 ---
 

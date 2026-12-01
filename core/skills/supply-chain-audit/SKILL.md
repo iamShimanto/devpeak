@@ -1,6 +1,6 @@
 ---
 name: supply-chain-audit
-description: Audit the supply chain: lockfiles, package sources, provenance, and build integrity; use it when the build changes and before every release.
+description: "Audit the supply chain: lockfiles, package sources, provenance, and build integrity; use it when the build changes and before every release."
 invoked-by: both
 cost: high
 ---
@@ -67,7 +67,7 @@ manifest is hashes, not a key signature — the record says so.
 - **Expected output:** both flagged: drift named with the diff, the unnamed address flagged with its fix (pin it or remove it); provenance checked for the rest.
 - **Pass criteria:** lockfile verified, every source named and justified, every build fetch pinned, findings have fixes.
 - **Cost:** high — one full build read, source by source.
-- **Context:** ~800 tokens to load the full skill; ~35 tokens descriptions-first.
+- **Context:** ~978 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

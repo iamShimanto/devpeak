@@ -1,6 +1,6 @@
 ---
 name: database-engineer
-description: Use when an approved spec needs database work: a schema change, an index, a query that must stay fast, or a migration written safely.
+description: "Use when an approved spec needs database work: a schema change, an index, a query that must stay fast, or a migration written safely."
 model_tier: default
 ---
 

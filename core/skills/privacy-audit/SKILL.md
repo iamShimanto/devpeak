@@ -1,6 +1,6 @@
 ---
 name: privacy-audit
-description: Audit personal data handling: collection, flow, storage, retention, and deletion; use it when a feature touches personal data.
+description: "Audit personal data handling: collection, flow, storage, retention, and deletion; use it when a feature touches personal data."
 invoked-by: both
 cost: high
 ---

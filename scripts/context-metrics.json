@@ -316,7 +316,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 913,
+      "full_tokens": 914,
       "name": "compliance-check",
       "over_budget": false
     },
@@ -514,7 +514,7 @@
     },
     {
       "description_tokens": 38,
-      "full_tokens": 813,
+      "full_tokens": 814,
       "name": "dependency-audit",
       "over_budget": false
     },
@@ -538,7 +538,7 @@
     },
     {
       "description_tokens": 45,
-      "full_tokens": 1323,
+      "full_tokens": 1324,
       "name": "deploy",
       "over_budget": false
     },
@@ -856,7 +856,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 834,
+      "full_tokens": 835,
       "name": "incident-plan",
       "over_budget": false
     },
@@ -874,7 +874,7 @@
     },
     {
       "description_tokens": 34,
-      "full_tokens": 783,
+      "full_tokens": 784,
       "name": "input-validation-audit",
       "over_budget": false
     },
@@ -946,7 +946,7 @@
     },
     {
       "description_tokens": 35,
-      "full_tokens": 814,
+      "full_tokens": 815,
       "name": "licence-audit",
       "over_budget": false
     },
@@ -1012,7 +1012,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 812,
+      "full_tokens": 813,
       "name": "mcp-audit",
       "over_budget": false
     },
@@ -1252,7 +1252,7 @@
     },
     {
       "description_tokens": 66,
-      "full_tokens": 1154,
+      "full_tokens": 1155,
       "name": "pentest-run",
       "over_budget": false
     },
@@ -1744,7 +1744,7 @@
     },
     {
       "description_tokens": 35,
-      "full_tokens": 977,
+      "full_tokens": 978,
       "name": "supply-chain-audit",
       "over_budget": false
     },
@@ -1804,7 +1804,7 @@
     },
     {
       "description_tokens": 46,
-      "full_tokens": 1097,
+      "full_tokens": 1098,
       "name": "threat-model",
       "over_budget": false
     },

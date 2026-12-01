@@ -56,6 +56,23 @@ starts with `---`), and commands are TOML files (`.gemini/commands/`,
 one per command) whose prompt points at the canonical
 `.agents/commands/<name>.md` — the words stay in `core/`.
 
+### Gemini CLI — golden run PASS 2026-12-01
+
+The full loop ran in the real CLI 0.71.1 on the loans feature with
+the Gemini API key, model gemini-3.5-flash-lite: brief, spec, 5
+source files + 4 tests, `npm test` 4/4 PASS, review APPROVED,
+release 0.1.0, live server smoke 4/4; skill discovery live
+(316 skills, 0 load errors); hook deny proved live. Full proof in
+`workspace/devpeak-live-tests-proof/wave1-gemini-cli/`. Free-tier
+limits the run records: ~106k input tokens per turn against a
+250k/minute cap (~2 turns/minute — run sub-steps a minute apart
+and judge by the files, not the exit code); `gemini-3.5-flash`
+resolves to `gemini-3.8-flash`, which 503'd on upstream overload;
+the CLI's policy denies the model from writing `package.json` in
+`-p` mode even under yolo; 6 command names
+(`/tasks`, `/privacy`, `/plan`, `/help`, `/docs`, `/auth`) collide
+with CLI built-ins and get namespaced to `/workspace.*`.
+
 ### Qoder — why it gets its own copies
 
 Qoder CLI needs its own skill and agent copies for the same reason

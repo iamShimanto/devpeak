@@ -1,6 +1,6 @@
 ---
 name: prompt-injection-review
-description: Review agent, skill, and command files for prompt-injection surface: hidden instructions, untrusted content treated as instruction, scope creep; use it on every new agent, skill, or prompt.
+description: "Review agent, skill, and command files for prompt-injection surface: hidden instructions, untrusted content treated as instruction, scope creep; use it on every new agent, skill, or prompt."
 invoked-by: both
 cost: high
 ---

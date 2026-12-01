@@ -1,6 +1,6 @@
 ---
 name: e2e-engineer
-description: Use when a user journey needs an end-to-end test: seeded data, stable selectors, the real app running, and flaky-test triage.
+description: "Use when a user journey needs an end-to-end test: seeded data, stable selectors, the real app running, and flaky-test triage."
 model_tier: default
 ---
 

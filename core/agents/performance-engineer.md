@@ -1,6 +1,6 @@
 ---
 name: performance-engineer
-description: Use when a page, API, or query is slow or needs a budget: profiling, concrete fixes, and load checks that prove the improvement.
+description: "Use when a page, API, or query is slow or needs a budget: profiling, concrete fixes, and load checks that prove the improvement."
 model_tier: default
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: secrets-engineer
-description: Use when secrets need handling: sweeps, rotation, env discipline, and safe storage; use it on every change that adds a credential.
+description: "Use when secrets need handling: sweeps, rotation, env discipline, and safe storage; use it on every change that adds a credential."
 model_tier: default
 ---
 

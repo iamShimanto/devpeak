@@ -1,6 +1,6 @@
 ---
 name: eval-engineer
-description: Use when a skill or behaviour needs a golden run or an eval: write it, run it, record the cost, and rewrite or delete the skill when it loses twice.
+description: "Use when a skill or behaviour needs a golden run or an eval: write it, run it, record the cost, and rewrite or delete the skill when it loses twice."
 model_tier: default
 ---
 
