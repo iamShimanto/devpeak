@@ -49,13 +49,13 @@
     },
     "test_sync": {
       "failed": 0,
-      "passed": 70,
-      "total": 70
+      "passed": 71,
+      "total": 71
     }
   },
-  "generated_at": "2026-12-01T15:43:09.572061Z",
+  "generated_at": "2026-12-01T16:50:27.325885Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "d51b054",
-  "passed": 1310,
-  "total": 1310
+  "git_head": "102dd47",
+  "passed": 1311,
+  "total": 1311
 }
