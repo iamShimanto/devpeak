@@ -87,6 +87,17 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - build-fix — fix a broken build or CI run: read the failure, fix the cause, verify green.
 - root-cause — find the root cause of a recurring failure, fix it there, and guard against its return.
 
+**Memory and learning**
+
+- remember — record one durable fact: decision, convention, or lesson, with its reason and date.
+- session-summary — write the end-of-session summary from the log: goal, decisions, files, tests, risks.
+- session-handover — write the pick-up note for the next session: state, next steps, waiting decisions.
+- project-memory — keep the project's durable facts true: add, correct, or delete with reasons and dates.
+- memory-search — search memory before planning: live instincts, governing facts, rhyming incidents, cited.
+- instinct-create — propose one behaviour rule from a repeated correction, into pending — never straight to approved.
+- instinct-review — review proposed instincts and record the user's approve, edit, or reject decision.
+- instinct-prune — prune approved instincts on a schedule: stale, duplicated, superseded — each removal the user's call.
+
 **Ship**
 
 - release — prepare a release: checklist, changelog, PR description, version bump.
@@ -270,6 +281,8 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - debugger — finds root causes: reproduce first, narrow the cause, fix the cause.
 - build-fixer — fixes broken builds and CI: read the failure, fix the cause, verify green.
 - eval-engineer — owns golden runs and evals: writes them, runs them, records cost.
+- memory-keeper — keeps the studio's memory: session summaries, project facts, handovers, search — no secret ever recorded.
+- instinct-reviewer — judges proposed instincts: evidence, testability, scope, conflicts — the user decides.
 - nextjs-rsc-specialist — decides the Server Components / client components split.
 - nextjs-testing-specialist — tests Next.js pages and route handlers, states and accessibility included.
 - node-express-specialist — builds Express / Nest routers, middleware, validation, and queue wiring.
@@ -358,13 +371,13 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 47 skills, 64 agents, and 34 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 55 skills, 66 agents, and 34 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
 
 ## Done means
 
-- [ ] The user has seen all 47 skills, grouped by job, with no missing or invented entries.
-- [ ] The user has seen all 64 agents and all 34 rules by name.
+- [ ] The user has seen all 55 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 66 agents and all 34 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
 - [ ] Anything the studio does not cover was named as missing, not glossed over.

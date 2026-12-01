@@ -21,3 +21,6 @@ build/
 # NOTE: generated harness views ARE committed on purpose, so a clone works
 # without running sync. Do NOT ignore .claude/, .agents/, .codex-plugin/,
 # AGENTS.md or CLAUDE.md. They are generated, but they are part of the repo.
+
+__pycache__/
+*.pyc

@@ -63,3 +63,10 @@ jobs:
         # Shield, per skill. It proves the catalogue is sound; a live
         # harness run of each golden run still needs a real harness.
         run: python3 scripts/run_evals.py
+
+      - name: Peak Memory end-to-end — init, fact, session, instinct, search
+        # The memory CLI proves its own flow in a fresh temp dir:
+        # a fact records, a duplicate is refused, an instinct is
+        # proposed pending, approved, and found by search, and a
+        # secret planted in a memory write is refused.
+        run: python3 scripts/peak_memory.py self-test

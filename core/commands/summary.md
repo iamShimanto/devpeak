@@ -16,8 +16,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:producer | Writes the summary: goal, decisions, files changed, tests, open risks. |
-| 2 | skill:project-brief | Keeps the summary tied to the brief milestones. |
+| 1 | agent:memory-keeper | Writes the summary from the session log into `.devpeak/memory/sessions/`, with `scripts/peak_memory.py session`. |
+| 2 | skill:session-summary | Checks the summary against the log: every file listed was changed, every test listed ran. |
 
 ## Inputs
 

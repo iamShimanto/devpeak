@@ -16,17 +16,14 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:producer | Drafts the instinct as a small readable file, with the correction it came from. |
-| 2 | skill:project-brief | Records the instinct against the brief it serves. |
-
-## Requires
-
-Peak Memory is Phase 6; until then instincts are proposed as files and stored only after the user approves them.
+| 1 | agent:memory-keeper | Drafts the instinct as a small readable file, with the correction it came from. |
+| 2 | skill:instinct-create | Proposes the instinct into `.devpeak/memory/instincts/pending/` — never straight into approved. |
+| 3 | agent:instinct-reviewer | Checks the proposal — evidence, testability, scope, conflicts — and puts the verdict to the user. |
 
 ## Inputs
 
 - The correction the instinct comes from.
-- The user's approval, before the instinct is stored.
+- The user's approval, before the instinct is stored as a rule. Approval is recorded by the instinct-review skill — no agent approves its own instinct.
 
 ## Done output
 

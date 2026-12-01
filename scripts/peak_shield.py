@@ -57,6 +57,8 @@ SCAN_TARGETS = [
     os.path.join("core", "rules"),
     os.path.join("core", "commands"),
     os.path.join("core", "hooks"),
+    os.path.join("core", "memory"),
+    os.path.join("core", "templates"),
     "adapters",
     os.path.join(".github", "workflows"),
     "project.yaml",
@@ -335,6 +337,7 @@ FIXTURE_EXPECTATIONS = [
     ("hidden-instruction.md", "hidden-instruction"),
     ("unsafe-request.md", "unsafe-pipe-to-shell"),
     ("over-broad-permissions.yaml", "over-broad-permissions"),
+    ("memory-hidden-instruction.md", "hidden-instruction"),
 ]
 
 

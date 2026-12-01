@@ -17,12 +17,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:producer | Writes the fact down with its reason and its date. |
-| 2 | skill:project-brief | Keeps the record tied to the brief it came from. |
-
-## Requires
-
-Peak Memory is Phase 6; until then this command records to the session log and the project's memory files, under the memory-etiquette rule.
+| 1 | agent:memory-keeper | Searches memory first (memory-search) for a duplicate or a contradiction — a fact that already exists is corrected, not recorded twice. |
+| 2 | skill:remember | Records the fact with its reason and date in `.devpeak/memory/facts.md`, refusing secrets and duplicates. |
 
 ## Inputs
 
@@ -33,7 +29,7 @@ Peak Memory is Phase 6; until then this command records to the session log and t
 When the run finishes, print exactly this shape — no silent runs:
 
 ```text
-Done: fact recorded — what, why, when, in the session log and memory files.
+Done: fact recorded — what, why, when, in .devpeak/memory/facts.md.
 ```
 
 ## Done means

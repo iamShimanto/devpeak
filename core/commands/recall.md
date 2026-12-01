@@ -16,24 +16,20 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:producer | Reads the session log and memory files and lists what applies to this work. |
-| 2 | skill:project-brief | Checks the recall against the brief before planning starts. |
-
-## Requires
-
-Peak Memory is Phase 6; until then this command reads the session log and the project's memory files by hand.
+| 1 | agent:memory-keeper | Runs the memory search over sessions, facts, and approved instincts — pending instincts are never returned as rules. |
+| 2 | skill:memory-search | Ranks the hits and hands the planner live instincts, governing facts, and rhyming incidents, each cited. |
 
 ## Inputs
 
 - The work about to start.
-- The session log and memory files for the project.
+- The memory in `.devpeak/memory/` for the project.
 
 ## Done output
 
 When the run finishes, print exactly this shape — no silent runs:
 
 ```text
-Done: recall printed — decisions, conventions and incidents that apply to this work.
+Done: recall printed — live instincts, governing facts, rhyming incidents, each cited.
 ```
 
 ## Done means

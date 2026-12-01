@@ -262,6 +262,52 @@ repo following the command files in order — `/start` → `/brief` → `/spec`
 → `/crud` → `/tdd` → `/review` → `/release` — with the produced code and
 tests passing when run.
 
+## Phase 6 — Peak Memory, the studio learns
+
+Phase 6 adds memory: the studio reads what it already knows before it
+plans, and writes what happened at the end of every session — so a second
+session does not repeat the first session's mistake. All plain files in
+the user's own project (`.devpeak/memory/`), never a hosted backend.
+
+- **4 layers:** session memory (one summary file per session: goal,
+  decisions, files changed, tests, open risks), project memory (durable
+  facts in `facts.md`: stack choices, conventions, past incidents),
+  instincts (small, reviewable behaviour rules learned from corrections),
+  and memory search (ranked: an approved instinct outranks a session
+  record; pending instincts are never returned as rules).
+- **8 skills (55 total):** `remember`, `session-summary`,
+  `session-handover`, `project-memory`, `memory-search`,
+  `instinct-create`, `instinct-review`, `instinct-prune`. The
+  context-pack and context-prune skills stay in Phase 8 with the Context
+  Engine, by design.
+- **2 agents (66 total):** `memory-keeper` (owns the record: summaries,
+  facts, handovers, search) and `instinct-reviewer` (judges proposed
+  instincts — the user decides, never an agent).
+- **Instinct lifecycle:** correction → proposed in `pending/` → the user
+  approves, edits, or rejects → `approved/` (a live rule) or `rejected/`
+  (kept, with its reason). Nothing becomes an instinct without a recorded
+  user approval.
+- **Guardrails:** the memory-etiquette rule is always on. No secret,
+  credential, or personal detail ever enters a memory file — the hook
+  (check 24) blocks it, and `scripts/peak_memory.py` refuses it too.
+  Memory never leaves the user's machine.
+- **Commands wired:** `/remember`, `/recall`, `/instincts`, and `/summary`
+  no longer carry their Phase 5 `Requires` notes — their chains now point
+  at the memory crew and the new skills.
+- **6 templates (20 total):** session-summary, project-memory, instinct,
+  memory-search-result, handover, incident-memory.
+- **Validators extended:** `validate_core.py` checks the memory format,
+  the instinct schema, the templates, and the worked examples;
+  `run_evals.py` runs `peak_memory.py self-test` as a global;
+  `peak_shield.py` now scans `core/memory/` and `core/templates/` (305
+  files, 0 BLOCK/WARN) with a new memory fixture, all caught.
+- Proof run: a two-session simulation in a fresh temp repo — session 1
+  deploys by hand copy and serves the old build, the correction becomes
+  an approved instinct, session 2 searches memory before planning and
+  deploys by git pull instead. Plus: a planted secret in a memory write
+  is refused, and an unapproved instinct is never applied. See
+  [docs/MEMORY.md](docs/MEMORY.md).
+
 ## Contributing
 
 One job per agent, numbered steps per skill, a test for every addition,

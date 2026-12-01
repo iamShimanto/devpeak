@@ -17,6 +17,10 @@ Checks:
     inputs / done-output sections and a done-checklist; every agent: /
     skill: named in its Chain section exists in core/; and
     core/commands/INDEX.md lists exactly the command files on disk
+  - Peak Memory is well formed: core/memory/FORMAT.md and
+    core/memory/instinct-schema.md exist with the sections and fields the
+    format promises, the 6 memory templates exist with when-to-use notes,
+    the worked examples exist, and scripts/peak_memory.py exists
   - no harness model names anywhere in core/ (opus, sonnet, haiku, gemini,
     carbon, neon, hydrogen, gpt-4, gpt-5, claude -- case-insensitive).
     The word "claude" is allowed only in adapters/ and scripts/, never
@@ -42,6 +46,16 @@ CORE_SKILLS = os.path.join(CORE, "skills")
 CORE_RULES = os.path.join(CORE, "rules")
 CORE_COMMANDS = os.path.join(CORE, "commands")
 CORE_COMMANDS_INDEX = os.path.join(CORE_COMMANDS, "INDEX.md")
+CORE_MEMORY = os.path.join(CORE, "memory")
+CORE_TEMPLATES = os.path.join(CORE, "templates")
+PEAK_MEMORY_SCRIPT = os.path.join(ROOT, "scripts", "peak_memory.py")
+
+MEMORY_TEMPLATES = ("session-summary.md", "project-memory.md",
+                    "instinct.md", "memory-search-result.md",
+                    "handover.md", "incident-memory.md")
+INSTINCT_SCHEMA_FIELDS = ("id", "rule", "evidence", "status",
+                          "proposed-by", "decided-by", "applies-to",
+                          "supersedes")
 
 VALID_GROUPS = {"start-plan", "build", "quality", "security", "ship",
                 "memory-docs", "team"}
@@ -293,6 +307,60 @@ class Checker:
         nxt = re.search(r"(?m)^#{1,6}\s+\S", rest)
         return rest[:nxt.start()] if nxt else rest
 
+    # ----------------------------------------------------------- memory
+    def check_memory(self):
+        """Peak Memory format, instinct schema, templates, examples."""
+        if not os.path.isdir(CORE_MEMORY):
+            self.fail("core/memory/ directory is missing")
+            return
+        format_path = os.path.join(CORE_MEMORY, "FORMAT.md")
+        if not os.path.isfile(format_path):
+            self.fail("core/memory/FORMAT.md is missing")
+        else:
+            _fm, body = parse_frontmatter(read_text(format_path))
+            for section in ("layout", "sessions", "facts", "instincts",
+                            "search", "guardrails"):
+                if not has_section(body, section):
+                    self.fail("core/memory/FORMAT.md: missing %r section"
+                              % section)
+        schema_path = os.path.join(CORE_MEMORY, "instinct-schema.md")
+        if not os.path.isfile(schema_path):
+            self.fail("core/memory/instinct-schema.md is missing")
+        else:
+            schema_text = read_text(schema_path)
+            for field in INSTINCT_SCHEMA_FIELDS:
+                if "`%s`" % field not in schema_text:
+                    self.fail("core/memory/instinct-schema.md: missing "
+                              "field %r" % field)
+            for status in ("pending", "approved", "rejected"):
+                if status not in schema_text:
+                    self.fail("core/memory/instinct-schema.md: missing "
+                              "status %r" % status)
+        for template in MEMORY_TEMPLATES:
+            path = os.path.join(CORE_TEMPLATES, template)
+            if not os.path.isfile(path):
+                self.fail("core/templates/%s is missing" % template)
+                continue
+            if "When to use:" not in read_text(path):
+                self.fail("core/templates/%s: missing when-to-use note"
+                          % template)
+        example = os.path.join(CORE_MEMORY, "examples",
+                               "approved-instinct-example.md")
+        if not os.path.isfile(example):
+            self.fail("core/memory/examples/approved-instinct-example.md "
+                      "is missing")
+        else:
+            fm, _body = parse_frontmatter(read_text(example))
+            if fm.get("status") != "approved":
+                self.fail("core/memory/examples/approved-instinct-example.md: "
+                          "status is not 'approved'")
+            if not re.match(r"^inst-\d{8}-\d{3}$", fm.get("id", "")):
+                self.fail("core/memory/examples/approved-instinct-example.md: "
+                          "id %r is not inst-YYYYMMDD-nnn"
+                          % fm.get("id", ""))
+        if not os.path.isfile(PEAK_MEMORY_SCRIPT):
+            self.fail("scripts/peak_memory.py is missing")
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -386,6 +454,7 @@ class Checker:
         self.check_skills()
         self.check_rules()
         self.check_commands()
+        self.check_memory()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

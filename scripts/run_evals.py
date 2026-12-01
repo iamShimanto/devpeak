@@ -59,6 +59,7 @@ VALIDATE_CORE = os.path.join(ROOT, "scripts", "validate_core.py")
 SYNC_HARNESSES = os.path.join(ROOT, "scripts", "sync_harnesses.py")
 STUDIO_CHECK = os.path.join(CORE, "hooks", "studio-check.py")
 PEAK_SHIELD = os.path.join(ROOT, "scripts", "peak_shield.py")
+PEAK_MEMORY = os.path.join(ROOT, "scripts", "peak_memory.py")
 
 VALID_INVOKED_BY = {"user", "model", "both"}
 VALID_COST = {"low", "medium", "high"}
@@ -381,6 +382,12 @@ def main():
                         [sys.executable, PEAK_SHIELD])
     if ok:
         print("EVAL global: PASS (peak_shield.py)")
+    global_ok = global_ok and ok
+
+    ok, _out = run_step("peak_memory.py self-test",
+                        [sys.executable, PEAK_MEMORY, "self-test"])
+    if ok:
+        print("EVAL global: PASS (peak_memory.py self-test)")
     global_ok = global_ok and ok
 
     print("EVALS: %d/%d skills passed" % (passed, total))
