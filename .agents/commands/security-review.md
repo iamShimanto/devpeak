@@ -19,6 +19,7 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | --- | --- | --- |
 | 1 | agent:security-lead | Owns the security verdict: auth, inputs, secrets, dependencies, leakage. |
 | 2 | skill:security-review | Runs the security-review flow from the security-review template. |
+| 3 | skill:threat-model | Supplies the threat model the change must hold against; a missing or incomplete model is itself a finding. |
 
 ## Inputs
 
@@ -38,3 +39,4 @@ Done: verdict printed — APPROVED, or BLOCKED with concrete fixes.
 - [ ] Zero blocking findings, or a BLOCKED verdict with concrete fixes.
 - [ ] Secrets were checked in code, logs and tests.
 - [ ] Error messages leak no internals.
+- [ ] The threat model covers the change, or the gap is a finding.

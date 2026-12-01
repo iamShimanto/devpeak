@@ -1,0 +1,1 @@
+{"description":"DevPeak example: a static portfolio page — no backend, no form, no network call.","name":"portfolio","private":true,"scripts":{"check":"node --check app.js && node --check test.js","test":"node --test test.js"},"version":"0.1.0"}

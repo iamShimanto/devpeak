@@ -17,7 +17,7 @@ Checks:
     inputs / done-output sections and a done-checklist; every agent: /
     skill: named in its Chain section exists in core/; and
     core/commands/INDEX.md lists exactly the command files on disk
-  - PeakShield is complete: the 18 Security-family skills and the 7
+  - PeakShield is complete: the 20 Security-family skills and the 7
     security agents exist, core/shield/PROVENANCE.md lists every
     skill on disk with all six provenance columns filled, and the
     release gate is wired (the /release command chains shield-scan,
@@ -59,6 +59,15 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from validate_data import (
+    AI_AGENTS, AI_SKILLS, AI_TEMPLATES, CONTEXT_SKILLS,
+    MOBILE_SKILLS, MOBILE_TEMPLATES, RESEARCH_AGENTS,
+    RESEARCH_SKILLS, RESEARCH_TEMPLATES, SECURITY_AGENTS,
+    SECURITY_EXAMPLES, SECURITY_SKILLS, SECURITY_TEMPLATES,
+    SHIP_AGENTS, SHIP_SKILLS, SHIP_TEMPLATES)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, "core")
 CORE_AGENTS = os.path.join(CORE, "agents")
@@ -77,100 +86,14 @@ INSTINCT_SCHEMA_FIELDS = ("id", "rule", "evidence", "status",
                           "proposed-by", "decided-by", "applies-to",
                           "supersedes")
 
-SECURITY_SKILLS = (
-    "threat-model", "auth-audit", "secrets-audit", "dependency-audit",
-    "shield-scan", "pentest-prep", "compliance-check", "incident-plan",
-    "permission-audit", "mcp-audit", "prompt-injection-review",
-    "supply-chain-audit", "licence-audit", "privacy-audit",
-    "input-validation-audit", "session-audit", "encryption-audit",
-    "incident-response")
-SECURITY_AGENTS = (
-    "security-director", "security-auditor", "pentest-engineer",
-    "secrets-engineer", "dependency-auditor", "compliance-engineer",
-    "shield-engineer")
-
-RESEARCH_SKILLS = (
-    "research-first", "docs-check", "compare-options", "source-verify",
-    "api-explore", "benchmark-scan", "changelog-scan", "license-check",
-    "dependency-scan", "pattern-scan", "upgrade-scan", "docs-gap",
-    "example-scan", "cost-scan", "compatibility-scan", "evidence-pack")
-CONTEXT_SKILLS = (
-    "context-pack", "context-prune", "context-measure", "context-pin",
-    "context-retrieve")
-RESEARCH_AGENTS = (
-    "research-lead", "researcher", "context-engineer")
-RESEARCH_TEMPLATES = (
-    "research-brief.md", "docs-check-report.md", "compare-options.md",
-    "source-verify-report.md", "benchmark-scan.md", "changelog-scan.md",
-    "context-pack.md", "research-handover.md", "evidence-pack.md",
-    "research-report.md")
+PEAK_SECURITY_SCRIPT = os.path.join(ROOT, "scripts", "peak_security.py")
+COMPLIANCE_CHECKLIST = os.path.join(CORE, "shield",
+                                    "compliance-checklist.md")
+EXAMPLES_DIR = os.path.join(ROOT, "examples")
 CORE_CONTEXT = os.path.join(CORE, "context")
 PEAK_CONTEXT_SCRIPT = os.path.join(ROOT, "scripts", "peak_context.py")
 PEAK_RESEARCH_SCRIPT = os.path.join(ROOT, "scripts", "peak_research.py")
-
-# Ship and operate (Phase 9): the 24-skill family counts the release
-# skill, which already existed as the release-preparation skill — the
-# family is complete with 23 new skills beside it. The operate-side
-# incident skills are the runbook, comms, and postmortem; the
-# incident-plan and incident-response skills belong to the Security
-# family and are not counted twice.
-SHIP_SKILLS = (
-    "docker-setup", "ci-setup", "deploy", "deploy-checklist",
-    "env-audit", "logging-setup", "health-check", "rollback-plan",
-    "release", "kubernetes-setup", "monitoring-setup", "backup-plan",
-    "restore-runbook", "on-call-handover", "postmortem",
-    "incident-comms", "deploy-verification", "release-rollout",
-    "version-tag", "secrets-rotation", "cost-monitor", "uptime-slo",
-    "load-test", "disaster-recovery")
-SHIP_AGENTS = (
-    "devops-engineer", "docker-engineer", "ci-engineer",
-    "kubernetes-engineer", "monitoring-engineer", "incident-engineer",
-    "cost-engineer", "support-engineer")
-SHIP_TEMPLATES = (
-    "dockerfile.md", "docker-compose.md", "ci-workflow.md",
-    "nginx-config.md", "deploy-checklist.md", "rollback-plan.md",
-    "health-check.md", "monitoring-dashboard.md", "incident-runbook.md",
-    "release-notes.md", "env-audit.md", "logging-config.md",
-    "backup-restore.md", "on-call-handover.md")
 PEAK_SHIP_SCRIPT = os.path.join(ROOT, "scripts", "peak_ship.py")
-
-# Mobile + AI depth (Phase 10): the 16-skill Mobile family and the
-# 20-skill AI and LLM family. The Mobile family is the cross-platform
-# workflow (screens, nav, offline, push, store, release, deep links);
-# the stack deep-dives stay in their stacks — react-native-setup and
-# flutter-setup are the stack skills, and the React Native / Flutter
-# specialist agents are the mobile crew, so no separate
-# mobile-engineer is created. The AI family counts guardrails, which
-# is the runtime guardrail design for a shipped feature — distinct
-# from prompt-injection-review (Phase 7 Security), which scans
-# prompts for injection.
-MOBILE_SKILLS = (
-    "mobile-screen", "mobile-nav", "mobile-state", "mobile-forms",
-    "mobile-api-client", "offline-sync", "push-setup",
-    "mobile-notifications", "deep-links", "store-listing",
-    "app-release", "mobile-testing", "mobile-accessibility",
-    "mobile-performance", "mobile-theming", "mobile-error-states")
-AI_SKILLS = (
-    "llm-feature", "llm-endpoint", "llm-streaming", "llm-caching",
-    "prompt-design", "prompt-versioning", "rag-setup", "rag-chunking",
-    "rag-retrieval", "agent-build", "agent-tools", "agent-handoff",
-    "eval-set", "model-compare", "model-fallback", "cost-audit-ai",
-    "guardrails", "ai-privacy", "ai-telemetry", "ai-incident")
-AI_AGENTS = (
-    "llm-engineer", "rag-engineer", "prompt-engineer",
-    "agent-engineer", "product-analyst", "growth-engineer")
-MOBILE_TEMPLATES = (
-    "mobile-screen.md", "mobile-navigation-map.md",
-    "mobile-offline-sync-plan.md", "mobile-push-notification.md",
-    "mobile-store-listing.md", "mobile-app-release-checklist.md",
-    "mobile-deep-link-map.md", "mobile-error-states.md",
-    "mobile-form.md", "mobile-theme.md", "mobile-api-client.md",
-    "mobile-test-plan.md")
-AI_TEMPLATES = (
-    "llm-feature-spec.md", "rag-pipeline.md", "prompt-template.md",
-    "eval-set.md", "guardrail-policy.md", "model-comparison.md",
-    "ai-cost-budget.md", "agent-spec.md", "ai-incident-runbook.md",
-    "llm-endpoint-contract.md")
 PEAK_RAG_SCRIPT = os.path.join(ROOT, "scripts", "peak_rag.py")
 RAG_EVAL_SET = os.path.join(ROOT, "core", "ai", "rag-eval-set.json")
 PROVENANCE_PATH = os.path.join(CORE, "shield", "PROVENANCE.md")
@@ -484,6 +407,71 @@ class Checker:
                 self.fail("core/rules/release-standards.md: the release "
                           "gate is not stated — it must say a red Shield "
                           "result blocks the tag")
+
+    # ---------------------------------------------- security depth (P11)
+    def check_security_depth(self):
+        """Security + compliance depth: the review tool, the checklist,
+        the depth templates, the 12 worked examples, and the command
+        wiring that makes the depth executable."""
+        if not os.path.isfile(PEAK_SECURITY_SCRIPT):
+            self.fail("scripts/peak_security.py is missing")
+        if not os.path.isfile(COMPLIANCE_CHECKLIST):
+            self.fail("core/shield/compliance-checklist.md is missing")
+        for template in SECURITY_TEMPLATES:
+            path = os.path.join(CORE_TEMPLATES, template)
+            if not os.path.isfile(path):
+                self.fail("core/templates/%s is missing" % template)
+                continue
+            if "When to use" not in read_text(path):
+                self.fail("core/templates/%s: missing when-to-use note"
+                          % template)
+        # The depth skills point at the depth they add, so the family
+        # is one family with executable depth, not two families.
+        depth_links = {
+            "pentest-prep": "pentest-run",
+            "compliance-check": "peak_security.py",
+            "supply-chain-audit": "supply-chain-sign",
+            "threat-model": "THREAT-MODEL.md",
+        }
+        for skill, marker in sorted(depth_links.items()):
+            path = os.path.join(CORE_SKILLS, skill, "SKILL.md")
+            if os.path.isfile(path) and marker not in read_text(path):
+                self.fail("core/skills/%s/SKILL.md: must name %s, so the "
+                          "depth it adds stays reachable" % (skill, marker))
+        for name in SECURITY_EXAMPLES:
+            directory = os.path.join(EXAMPLES_DIR, name)
+            if not os.path.isdir(directory):
+                self.fail("examples/%s is missing" % name)
+                continue
+            for required in ("README.md", "THREAT-MODEL.md",
+                             "package.json"):
+                if not os.path.isfile(os.path.join(directory, required)):
+                    self.fail("examples/%s/%s is missing"
+                              % (name, required))
+            readme = os.path.join(directory, "README.md")
+            if os.path.isfile(readme) \
+                    and "## Data" not in read_text(readme):
+                self.fail("examples/%s/README.md: missing the ## Data "
+                          "section" % name)
+        # The commands chain the depth.
+        expected = {
+            "pentest-prep": ("skill:pentest-run",),
+            "compliance": ("agent:shield-engineer",),
+            "shield": ("agent:security-auditor",),
+            "deps": ("skill:supply-chain-sign",),
+            "security-review": ("skill:threat-model",),
+        }
+        for command, refs in sorted(expected.items()):
+            path = os.path.join(CORE_COMMANDS, command + ".md")
+            if not os.path.isfile(path):
+                self.fail("core/commands/%s.md is missing" % command)
+                continue
+            _fm, body = parse_frontmatter(read_text(path))
+            chain = self.chain_section(body)
+            for ref in refs:
+                if ref not in chain:
+                    self.fail("core/commands/%s.md: its Chain must name "
+                              "%s" % (command, ref))
 
     # ----------------------------------------------------------- memory
     def check_memory(self):
@@ -935,6 +923,7 @@ class Checker:
         self.check_rules()
         self.check_commands()
         self.check_shield()
+        self.check_security_depth()
         self.check_memory()
         self.check_research()
         self.check_ship()

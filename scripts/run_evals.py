@@ -81,6 +81,7 @@ PEAK_CONTEXT = os.path.join(ROOT, "scripts", "peak_context.py")
 PEAK_RESEARCH = os.path.join(ROOT, "scripts", "peak_research.py")
 PEAK_SHIP = os.path.join(ROOT, "scripts", "peak_ship.py")
 PEAK_RAG = os.path.join(ROOT, "scripts", "peak_rag.py")
+PEAK_SECURITY = os.path.join(ROOT, "scripts", "peak_security.py")
 RAG_EVAL_SET = os.path.join(ROOT, "core", "ai", "rag-eval-set.json")
 
 VALID_INVOKED_BY = {"user", "model", "both"}
@@ -498,6 +499,22 @@ def main():
                         [sys.executable, PEAK_SHIELD, "--check-provenance"])
     if ok:
         print("EVAL global: PASS (peak_shield.py --check-provenance)")
+    global_ok = global_ok and ok
+
+    # Security depth (Phase 11): the review tool's self-test, then the
+    # full Shield + security review pass on all 12 examples. The
+    # review runs the example servers, so it needs Node — the CI
+    # workflow sets Node up before this step.
+    ok, _out = run_step("peak_security.py self-test",
+                        [sys.executable, PEAK_SECURITY, "self-test"])
+    if ok:
+        print("EVAL global: PASS (peak_security.py self-test)")
+    global_ok = global_ok and ok
+
+    ok, _out = run_step("peak_security.py review-all",
+                        [sys.executable, PEAK_SECURITY, "review-all"])
+    if ok:
+        print("EVAL global: PASS (peak_security.py review-all — 12/12)")
     global_ok = global_ok and ok
 
     # Provenance coverage: every skill on disk has a complete row

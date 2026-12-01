@@ -32,6 +32,20 @@ A compliance check reads one feature against the rules it must meet — the priv
 - Gaps, each with a fix and an owner.
 - A note on personal data handling for the feature.
 
+## Automation
+
+The check is executable, not only a reading. `python3
+scripts/peak_security.py review --example <name>` runs the
+checklist in `core/shield/compliance-checklist.md` (C1–C10) and
+prints a pass, fail, or N/A per check with its evidence — Shield
+scan, env documentation, threat-model completeness, data handling,
+and the scripted pentest where the feature has a server. The
+compliance-report template (`core/templates/compliance-report.md`)
+records the run. A rule the script cannot check — a named regulation
+such as GDPR, HIPAA, or PCI DSS — is recorded as a gap for the
+compliance-engineer to own; the automation never claims a
+regulation is met.
+
 ## Skip excuses
 
 | Excuse | Why it fails |

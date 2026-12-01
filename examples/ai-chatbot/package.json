@@ -1,0 +1,1 @@
+{"description":"DevPeak example: a grounded chatbot over a local knowledge base — answers only from the base, refuses instruction-seeking prompts.","name":"ai-chatbot","private":true,"scripts":{"check":"node --check server.js && node --check test.js","start":"node server.js","test":"node --test test.js"},"version":"0.1.0"}

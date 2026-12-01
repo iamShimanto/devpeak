@@ -580,6 +580,102 @@ the user's own project (`.devpeak/memory/`), never a hosted backend.
   Evals: 153/153 skills + 110/110 commands, 15 globals PASS. See
   [docs/MOBILE.md](docs/MOBILE.md) and [docs/AI.md](docs/AI.md).
 
+## Phase 11 — Security + compliance depth
+
+- **Security family complete — 20 skills (155 total):** the 18
+  from Phase 7, plus `pentest-run` and `supply-chain-sign` — the
+  two genuine gaps the depth work exposed. `pentest-run` runs the
+  executable pentest: boot the server and run the scripted
+  black-box checks (auth, ownership, input safety, headers,
+  cookies) with a pass/fail per check; `supply-chain-sign` signs
+  and verifies the shipped content (hash manifest over every skill
+  file and every example file). The family is still one family
+  with executable depth, not two families: `pentest-prep` points
+  at `pentest-run`, `compliance-check` points at the automated
+  review, `supply-chain-audit` points at signing, and
+  `threat-model` points at the executable threat-model format.
+  No new agents in this phase — the Phase 7 security crew owns
+  the depth.
+- **4 templates (70 total):** threat-model, pentest-runbook,
+  compliance-report, supply-chain-record — each with when-to-use
+  and when-not-to-use notes.
+- **The tool (`scripts/peak_security.py`, stdlib only):**
+  `review --example <name>` runs the full security review for
+  one example (Shield scan, studio-check, threat-model parse,
+  data-handling note, pentest where the example has a server);
+  `review-all` runs all 12 examples plus the studio-level signing
+  check and exits 1 if any check fails; `pentest --example
+  <name>` boots the server and runs the scripted black-box checks
+  from the example's `PENTEST-TARGETS.json` (login, protected
+  routes with and without a token, mutating routes without a
+  token, the ownership flow, one injection-style probe, security
+  headers); `sign` writes the hash manifest
+  (`core/shield/SIGNATURES.json`) over every skill file and every
+  example file, and `verify` re-hashes the tree and fails on any
+  missing, changed, or extra file — an integrity manifest, not a
+  cryptographic signature with a private key, and the file says
+  so. `self-test` proves the tool in a fresh temp dir (10 checks:
+  a clean example passes; duplicate check ids are all counted; a
+  planted secret, an over-broad workflow permission, and an
+  auth-disabled server each fail the review naming the check; sign
+  then verify passes; verify fails on a tampered file).
+- **The 12 worked examples (`examples/`, 12 total):**
+  saas-starter, api-only, landing-page, ecommerce, realtime-chat,
+  ai-chatbot, mobile-app, blog-cms, dashboard, marketplace,
+  booking, portfolio. Each is small but real — code plus a README
+  (what it demonstrates, which skills and commands built it, a
+  `## Data` section) plus a THREAT-MODEL.md. Nine have a Node
+  server (stdlib only, no dependencies, ports 37101–37109); two
+  are static pages with no backend; mobile-app's screens are
+  written-only (no React Native toolchain on this machine) and
+  its offline queue and deep-link logic are executed. Every
+  example passes the Shield scan and the security review.
+- **The compliance checklist (`core/shield/compliance-checklist.md`,
+  C1–C10):** shield-clean, env-documented, threat-model-complete,
+  data-handling-documented, auth-enforced, ownership-enforced,
+  input-safe, headers-and-cookies, signing-verified
+  (studio-level), dependencies-audited. Each check is PASS, FAIL,
+  or N/A with a reason; nothing is assumed met. What it does not
+  cover is stated in the checklist itself: no live external
+  pentest, no known-vulnerable-version audit (the examples carry
+  no dependencies), no named-regulation claim.
+- **Commands wired:** `/pentest-prep` chains `skill:pentest-run`
+  (the scripted pentest runs after the test pack);
+  `/compliance` chains `agent:shield-engineer` (the automated
+  review is the evidence); `/shield` chains
+  `agent:security-auditor` (the full security review);
+  `/deps` chains `skill:supply-chain-sign` (sign after the audit,
+  verify before the release); `/security-review` chains
+  `skill:threat-model` (the change must hold against its threat
+  model). No new commands in this phase.
+- **Validators extended:** `validate_core.py` checks the two new
+  skills, the depth templates, the 12 examples (each with README,
+  THREAT-MODEL.md, package.json, and a `## Data` section), the
+  depth links between the old and new skills, and the command
+  wiring; `run_evals.py` runs the Peak Security self-test and
+  `review-all` as globals; CI sets Node up before the eval step
+  (the review boots Node servers) and gains the security-review
+  and supply-chain-verify steps in both the validate job and the
+  release gate. The validator itself grew past 1,000 lines, so
+  the family rosters moved to `scripts/validate_data.py` (pure
+  data, no logic) and the validator is 951 lines again. The
+  hook caught two real issues in this phase's own work: a literal
+  fake secret in the self-test (now built at runtime with
+  `secrets.token_hex`) and the oversized validator. Provenance
+  covers all 155 skills; context metrics cover all 155 skills
+  (`pentest-run` 1,154 tokens, `supply-chain-sign` 1,075 tokens);
+  top user `studio-help` at 9,501 tokens — the one honest
+  over-budget skill, it lists the whole roster.
+- Proof run (fresh temp repos, `/tmp/devpeak-phase11-proof/`): the
+  full Shield + security review pass on all 12 examples — 12/12
+  PASS, with the scripted pentest green on all 9 server examples
+  and 84 example tests passing (9 + 7 + 6 + 7 + 7 + 6 + 7 + 6 + 7
+  + 5 + 4 + 13). A planted-hole test on a copy of saas-starter
+  (a secret, an over-broad permission, an unauthenticated
+  endpoint) fails the review naming all three, and passes again
+  after the fix. Evals: 155/155 skills + 110/110 commands, 17
+  globals PASS. See [docs/SECURITY.md](docs/SECURITY.md).
+
 ## Contributing
 
 One job per agent, numbered steps per skill, a test for every addition,

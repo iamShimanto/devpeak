@@ -218,6 +218,7 @@ Claude-specific notes:
 - **on-call-handover** — Hand over on-call duty cleanly — what is running, what is fragile, what is already broken, and who to wake; use it at every rotation change and before any holiday.
 - **pattern-scan** — Find the idiomatic pattern for one problem in the ecosystem — from the official docs and examples — before inventing a shape of your own; use it when a feature needs a pattern the studio has not used before.
 - **pentest-prep** — Prepare a feature for a penetration test: scope, accounts, data rules and the findings process; use it before an external test is booked.
+- **pentest-run** — Run the executable pentest for a feature: boot its server and run the scripted black-box checks — auth, ownership, input safety, headers, cookies — with a pass/fail per check; use it after pentest-prep wrote the test pack, never as a substitute for an external test.
 - **performance-review** — Review a change against the performance budget — page, API, and query timings, profiling, and concrete fixes; use it when a change could make something slow.
 - **permission-audit** — Audit permissions end to end: workflow permissions, plugin permissions, MCP server scopes, file modes, service accounts; use it when permissions change and before every release.
 - **postmortem** — Write the postmortem after an incident — what happened, why, and what changes so it does not happen again; use it within days of every incident, never during it.
@@ -260,6 +261,7 @@ Claude-specific notes:
 - **store-listing** — Write the store listing — screenshots that show the real app, copy that says what it does, and the privacy answers the store asks for; use it when the app is about to be listed.
 - **studio-help** — Show what DevPeak can do — list every skill, agent, and rule grouped by job, and say what to do next; use it when someone asks what the studio offers or where to start.
 - **supply-chain-audit** — Audit the supply chain: lockfiles, package sources, provenance, and build integrity; use it when the build changes and before every release.
+- **supply-chain-sign** — Sign and verify the shipped content: write the hash manifest over every skill file and every example file, and verify the tree against it before a release; use it when a release is cut and whenever content changes.
 - **tdd** — Build one behaviour test-first — a failing test before any code, the minimal code to green, then refactor; use it for a new behaviour or a bug fixed with a test.
 - **threat-model** — Model the threats for one feature: assets, actors, entry points, mitigations, and accepted residual risk; use it before building a feature that touches auth, money, secrets or user data.
 - **unit-test** — Write unit tests for one module — behaviour not implementation, edges and error cases, tests that can fail; use it when a module needs tests or its tests are too weak.

@@ -114,12 +114,14 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - dependency-audit — audit one project's dependencies: vulnerable, unpinned, unused packages, each with a fix and a date.
 - shield-scan — run PeakShield over the studio or a user project, triage every finding, drive each to a fix or a written exception.
 - pentest-prep — prepare a feature for a penetration test: scope, accounts, data rules, findings process.
+- pentest-run — run the executable pentest for a feature: boot its server, run the scripted black-box checks, pass/fail per check.
 - compliance-check — check a feature against the rules it must meet: privacy, data handling, project baselines.
 - incident-plan — write the incident response plan before an incident: severities, detection, containment, recovery, review.
 - permission-audit — audit permissions end to end: workflows, plugins, MCP scopes, file modes, service accounts.
 - mcp-audit — audit MCP server configs: what each server can do, reach, and what secrets it holds.
 - prompt-injection-review — review agent, skill, and command files for prompt-injection surface: hidden instructions, scope creep.
 - supply-chain-audit — audit the supply chain: lockfiles, package sources, provenance, build integrity.
+- supply-chain-sign — sign and verify the shipped content: hash manifest over every skill and example file, verified before a release.
 - licence-audit — audit licences: dependency licences, the project's own licence, content licences.
 - privacy-audit — audit personal data handling: collection, flow, storage, retention, deletion.
 - input-validation-audit — audit input validation at every boundary: injection, traversal, oversized input, wrong types.
@@ -503,14 +505,14 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 153 skills, 90 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 155 skills, 90 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
-- **Context:** ~9434 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~9,501 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 
-- [ ] The user has seen all 153 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 155 skills, grouped by job, with no missing or invented entries.
 - [ ] The user has seen all 90 agents and all 35 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
 - [ ] Anything the studio does not cover was named as missing, not glossed over.

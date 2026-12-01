@@ -33,6 +33,17 @@ A threat model reads one feature the way an attacker would: what is worth taking
 - A list of mitigations the build must include, in the order they are built.
 - Accepted risks in writing, each with an owner.
 
+## Executable review
+
+The model is not only read — it is parsed. A threat model written
+for an example lives in `THREAT-MODEL.md` in the format of the
+threat-model template (`core/templates/threat-model.md`): Assets,
+Actors, Entry points, and a Threats table where every row carries
+a mitigation or an accepted risk naming an owner. `python3
+scripts/peak_security.py review --example <name>` parses it and
+fails the example (check C3) when a threat has neither. A model the
+review cannot parse is a model nobody checked.
+
 ## Skip excuses
 
 | Excuse | Why it fails |

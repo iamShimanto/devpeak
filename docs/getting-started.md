@@ -203,7 +203,46 @@ python3 scripts/peak_rag.py eval --eval-set core/ai/rag-eval-set.json --docs doc
 exits 1 on any failure. A question the documents cannot answer
 returns "I do not know", never an invented answer. See [AI.md](AI.md).
 
-## 8. Next steps
+## 8. Run a security review
+
+A security review starts with `/shield` — the scan plus the full
+review:
+
+```
+/shield — review the saas-starter example
+```
+
+Or run the tool directly. One example, with the checklist result
+per check:
+
+```bash
+python3 scripts/peak_security.py review --example saas-starter
+```
+
+All 12 worked examples, plus the studio-level signing check:
+
+```bash
+python3 scripts/peak_security.py review-all
+```
+
+The scripted pentest for one example — it boots the server and
+runs the black-box checks from the example's
+`PENTEST-TARGETS.json`:
+
+```bash
+python3 scripts/peak_security.py pentest --example api-only
+```
+
+Each check prints PASS or FAIL with its evidence. The proof run for
+Phase 11 did exactly this: review-all 12/12 PASS, the pentest
+green on all 9 server examples, and a planted-hole test on a copy
+of saas-starter — a secret, an over-broad permission, and an
+unauthenticated endpoint — failing the review naming C1 and C5,
+then passing again after the fix. The pentest is scripted checks
+against a local server, not a live external test — book one with
+`/pentest-prep` before a real launch. See [SECURITY.md](SECURITY.md).
+
+## 9. Next steps
 
 - Read the [FAQ](FAQ.md) — including what v1 does not do yet.
 - Read [FUTURE-STUDIOS.md](FUTURE-STUDIOS.md) to see where the studio

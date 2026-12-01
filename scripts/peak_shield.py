@@ -85,6 +85,7 @@ SCAN_TARGETS = [
     os.path.join("core", "hooks"),
     os.path.join("core", "memory"),
     os.path.join("core", "templates"),
+    "examples",
     "adapters",
     os.path.join(".github", "workflows"),
     "project.yaml",

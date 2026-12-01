@@ -1,0 +1,1 @@
+{"description":"DevPeak example: time slots that cannot be double-booked — booking takes a free slot, cancelling frees it.","name":"booking","private":true,"scripts":{"check":"node --check server.js && node --check test.js","start":"node server.js","test":"node --test test.js"},"version":"0.1.0"}

@@ -1,0 +1,1 @@
+{"description":"DevPeak example: listings with a purchase state machine — listed, reserved, sold.","name":"marketplace","private":true,"scripts":{"check":"node --check server.js && node --check test.js","start":"node server.js","test":"node --test test.js"},"version":"0.1.0"}

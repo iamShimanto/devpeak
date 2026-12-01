@@ -134,15 +134,22 @@ to what happens after a finding belongs in the skill.
 - `/deps` — audit dependencies and the supply chain behind them.
 - `/pentest-prep` — prepare a feature for a penetration test.
 - `/compliance` — check the rules a feature must meet.
-- The Security family (18 skills) is the full roster: threat-model,
+- The Security family (20 skills) is the full roster: threat-model,
   auth-audit, secrets-audit, dependency-audit, shield-scan,
-  pentest-prep, compliance-check, incident-plan, permission-audit,
-  mcp-audit, prompt-injection-review, supply-chain-audit,
-  licence-audit, privacy-audit, input-validation-audit, session-audit,
+  pentest-prep, pentest-run, compliance-check, incident-plan,
+  permission-audit, mcp-audit, prompt-injection-review,
+  supply-chain-audit, supply-chain-sign, licence-audit,
+  privacy-audit, input-validation-audit, session-audit,
   encryption-audit, incident-response.
 
-Phase 11 (security depth) adds the deeper work the plan holds for
-later: full penetration-test execution, compliance automation, and
-supply-chain signing. Phase 7 is the scanner, the gate, and the
-provenance record — the studio proving it can scan itself before it
-claims to scan anyone else.
+Phase 11 (security depth) added the deeper work on top of the
+scanner: full penetration-test execution (`pentest-run`,
+`scripts/peak_security.py pentest`), compliance automation (the
+C1–C10 checklist in `core/shield/compliance-checklist.md`, run by
+`review`), and supply-chain signing (`supply-chain-sign`,
+`sign` / `verify` over every skill and example file), plus
+threat modelling made executable (THREAT-MODEL.md parsed by the
+review) — all proven against the 12 worked examples in
+`examples/`. The scanner stays the gate: a red Shield result
+blocks the tag, and the review fails an example that is not
+Shield-clean. See [SECURITY.md](SECURITY.md) for the full guide.

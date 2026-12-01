@@ -107,6 +107,7 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | on-call-handover | DevPeak | MIT | yes | PASS | none declared |
 | pattern-scan | DevPeak | MIT | yes | PASS | none declared |
 | pentest-prep | DevPeak | MIT | yes | PASS | none declared |
+| pentest-run | DevPeak | MIT | yes | PASS | none declared |
 | performance-review | DevPeak | MIT | yes | PASS | none declared |
 | permission-audit | DevPeak | MIT | yes | PASS | none declared |
 | postmortem | DevPeak | MIT | yes | PASS | none declared |
@@ -149,6 +150,7 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | store-listing | DevPeak | MIT | yes | PASS | none declared |
 | studio-help | DevPeak | MIT | yes | PASS | none declared |
 | supply-chain-audit | DevPeak | MIT | yes | PASS | none declared |
+| supply-chain-sign | DevPeak | MIT | yes | PASS | none declared |
 | tdd | DevPeak | MIT | yes | PASS | none declared |
 | threat-model | DevPeak | MIT | yes | PASS | none declared |
 | unit-test | DevPeak | MIT | yes | PASS | none declared |

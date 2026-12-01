@@ -1,0 +1,1 @@
+{"description":"DevPeak example: role-based widgets and an audit log, with a frontend that keeps its token in memory only.","name":"dashboard","private":true,"scripts":{"check":"node --check server.js && node --check test.js && node --check app.js","start":"node server.js","test":"node --test test.js"},"version":"0.1.0"}

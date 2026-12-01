@@ -56,6 +56,16 @@ Then the global checks, run as subprocesses:
   skill is visible in CI.
 - `scripts/peak_shield.py --test-fixtures`, `--check-provenance`,
   and a per-skill provenance coverage check.
+- `scripts/peak_security.py self-test` — the security-review tool
+  proves its own flow in a fresh temp dir: a clean example passes,
+  a planted secret, an over-broad permission, and an
+  auth-disabled server each fail the review naming the check, sign
+  then verify passes, verify fails on a tampered file.
+- `scripts/peak_security.py review-all` — the full Shield +
+  security review pass on all 12 worked examples, plus the
+  studio-level signing check; exits 1 if any example or the
+  signing check fails. It boots the example servers, so it needs
+  Node — CI sets Node up before the eval step.
 - `docs/COMMANDS.md` lists all 110 commands.
 
 ## Usage

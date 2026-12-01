@@ -1,0 +1,1 @@
+{"description":"DevPeak example: a static landing page with a validated quote form — no backend, no network call.","name":"landing-page","private":true,"scripts":{"check":"node --check app.js && node --check test.js","test":"node --test test.js"},"version":"0.1.0"}

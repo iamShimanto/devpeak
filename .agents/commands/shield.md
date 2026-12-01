@@ -20,6 +20,7 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | 1 | agent:shield-engineer | Runs the scanner: `python3 scripts/peak_shield.py`, or `--project <path>` for a user project. |
 | 2 | skill:shield-scan | Triages every finding: fix, or a written, dated, owned exception. |
 | 3 | agent:security-director | Owns the verdict: PASS, or BLOCKED with the findings. |
+| 4 | agent:security-auditor | Runs the full security review: `python3 scripts/peak_security.py review-all` for the studio examples, or `review --example <path>` for one project. |
 
 ## Inputs
 
@@ -41,3 +42,4 @@ Done: Shield printed — 0 BLOCK, 0 WARN, or every finding listed with its fix.
 - [ ] A red Shield result blocks the release; no tag ships on red.
 - [ ] Every finding names its file and its fix.
 - [ ] The fixture suite passes, so the scanner itself still catches what it must.
+- [ ] The full security review ran, and its result is recorded.

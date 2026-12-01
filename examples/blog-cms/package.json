@@ -1,0 +1,1 @@
+{"description":"DevPeak example: posts with authors and publishing — titles are data, never markup.","name":"blog-cms","private":true,"scripts":{"check":"node --check server.js && node --check test.js","start":"node server.js","test":"node --test test.js"},"version":"0.1.0"}

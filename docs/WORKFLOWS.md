@@ -363,6 +363,34 @@ line, score, and snippet, `eval` runs an eval set and exits 1 on
 any failure. A question the documents cannot answer returns
 nothing — the answer is "I do not know", never an invented answer.
 
+## Phase 11 — Security + compliance depth, the review you can run
+
+Phase 11 makes the Phase 7 Security depth executable: the three
+items held from Phase 7 — pentest execution, compliance automation,
+supply-chain signing — plus threat modelling you can run, all
+proven against 12 worked examples in `examples/`. See
+[SECURITY.md](SECURITY.md) for the full guide.
+
+| Skill | Agent | What it does | Done means |
+| --- | --- | --- | --- |
+| `pentest-run` | pentest-engineer | Runs the executable pentest: boots the server, runs the scripted black-box checks | Every check prints PASS with its evidence; a FAIL names its file and fix |
+| `supply-chain-sign` | dependency-auditor | Signs the skill and example tree; verifies it before a release | `sign` wrote the manifest; `verify` passes on the tree as shipped |
+| `pentest-prep` | pentest-engineer | Prepares the test pack, then chains `pentest-run` | The pack names scope, accounts, data rules; the scripted pentest ran green or its findings are in the pack |
+| `compliance-check` | compliance-engineer | Checks the rules, then the automated review is the evidence | Every applicable rule checked; the review's C1–C10 result is recorded |
+| `supply-chain-audit` | dependency-auditor | Audits the supply chain, then chains signing | Lockfile and sources checked; the tree is signed and `verify` passes |
+| `threat-model` | security-auditor | Models the threats in the executable format | Every threat has a real mitigation or an accepted risk with an owner |
+
+The review is `scripts/peak_security.py`: `review --example
+<name>` for one example, `review-all` for all 12 plus the
+studio-level signing check. The checklist is C1–C10 in
+`core/shield/compliance-checklist.md` — each check PASS, FAIL, or
+N/A with a reason, never assumed met. The pentest is scripted
+checks against a local server from the example's own
+`PENTEST-TARGETS.json`; it is not a live external test, and it
+does not replace one. **Re-run `sign` after any skill or example
+change, before the release** — otherwise `verify` fails on the
+changed files, which is the point.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
@@ -416,8 +444,15 @@ skills and 20 AI and LLM skills, 6 AI + product agents, 22 mobile and
 AI templates, `scripts/peak_rag.py` (index, ask, eval, self-test) with
 a 10-question eval set over the studio's own docs, and the `/mobile`
 `/ai-feature` `/golden` `/team-mobile` `/team-ai` commands wired to
-the new crew. Next comes Phase 11 — Security + compliance depth —
-and the rest of the Grand Plan v6. Each new skill follows
+the new crew. Phase 11 then made the Security depth executable:
+2 new skills (`pentest-run`, `supply-chain-sign`), 4 depth
+templates, `scripts/peak_security.py` (review, review-all,
+pentest, sign, verify, self-test), the 12 worked examples in
+`examples/`, the C1–C10 compliance checklist, and the
+`/pentest-prep` `/compliance` `/shield` `/deps`
+`/security-review` commands chained to the depth. Next comes
+Phase 12 — Docs, growth, integrations — and the rest of the
+Grand Plan v6. Each new skill follows
 the same shape — see
 `CONTRIBUTING.md` for the rules on adding one, and the "Adding a command"
 section there for commands.

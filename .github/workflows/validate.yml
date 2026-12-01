@@ -15,6 +15,13 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Set up Node
+        # The security review (review-all) boots the 12 worked
+        # examples, which are Node servers; the eval harness runs it.
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
       - name: Validate core
         run: python3 scripts/validate_core.py
 
@@ -106,12 +113,25 @@ jobs:
         # nothing, and an eval set with a wrong expectation fails.
         run: python3 scripts/peak_rag.py self-test
 
+      - name: Peak Security self-test
+        run: python3 scripts/peak_security.py self-test
+
       - name: Peak RAG eval — ten questions on the studio's own docs
         # The RAG eval set asks ten questions about the studio's own
         # docs, each with the doc file the answer must come from.
         # A question passes when its expected source is in the top 5
         # retrieved chunks.
         run: python3 scripts/peak_rag.py eval --eval-set core/ai/rag-eval-set.json --docs docs/
+
+      - name: Security review — all 12 worked examples
+        # The full Shield + security review pass on every example:
+        # Shield-clean, env documented, threat model complete, data
+        # handling documented, auth and ownership enforced, inputs
+        # safe, headers set, signing verified, no dependencies.
+        run: python3 scripts/peak_security.py review-all
+
+      - name: Supply-chain verify — the signed tree matches
+        run: python3 scripts/peak_security.py verify
 
   release-gate:
     # The release gate: on every tag, the full Shield suite must be
@@ -128,6 +148,13 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Set up Node
+        # The security review boots the 12 worked examples, which are
+        # Node servers.
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
       - name: PeakShield scan
         run: python3 scripts/peak_shield.py
 
@@ -136,3 +163,9 @@ jobs:
 
       - name: PeakShield provenance check
         run: python3 scripts/peak_shield.py --check-provenance
+
+      - name: Security review — all 12 worked examples
+        run: python3 scripts/peak_security.py review-all
+
+      - name: Supply-chain verify — the signed tree matches
+        run: python3 scripts/peak_security.py verify

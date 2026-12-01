@@ -142,7 +142,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 748,
+      "full_tokens": 913,
       "name": "compliance-check",
       "over_budget": false
     },
@@ -616,8 +616,14 @@
     },
     {
       "description_tokens": 34,
-      "full_tokens": 810,
+      "full_tokens": 943,
       "name": "pentest-prep",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 66,
+      "full_tokens": 1154,
+      "name": "pentest-run",
       "over_budget": false
     },
     {
@@ -862,14 +868,20 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 9434,
+      "full_tokens": 9501,
       "name": "studio-help",
       "over_budget": true
     },
     {
       "description_tokens": 35,
-      "full_tokens": 800,
+      "full_tokens": 977,
       "name": "supply-chain-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 53,
+      "full_tokens": 1075,
+      "name": "supply-chain-sign",
       "over_budget": false
     },
     {
@@ -880,7 +892,7 @@
     },
     {
       "description_tokens": 46,
-      "full_tokens": 967,
+      "full_tokens": 1097,
       "name": "threat-model",
       "over_budget": false
     },

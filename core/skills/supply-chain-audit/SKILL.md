@@ -31,6 +31,20 @@ A supply-chain audit reads everything a build pulls in before the project's own 
 - A source list: every address the build touches, named and justified.
 - Findings with fixes, per source and per step.
 
+## Signing
+
+The audit proves what installs; signing proves what ships is what
+was reviewed. The `supply-chain-sign` skill writes the hash
+manifest with `python3 scripts/peak_security.py sign` — one SHA-256
+per shipped skill file and per example file, in
+`core/shield/SIGNATURES.json` — and verifies it with `verify`
+before the tag. A verify FAIL names the missing, changed, or extra
+file; the cause is fixed and the affected example re-reviewed, and
+the manifest is never edited by hand to make verify pass. The
+supply-chain-record template (`core/templates/supply-chain-record.md`)
+files the manifest and the verify output with the release. The
+manifest is hashes, not a key signature — the record says so.
+
 ## Skip excuses
 
 | Excuse | Why it fails |
