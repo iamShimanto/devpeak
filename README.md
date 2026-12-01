@@ -53,13 +53,14 @@ Use the MVP proof stack: Next.js + Node, PostgreSQL, pnpm.
 2. `/start` — say the goal in one sentence, for example "a task tracker
    with login, lists and due dates". The producer asks the stack and
    constraints, then writes the brief.
-3. `/spec-writer` — the technical director turns the brief into a spec: data
+3. `/brief` — the producer turns the goal into a one-page brief.
+4. `/spec` — the technical director turns the brief into a spec: data
    model, API contract, tasks and risks.
-4. `/crud-module` + `/build-page` — the developers build it task by task, one module at a time:
+5. `/crud` + `/page` — the developers build it task by task, one module at a time:
    route, service, repository, schema and test.
-5. `/code-review` — the code reviewer checks the change for correctness,
+6. `/review` — the code reviewer checks the change for correctness,
    security basics, readability and test coverage.
-6. `/release` — the release skill prepares the changelog, version and deploy
+7. `/release` — the release skill prepares the changelog, version and deploy
    checklist.
 
 That is the whole loop: brief to shipped, in one harness, following the
@@ -69,12 +70,14 @@ same rules every time.
 
 - `core/` — the source of truth, hand-written only. Agents (one file each,
   `model_tier` only, never a harness model name), skills (one folder each
-  with `SKILL.md`), rules (always-on standards), hooks (one check engine),
-  templates, and stack docs in `core/stacks/`.
+  with `SKILL.md`), commands (one file each in `core/commands/`, chaining
+  named agents and skills into one run), rules (always-on standards),
+  hooks (one check engine), templates, and stack docs in `core/stacks/`.
 - `adapters/` — one thin folder per harness: folder mapping, model names
   and hook wiring. The only place a harness model name may appear.
 - `scripts/sync_harnesses.py` — reads `core/` + `adapters/` and generates
-  `.claude/`, `.agents/`, `.codex-plugin/`, `AGENTS.md` and `CLAUDE.md`.
+  `.claude/`, `.agents/`, `.codex-plugin/`, `AGENTS.md`, `CLAUDE.md`,
+  `core/commands/INDEX.md` and `docs/COMMANDS.md`.
 - `scripts/validate_core.py` — checks frontmatter, sections, links,
   naming and the no-model-names rule in `core/`.
 - `docs/` — install guides per harness, the harness map, workflows and
@@ -202,6 +205,62 @@ The full studio grows from here — 120 agents, 320 skills, 110 commands,
 and 34 rules (the Grand Plan v6 named 32; php-standards and rust-standards were added with their stacks) — by adding more files of the same shape,
 never by changing the shape. See
 [docs/FUTURE-STUDIOS.md](docs/FUTURE-STUDIOS.md).
+
+## Phase 5 — commands, the front door
+
+Phase 5 adds the way a user drives the studio on purpose: 110 slash
+commands in 7 groups, each one file in `core/commands/` that chains named
+agents and skills into one run and prints what "done" looks like at the
+end — no silent runs.
+
+- **14 Start + plan:** `/start`, `/help`, `/brief`, `/brainstorm`, `/spec`,
+  `/plan`, `/estimate`, `/tasks`, `/sprint`, `/status`, `/roadmap`,
+  `/research`, `/compare`, `/scope`.
+- **24 Build:** `/build`, `/page`, `/component`, `/api`, `/crud`, `/module`,
+  `/auth`, `/form`, `/schema`, `/migration`, `/seed`, `/mobile`,
+  `/ai-feature`, `/integrate`, plus one command per stack group
+  (`/nextjs`, `/node`, `/python`, `/go`, `/react-vue`, `/wordpress`,
+  `/php-laravel`, `/react-native`, `/flutter`, `/rust`).
+- **20 Quality:** `/tdd`, `/test`, `/e2e`, `/review`, `/security-review`,
+  `/perf`, `/a11y`, `/smoke`, `/fix`, `/debug`, `/refactor`, `/verify`,
+  `/contract`, `/integration`, `/coverage`, `/lint`, `/typecheck`,
+  `/regression`, `/flaky`, `/golden`.
+- **10 Security:** `/shield`, `/threat`, `/secrets`, `/deps`,
+  `/pentest-prep`, `/compliance`, `/audit`, `/privacy`, `/license`,
+  `/hardening`.
+- **16 Ship:** `/docker`, `/ci`, `/deploy`, `/checklist`, `/release`,
+  `/changelog`, `/rollback`, `/health`, `/monitor`, `/incident`,
+  `/version`, `/tag`, `/publish`, `/backup`, `/restore`, `/postmortem`.
+- **12 Memory + docs:** `/remember`, `/recall`, `/instincts`, `/summary`,
+  `/context`, `/readme`, `/docs`, `/api-docs`, `/handover`, `/adr`,
+  `/onboarding`, `/faq`.
+- **14 Team:** `/team-frontend`, `/team-backend`, `/team-fullstack`,
+  `/team-qa`, `/team-devops`, `/team-mobile`, `/team-review`, `/team-ai`,
+  `/team-data`, `/team-release`, `/team-security`, `/team-docs`,
+  `/team-design`, `/team-oncall`.
+
+Every command documents its chain, its cost tier (`low`/`medium`/`high`),
+its model tier (`strong`/`default`/`fast`), and what "done" prints. Every
+chain resolves: each `agent:` and `skill:` a command names exists in
+`core/` today. Where a command's natural target is a later phase, the file
+says so honestly instead of pretending the system exists — `/remember`,
+`/recall` and `/instincts` are the front door for Peak Memory (Phase 6)
+and record to the session log and memory files until then; `/context`
+fronts the Context Engine (Phase 8); `/research` fronts the Research
+system (Phase 8); `/docker` and `/ci` front container and pipeline skills
+that do not exist yet and verify by hand until they do.
+
+Sync ships commands into every harness view (`.claude/commands/`,
+`.agents/commands/`, the Codex plugin manifest), generates
+`core/commands/INDEX.md` and the one-page quick reference
+[docs/COMMANDS.md](docs/COMMANDS.md), and lists the commands in `AGENTS.md`
+and `CLAUDE.md`. The validator checks every command's frontmatter, chain
+references and done-checklist, and that the index matches the files on
+disk; the eval harness checks all 110 commands the same way it checks the
+47 skills. Proof run: a small feature driven end to end in a fresh temp
+repo following the command files in order — `/start` → `/brief` → `/spec`
+→ `/crud` → `/tdd` → `/review` → `/release` — with the produced code and
+tests passing when run.
 
 ## Contributing
 

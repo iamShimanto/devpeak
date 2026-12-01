@@ -24,14 +24,20 @@ project in your harness and run:
 1. `/start` — say the goal in one sentence, for example "a task tracker
    with login, lists and due dates". The producer asks the stack and
    constraints, then writes the brief.
-2. `/spec-writer` — the technical director turns the brief into a spec: data
+2. `/brief` — the producer turns the goal into a one-page brief.
+3. `/spec` — the technical director turns the brief into a spec: data
    model, API contract, tasks and risks.
-3. `/crud-module` + `/build-page` — the developers build it task by task, one module at a time:
+4. `/crud` + `/page` — the developers build it task by task, one module at a time:
    route, service, repository, schema and test.
-4. `/code-review` — the code reviewer checks the change for correctness,
+5. `/tdd` — the test engineer builds the behaviour test-first.
+6. `/review` — the code reviewer checks the change for correctness,
    security basics, readability and test coverage.
-5. `/release` — the release skill prepares the changelog, version and deploy
+7. `/release` — the release skill prepares the changelog, version and deploy
    checklist.
+
+That loop is the whole studio: brief to shipped, following the same rules
+every time. The full list of 110 commands lives in
+[COMMANDS.md](COMMANDS.md).
 
 That loop is the whole studio: brief to shipped, following the same rules
 every time.
@@ -41,6 +47,9 @@ every time.
 [WORKFLOWS.md](WORKFLOWS.md) explains each skill in the loop, what it
 needs and what "done" means. The full skill catalogue is 47 skills after
 the Phase 3 remainder and grows to 320 in the Grand Plan v6; the shape never changes.
+Commands drive the studio on purpose: 110 slash commands in 7 groups after
+Phase 5, each chaining named agents and skills into one run — see
+[COMMANDS.md](COMMANDS.md) for the one-page list.
 
 ## 4. Know the rules
 

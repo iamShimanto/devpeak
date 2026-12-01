@@ -2,7 +2,8 @@
 """PeakShield — safety scan for the DevPeak studio itself.
 
 Scans the studio's own content (core/agents, core/skills, core/rules,
-core/hooks, adapters/, .github/workflows/, project.yaml, LICENSE)
+core/commands, core/hooks, adapters/, .github/workflows/, project.yaml,
+LICENSE)
 for things that must never ship in a studio other agents will run:
 
   (a) hidden instructions — phrases that try to redirect an agent
@@ -54,6 +55,7 @@ SCAN_TARGETS = [
     os.path.join("core", "agents"),
     os.path.join("core", "skills"),
     os.path.join("core", "rules"),
+    os.path.join("core", "commands"),
     os.path.join("core", "hooks"),
     "adapters",
     os.path.join(".github", "workflows"),

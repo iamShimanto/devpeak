@@ -16,6 +16,14 @@ harness:
       exists
   (6) every relative .md link resolves
 
+For every command in core/commands/ this checks the same way:
+frontmatter name (equal to the file name) / description / cost /
+model_tier / group, chain / inputs / done-output sections and a
+done-checklist, every agent: / skill: named in the Chain section
+exists in core/, every mentioned template exists, and every
+relative .md link resolves. It also checks docs/COMMANDS.md lists
+exactly the commands on disk.
+
 It also runs, as subprocesses, scripts/validate_core.py,
 scripts/sync_harnesses.py twice (comparing md5 hashes of the
 generated views .claude/, .agents/ and .codex-plugin/ to prove
@@ -45,6 +53,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, "core")
 CORE_SKILLS = os.path.join(CORE, "skills")
+CORE_COMMANDS = os.path.join(CORE, "commands")
 CORE_TEMPLATES = os.path.join(CORE, "templates")
 VALIDATE_CORE = os.path.join(ROOT, "scripts", "validate_core.py")
 SYNC_HARNESSES = os.path.join(ROOT, "scripts", "sync_harnesses.py")
@@ -53,6 +62,15 @@ PEAK_SHIELD = os.path.join(ROOT, "scripts", "peak_shield.py")
 
 VALID_INVOKED_BY = {"user", "model", "both"}
 VALID_COST = {"low", "medium", "high"}
+VALID_TIERS = {"strong", "default", "fast"}
+VALID_GROUPS = {"start-plan", "build", "quality", "security", "ship",
+                "memory-docs", "team"}
+
+CHAIN_AGENT_RE = re.compile(r"agent:([A-Za-z0-9][A-Za-z0-9\-]*)")
+CHAIN_SKILL_RE = re.compile(r"skill:([A-Za-z0-9][A-Za-z0-9\-]*)")
+CHAIN_SECTION_RE = re.compile(r"(?m)^#{1,6}\s+chain\b.*$",
+                              re.IGNORECASE)
+HEADING_RE = re.compile(r"(?m)^#{1,6}\s+\S")
 
 GENERATED_VIEWS = [".claude", ".agents", ".codex-plugin"]
 
@@ -161,6 +179,93 @@ def check_skill(name):
         if not target.endswith(".md"):
             continue
         resolved = os.path.normpath(os.path.join(skill_dir, target))
+        if not os.path.isfile(resolved):
+            reasons.append("link to %r does not resolve (looked for %s)"
+                           % (target, os.path.relpath(resolved, ROOT)))
+    return cost if cost in VALID_COST else "unknown", reasons
+
+
+def chain_section(body):
+    """Body text of the Chain section only (up to the next heading)."""
+    match = CHAIN_SECTION_RE.search(body)
+    if not match:
+        return ""
+    rest = body[match.end():]
+    nxt = HEADING_RE.search(rest)
+    return rest[:nxt.start()] if nxt else rest
+
+
+def check_command(name):
+    """Check one command; return (cost_tier, [failure reasons])."""
+    reasons = []
+    path = os.path.join(CORE_COMMANDS, name + ".md")
+    if not os.path.isfile(path):
+        return "unknown", ["command file is missing"]
+    text = read_text(path)
+    fm, body = parse_frontmatter(text)
+    cost = fm.get("cost", "")
+    if not fm:
+        reasons.append("missing frontmatter block")
+    else:
+        if not fm.get("name"):
+            reasons.append("frontmatter is missing 'name'")
+        elif fm["name"] != name:
+            reasons.append("frontmatter name %r does not match file name "
+                           "%r" % (fm["name"], name))
+        if not fm.get("description"):
+            reasons.append("frontmatter is missing 'description'")
+        if not cost:
+            reasons.append("frontmatter is missing 'cost'")
+        elif cost not in VALID_COST:
+            reasons.append("cost %r is not one of low/medium/high" % cost)
+        tier = fm.get("model_tier", "")
+        if not tier:
+            reasons.append("frontmatter is missing 'model_tier'")
+        elif tier not in VALID_TIERS:
+            reasons.append("model_tier %r is not one of "
+                           "strong/default/fast" % tier)
+        group = fm.get("group", "")
+        if not group:
+            reasons.append("frontmatter is missing 'group'")
+        elif group not in VALID_GROUPS:
+            reasons.append("group %r is not one of %s"
+                           % (group, sorted(VALID_GROUPS)))
+    for section in ("chain", "inputs", "done output"):
+        if not has_anatomy_section(body, section):
+            reasons.append("missing '%s' section" % section)
+    if not has_done_checklist(body):
+        reasons.append("missing done-checklist section")
+    chain = chain_section(body)
+    if not chain:
+        reasons.append("missing 'chain' section")
+    else:
+        agents = {f[:-3] for f in os.listdir(os.path.join(ROOT, "core", "agents"))
+                  if f.endswith(".md")}
+        skills = {d for d in os.listdir(CORE_SKILLS)
+                  if os.path.isdir(os.path.join(CORE_SKILLS, d))}
+        for agent in sorted(set(CHAIN_AGENT_RE.findall(chain))):
+            if agent not in agents:
+                reasons.append("chain names agent %r, which does not exist"
+                               % agent)
+        for skill in sorted(set(CHAIN_SKILL_RE.findall(chain))):
+            if skill not in skills:
+                reasons.append("chain names skill %r, which does not exist"
+                               % skill)
+        if not CHAIN_AGENT_RE.search(chain) \
+                and not CHAIN_SKILL_RE.search(chain):
+            reasons.append("chain section names no agent or skill")
+    for template in sorted(set(TEMPLATE_MENTION_RE.findall(body))):
+        if not os.path.isfile(os.path.join(CORE_TEMPLATES, template)):
+            reasons.append("mentions core/templates/%s, which does not "
+                           "exist" % template)
+    cmd_dir = os.path.dirname(path)
+    for target in LINK_RE.findall(body):
+        if target.startswith(("http://", "https://", "mailto:", "#", "/")):
+            continue
+        target = target.split("#", 1)[0].split("?", 1)[0]
+        if not target.endswith(".md"):
+            continue
+        resolved = os.path.normpath(os.path.join(cmd_dir, target))
         if not os.path.isfile(resolved):
             reasons.append("link to %r does not resolve (looked for %s)"
                            % (target, os.path.relpath(resolved, ROOT)))
@@ -281,9 +386,56 @@ def main():
     print("EVALS: %d/%d skills passed" % (passed, total))
     if failures:
         print("EVALS: failing skills: %s" % ", ".join(failures))
+
+    # --- commands: same treatment as skills, plus index coverage ---
+    cmd_passed = 0
+    cmd_total = 0
+    cmd_failures = []
+    if os.path.isdir(CORE_COMMANDS):
+        for name in sorted(os.listdir(CORE_COMMANDS)):
+            if not name.endswith(".md") or name == "INDEX.md":
+                continue
+            cmd_total += 1
+            stem = name[:-3]
+            cost, reasons = check_command(stem)
+            if reasons:
+                print("EVAL cmd:%s: FAIL (cost: %s) — %s"
+                      % (stem, cost, "; ".join(reasons)))
+                cmd_failures.append(stem)
+            else:
+                cmd_passed += 1
+                print("EVAL cmd:%s: PASS (cost: %s)" % (stem, cost))
+    print("EVALS: %d/%d commands passed" % (cmd_passed, cmd_total))
+    if cmd_failures:
+        print("EVALS: failing commands: %s" % ", ".join(cmd_failures))
+
+    # The quick reference must list every command on disk, and the
+    # index must too (validate_core.py checks the index; the eval
+    # checks the quick reference, which lives outside core/).
+    quick_ref = os.path.join(ROOT, "docs", "COMMANDS.md")
+    if os.path.isdir(CORE_COMMANDS) and cmd_total:
+        on_disk = {f[:-3] for f in os.listdir(CORE_COMMANDS)
+                   if f.endswith(".md") and f != "INDEX.md"}
+        if not os.path.isfile(quick_ref):
+            print("EVAL global: FAIL (docs/COMMANDS.md is missing)")
+            global_ok = False
+        else:
+            listed = set(re.findall(r"(?m)^- `/([A-Za-z0-9][A-Za-z0-9\-]*)`",
+                                    read_text(quick_ref)))
+            if listed != on_disk:
+                print("EVAL global: FAIL (docs/COMMANDS.md lists %d "
+                      "commands, %d on disk; missing=%s extra=%s)"
+                      % (len(listed), len(on_disk),
+                         sorted(on_disk - listed), sorted(listed - on_disk)))
+                global_ok = False
+            else:
+                print("EVAL global: PASS (docs/COMMANDS.md lists all "
+                      "%d commands)" % len(on_disk))
+
     if not global_ok:
         print("EVALS: global checks failed (see EVAL global lines above)")
-    return 0 if (passed == total and global_ok) else 1
+    return 0 if (passed == total and global_ok
+                 and cmd_passed == cmd_total) else 1
 
 
 if __name__ == "__main__":

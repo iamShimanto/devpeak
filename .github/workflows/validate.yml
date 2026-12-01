@@ -25,7 +25,8 @@ jobs:
         # The generated views must match the sync output exactly.
         # If this fails, run `python3 scripts/sync_harnesses.py` locally
         # and commit the regenerated files with the core change.
-        run: git diff --exit-code -- .claude .agents .codex-plugin AGENTS.md CLAUDE.md
+        # The generated command index and quick reference are covered too.
+        run: git diff --exit-code -- .claude .agents .codex-plugin AGENTS.md CLAUDE.md docs/COMMANDS.md core/commands/INDEX.md
 
       - name: Hook test — planted secret is blocked
         # Contract for core/hooks/studio-check.py: it takes file paths as

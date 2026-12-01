@@ -6,6 +6,9 @@ Reads:
                               model_tier (strong / default / fast)
   core/skills/*/SKILL.md      copied unchanged into each harness view
   core/rules/*.md             copied into the shared .agents view
+  core/commands/*.md          one file per slash command; copied unchanged
+                              into each harness view, listed in the plugin
+                              manifest and in the generated indexes
   adapters/*/adapter.yaml     per-harness folder mapping (informational)
   adapters/*/models.yaml      model_tier -> harness model name
   adapters/claude/CLAUDE.md.tmpl
@@ -21,13 +24,17 @@ Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   .claude/skills/<name>/SKILL.md
   .claude/agents/<name>.md    frontmatter model_tier replaced by the
                               resolved Claude model from adapters/claude/models.yaml
+  .claude/commands/<name>.md  copied unchanged from core/commands/
   .claude/settings.json        hooks wired to core/hooks/studio-check.py
   .agents/skills/<name>/SKILL.md
   .agents/agents/<name>.md    strong tier -> model: pro, others -> model: inherit
   .agents/rules/*.md
+  .agents/commands/<name>.md  copied unchanged from core/commands/
   .agents/hooks.json           {"devpeak": {enabled, PreToolUse write/edit
                               -> studio-check.py}} (Antigravity shape)
-  .codex-plugin/plugin.json    name devpeak, skills + agents lists from core
+  .codex-plugin/plugin.json    name devpeak, skills + agents + commands lists from core
+  core/commands/INDEX.md       grouped index of all commands, from core/
+  docs/COMMANDS.md             one-page quick reference: all commands, one line each
   AGENTS.md                    shared constitution, rosters from core
   CLAUDE.md                    Claude view; AGENTS.md is the source of truth
 
@@ -62,8 +69,19 @@ HOOK_COMMAND = "python3 core/hooks/studio-check.py"
 CORE_AGENTS = os.path.join(ROOT, "core", "agents")
 CORE_SKILLS = os.path.join(ROOT, "core", "skills")
 CORE_RULES = os.path.join(ROOT, "core", "rules")
+CORE_COMMANDS = os.path.join(ROOT, "core", "commands")
 CORE_HOOK = os.path.join(ROOT, "core", "hooks", "studio-check.py")
 ADAPTERS = os.path.join(ROOT, "adapters")
+
+COMMAND_GROUPS = [
+    ("start-plan", "Start + plan"),
+    ("build", "Build"),
+    ("quality", "Quality"),
+    ("security", "Security"),
+    ("ship", "Ship"),
+    ("memory-docs", "Memory + docs"),
+    ("team", "Team"),
+]
 
 
 # ---------------------------------------------------------------- helpers
@@ -200,6 +218,85 @@ def list_rules():
     return rules
 
 
+def list_commands():
+    commands = []
+    if not os.path.isdir(CORE_COMMANDS):
+        return commands
+    for name in sorted(os.listdir(CORE_COMMANDS)):
+        if not name.endswith(".md") or name == "INDEX.md":
+            continue
+        path = os.path.join(CORE_COMMANDS, name)
+        text = read_text(path)
+        fm, _body = parse_frontmatter(text)
+        commands.append({
+            "file": name,
+            "stem": name[:-3],
+            "name": fm.get("name", name[:-3]),
+            "description": fm.get("description", ""),
+            "group": fm.get("group", ""),
+            "text": text,
+        })
+    return commands
+
+
+def grouped_command_bullets(commands):
+    """Commands grouped by plan group, as Markdown sections."""
+    parts = []
+    for group, title in COMMAND_GROUPS:
+        members = [c for c in commands if c["group"] == group]
+        if not members:
+            continue
+        parts.append("### %s (%d)\n\n%s" % (
+            title, len(members),
+            roster_bullets([(c["name"], c["description"]) for c in members])))
+    return "\n\n".join(parts)
+
+
+def build_commands_index(commands):
+    """core/commands/INDEX.md: grouped index, generated from core/."""
+    lines = [GENERATED_MD,
+             "# Command index",
+             "",
+             "All %d slash commands, grouped by plan group. Generated from "
+             "core/commands/ by scripts/sync_harnesses.py — never edit by "
+             "hand." % len(commands),
+             ""]
+    for group, title in COMMAND_GROUPS:
+        members = [c for c in commands if c["group"] == group]
+        if not members:
+            continue
+        lines.append("## %s (%d)" % (title, len(members)))
+        lines.append("")
+        for c in members:
+            lines.append("- **%s** — %s" % (c["name"], c["description"]))
+        lines.append("")
+    return "\n".join(lines)
+
+
+def build_commands_quick_ref(commands):
+    """docs/COMMANDS.md: one-page quick reference, one line per command."""
+    lines = [GENERATED_MD,
+             "# Commands — quick reference",
+             "",
+             "All %d DevPeak slash commands, one line each. Commands are "
+             "how a user drives the studio on purpose: each one chains "
+             "named agents and skills into one run, and prints what "
+             "\"done\" looks like at the end — no silent runs. The files "
+             "live in `core/commands/`; this page is generated from them "
+             "by scripts/sync_harnesses.py." % len(commands),
+             ""]
+    for group, title in COMMAND_GROUPS:
+        members = [c for c in commands if c["group"] == group]
+        if not members:
+            continue
+        lines.append("## %s (%d)" % (title, len(members)))
+        lines.append("")
+        for c in members:
+            lines.append("- `/%s` — %s" % (c["name"], c["description"]))
+        lines.append("")
+    return "\n".join(lines)
+
+
 # ---------------------------------------------------------------- transforms
 
 def replace_model_tier(text, model):
@@ -303,6 +400,10 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 
 {{RULES}}
 
+## Commands
+
+{{COMMANDS}}
+
 ## Changing this file
 
 Edit `core/agents/`, `core/skills/` or `core/rules/`, then run:
@@ -322,7 +423,7 @@ def roster_bullets(items):
     )
 
 
-def build_agents_md(agents, skills, rules):
+def build_agents_md(agents, skills, rules, commands):
     text = AGENTS_TEMPLATE
     text = text.replace(
         "{{AGENTS}}",
@@ -335,6 +436,11 @@ def build_agents_md(agents, skills, rules):
     text = text.replace(
         "{{RULES}}",
         roster_bullets([(r["stem"], r["title"]) for r in rules]),
+    )
+    text = text.replace(
+        "{{COMMANDS}}",
+        grouped_command_bullets(commands) if commands
+        else "- _None yet — add content under core/commands/ and re-run sync._",
     )
     return GENERATED_MD + "\n" + text
 
@@ -364,6 +470,10 @@ of the same studio.
 
 {{RULES_LIST}}
 
+## Commands
+
+{{COMMANDS_LIST}}
+
 ## Collaboration protocol
 
 Ask before writing, show drafts, no commits without instruction, one job per
@@ -372,7 +482,7 @@ protocol lives in `AGENTS.md`.
 """
 
 
-def build_claude_md(agents, skills, rules):
+def build_claude_md(agents, skills, rules, commands):
     tmpl_path = os.path.join(ADAPTERS, "claude", "CLAUDE.md.tmpl")
     if os.path.exists(tmpl_path):
         template = read_text(tmpl_path)
@@ -393,6 +503,11 @@ def build_claude_md(agents, skills, rules):
         "{{RULES_LIST}}",
         roster_bullets([(r["stem"], r["title"]) for r in rules]),
     )
+    text = text.replace(
+        "{{COMMANDS_LIST}}",
+        grouped_command_bullets(commands) if commands
+        else "- _None yet — add content under core/commands/ and re-run sync._",
+    )
     return GENERATED_MD + "\n" + text
 
 
@@ -402,7 +517,8 @@ def main():
     agents = list_agents()
     skills = list_skills()
     rules = list_rules()
-    core_empty = not agents and not skills and not rules
+    commands = list_commands()
+    core_empty = not agents and not skills and not rules and not commands
 
     if not os.path.exists(CORE_HOOK):
         print("sync: note — core/hooks/studio-check.py does not exist yet; "
@@ -444,6 +560,21 @@ def main():
                    + replace_model_tier(agent["text"], model))
     prune_dir(os.path.join(ROOT, ".agents", "agents"),
               {a["file"] for a in agents})
+
+    # --- commands: copied unchanged into both harness views ---
+    for view in (".claude/commands", ".agents/commands"):
+        for command in commands:
+            path = os.path.join(ROOT, view, command["file"])
+            write_text(path, GENERATED_MD + "\n" + command["text"])
+        prune_dir(os.path.join(ROOT, view),
+                  {c["file"] for c in commands})
+
+    # --- generated command indexes (from core/, never hand-edited) ---
+    if commands:
+        write_text(os.path.join(ROOT, "core", "commands", "INDEX.md"),
+                   build_commands_index(commands))
+        write_text(os.path.join(ROOT, "docs", "COMMANDS.md"),
+                   build_commands_quick_ref(commands))
 
     # --- rules: copied into the shared .agents view ---
     for rule in rules:
@@ -509,6 +640,7 @@ def main():
         "description": "DevPeak — an open-source AI development studio.",
         "skills": [],
         "agents": [],
+        "commands": [],
         "entrypoint": "AGENTS.md",
     }
     plugin = load_json_template(
@@ -517,6 +649,7 @@ def main():
     plugin["name"] = "devpeak"
     plugin["skills"] = sorted(s["name"] for s in skills)
     plugin["agents"] = sorted(a["name"] for a in agents)
+    plugin["commands"] = sorted(c["name"] for c in commands)
     write_json(os.path.join(ROOT, ".codex-plugin", "plugin.json"),
                with_generated_key(plugin))
 
@@ -526,13 +659,13 @@ def main():
               "re-run after core content lands.")
     else:
         write_text(os.path.join(ROOT, "AGENTS.md"),
-                   build_agents_md(agents, skills, rules))
+                   build_agents_md(agents, skills, rules, commands))
         write_text(os.path.join(ROOT, "CLAUDE.md"),
-                   build_claude_md(agents, skills, rules))
+                   build_claude_md(agents, skills, rules, commands))
 
-    print("sync: done — %d agents, %d skills, %d rules "
+    print("sync: done — %d agents, %d skills, %d rules, %d commands "
           "from core/ into .claude/, .agents/ and .codex-plugin/"
-          % (len(agents), len(skills), len(rules)))
+          % (len(agents), len(skills), len(rules), len(commands)))
     return 0
 
 

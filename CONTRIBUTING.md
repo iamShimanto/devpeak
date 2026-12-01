@@ -61,6 +61,25 @@ core clean, keep every harness in sync, and prove each addition with a test.
 3. Run sync and validate and commit the regenerated views with the core
    change.
 
+## Adding a command
+
+1. Create `core/commands/<name>.md`. The frontmatter `name` must equal the
+   file name. Give it a description, a `cost` tier (`low`, `medium` or
+   `high`), a `model_tier` (`strong`, `default` or `fast`), and a `group`
+   (one of `start-plan`, `build`, `quality`, `security`, `ship`,
+   `memory-docs`, `team`). Then a chain table (each step names an
+   `agent:` or a `skill:` that exists in `core/` today), inputs, a done
+   output block, and a done-checklist. `validate_core.py` checks all of it.
+2. A command chains, it never copies: if the step belongs to a skill, the
+   command names the skill and says what that step does in this run. If the
+   command's natural target does not exist yet (a later phase's system),
+   say so in a `Requires` note in the file and chain to the closest skills
+   that exist — never pretend the system exists.
+3. Add the command to the roster in the studio-help skill, in its group.
+4. Run sync and validate and commit the regenerated views with the core
+   change. Sync regenerates `core/commands/INDEX.md`, `docs/COMMANDS.md`,
+   the harness views and the plugin manifest from `core/`.
+
 ## Adding a rule
 
 1. Create `core/rules/<name>.md` with a top-level heading. Rules are

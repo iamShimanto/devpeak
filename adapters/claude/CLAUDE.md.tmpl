@@ -31,8 +31,14 @@ Claude-specific notes:
 
 {{RULES_LIST}}
 
+## Commands
+
+{{COMMANDS_LIST}}
+
 ## Collaboration protocol
 
 Ask before writing, show drafts, no commits without instruction, one job per
 agent, follow the rules in `core/rules/`, and never commit secrets. The full
-protocol lives in `AGENTS.md`.
+protocol lives in `AGENTS.md`. Commands live in `.claude/commands/`; each
+one chains named agents and skills into one run and prints what "done"
+looks like at the end.

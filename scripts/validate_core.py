@@ -11,7 +11,12 @@ Checks:
     {user, model, both} and cost in {low, medium, high}, and its body
     carries a skip-excuses section, a red-flags section, and a
     golden-run section (the v6 skill anatomy)
-  - every core/rules/*.md exists and has a heading
+  - every core/commands/*.md has frontmatter name (equal to its file
+    name), description, cost in {low, medium, high}, model_tier in
+    {strong, default, fast} and group in the 7 plan groups, plus chain /
+    inputs / done-output sections and a done-checklist; every agent: /
+    skill: named in its Chain section exists in core/; and
+    core/commands/INDEX.md lists exactly the command files on disk
   - no harness model names anywhere in core/ (opus, sonnet, haiku, gemini,
     carbon, neon, hydrogen, gpt-4, gpt-5, claude -- case-insensitive).
     The word "claude" is allowed only in adapters/ and scripts/, never
@@ -35,6 +40,14 @@ CORE = os.path.join(ROOT, "core")
 CORE_AGENTS = os.path.join(CORE, "agents")
 CORE_SKILLS = os.path.join(CORE, "skills")
 CORE_RULES = os.path.join(CORE, "rules")
+CORE_COMMANDS = os.path.join(CORE, "commands")
+CORE_COMMANDS_INDEX = os.path.join(CORE_COMMANDS, "INDEX.md")
+
+VALID_GROUPS = {"start-plan", "build", "quality", "security", "ship",
+                "memory-docs", "team"}
+
+CHAIN_AGENT_RE = re.compile(r"agent:([A-Za-z0-9][A-Za-z0-9\-]*)")
+CHAIN_SKILL_RE = re.compile(r"skill:([A-Za-z0-9][A-Za-z0-9\-]*)")
 
 VALID_TIERS = {"strong", "default", "fast"}
 VALID_INVOKED_BY = {"user", "model", "both"}
@@ -98,7 +111,7 @@ def has_anatomy_section(body, words):
 class Checker:
     def __init__(self):
         self.errors = []
-        self.counts = {"agents": 0, "skills": 0, "rules": 0}
+        self.counts = {"agents": 0, "skills": 0, "rules": 0, "commands": 0}
 
     def fail(self, message):
         self.errors.append(message)
@@ -178,6 +191,107 @@ class Checker:
                 if not has_anatomy_section(body, section):
                     self.fail("%s: missing %r section" % (rel, section))
             self.counts["skills"] += 1
+
+    # ---------------------------------------------------------- commands
+    def check_commands(self):
+        if not os.path.isdir(CORE_COMMANDS):
+            self.fail("core/commands/ directory is missing")
+            return
+        files = sorted(f for f in os.listdir(CORE_COMMANDS)
+                       if f.endswith(".md") and f != "INDEX.md")
+        if not files:
+            self.fail("no command files found in core/commands/")
+            return
+        agents = {f[:-3] for f in os.listdir(CORE_AGENTS)
+                  if f.endswith(".md")} if os.path.isdir(CORE_AGENTS) else set()
+        skills = {d for d in os.listdir(CORE_SKILLS)
+                  if os.path.isdir(os.path.join(CORE_SKILLS, d))} \
+            if os.path.isdir(CORE_SKILLS) else set()
+        seen = set()
+        for name in files:
+            stem = name[:-3]
+            path = os.path.join(CORE_COMMANDS, name)
+            rel = os.path.relpath(path, ROOT)
+            text = read_text(path)
+            fm, body = parse_frontmatter(text)
+            if not fm:
+                self.fail("%s: missing frontmatter block" % rel)
+                continue
+            if stem in seen:
+                self.fail("%s: duplicate command name %r" % (rel, stem))
+            seen.add(stem)
+            if not fm.get("description"):
+                self.fail("%s: frontmatter is missing 'description'" % rel)
+            if not fm.get("name"):
+                self.fail("%s: frontmatter is missing 'name'" % rel)
+            elif fm["name"] != stem:
+                self.fail("%s: frontmatter name %r does not match file "
+                          "name %r" % (rel, fm["name"], stem))
+            cost = fm.get("cost", "")
+            if not cost:
+                self.fail("%s: frontmatter is missing 'cost'" % rel)
+            elif cost not in VALID_COST:
+                self.fail("%s: cost %r is not one of low/medium/high"
+                          % (rel, cost))
+            tier = fm.get("model_tier", "")
+            if not tier:
+                self.fail("%s: frontmatter is missing 'model_tier'" % rel)
+            elif tier not in VALID_TIERS:
+                self.fail("%s: model_tier %r is not one of "
+                          "strong/default/fast" % (rel, tier))
+            group = fm.get("group", "")
+            if not group:
+                self.fail("%s: frontmatter is missing 'group'" % rel)
+            elif group not in VALID_GROUPS:
+                self.fail("%s: group %r is not one of %s"
+                          % (rel, group, sorted(VALID_GROUPS)))
+            for section in ("chain", "inputs", "done output"):
+                if not has_section(body, section):
+                    self.fail("%s: missing %r section" % (rel, section))
+            if not has_done_checklist(body):
+                self.fail("%s: missing done-checklist section" % rel)
+            # Chain references: only the Chain section counts, so prose
+            # elsewhere never fails the check. Every agent:/skill: named
+            # there must exist in core/ today.
+            chain = self.chain_section(body)
+            for agent in sorted(set(CHAIN_AGENT_RE.findall(chain))):
+                if agent not in agents:
+                    self.fail("%s: chain names agent %r, which does not "
+                              "exist in core/agents/" % (rel, agent))
+            for skill in sorted(set(CHAIN_SKILL_RE.findall(chain))):
+                if skill not in skills:
+                    self.fail("%s: chain names skill %r, which does not "
+                              "exist in core/skills/" % (rel, skill))
+            if not CHAIN_AGENT_RE.search(chain) \
+                    and not CHAIN_SKILL_RE.search(chain):
+                self.fail("%s: chain section names no agent or skill" % rel)
+            self.counts["commands"] += 1
+        # The command index must list exactly the files on disk.
+        if not os.path.isfile(CORE_COMMANDS_INDEX):
+            self.fail("core/commands/INDEX.md is missing — run "
+                      "scripts/sync_harnesses.py to regenerate it")
+        else:
+            index_text = read_text(CORE_COMMANDS_INDEX)
+            listed = set(re.findall(r"(?m)^- \*\*([A-Za-z0-9][A-Za-z0-9\-]*)\*\*",
+                                    index_text))
+            on_disk = {f[:-3] for f in files}
+            for missing in sorted(on_disk - listed):
+                self.fail("core/commands/INDEX.md does not list command "
+                          "%r, which exists on disk" % missing)
+            for extra in sorted(listed - on_disk):
+                self.fail("core/commands/INDEX.md lists command %r, which "
+                          "does not exist on disk" % extra)
+
+    @staticmethod
+    def chain_section(body):
+        """Body text of the Chain section only (up to the next heading)."""
+        match = re.search(r"(?m)^#{1,6}\s+chain\b.*$",
+                          body, re.IGNORECASE)
+        if not match:
+            return ""
+        rest = body[match.end():]
+        nxt = re.search(r"(?m)^#{1,6}\s+\S", rest)
+        return rest[:nxt.start()] if nxt else rest
 
     # ------------------------------------------------------------ rules
     def check_rules(self):
@@ -271,18 +385,22 @@ class Checker:
         self.check_agents()
         self.check_skills()
         self.check_rules()
+        self.check_commands()
         self.check_no_model_names()
         self.check_names()
         self.check_links()
         if self.errors:
             print("validate_core: FAILED — %d error(s) "
-                  "(%d agents, %d skills, %d rules checked)"
+                  "(%d agents, %d skills, %d rules, %d commands checked)"
                   % (len(self.errors), self.counts["agents"],
-                     self.counts["skills"], self.counts["rules"]))
+                     self.counts["skills"], self.counts["rules"],
+                     self.counts["commands"]))
             return 1
         print("validate_core: OK — %d agents, %d skills, %d rules, "
-              "0 errors" % (self.counts["agents"], self.counts["skills"],
-                            self.counts["rules"]))
+              "%d commands, 0 errors" % (self.counts["agents"],
+                                         self.counts["skills"],
+                                         self.counts["rules"],
+                                         self.counts["commands"]))
         return 0
 
 

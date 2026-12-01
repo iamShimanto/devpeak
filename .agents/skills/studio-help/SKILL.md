@@ -92,6 +92,141 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 
 - release — prepare a release: checklist, changelog, PR description, version bump.
 
+### Commands — grouped by job
+
+Commands are how a user drives the studio on purpose: each one chains named agents and skills into one run and prints what "done" looks like at the end. There are 110 commands in 7 groups.
+
+**Start + plan (14)**
+
+- /start — guided onboarding: goal, stack, constraints, then a project brief.
+- /help — this skill's answer as a command: what the studio offers, what to do next.
+- /brief — turn a goal into a one-page project brief.
+- /brainstorm — explore approaches for a goal before committing to one.
+- /spec — turn an approved brief into a buildable spec.
+- /plan — turn a spec into a sequenced plan: milestones, order, dependencies.
+- /estimate — estimate a spec in writing, with what could move it.
+- /tasks — list the tasks for a milestone, in build order.
+- /sprint — plan one sprint: what fits, what waits, the done line.
+- /status — report where the project stands: done, in flight, blocked, next.
+- /roadmap — sketch the roadmap beyond the current milestone.
+- /research — research first, code second: check current official docs before the spec cites them.
+- /compare — compare approaches for one decision on the same criteria.
+- /scope — fix a milestone's scope: in, out, and what would expand it.
+
+**Build (24)**
+
+- /build — build one feature from its spec section, then hand it to review.
+- /page — build one page from the spec.
+- /component — build one reusable component.
+- /api — build one contract-first non-CRUD endpoint.
+- /crud — build one CRUD module: route, service, repository, schema, test.
+- /module — build one module of any shape, in template order.
+- /auth — add session-cookie authentication.
+- /form — build one accessible form.
+- /schema — design the data model for one feature.
+- /migration — write one safe forward-only migration.
+- /seed — seed the data a feature needs to demo or test.
+- /mobile — build one mobile screen in the project's mobile stack.
+- /ai-feature — build one AI-powered feature: prompt, evals and guardrails first.
+- /integrate — integrate one external service.
+- /nextjs — build one Next.js route or page group.
+- /node — set up the patterns for one Node API service.
+- /python — set up one FastAPI service.
+- /go — build one Go HTTP service.
+- /react-vue — build one React or Vue feature.
+- /wordpress — set up one WordPress feature.
+- /php-laravel — set up one Laravel feature.
+- /react-native — build one React Native screen.
+- /flutter — build one Flutter screen.
+- /rust — build one Rust service.
+
+**Quality (20)**
+
+- /tdd — build one behaviour test-first.
+- /test — write unit and integration tests for one module.
+- /e2e — write an end-to-end test for one user journey.
+- /review — review a change before merge, with a verdict.
+- /security-review — review one change for security, with blocking findings.
+- /perf — review a change against its performance budget.
+- /a11y — check one page or flow for accessibility.
+- /smoke — smoke-check a change or a deploy at the surface.
+- /fix — fix one bug: reproduce, root cause, minimal fix, regression test.
+- /debug — find the cause of something broken when the cause is unknown.
+- /refactor — refactor one module safely.
+- /verify — verify a change end to end before it ships.
+- /contract — test an API against its written contract.
+- /integration — test across module boundaries against a real test database.
+- /coverage — measure coverage and name what is untested.
+- /lint — run the linter and formatter, fix every warning.
+- /typecheck — run the type checker, fix every error in the code.
+- /regression — run the regression set for a change.
+- /flaky — triage a flaky test the same day.
+- /golden — run a skill's golden run and record the result.
+
+**Security (10)**
+
+- /shield — scan a change or the studio with PeakShield.
+- /threat — model the threats for one feature.
+- /secrets — sweep for secrets in code, logs, tests and config.
+- /deps — audit dependencies: vulnerable, unpinned, unused.
+- /pentest-prep — prepare a feature for a penetration test.
+- /compliance — check a feature against the rules it must meet.
+- /audit — audit one area end to end, with evidence and a verdict.
+- /privacy — review one feature for privacy: collection, flow, deletion.
+- /license — check dependency licences and the project's own licence.
+- /hardening — harden one surface and prove it still works.
+
+**Ship (16)**
+
+- /docker — containerise one service and verify the image builds.
+- /ci — define the CI pipeline and verify its steps run green locally.
+- /deploy — deploy one service with its stack's deploy specialist.
+- /checklist — run the release checklist for a change.
+- /release — prepare a release: checklist, changelog, version, rollback.
+- /changelog — write the changelog entry for a change.
+- /rollback — roll back a deploy and prove the service works again.
+- /health — check the health of a running service.
+- /monitor — set up monitoring: measures, alerts, owners.
+- /incident — run an incident: restore service, find the cause, record it.
+- /version — bump the version the semantic way.
+- /tag — tag a release in version control.
+- /publish — publish a release and link the changelog.
+- /backup — back up the project's data and prove the restore.
+- /restore — restore data from a backup, proven on a safe copy first.
+- /postmortem — write the postmortem for an incident.
+
+**Memory + docs (12)**
+
+- /remember — record one durable fact about the project.
+- /recall — recall what the studio already knows before planning.
+- /instincts — propose one small behaviour rule learned from a correction.
+- /summary — write the end-of-session summary.
+- /context — pack the context a run needs: pinned decisions, filed rest.
+- /readme — write or refresh the project's README.
+- /docs — write or refresh the project's documentation.
+- /api-docs — write the API documentation for a service.
+- /handover — write a handover: done, in flight, blocked, next.
+- /adr — record one architecture decision.
+- /onboarding — write the onboarding guide for a new contributor.
+- /faq — write the frequently-asked-questions page.
+
+**Team (14)**
+
+- /team-frontend — run the frontend crew for one feature.
+- /team-backend — run the backend crew for one feature.
+- /team-fullstack — run the full-stack crew for one feature.
+- /team-qa — run the QA crew for a change.
+- /team-devops — run the delivery crew for a release.
+- /team-mobile — run the mobile crew for one screen.
+- /team-review — run the review crew for a change.
+- /team-ai — run the AI crew for one AI-powered feature.
+- /team-data — run the data crew for one feature.
+- /team-release — run the release crew for a version.
+- /team-security — run the security crew for a change.
+- /team-docs — run the docs crew for a release.
+- /team-design — run the design crew for a feature.
+- /team-oncall — run the on-call crew for an incident.
+
 ### Agents — grouped by tier
 
 **Directors**

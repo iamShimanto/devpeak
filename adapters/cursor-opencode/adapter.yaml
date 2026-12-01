@@ -7,6 +7,7 @@ display_name: Cursor / OpenCode
 version: "0.1.0"
 skills_dir: .agents/skills
 agents_dir: .agents/agents
+commands_dir: .agents/commands
 rules_dir: .agents/rules
 shared_constitution: AGENTS.md
 models_file: null
