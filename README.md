@@ -11,7 +11,7 @@ tests, reviews and ships real development work.
 You describe a goal in plain language. The studio breaks it into a plan,
 writes the code, tests it, reviews it and prepares the release — following
 your rules at every step. It works in Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Zed, Cursor and OpenCode, from one shared core: agents and skills
+Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Zed, VS Code / GitHub Copilot, Cursor and OpenCode, from one shared core: agents and skills
 are written once in `core/` and adapted per harness, never rewritten per harness.
 
 Coding and development first. Worldwide target, English only in v1.
@@ -80,6 +80,12 @@ Full steps, install, auth (`/login` or API key) and the model tiers (k3 / kimi-f
 
 Copy `.zed/` and `AGENTS.md` into your project root, then install the skills where Zed looks for them: `cp -r .zed/skills/* ~/.agents/skills/` (Zed loads skills only from `<worktree>/.agents/skills/` and `~/.agents/skills/`, never from `.zed/` itself). Skills live in `.zed/skills/` and ARE the slash commands (invoked as `/<name>`); there is no agents, commands or rules directory — Zed has none of those mechanisms — and no `ZED.md`, because Zed reads `AGENTS.md` natively. `.zed/settings.json` names `agent.default_model` only (provider `zed.dev`, model `claude-sonnet-4-5`); the secret-scan hook is NOT wired in the project, because Zed has no hook mechanism — it runs as a git pre-commit check (`cp core/hooks/studio-check.py .git/hooks/pre-commit`). One honest limit: the 316 skill descriptions total 60,968 bytes, 19.1% over Zed's 50KB catalog cap, so roughly the last fifth of the catalog is dropped from the agent's view (dropped skills stay invocable by hand). Full steps, install, model tiers (claude-opus-5.5 / claude-sonnet-4-5 / claude-haiku-5.5) and the headless launch recipe: [docs/INSTALL-ZED.md](docs/INSTALL-ZED.md).
 No live Zed run has happened on the studio's own machine yet — the editor is installed (1.30.2) and runs headless under Xvfb, but no model is configured there, so the Zed rows are adapter-verified, not live-run.
+
+### VS Code / GitHub Copilot
+
+Copy `.github/` and `AGENTS.md` into your project root, then open the project in VS Code (or run `copilot` in the project root — VS Code, the Copilot app and Copilot CLI share one harness and one hook format). Skills live in `.github/skills/`, agents as `.agent.md` in `.github/agents/`, commands as prompt files in `.github/prompts/`, rules as targeted instructions in `.github/instructions/` (`applyTo: '**'`), and the secret-scan hook is already wired in `.github/hooks/devpeak.json` (one flat PreToolUse entry on `Write|Edit`, via `scripts/vscode_hook_translate.py` — Copilot answers `permissionDecision` deny/allow, so the translator maps the hook's exit 2 to a deny with the reason and exit 0 to `{}`). Copilot reads `AGENTS.md` natively, so there is no separate main file. Prompt files are deprecated — they run only in Local harness sessions, and the Local harness is removed by February 2027 — so the durable path is the skills, which are slash commands themselves.
+Full steps, install, auth (GitHub login with a Copilot subscription) and the model tiers (GPT-5.3-Codex / GPT-6.1 Terra / GPT-5.6 Luna): [docs/INSTALL-VS-CODE.md](docs/INSTALL-VS-CODE.md).
+**Golden run BLOCKED, honestly recorded** — neither VS Code nor the Copilot CLI is installed on the build machine, and the run also needs a GitHub login with a Copilot subscription; proof of what was provable without them (translator probe 7/7, frontmatter check 571/571, hook wiring) in `workspace/devpeak-live-tests-proof/wave2-vscode/`.
 
 ### Cursor / OpenCode
 

@@ -1,0 +1,25 @@
+# VS Code / GitHub Copilot model mapping: model_tier (core) -> Copilot model.
+# Checked 2026-12-02 from the GitHub model comparison page
+# (docs.github.com/en/copilot/reference/ai-models/model-comparison):
+#   strong: GPT-5.3-Codex — "Agentic software development",
+#     "Delivers higher-quality code on complex engineering tasks".
+#   default: GPT-6.1 Terra — "Balanced all-round choice for
+#     everyday agentic coding", the page's own "start here" pick
+#     ("If you're not sure which model to use, start with a
+#     general-purpose option like GPT-6.1 Terra").
+#   fast: GPT-5.6 Luna — "Lightweight, cost-efficient", "The
+#     lowest-cost model in the GPT-5.6 family".
+# The VS Code model picker is the authority at runtime — re-check
+# the names against it once VS Code is installed and logged in
+# (VERIFY AT BUILD TIME). Change a model name here, never in
+# core/. Core files name only the tier.
+# Alternatives on the same page (checked 2026-12-02):
+#   strong: GPT-6.2 Sol / Claude Opus 5.5 (deep reasoning)
+#   default: Claude Sonnet 5.5 (balanced all-round)
+#   fast: Claude Haiku 5.5 / GPT-6 Luna (lightweight)
+# Availability rotates monthly: on 2026-11-16 GitHub retired
+# Claude Opus 5 and GPT-5.6 Terra from Copilot — re-check before
+# launch.
+strong: GPT-5.3-Codex
+default: GPT-6.1 Terra
+fast: GPT-5.6 Luna

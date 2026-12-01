@@ -678,5 +678,131 @@ class TestKimiHookMode(unittest.TestCase):
                                  % (code, err))
 
 
+class TestVscodeTranslator(unittest.TestCase):
+    """scripts/vscode_hook_translate.py: Copilot preToolUse -> --qoder-hook.
+
+    VS Code / Copilot calls the hook with one JSON event on stdin
+    and reads one JSON object on stdout (permissionDecision). The
+    translator normalises the event — PascalCase PreToolUse with
+    snake_case fields and Claude tool names, or camelCase
+    preToolUse with runtime tool names (create/edit/bash) and
+    filePath — into the hook's --qoder-hook shape, and translates
+    the exit code back: exit 2 blocks (deny + the hook's reason),
+    exit 0 allows ({} — no decision). Copilot hooks are fail-closed
+    on errors, so the translator ALWAYS exits 0 and prints exactly
+    one JSON object, failing open on engine errors, timeouts and
+    malformed input; diagnostics go to stderr only. The planted
+    secret is built from fragments at runtime, so no trigger
+    appears literally in this file.
+    """
+
+    TRANSLATOR = os.path.join(ROOT, "scripts",
+                              "vscode_hook_translate.py")
+
+    def _run_translator(self, event_text, tmp):
+        proc = subprocess.run(
+            [python(), self.TRANSLATOR], cwd=tmp,
+            input=event_text, capture_output=True, text=True,
+            timeout=60)
+        return proc.returncode, proc.stdout, proc.stderr
+
+    @staticmethod
+    def _pascal_event(tool_name, tool_input, tmp):
+        return {
+            "session_id": "studio-test",
+            "cwd": tmp,
+            "hook_event_name": "PreToolUse",
+            "tool_name": tool_name,
+            "tool_input": tool_input,
+        }
+
+    @staticmethod
+    def _camel_event(tool_name, tool_input, tmp):
+        # Copilot's camelCase shape: runtime tool names, filePath.
+        return {
+            "sessionId": "studio-test",
+            "cwd": tmp,
+            "hookEventName": "preToolUse",
+            "toolName": tool_name,
+            "toolInput": tool_input,
+        }
+
+    def test_vscode_translator(self):
+        planted = ("api_" + "key" + " = \"sk-live-"
+                   + secrets.token_hex(24) + "\"\n")
+        with tempfile.TemporaryDirectory(
+                prefix="devpeak-hook-vscode-") as tmp:
+            target = os.path.join(tmp, "config.py")
+            with open(target, "w", encoding="utf-8") as handle:
+                handle.write("x = 1\n")
+            new_file = os.path.join(tmp, "new.py")
+            cases = (
+                ("write-secret-blocks", "pascal", "Write",
+                 {"file_path": new_file, "content": planted}, "deny"),
+                ("write-clean-allows", "pascal", "Write",
+                 {"file_path": new_file,
+                  "content": "print(\"hello devpeak\")\n"}, None),
+                ("edit-secret-blocks", "pascal", "Edit",
+                 {"file_path": target, "old_string": "x = 1\n",
+                  "new_string": planted}, "deny"),
+                ("write-secret-path-spelling", "pascal", "Write",
+                 {"path": new_file, "content": planted}, "deny"),
+                ("camelcase-create-secret-blocks", "camel", "create",
+                 {"filePath": new_file, "content": planted}, "deny"),
+                ("bash-tool-allows", "pascal", "Bash",
+                 {"command": "ls"}, None),
+                ("read-tool-allows", "pascal", "Read",
+                 {"file_path": target}, None),
+            )
+            for name, shape, tool, tool_input, want in cases:
+                with self.subTest(case=name):
+                    event = (self._pascal_event(tool, tool_input, tmp)
+                             if shape == "pascal"
+                             else self._camel_event(tool, tool_input, tmp))
+                    code, out, err = self._run_translator(
+                        json.dumps(event), tmp)
+                    self.assertEqual(code, 0,
+                                     "%s exited %d, expected 0:\\n%s"
+                                     % (name, code, err))
+                    self.assertEqual(len(out.strip().splitlines()), 1,
+                                     "%s printed more than one JSON "
+                                     "object on stdout:\\n%s" % (name, out))
+                    answer = json.loads(out)
+                    self.assertIsInstance(answer, dict,
+                                          "%s stdout is not a JSON "
+                                          "object:\\n%s" % (name, out))
+                    decision = answer.get("permissionDecision")
+                    self.assertEqual(decision, want,
+                                     "%s answered %r, expected %r:\\n%s"
+                                     % (name, decision, want, out))
+                    if want == "deny":
+                        self.assertIn("generic-secret-assignment",
+                                      answer.get("permissionDecisionReason",
+                                                 ""),
+                                      "%s denied but its reason did not "
+                                      "name the check:\\n%s" % (name, out))
+            with self.subTest(case="malformed-json-allows"):
+                code, out, _err = self._run_translator("not json {", tmp)
+                self.assertEqual(code, 0,
+                                 "malformed event exited %d, expected 0"
+                                 % code)
+                self.assertEqual(json.loads(out), {},
+                                 "malformed event did not answer {}:\\n%s"
+                                 % out)
+            with self.subTest(case="non-string-content-allows"):
+                # A Write event whose content is not a string must
+                # not crash the translator — allow, exit 0.
+                event = self._pascal_event(
+                    "Write", {"file_path": new_file, "content": 42}, tmp)
+                code, out, _err = self._run_translator(
+                    json.dumps(event), tmp)
+                self.assertEqual(code, 0,
+                                 "non-string content exited %d, expected 0"
+                                 % code)
+                self.assertEqual(json.loads(out), {},
+                                 "non-string content did not answer {}:\\n%s"
+                                 % out)
+
+
 if __name__ == "__main__":
     unittest.main()

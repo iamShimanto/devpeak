@@ -17,6 +17,7 @@ else — the words inside every agent and skill — stays identical.
 | Qoder (Wave 1, second) | `.qoder/skills/` | `.qoder/agents/` | `AGENTS.md` (read natively) | Ultimate / Auto / Efficient | `.qoder/settings.json`, PreToolUse Write/Edit |
 | Kimi Code CLI (Wave 1, third) | `.kimi-code/skills/` | `.kimi-code/agents/` | `AGENTS.md` (read natively) | kimi-code/k3 / kimi-code/kimi-for-coding / kimi-code/kimi-for-coding-highspeed | `~/.kimi-code/config.toml`, PreToolUse Write/Edit |
 | Zed (Wave 1, fourth) | `.zed/skills/` | — (no agents dir) | `AGENTS.md` (read natively) | claude-opus-5.5 / claude-sonnet-4-5 / claude-haiku-5.5 | git pre-commit check (no hook mechanism) |
+| VS Code / GitHub Copilot (Wave 2, first) | `.github/skills/` | `.github/agents/` | `AGENTS.md` (read natively) | GPT-5.3-Codex / GPT-6.1 Terra / GPT-5.6 Luna | `.github/hooks/devpeak.json`, PreToolUse Write/Edit |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -43,6 +44,7 @@ else — the words inside every agent and skill — stays identical.
 | `adapters/qoder/` | `.qoder/` mapping, Qoder routing tiers, `settings.json` template (no main-file template — Qoder reads `AGENTS.md` natively) |
 | `adapters/kimi/` | `.kimi-code/` mapping, Kimi Code model names, `hooks-config.toml.tmpl` for the user's config (no main-file template, no commands — Kimi reads `AGENTS.md` natively and has no custom slash-command directory) |
 | `adapters/zed/` | `.zed/` mapping (skills only), Zed model names, `settings.json` template (no agents/commands/rules dirs, no hook file — Zed has none of those mechanisms; skills are the slash commands, the hook runs as a git pre-commit check) |
+| `adapters/vscode/` | `.github/` mapping, VS Code / Copilot model names, `hooks.json.tmpl` (flat PreToolUse entry), prompt-file + targeted-instruction generation (no main-file template — Copilot reads `AGENTS.md` natively) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -190,11 +192,89 @@ runs headless under Xvfb + lavapipe, but no model is configured
 — it needs a Zed plan login or an Anthropic key. Proof in
 `workspace/devpeak-live-tests-proof/wave1-zed/`.
 
+### VS Code / Copilot — why it gets its own copies
+
+VS Code / GitHub Copilot is the first Wave 2 harness. The
+adapter (`adapters/vscode/`) maps the three tiers to the GitHub
+model comparison page's own picks — strong to GPT-5.3-Codex
+("Agentic software development"), default to GPT-6.1 Terra
+("Balanced all-round choice", the page's "start here" pick),
+fast to GPT-5.6 Luna ("Lightweight, cost-efficient") — checked
+2026-12-01, with alternatives (GPT-6.2 Sol / Claude Opus 5.5,
+Claude Sonnet 5.5, Claude Haiku 5.5 / GPT-6 Luna) and the
+2026-11-16 retirements (Claude Opus 5, GPT-5.6 Terra) recorded
+in `adapters/vscode/models.yaml`. Sync generates a full
+`.github/` view: 316 skills, 110 agents as `.agent.md` (the
+current format — `.chatmode.md` is legacy), 110 prompt files
+(`.github/prompts/`, one per command, frontmatter `agent:
+agent`, each pointing at the canonical
+`.agents/commands/<name>.md`), 35 targeted instructions
+(`.github/instructions/`, `applyTo: '**'` for repo-wide rules),
+and `.github/hooks/devpeak.json`. Copilot reads `AGENTS.md`
+natively from the project root, so there is no `VSCODE.md`.
+
+VS Code gets its own copies on the same treatment Gemini CLI,
+Qoder CLI and Kimi Code CLI need: the shared `.agents/` copies
+start with the HTML generated header, and a frontmatter parser
+anchored at the start of the file would not parse past it. The
+copies are the core files with the generated marker as a YAML
+comment inside the frontmatter (the file still starts with
+`---`), exactly like the Gemini, Qoder and Kimi copies. Whether
+VS Code's parser actually fails on a leading HTML comment is
+UNTESTED directly — no VS Code or Copilot CLI is installed on
+the build machine — so the copies keep the safe treatment on
+the assumption the same anchored parsing applies. The eval
+matrix grows with it: 316 skills × 7 harnesses, 2,212
+simulated parity cells, and `eval_matrix.py` checks the VS Code
+copy against exactly what sync writes, with a studio test
+asserting the two agree.
+
+Prompt files are deprecated: they run only in Local harness
+sessions, and the Local harness is deprecated and will be
+removed by February 2027. Official guidance is to convert
+prompt files to skills. The adapter generates prompt files
+anyway — they are the only slash-command mechanism in VS Code
+today, and the golden-run loop needs them — but the durable
+path is the skills, which are slash commands themselves. The
+deprecation is recorded in `adapters/vscode/adapter.yaml`,
+`docs/INSTALL-VS-CODE.md`, and here.
+
+The hook is a project file, unlike Kimi's: `.github/hooks/
+devpeak.json` carries exactly one `PreToolUse` entry, and it is
+FLAT — `type`, `matcher` and `command` on one object (VS Code
+and the Copilot CLI both read workspace hook files from
+`.github/hooks/*.json`). A nested `hooks` array under a matcher
+is NOT this format — it is Antigravity's `hooks.json` shape;
+the first draft of the template copied Antigravity's nesting
+and was corrected in the improve pass. The entry wires
+`PreToolUse` on `Write|Edit` to a translator,
+`scripts/vscode_hook_translate.py` (stdlib only), which
+normalises Copilot's event — PascalCase `PreToolUse` with
+snake_case fields and Claude tool names, or camelCase
+`preToolUse` with runtime tool names and `filePath` — into the
+hook's `--qoder-hook` shape, and translates the exit code back
+into Copilot's answer: exit 2 becomes
+`{"permissionDecision": "deny", "permissionDecisionReason":
+<the hook's reason>}`, exit 0 becomes `{}` (no decision).
+Only Write/Edit reach the hook. Copilot hooks are fail-closed
+on errors, so the translator ALWAYS exits 0 and prints exactly
+one JSON object, failing open on engine errors, timeouts and
+malformed input; diagnostics go to stderr only. The
+fresh-install test proves the wiring the harness actually uses
+(planted-secret Write blocked, clean Write allowed, Edit
+carrying the secret in `new_string` blocked, camelCase create
+blocked, Bash allowed) — and a studio test proves the
+translator the same way, 9 checks. **Golden run BLOCKED:**
+neither VS Code nor the Copilot CLI is installed on the build
+machine, and the run also needs a GitHub login with a Copilot
+subscription. Proof of what was provable without them in
+`workspace/devpeak-live-tests-proof/wave2-vscode/`.
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
-`.kimi-code/`, `.zed/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.kimi-code/`, `.zed/`, `.github/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 

@@ -27,7 +27,7 @@ exactly the commands on disk.
 It also runs, as subprocesses, scripts/validate_core.py,
 scripts/sync_harnesses.py twice (comparing md5 hashes of the
 generated views .claude/, .agents/, .codex-plugin/, .gemini/,
-.qoder/, .kimi-code/ and .zed/ to prove zero drift), core/hooks/studio-check.py over the repo, and
+.qoder/, .kimi-code/, .zed/ and .github/ to prove zero drift), core/hooks/studio-check.py over the repo, and
 scripts/peak_shield.py (without --write-provenance), plus the Shield
 fixture suite (--test-fixtures), the provenance check
 (--check-provenance), a per-skill provenance coverage check, the
@@ -56,10 +56,9 @@ every skill, one row per harness — Claude Code (`.claude/skills/`),
 Codex (`.agents/skills/` + a listing in
 `.codex-plugin/plugin.json`), Antigravity (`.agents/skills/`),
 Gemini CLI (`.gemini/skills/`), Qoder CLI (`.qoder/skills/`),
-Kimi Code CLI (`.kimi-code/skills/`) and Zed (`.zed/skills/`,
-the last four carrying the marker as a YAML comment inside the
-frontmatter) — proving the skill reaches that harness's view
-intact (the generated view file is the core file with the
+Kimi Code CLI (`.kimi-code/skills/`), Zed (`.zed/skills/`) and VS Code / Copilot
+(`.github/skills/`, the last five carrying the marker as a YAML comment inside the
+frontmatter) — proving the skill reaches that harness's view intact (the generated view file is the core file with the
 generated header prepended).
 Each row records the skill's cost tier, its context tokens (full
 load and descriptions-first, from `scripts/context-metrics.json`),
@@ -131,7 +130,7 @@ CHAIN_SECTION_RE = re.compile(r"(?m)^#{1,6}\s+chain\b.*$",
 HEADING_RE = re.compile(r"(?m)^#{1,6}\s+\S")
 
 GENERATED_VIEWS = [".claude", ".agents", ".codex-plugin", ".gemini",
-                   ".qoder", ".kimi-code", ".zed"]
+                   ".qoder", ".kimi-code", ".zed", ".github"]
 
 # Generated single files at the repo root, also covered by the drift
 # check (the sync writes them from core/, so a hand edit must show).

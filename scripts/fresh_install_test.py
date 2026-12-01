@@ -25,7 +25,12 @@ Kimi Code CLI it proves the generated view + the hook template
 (a valid TOML PreToolUse snippet for the user's config) + the
 hook's PreToolUse exit-code protocol fed with Kimi-shaped events
 (Kimi's Write/Edit take `path`, not `file_path`), not a live
-Kimi run.
+Kimi run. For VS Code / Copilot it proves the generated view +
+the hook's PreToolUse permissionDecision protocol, via the
+translator (scripts/vscode_hook_translate.py) fed Copilot-shaped
+events, not a live VS Code run — VS Code and the Copilot CLI are
+not installed at all on this machine (no `code` / `copilot` on
+PATH, no ~/.vscode; their install needs Sir's go).
 
 Usage:
     python3 scripts/fresh_install_test.py [--keep] [--allow-dirty]
@@ -199,6 +204,32 @@ HARNESSES = (
         "hook_mode": "zed-precommit",
         "hook_wiring": ".zed/settings.json",
     },
+    {
+        "name": "VS Code / Copilot",
+        "copies": [(".github", ".github"), ("AGENTS.md", "AGENTS.md")],
+        "counts": [(".github/skills", "SKILL.md"),
+                   (".github/agents", ".agent.md"),
+                   (".github/prompts", ".prompt.md"),
+                   (".github/instructions", ".instructions.md")],
+        # .github/hooks/devpeak.json wires the hook to PreToolUse in
+        # the translator (scripts/vscode_hook_translate.py): the hook
+        # entry is FLAT (type + matcher + command on one object —
+        # the Copilot hooks reference's shape, not Antigravity's
+        # nested matcher+hooks grouping). The translator normalises
+        # the Copilot event into the hook's --qoder-hook shape and
+        # answers permissionDecision JSON (deny + reason, or {} for
+        # no decision), always exiting 0. The translator test below
+        # proves the wiring this harness actually uses, fed with
+        # Copilot-shaped events (PascalCase PreToolUse snake_case
+        # fields, and camelCase preToolUse with runtime tool names).
+        # VS Code reads AGENTS.md natively, so there is no
+        # VSCODE.md to copy. Prompt files run only in Local harness
+        # sessions (deprecated, removed by February 2027) — the
+        # durable command path is the skills; the adapter records
+        # that in docs/INSTALL-VS-CODE.md, it does not hide it.
+        "hook_mode": "vscode-hooks",
+        "hook_wiring": ".github/hooks/devpeak.json",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -214,7 +245,7 @@ GATE_STEPS = (
     ("sync_harnesses", ["python3", "scripts/sync_harnesses.py"]),
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
-                    ".kimi-code", ".zed",
+                    ".kimi-code", ".zed", ".github",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
@@ -312,7 +343,11 @@ def check_harness(clone, project, harness, core):
                 ".qoder/commands": core["commands"],
                 ".agents/rules": core["rules"],
                 ".qoder/rules": core["rules"],
-                ".kimi-code/rules": core["rules"]}
+                ".kimi-code/rules": core["rules"],
+                ".github/skills": core["skills"],
+                ".github/agents": core["agents"],
+                ".github/prompts": core["commands"],
+                ".github/instructions": core["rules"]}
     for rel, suffix in harness["counts"]:
         got = count_files(os.path.join(project, rel), suffix)
         checks[rel] = got
@@ -651,6 +686,138 @@ def check_harness(clone, project, harness, core):
         checks["hook_precommit_passed_clean"] = code == 0
         if code != 0:
             failures.append("pre-commit hook blocked a clean staged file")
+
+    elif harness["hook_mode"] == "vscode-hooks":
+        # The VS Code hook wiring is .github/hooks/devpeak.json: one
+        # flat PreToolUse entry (type + matcher + command on ONE
+        # object — the Copilot hooks reference's shape, NOT
+        # Antigravity's nested matcher+hooks grouping, which is not
+        # a valid Copilot entry and would never fire). It must name
+        # scripts/vscode_hook_translate.py, match Write|Edit, and
+        # carry timeoutSec 30. The translator test below feeds it
+        # Copilot-shaped events and checks the permissionDecision
+        # answers: a Write carrying a planted secret must deny with
+        # the hook's reason, a clean Write must answer {} (no
+        # decision), an Edit carrying the secret in new_string must
+        # deny, a camelCase create event must deny, and a Bash tool
+        # must answer {} without invoking the hook. The translator
+        # is run from the clone (it resolves the hook relative to
+        # its own location) and must exit 0 with exactly one JSON
+        # object on stdout in every case — Copilot hooks are
+        # fail-closed on a non-zero exit, so a crash would deny
+        # clean writes too.
+        try:
+            with open(wiring, encoding="utf-8") as handle:
+                hooks_doc = json.load(handle)
+        except ValueError as exc:
+            failures.append("hook file %s is not valid JSON: %s"
+                            % (harness["hook_wiring"], exc))
+            hooks_doc = None
+        if hooks_doc is not None:
+            checks["hook_wiring"] = harness["hook_wiring"]
+            pre = hooks_doc.get("hooks", {}).get("PreToolUse", [])
+            if not isinstance(pre, list) or len(pre) != 1:
+                failures.append("hook file %s must carry exactly one "
+                                "PreToolUse entry"
+                                % harness["hook_wiring"])
+            else:
+                entry = pre[0]
+                if entry.get("type") != "command":
+                    failures.append("hook file %s PreToolUse entry "
+                                    "type is %r, not 'command'"
+                                    % (harness["hook_wiring"],
+                                       entry.get("type")))
+                if entry.get("matcher") != "Write|Edit":
+                    failures.append("hook file %s PreToolUse matcher "
+                                    "is %r, not 'Write|Edit'"
+                                    % (harness["hook_wiring"],
+                                       entry.get("matcher")))
+                if "scripts/vscode_hook_translate.py" not in str(
+                        entry.get("command", "")):
+                    failures.append("hook file %s does not name "
+                                    "scripts/vscode_hook_translate.py"
+                                    % harness["hook_wiring"])
+                if entry.get("timeoutSec") != 30:
+                    failures.append("hook file %s timeoutSec is %r, "
+                                    "not 30"
+                                    % (harness["hook_wiring"],
+                                       entry.get("timeoutSec")))
+                if "hooks" in entry:
+                    failures.append("hook file %s PreToolUse entry "
+                                    "must be flat — a nested 'hooks' "
+                                    "array is Antigravity's shape, not "
+                                    "Copilot's"
+                                    % harness["hook_wiring"])
+        translator = os.path.join(clone, "scripts",
+                                  "vscode_hook_translate.py")
+        planted = os.path.join(project, "planted-secret.py")
+        # The Edit event applies old_string -> new_string to the
+        # on-disk file in memory, so the file must exist with the
+        # old content for the Edit case to reach the check.
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write('print("hello devpeak")\n')
+        secret = ('api_key = "sk-live-%s"\n' % secrets.token_hex(24))
+        cases = (
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "Write",
+              "tool_input": {"file_path": planted,
+                             "content": secret}},
+             "deny", "secret"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "Write",
+              "tool_input": {"file_path": planted,
+                             "content": 'print("hello devpeak")\n'}},
+             None, "clean"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "Edit",
+              "tool_input": {"file_path": planted,
+                             "old_string": 'print("hello devpeak")\n',
+                             "new_string": secret}},
+             "deny", "edit-secret"),
+            ({"sessionId": "fresh-install-test",
+              "cwd": project,
+              "hookEventName": "preToolUse",
+              "toolName": "create",
+              "toolInput": {"filePath": planted, "content": secret}},
+             "deny", "camelcase-create-secret"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "Bash",
+              "tool_input": {"command": "ls"}},
+             None, "bash"),
+        )
+        for event, want, label in cases:
+            code, _secs, tail = run(
+                ["python3", translator], project,
+                stdin_text=json.dumps(event))
+            try:
+                answer = json.loads(tail.strip().splitlines()[-1])
+            except (ValueError, IndexError):
+                answer = None
+            decision = (answer or {}).get("permissionDecision") \
+                if isinstance(answer, dict) else None
+            checks["hook_vscode_%s" % label] = decision
+            if code != 0:
+                failures.append("VS Code translator exited %d for the "
+                                "%s event, want 0" % (code, label))
+            if decision != want:
+                failures.append("VS Code translator answered %r for "
+                                "the %s event, want %r"
+                                % (decision, label, want))
+            if want == "deny" and (
+                    not isinstance(answer, dict)
+                    or "generic-secret-assignment" not in str(
+                        answer.get("permissionDecisionReason", ""))):
+                failures.append("VS Code translator denied the %s "
+                                "event but its reason did not name "
+                                "the check" % label)
     elif harness["hook_mode"] == "precommit":
         # The manifest must list the whole roster — the name sets,
         # not just the counts (a manifest with the right count but
@@ -744,6 +911,51 @@ def check_harness(clone, project, harness, core):
 
 def render_doc(results):
     """The human report, a pure function of the results JSON."""
+    # The "What this is NOT" paragraph describes the run being
+    # rendered: the VS Code sentence appears only when the run
+    # actually installed VS Code / Copilot. A record from before
+    # VS Code joined (7 harnesses, Kimi era) must render exactly
+    # as it was published — a sentence claiming VS Code coverage
+    # for a run that never tested it would misdescribe the record,
+    # and would fail validate_core's fresh-install check.
+    not_para = (
+        "What this is NOT: a live harness run. This test itself "
+        "runs no harness — the harness rows test the generated "
+        "VIEWS (the files a harness reads), not a run through a "
+        "harness. Live runs are proved separately: the Gemini CLI "
+        "golden run PASSED 2026-12-01 on the real model (API key), "
+        "and the Kimi Code CLI golden run PASSED 2026-12-01 via "
+        "LLMSwitch + Step-5-Preview (harness mechanics, not the "
+        "Kimi model). Qoder CLI 1.1.103 is installed but not logged "
+        "in; Codex CLI is not logged in; Claude Code and "
+        "Antigravity CLIs are absent. For Gemini "
+        "CLI the install test proves the generated view + the "
+        "hook's BeforeTool JSON protocol, not a live Gemini run. "
+        "For Qoder and Kimi Code the install tests prove the "
+        "generated view + the hook's PreToolUse exit-code "
+        "protocol (Kimi's with Kimi-shaped events, since its "
+        "Write/Edit take `path`), not a live run. ")
+    if any(row.get("harness") == "VS Code / Copilot"
+           for row in results.get("harnesses", [])):
+        not_para += (
+            "For VS Code / Copilot the install test proves the "
+            "generated view + the hook's PreToolUse "
+            "permissionDecision protocol, via the translator fed "
+            "Copilot-shaped events, not a live VS Code run. ")
+    if any(row.get("harness") == "Zed"
+           for row in results.get("harnesses", [])):
+        not_para += (
+            "For Zed the install test proves the generated view + "
+            "the settings file (default model, no hook entry) + "
+            "the pre-commit hook proof (installed hook blocks a "
+            "staged secret, passes a clean file), not a live Zed "
+            "run — Zed 1.30.2 runs headless under Xvfb but no model "
+            "is configured, so the golden run is blocked on a Zed "
+            "plan or an Anthropic key. ")
+    not_para += (
+        "The first win (a shipped feature in 10 minutes) is proved "
+        "separately by the Phase 12 stranger test, which shipped "
+        "a feature using only the public docs.")
     lines = [GENERATED_MARKER, "", "# Fresh-install test",
              "",
              "Generated: %s (timings vary run to run; the counts and "
@@ -757,32 +969,7 @@ def render_doc(results):
              "`python3 scripts/fresh_install_test.py`." %
              results["commit"],
              "",
-             "What this is NOT: a live harness run. This test itself "
-             "runs no harness — the harness rows test the generated "
-             "VIEWS (the files a harness reads), not a run through a "
-             "harness. Live runs are proved separately: the Gemini CLI "
-             "golden run PASSED 2026-12-01 on the real model (API key), "
-             "and the Kimi Code CLI golden run PASSED 2026-12-01 via "
-             "LLMSwitch + Step-5-Preview (harness mechanics, not the "
-             "Kimi model). Qoder CLI 1.1.103 is installed but not logged "
-             "in; Codex CLI is not logged in; Claude Code and "
-             "Antigravity CLIs are absent. For Gemini "
-             "CLI the install test proves the generated view + the "
-             "hook's BeforeTool JSON protocol, not a live Gemini run. "
-             "For Qoder and Kimi Code the install tests prove the "
-             "generated view + the hook's PreToolUse exit-code "
-             "protocol (Kimi's with Kimi-shaped events, since its "
-             "Write/Edit take `path`), not a live run. "
-             "For Zed the install test proves the generated view + "
-             "the settings file (default model, no hook entry) + "
-             "the pre-commit hook proof (installed hook blocks a "
-             "staged secret, passes a clean file), not a live Zed "
-             "run — Zed 1.30.2 runs headless under Xvfb but no model "
-             "is configured, so the golden run is blocked on a Zed "
-             "plan or an Anthropic key. "
-             "The first win (a shipped feature in 10 minutes) is proved "
-             "separately by the Phase 12 stranger test, which shipped "
-             "a feature using only the public docs.",
+             not_para,
              ""]
     gate = results["gate"]
     lines.append("## Gate inside the fresh clone — %s"

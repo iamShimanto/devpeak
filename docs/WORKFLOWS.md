@@ -1172,6 +1172,91 @@ load project-local skills directly — is recorded in
 `adapters/zed/adapter.yaml` as a decision for Sir, not taken
 here.
 
+## Wave 2 — VS Code / Copilot, the first Wave 2 harness
+
+Wave 2 adds VS Code / Copilot first, then Qwen, Trae and Kiro —
+one at a time, each with a golden run in that harness, not just a
+folder. VS Code, the GitHub Copilot app, and GitHub Copilot CLI
+share one harness and one hook format, so one adapter serves all
+three. The adapter (`adapters/vscode/`) maps the three tiers to
+the GitHub model comparison page's own picks — strong to
+GPT-5.3-Codex, default to GPT-6.1 Terra (the page's "start here"
+pick), fast to GPT-5.6 Luna — checked 2026-12-01, with the
+alternatives and the 2026-11-16 retirements (Claude Opus 5,
+GPT-5.6 Terra) recorded in `adapters/vscode/models.yaml`. Sync
+generates a full `.github/` view: 316 skills, 110 agents as
+`.agent.md` (`.chatmode.md` is legacy), 110 prompt files
+(frontmatter `agent: agent`, each pointing at the canonical
+`.agents/commands/<name>.md`), 35 targeted instructions
+(`applyTo: '**'`), and `.github/hooks/devpeak.json`. Copilot
+reads `AGENTS.md` natively, so there is no `VSCODE.md`.
+
+VS Code gets its own copies on the same treatment Gemini CLI,
+Qoder CLI and Kimi Code CLI need: the shared `.agents/` copies
+start with the HTML generated header, and a frontmatter parser
+anchored at the start of the file would not parse past it. The
+`.github/` copies are the core files with the generated marker
+as a YAML comment inside the frontmatter (the file still starts
+with `---`). Whether VS Code's parser actually fails on a
+leading HTML comment is UNTESTED directly — no VS Code or
+Copilot CLI is installed on the build machine — so the copies
+keep the safe treatment on the assumption the same anchored
+parsing applies. The eval matrix grows with it: 316 skills × 7
+harnesses, 2,212 simulated parity cells, and `eval_matrix.py`
+checks the VS Code copy against exactly what sync writes, with
+a studio test asserting the two agree.
+
+Prompt files are deprecated: they run only in Local harness
+sessions, and the Local harness is deprecated and will be
+removed by February 2027. Official guidance is to convert
+prompt files to skills. The adapter generates prompt files
+anyway — the only slash-command mechanism in VS Code today —
+but the durable path is the skills, which are slash commands
+themselves.
+
+The hook is a project file: `.github/hooks/devpeak.json`
+carries exactly one `PreToolUse` entry, and it is FLAT —
+`type`, `matcher` and `command` on one object. A nested `hooks`
+array under a matcher is NOT this format — it is Antigravity's
+`hooks.json` shape; the first draft of the template copied
+Antigravity's nesting and was corrected in the improve pass.
+The entry wires `PreToolUse` on `Write|Edit` to a translator,
+`scripts/vscode_hook_translate.py` (stdlib only), because
+Copilot's event shape and answer shape are its own: the
+translator normalises PascalCase `PreToolUse` (snake_case
+fields, Claude tool names) and camelCase `preToolUse` (runtime
+tool names, `filePath`) into the hook's `--qoder-hook` shape,
+and translates the exit code back into Copilot's
+`permissionDecision` answer — exit 2 becomes a deny with the
+hook's reason, exit 0 becomes `{}`. Only Write/Edit reach the
+hook. Copilot hooks are fail-closed on errors, so the
+translator ALWAYS exits 0 and prints exactly one JSON object,
+failing open on engine errors, timeouts and malformed input;
+diagnostics go to stderr only. The fresh-install test proves
+the wiring the harness actually uses, and a studio test proves
+the translator 9/9 — the same probe the translator was built
+against (7/7: secret Write/Edit denied in both event shapes,
+clean Write allowed, Bash allowed, malformed input allowed).
+The hook engine itself did not grow by a single line for VS
+Code (it stays at 1,047 lines, still self-WARNing
+`file-over-1000-lines`).
+
+The golden run is BLOCKED, honestly recorded: neither VS Code
+nor the Copilot CLI is installed on the build machine (no
+installer runs without Sir's go), and the run also needs a
+GitHub login with a Copilot subscription. What was provable
+without them is proved in
+`workspace/devpeak-live-tests-proof/wave2-vscode/`. This
+adapter is a REBUILD: the original was done 2026-12-01 23:09
+and its scratch tree was lost the same night when a VM restart
+wiped `/tmp` — only the proof survived, and the rebuild
+replays it faithfully (same files, same gate, same numbers).
+
+Landing order: Zed (last of Wave 1) lands first; when VS Code
+lands after it, the matrix becomes 316 skills × 8 harnesses =
+2,528 simulated parity cells and the fresh-install test covers
+9 harness installs.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +

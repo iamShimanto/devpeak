@@ -12,9 +12,10 @@ through Claude Code, Codex, and Antigravity and judging the output
 — still needs a real harness run. Until then, the matrix rows are
 labelled simulated, never presented as live harness runs. Wave 1
 adds a fourth harness, Gemini CLI, a fifth, Qoder, a sixth,
-Kimi Code CLI, and a seventh, Zed: the matrix is now 316 skills
-× 7 harnesses (2,212 simulated parity cells), and the Gemini,
-Qoder, Kimi and Zed copies are checked against exactly what sync
+Kimi Code CLI, and a seventh, Zed; Wave 2 adds an eighth,
+VS Code / GitHub Copilot: the matrix is now 316 skills
+× 8 harnesses (2,528 simulated parity cells), and the Gemini,
+Qoder, Kimi, Zed and VS Code copies are checked against exactly what sync
 writes.
 
 The honest scope: the repo has 316 skills, and the plan's 320 are
