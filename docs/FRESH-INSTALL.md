@@ -2,9 +2,9 @@
 
 # Fresh-install test
 
-Generated: 2026-12-01T11:16:27Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
+Generated: 2026-12-01T11:21:59Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
 
-What this is: a clone of DevPeak at commit `b6347ab7bbd763420c04a16cf6452fd1e707c17a` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
+What this is: a clone of DevPeak at commit `471e61cb019dfd0643974a619354e203691cf2e0` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
 
 What this is NOT: a live harness run. No live harness exists on the machine that ran this (Codex CLI is not logged in; Claude Code and Antigravity CLIs are absent), so the harness rows test the generated VIEWS — the files a harness reads — not a run through a harness. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
 
@@ -12,22 +12,22 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 
 | Step | Seconds | Exit |
 | --- | --- | --- |
-| validate_core | 0.6 | 0 |
+| validate_core | 0.5 | 0 |
 | sync_harnesses | 0.2 | 0 |
 | sync_drift | 0.1 | 0 |
-| studio_tests | 17.8 | 0 |
-| run_evals | 33.5 | 0 |
+| studio_tests | 15.4 | 0 |
+| run_evals | 28.1 | 0 |
 | eval_report_check | 0.1 | 0 |
-| peak_shield | 1.8 | 0 |
+| peak_shield | 1.2 | 0 |
 | coverage_check | 0.1 | 0 |
-| **Total** | **54.2** | — |
+| **Total** | **45.7** | — |
 
 ## Harness installs — budget 5 minutes each
 
 | Harness | Install (s) | Within budget | Result |
 | --- | --- | --- | --- |
-| Claude Code | 0.4 | yes | PASS |
-| Codex | 1.0 | yes | PASS |
+| Claude Code | 0.3 | yes | PASS |
+| Codex | 0.8 | yes | PASS |
 | Google Antigravity | 0.3 | yes | PASS |
 | Cursor / OpenCode | 0.3 | yes | PASS |
 
@@ -70,5 +70,5 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 
 ## Verdict
 
-**PASS** — clone 4.5 s, gate 54.2 s, slowest harness install 1.0 s (budget 300 s).
+**PASS** — clone 3.2 s, gate 45.7 s, slowest harness install 0.8 s (budget 300 s).
 

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-01T11:16:27Z",
-  "commit": "b6347ab7bbd763420c04a16cf6452fd1e707c17a",
+  "generated_at": "2026-12-01T11:21:59Z",
+  "commit": "471e61cb019dfd0643974a619354e203691cf2e0",
   "dirty": false,
-  "clone_seconds": 4.5,
+  "clone_seconds": 3.2,
   "gate": [
     {
       "step": "validate_core",
-      "seconds": 0.6,
+      "seconds": 0.5,
       "exit": 0
     },
     {
@@ -21,12 +21,12 @@
     },
     {
       "step": "studio_tests",
-      "seconds": 17.8,
+      "seconds": 15.4,
       "exit": 0
     },
     {
       "step": "run_evals",
-      "seconds": 33.5,
+      "seconds": 28.1,
       "exit": 0
     },
     {
@@ -36,7 +36,7 @@
     },
     {
       "step": "peak_shield",
-      "seconds": 1.8,
+      "seconds": 1.2,
       "exit": 0
     },
     {
@@ -45,11 +45,11 @@
       "exit": 0
     }
   ],
-  "gate_seconds": 54.2,
+  "gate_seconds": 45.7,
   "harnesses": [
     {
       "harness": "Claude Code",
-      "install_seconds": 0.4,
+      "install_seconds": 0.3,
       "within_budget": true,
       "checks": {
         ".claude/skills": 191,
@@ -63,7 +63,7 @@
     },
     {
       "harness": "Codex",
-      "install_seconds": 1.0,
+      "install_seconds": 0.8,
       "within_budget": true,
       "checks": {
         ".agents/skills": 191,
@@ -105,7 +105,7 @@
       "failures": []
     }
   ],
-  "install_seconds_max": 1.0,
+  "install_seconds_max": 0.8,
   "install_budget_s": 300,
   "pass": true
 }
