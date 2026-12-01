@@ -2,9 +2,9 @@
 
 # Fresh-install test
 
-Generated: 2026-12-01T11:03:12Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
+Generated: 2026-12-01T11:08:25Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
 
-What this is: a clone of DevPeak at commit `0c98b25a3cd74ae9f9d01826f5a2368053507c6b` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
+What this is: a clone of DevPeak at commit `f15ad3da622a9d49db6b27f55778acd19587b9f3` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
 
 What this is NOT: a live harness run. No live harness exists on the machine that ran this (Codex CLI is not logged in; Claude Code and Antigravity CLIs are absent), so the harness rows test the generated VIEWS — the files a harness reads — not a run through a harness. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
 
@@ -12,24 +12,24 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 
 | Step | Seconds | Exit |
 | --- | --- | --- |
-| validate_core | 0.6 | 0 |
+| validate_core | 0.5 | 0 |
 | sync_harnesses | 0.2 | 0 |
 | sync_drift | 0.1 | 0 |
-| studio_tests | 13.6 | 0 |
-| run_evals | 27.9 | 0 |
+| studio_tests | 15.7 | 0 |
+| run_evals | 29.3 | 0 |
 | eval_report_check | 0.1 | 0 |
 | peak_shield | 1.1 | 0 |
 | coverage_check | 0.1 | 0 |
-| **Total** | **43.7** | — |
+| **Total** | **47.1** | — |
 
 ## Harness installs — budget 5 minutes each
 
 | Harness | Install (s) | Within budget | Result |
 | --- | --- | --- | --- |
-| Claude Code | 0.3 | yes | FAIL |
-| Codex | 0.4 | yes | FAIL |
-| Google Antigravity | 0.3 | yes | FAIL |
-| Cursor / OpenCode | 0.3 | yes | FAIL |
+| Claude Code | 0.2 | yes | PASS |
+| Codex | 0.7 | yes | FAIL |
+| Google Antigravity | 0.2 | yes | PASS |
+| Cursor / OpenCode | 0.3 | yes | PASS |
 
 ### Claude Code
 
@@ -39,7 +39,6 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 - hook_blocked_secret: True
 - hook_passed_clean: True
 - hook_wiring: .claude/settings.json
-- FAILED: .claude/agents: 95 files, core/ has 96
 
 ### Codex
 
@@ -48,9 +47,12 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 - .agents/skills: 191
 - hook_blocked_secret: True
 - hook_passed_clean: True
+- hook_precommit_blocked_secret: True
+- hook_precommit_passed_clean: True
 - hook_wiring: .codex-plugin/plugin.json
-- FAILED: .agents/agents: 95 files, core/ has 96
-- FAILED: hook wiring .codex-plugin/plugin.json does not name core/hooks/studio-check.py
+- FAILED: plugin manifest lists skills ['activation-metric', 'adr-writer', 'agent-build', 'agent-handoff', 'agent-tools', 'ai-incident', 'ai-privacy', 'ai-telemetry', 'analytics-setup', 'api-client-gen', 'api-docs', 'api-explore', 'app-release', 'auth-audit', 'auth-setup', 'backup-plan', 'benchmark-scan', 'bug-fix', 'build-api', 'build-component', 'build-fix', 'build-form', 'build-page', 'changelog', 'changelog-scan', 'ci-setup', 'code-review', 'compare-options', 'compatibility-scan', 'competitor-watch', 'compliance-check', 'context-measure', 'context-pack', 'context-pin', 'context-prune', 'context-retrieve', 'contract-test', 'contribution-guide', 'cost-audit-ai', 'cost-monitor', 'cost-scan', 'crud-module', 'deep-links', 'dependency-audit', 'dependency-scan', 'deploy', 'deploy-checklist', 'deploy-verification', 'disaster-recovery', 'django-orm', 'doc-review', 'doc-structure', 'doc-sync', 'docker-setup', 'docs-check', 'docs-gap', 'e2e-test', 'email-integrate', 'encryption-audit', 'env-audit', 'eval-set', 'evidence-pack', 'example-scan', 'experiment-design', 'fastapi-setup', 'feedback-loop', 'file-upload', 'flutter-setup', 'funnel-analysis', 'glossary-writer', 'go-cli', 'go-concurrency', 'go-services', 'guardrails', 'handover-doc', 'health-check', 'incident-comms', 'incident-plan', 'incident-response', 'input-validation-audit', 'instinct-create', 'instinct-prune', 'instinct-review', 'integration-test', 'kubernetes-setup', 'landing-optimise', 'laravel-queues', 'laravel-setup', 'launch-checklist', 'licence-audit', 'license-check', 'llm-caching', 'llm-endpoint', 'llm-feature', 'llm-streaming', 'load-test', 'logging-setup', 'maps-integrate', 'mcp-audit', 'memory-search', 'migration', 'migration-guide', 'mobile-accessibility', 'mobile-api-client', 'mobile-error-states', 'mobile-forms', 'mobile-nav', 'mobile-notifications', 'mobile-performance', 'mobile-screen', 'mobile-state', 'mobile-testing', 'mobile-theming', 'model-compare', 'model-fallback', 'monitoring-setup', 'nextjs-app-router', 'nextjs-testing', 'node-api-patterns', 'node-queues', 'oauth-integrate', 'offline-sync', 'on-call-handover', 'onboarding-flow', 'pattern-scan', 'payment-integrate', 'pentest-prep', 'pentest-run', 'performance-review', 'permission-audit', 'postmortem', 'pricing-page', 'privacy-audit', 'project-brief', 'project-memory', 'prompt-design', 'prompt-injection-review', 'prompt-versioning', 'push-setup', 'queue-setup', 'rag-chunking', 'rag-retrieval', 'rag-setup', 'react-native-setup', 'react-patterns', 'readme', 'refactor', 'release', 'release-notes-writer', 'release-rollout', 'remember', 'research-first', 'responsive-fix', 'restore-runbook', 'retention-plan', 'rollback-plan', 'root-cause', 'runbook', 'rust-services', 'schema-design', 'search-integrate', 'secrets-audit', 'secrets-rotation', 'security-review', 'seo-audit', 'session-audit', 'session-handover', 'session-summary', 'shield-scan', 'smoke-check', 'source-verify', 'spec-writer', 'start', 'state-setup', 'storage-integrate', 'store-listing', 'studio-help', 'supply-chain-audit', 'supply-chain-sign', 'support-docs', 'tdd', 'threat-model', 'tutorial-writer', 'unit-test', 'upgrade-scan', 'uptime-slo', 'user-guide', 'version-tag', 'vue-patterns', 'webhook-consume', 'wordpress-setup'], core/ has 191
+- FAILED: plugin manifest lists agents ['agent-engineer', 'api-developer', 'api-documenter', 'auth-engineer', 'backend-developer', 'backend-lead', 'build-fixer', 'ci-engineer', 'code-reviewer', 'compliance-engineer', 'context-engineer', 'cost-engineer', 'data-lead', 'database-engineer', 'debugger', 'dependency-auditor', 'devops-engineer', 'docker-engineer', 'e2e-engineer', 'estimator', 'eval-engineer', 'flutter-deploy-specialist', 'flutter-framework-specialist', 'flutter-specialist', 'flutter-testing-specialist', 'form-engineer', 'frontend-developer', 'frontend-lead', 'go-cli-specialist', 'go-deploy-specialist', 'go-services-specialist', 'go-specialist', 'growth-engineer', 'incident-engineer', 'instinct-reviewer', 'kubernetes-engineer', 'laravel-framework-specialist', 'llm-engineer', 'memory-keeper', 'monitoring-engineer', 'nextjs-deploy-specialist', 'nextjs-rsc-specialist', 'nextjs-specialist', 'nextjs-testing-specialist', 'node-deploy-specialist', 'node-express-specialist', 'node-specialist', 'node-testing-specialist', 'pentest-engineer', 'performance-engineer', 'php-laravel-deploy-specialist', 'php-laravel-specialist', 'php-laravel-testing-specialist', 'producer', 'product-analyst', 'prompt-engineer', 'prototyper', 'python-deploy-specialist', 'python-django-specialist', 'python-fastapi-specialist', 'python-specialist', 'qa-lead', 'qa-tester', 'quality-director', 'rag-engineer', 'react-native-deploy-specialist', 'react-native-framework-specialist', 'react-native-specialist', 'react-native-testing-specialist', 'react-vue-deploy-specialist', 'react-vue-framework-specialist', 'react-vue-specialist', 'react-vue-testing-specialist', 'refactor-engineer', 'research-lead', 'researcher', 'rust-deploy-specialist', 'rust-specialist', 'rust-systems-specialist', 'rust-testing-specialist', 'scaffolder', 'secrets-engineer', 'security-auditor', 'security-director', 'security-lead', 'shield-engineer', 'support-engineer', 'technical-director', 'technical-writer', 'test-engineer', 'ui-engineer', 'wordpress-deploy-specialist', 'wordpress-specialist', 'wordpress-testing-specialist', 'wordpress-theme-specialist'], core/ has 95
+- FAILED: plugin manifest lists commands ['a11y', 'adr', 'ai-feature', 'api', 'api-docs', 'audit', 'auth', 'backup', 'brainstorm', 'brief', 'build', 'changelog', 'checklist', 'ci', 'compare', 'compliance', 'component', 'context', 'contract', 'coverage', 'crud', 'debug', 'deploy', 'deps', 'docker', 'docs', 'e2e', 'estimate', 'faq', 'fix', 'flaky', 'flutter', 'form', 'go', 'golden', 'handover', 'hardening', 'health', 'help', 'incident', 'instincts', 'integrate', 'integration', 'license', 'lint', 'migration', 'mobile', 'module', 'monitor', 'nextjs', 'node', 'onboarding', 'page', 'pentest-prep', 'perf', 'php-laravel', 'plan', 'postmortem', 'privacy', 'publish', 'python', 'react-native', 'react-vue', 'readme', 'recall', 'refactor', 'regression', 'release', 'remember', 'research', 'restore', 'review', 'roadmap', 'rollback', 'rust', 'schema', 'scope', 'secrets', 'security-review', 'seed', 'shield', 'smoke', 'spec', 'sprint', 'start', 'status', 'summary', 'tag', 'tasks', 'tdd', 'team-ai', 'team-backend', 'team-data', 'team-design', 'team-devops', 'team-docs', 'team-frontend', 'team-fullstack', 'team-mobile', 'team-oncall', 'team-qa', 'team-release', 'team-review', 'team-security', 'test', 'threat', 'typecheck', 'verify', 'version', 'wordpress'], core/ has 110
 
 ### Google Antigravity
 
@@ -60,7 +62,6 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 - hook_blocked_secret: True
 - hook_passed_clean: True
 - hook_wiring: .agents/hooks.json
-- FAILED: .agents/agents: 95 files, core/ has 96
 
 ### Cursor / OpenCode
 
@@ -69,10 +70,8 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 - hook_blocked_secret: True
 - hook_passed_clean: True
 - hook_wiring: AGENTS.md
-- FAILED: .agents/agents: 95 files, core/ has 96
-- FAILED: AGENTS.md does not name studio-check.py
 
 ## Verdict
 
-**FAIL** — clone 2.4 s, gate 43.7 s, slowest harness install 0.4 s (budget 300 s).
+**FAIL** — clone 2.4 s, gate 47.1 s, slowest harness install 0.7 s (budget 300 s).
 

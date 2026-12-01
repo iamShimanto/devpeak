@@ -234,7 +234,9 @@ def check_harness(clone, project, harness, core):
             failures.append("AGENTS.md does not carry the "
                             "never-commit-secrets rule")
     elif harness["hook_mode"] == "precommit":
-        # The manifest must list the whole roster...
+        # The manifest must list the whole roster — the name sets,
+        # not just the counts (a manifest with the right count but
+        # the wrong names would install the wrong studio).
         try:
             with open(wiring, encoding="utf-8") as handle:
                 manifest = json.load(handle)
@@ -243,13 +245,28 @@ def check_harness(clone, project, harness, core):
             manifest = None
         if manifest is not None:
             checks["hook_wiring"] = harness["hook_wiring"]
-            for key, want in (("skills", core["skills"]),
-                              ("agents", core["agents"]),
-                              ("commands", core["commands"])):
-                if manifest.get(key) != want:
-                    failures.append("plugin manifest lists %s %s, core/ "
-                                    "has %s" % (key, manifest.get(key),
-                                                want))
+            expected_names = {
+                "skills": {d for d in os.listdir(
+                    os.path.join(clone, "core", "skills"))
+                    if os.path.isdir(os.path.join(
+                        clone, "core", "skills", d))},
+                "agents": {f[:-3] for f in os.listdir(
+                    os.path.join(clone, "core", "agents"))
+                    if f.endswith(".md") and f != "INDEX.md"},
+                "commands": {f[:-3] for f in os.listdir(
+                    os.path.join(clone, "core", "commands"))
+                    if f.endswith(".md") and f != "INDEX.md"},
+            }
+            for key, want in expected_names.items():
+                got = manifest.get(key)
+                if not isinstance(got, list):
+                    failures.append("plugin manifest %s is not a list"
+                                    % key)
+                elif set(got) != want:
+                    failures.append("plugin manifest %s lists %d names "
+                                    "but %d differ from core/"
+                                    % (key, len(got),
+                                       len(set(got) ^ want)))
             if manifest.get("name") != "devpeak":
                 failures.append("plugin manifest name is %r, not "
                                 "'devpeak'" % (manifest.get("name"),))
