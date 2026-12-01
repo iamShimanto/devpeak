@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-01T18:53:51Z",
-  "commit": "bd94be9695f7d8cb77f28952d57b1486a92a278b",
+  "generated_at": "2026-12-01T19:01:01Z",
+  "commit": "d4a89f18b01ceedeac86e183a0ffb3ae2b2cdd16",
   "dirty": false,
-  "clone_seconds": 3.4,
+  "clone_seconds": 5.2,
   "gate": [
     {
       "step": "validate_core",
-      "seconds": 0.5,
+      "seconds": 0.6,
       "exit": 0
     },
     {
@@ -16,22 +16,22 @@
     },
     {
       "step": "sync_drift",
-      "seconds": 0.1,
+      "seconds": 0.0,
       "exit": 0
     },
     {
       "step": "studio_tests",
-      "seconds": 17.0,
+      "seconds": 35.8,
       "exit": 0
     },
     {
       "step": "run_evals",
-      "seconds": 33.6,
+      "seconds": 38.4,
       "exit": 0
     },
     {
       "step": "eval_report_check",
-      "seconds": 0.0,
+      "seconds": 0.1,
       "exit": 0
     },
     {
@@ -45,11 +45,11 @@
       "exit": 0
     }
   ],
-  "gate_seconds": 52.9,
+  "gate_seconds": 76.6,
   "harnesses": [
     {
       "harness": "Claude Code",
-      "install_seconds": 0.3,
+      "install_seconds": 0.5,
       "within_budget": true,
       "checks": {
         ".claude/skills": 316,
@@ -63,7 +63,7 @@
     },
     {
       "harness": "Codex",
-      "install_seconds": 0.7,
+      "install_seconds": 0.8,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -93,7 +93,7 @@
     },
     {
       "harness": "Cursor / OpenCode",
-      "install_seconds": 0.2,
+      "install_seconds": 0.3,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -106,7 +106,7 @@
     },
     {
       "harness": "Gemini CLI",
-      "install_seconds": 0.5,
+      "install_seconds": 0.9,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -123,7 +123,7 @@
     },
     {
       "harness": "Qoder CLI",
-      "install_seconds": 0.7,
+      "install_seconds": 0.8,
       "within_budget": true,
       "checks": {
         ".qoder/skills": 316,
@@ -141,7 +141,7 @@
     },
     {
       "harness": "Kimi Code CLI",
-      "install_seconds": 1.1,
+      "install_seconds": 0.6,
       "within_budget": true,
       "checks": {
         ".kimi-code/skills": 316,
@@ -155,9 +155,25 @@
         "hook_passed_clean": true
       },
       "failures": []
+    },
+    {
+      "harness": "Zed",
+      "install_seconds": 0.5,
+      "within_budget": true,
+      "checks": {
+        ".zed/skills": 316,
+        "hook_wiring": ".zed/settings.json",
+        "hook_precommit_installed": true,
+        "hook_precommit_blocked_secret": true,
+        "hook_precommit_installed_clean": true,
+        "hook_precommit_passed_clean": true,
+        "hook_blocked_secret": true,
+        "hook_passed_clean": true
+      },
+      "failures": []
     }
   ],
-  "install_seconds_max": 1.1,
+  "install_seconds_max": 0.9,
   "install_budget_s": 300,
   "pass": true
 }

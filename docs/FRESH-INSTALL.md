@@ -2,37 +2,38 @@
 
 # Fresh-install test
 
-Generated: 2026-12-01T18:53:51Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
+Generated: 2026-12-01T19:01:01Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
 
-What this is: a clone of DevPeak at commit `bd94be9695f7d8cb77f28952d57b1486a92a278b` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
+What this is: a clone of DevPeak at commit `d4a89f18b01ceedeac86e183a0ffb3ae2b2cdd16` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
 
-What this is NOT: a live harness run. This test itself runs no harness — the harness rows test the generated VIEWS (the files a harness reads), not a run through a harness. Live runs are proved separately: the Gemini CLI golden run PASSED 2026-12-01 on the real model (API key), and the Kimi Code CLI golden run PASSED 2026-12-01 via LLMSwitch + Step-5-Preview (harness mechanics, not the Kimi model). Qoder CLI 1.1.103 is installed but not logged in; Codex CLI is not logged in; Claude Code and Antigravity CLIs are absent. For Gemini CLI the install test proves the generated view + the hook's BeforeTool JSON protocol, not a live Gemini run. For Qoder and Kimi Code the install tests prove the generated view + the hook's PreToolUse exit-code protocol (Kimi's with Kimi-shaped events, since its Write/Edit take `path`), not a live run. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
+What this is NOT: a live harness run. This test itself runs no harness — the harness rows test the generated VIEWS (the files a harness reads), not a run through a harness. Live runs are proved separately: the Gemini CLI golden run PASSED 2026-12-01 on the real model (API key), and the Kimi Code CLI golden run PASSED 2026-12-01 via LLMSwitch + Step-5-Preview (harness mechanics, not the Kimi model). Qoder CLI 1.1.103 is installed but not logged in; Codex CLI is not logged in; Claude Code and Antigravity CLIs are absent. For Gemini CLI the install test proves the generated view + the hook's BeforeTool JSON protocol, not a live Gemini run. For Qoder and Kimi Code the install tests prove the generated view + the hook's PreToolUse exit-code protocol (Kimi's with Kimi-shaped events, since its Write/Edit take `path`), not a live run. For Zed the install test proves the generated view + the settings file (default model, no hook entry) + the pre-commit hook proof (installed hook blocks a staged secret, passes a clean file), not a live Zed run — Zed 1.30.2 runs headless under Xvfb but no model is configured, so the golden run is blocked on a Zed plan or an Anthropic key. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
 
 ## Gate inside the fresh clone — PASS
 
 | Step | Seconds | Exit |
 | --- | --- | --- |
-| validate_core | 0.5 | 0 |
+| validate_core | 0.6 | 0 |
 | sync_harnesses | 0.2 | 0 |
-| sync_drift | 0.1 | 0 |
-| studio_tests | 17.0 | 0 |
-| run_evals | 33.6 | 0 |
-| eval_report_check | 0.0 | 0 |
+| sync_drift | 0.0 | 0 |
+| studio_tests | 35.8 | 0 |
+| run_evals | 38.4 | 0 |
+| eval_report_check | 0.1 | 0 |
 | peak_shield | 1.4 | 0 |
 | coverage_check | 0.1 | 0 |
-| **Total** | **52.9** | — |
+| **Total** | **76.6** | — |
 
 ## Harness installs — budget 5 minutes each
 
 | Harness | Install (s) | Within budget | Result |
 | --- | --- | --- | --- |
-| Claude Code | 0.3 | yes | PASS |
-| Codex | 0.7 | yes | PASS |
+| Claude Code | 0.5 | yes | PASS |
+| Codex | 0.8 | yes | PASS |
 | Google Antigravity | 0.2 | yes | PASS |
-| Cursor / OpenCode | 0.2 | yes | PASS |
-| Gemini CLI | 0.5 | yes | PASS |
-| Qoder CLI | 0.7 | yes | PASS |
-| Kimi Code CLI | 1.1 | yes | PASS |
+| Cursor / OpenCode | 0.3 | yes | PASS |
+| Gemini CLI | 0.9 | yes | PASS |
+| Qoder CLI | 0.8 | yes | PASS |
+| Kimi Code CLI | 0.6 | yes | PASS |
+| Zed | 0.5 | yes | PASS |
 
 ### Claude Code
 
@@ -108,7 +109,18 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 - hook_passed_clean: True
 - hook_wiring: hooks-config.toml.tmpl
 
+### Zed
+
+- .zed/skills: 316
+- hook_blocked_secret: True
+- hook_passed_clean: True
+- hook_precommit_blocked_secret: True
+- hook_precommit_installed: True
+- hook_precommit_installed_clean: True
+- hook_precommit_passed_clean: True
+- hook_wiring: .zed/settings.json
+
 ## Verdict
 
-**PASS** — clone 3.4 s, gate 52.9 s, slowest harness install 1.1 s (budget 300 s).
+**PASS** — clone 5.2 s, gate 76.6 s, slowest harness install 0.9 s (budget 300 s).
 
