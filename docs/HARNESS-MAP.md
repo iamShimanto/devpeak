@@ -16,6 +16,7 @@ else — the words inside every agent and skill — stays identical.
 | Gemini CLI (Wave 1, first) | `.gemini/skills/` | `.gemini/agents/` | `GEMINI.md` (+ `AGENTS.md`) | gemini-2.5-pro / gemini-3.5-flash / gemini-3.1-flash-lite | `.gemini/settings.json`, BeforeTool write_file/replace |
 | Qoder (Wave 1, second) | `.qoder/skills/` | `.qoder/agents/` | `AGENTS.md` (read natively) | Ultimate / Auto / Efficient | `.qoder/settings.json`, PreToolUse Write/Edit |
 | Kimi Code CLI (Wave 1, third) | `.kimi-code/skills/` | `.kimi-code/agents/` | `AGENTS.md` (read natively) | kimi-code/k3 / kimi-code/kimi-for-coding / kimi-code/kimi-for-coding-highspeed | `~/.kimi-code/config.toml`, PreToolUse Write/Edit |
+| Zed (Wave 1, fourth) | `.zed/skills/` | — (no agents dir) | `AGENTS.md` (read natively) | claude-opus-5.5 / claude-sonnet-4-5 / claude-haiku-5.5 | git pre-commit check (no hook mechanism) |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -41,6 +42,7 @@ else — the words inside every agent and skill — stays identical.
 | `adapters/gemini/` | `.gemini/` mapping, Gemini CLI model names, `settings.json` template, `GEMINI.md` template, command TOML generation |
 | `adapters/qoder/` | `.qoder/` mapping, Qoder routing tiers, `settings.json` template (no main-file template — Qoder reads `AGENTS.md` natively) |
 | `adapters/kimi/` | `.kimi-code/` mapping, Kimi Code model names, `hooks-config.toml.tmpl` for the user's config (no main-file template, no commands — Kimi reads `AGENTS.md` natively and has no custom slash-command directory) |
+| `adapters/zed/` | `.zed/` mapping (skills only), Zed model names, `settings.json` template (no agents/commands/rules dirs, no hook file — Zed has none of those mechanisms; skills are the slash commands, the hook runs as a git pre-commit check) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -139,11 +141,60 @@ its exit-2-blocks protocol match Qoder's exactly; the only
 difference is Kimi's Write/Edit take `path`, not `file_path`,
 which the hook reader accepts as a fallback.
 
+### Zed — why it gets its own copies
+
+Zed needs its own skill copies for a reason proved from its own
+source, not assumed: `crates/agent_skills/agent_skills.rs`,
+`extract_frontmatter` (read 2026-12-01 from zed-industries/zed
+main) trims leading whitespace, then requires the file to start
+with `---` — and the shared `.agents/skills/` copies start with
+the HTML generated header, so Zed rejects every one of the 316
+outright. The `.zed/` copies are the core files with the
+generated marker as a YAML comment inside the frontmatter (the
+file still starts with `---`), exactly like the Gemini, Qoder
+and Kimi copies. And the copies are an install source, not a live
+directory: Zed loads skills ONLY from `<worktree>/.agents/skills/`
+and `~/.agents/skills/`, so the install is
+`cp -r .zed/skills/* ~/.agents/skills/`. There is no
+`.zed/skills/` lookup — do NOT point Zed at the project's
+`.agents/skills/`.
+
+Zed is the harness that differs most from the other three: no
+agents directory (per-agent `model:` binding does not exist —
+the panel runs `agent.default_model` from settings for every
+thread), no commands directory (skills ARE the slash commands,
+invoked as `/<name>`), no rules directory (Zed's old Rules
+Library is gone — always-on rules became Instructions, reusable
+rules became Skills), and no hook mechanism at all (the
+secret-scan hook runs as a git pre-commit check, like Codex —
+proved by direct invocation: staged secret BLOCK exit 1, clean
+file PASS exit 0). `.zed/settings.json` names
+`agent.default_model` only (provider `zed.dev`, model
+`claude-sonnet-4-5`, the default tier from
+`adapters/zed/models.yaml`). Its models are fixed names from
+Zed's own docs: strong maps to `claude-opus-5.5` (1M context),
+default to `claude-sonnet-4-5` (200K), fast to
+`claude-haiku-5.5` (100K) — checked 2026-12-01, re-checked
+2026-12-02 against the zed-hosted-models page; re-check against
+the installed Zed's model picker before launch, because Zed
+retires hosted models regularly. Plan caveat: Pro and Business
+include all hosted models; the Student plan does not include
+Claude Fable or Claude Opus, and the Pro trial includes GPT-6
+Luna only. **The 50KB catalog budget, measured not hidden:**
+DevPeak's 316 descriptions total 60,968 bytes — 9,768 (19.1%)
+over Zed's 50KB cap — so roughly the last fifth of the catalog
+is dropped from the agent's view (dropped skills stay invocable
+by hand). The trim is separate best-work. **Golden run BLOCKED
+ON A MODEL:** Zed 1.30.2 is installed on the build machine and
+runs headless under Xvfb + lavapipe, but no model is configured
+— it needs a Zed plan login or an Anthropic key. Proof in
+`workspace/devpeak-live-tests-proof/wave1-zed/`.
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
-`.kimi-code/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.kimi-code/`, `.zed/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 

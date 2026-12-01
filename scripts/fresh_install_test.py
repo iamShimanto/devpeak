@@ -176,6 +176,29 @@ HARNESSES = (
         "hook_mode": "kimi-config",
         "hook_wiring": "hooks-config.toml.tmpl",
     },
+    {
+        "name": "Zed",
+        "copies": [(".zed", ".zed"), ("AGENTS.md", "AGENTS.md"),
+                   ("adapters/zed/settings.json.tmpl",
+                    "settings.json.tmpl")],
+        "counts": [(".zed/skills", "SKILL.md")],
+        # Zed has no agents, commands or rules directory and no
+        # hook file: skills ARE the slash commands (invoked as
+        # /<name>), Zed reads AGENTS.md natively, so there is no
+        # ZED.md. .zed/settings.json names agent.default_model
+        # only (provider zed.dev, model from models.yaml) — no
+        # hook or MCP entry. The secret-scan hook runs as a git
+        # pre-commit check, like Codex: the install copies
+        # core/hooks/studio-check.py to .git/hooks/pre-commit,
+        # and the branch below proves the installed hook blocks a
+        # staged secret and passes a clean file, run with no args
+        # and stdin /dev/null — exactly how git runs it. The
+        # settings template is copied here so the test can read
+        # it; the generated settings.json is checked for the
+        # default model and the absence of any hook entry.
+        "hook_mode": "zed-precommit",
+        "hook_wiring": ".zed/settings.json",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -191,7 +214,7 @@ GATE_STEPS = (
     ("sync_harnesses", ["python3", "scripts/sync_harnesses.py"]),
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
-                    ".kimi-code",
+                    ".kimi-code", ".zed",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
@@ -277,6 +300,7 @@ def check_harness(clone, project, harness, core):
                 ".gemini/skills": core["skills"],
                 ".qoder/skills": core["skills"],
                 ".kimi-code/skills": core["skills"],
+                ".zed/skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
                 ".gemini/agents": core["agents"],
@@ -508,6 +532,125 @@ def check_harness(clone, project, harness, core):
                 failures.append("Kimi hook blocked the %s event but "
                                 "its stderr did not name the check"
                                 % label)
+    elif harness["hook_mode"] == "zed-precommit":
+        # Zed has no hook mechanism at all, so there is no hook
+        # wiring to parse: the secret-scan hook runs as a git
+        # pre-commit check. Two things are proved here. First, the
+        # settings file: .zed/settings.json must parse as JSON and
+        # name agent.default_model with provider zed.dev and the
+        # default-tier model from adapters/zed/models.yaml — and
+        # carry NO hook or MCP entry (a settings file naming a
+        # hook Zed never runs would be a passing lie). Second, the
+        # pre-commit install: the hook is copied to
+        # .git/hooks/pre-commit (byte-identical, proved with cmp)
+        # and run directly with no arguments and stdin from
+        # /dev/null — exactly how git runs a pre-commit hook — in
+        # a fresh git repo with the secret staged (must BLOCK,
+        # exit 1, check named, secret never printed) and then
+        # with only a clean file staged (must PASS, exit 0). No
+        # repo hook is executed by git itself here (git add runs
+        # no hook); the run proves the no-args staged-files
+        # fallback the installed hook relies on. The install
+        # (cp + cmp) happens AFTER the last git command, the way
+        # the proof run did it — this environment quarantines
+        # repo hooks in temp repos, and the cmp proves the file
+        # survived.
+        try:
+            with open(wiring, encoding="utf-8") as handle:
+                settings = json.load(handle)
+        except ValueError as exc:
+            failures.append(".zed/settings.json is not valid JSON: %s"
+                            % exc)
+            settings = None
+        if settings is not None:
+            checks["hook_wiring"] = harness["hook_wiring"]
+            default_model = settings.get("agent", {}).get(
+                "default_model", {})
+            # The model the settings must name is the default tier
+            # in the clone's adapters/zed/models.yaml (flat
+            # key: value lines; comments and blanks ignored).
+            want_model = "claude-sonnet-4-5"
+            models_path = os.path.join(
+                clone, "adapters", "zed", "models.yaml")
+            try:
+                with open(models_path, encoding="utf-8") as handle:
+                    for line in handle:
+                        line = line.strip()
+                        if not line or line.startswith("#"):
+                            continue
+                        if ":" in line:
+                            key, value = line.split(":", 1)
+                            if key.strip() == "default":
+                                want_model = value.strip().strip(
+                                    '"').strip("'")
+            except OSError:
+                failures.append("adapters/zed/models.yaml missing "
+                                "in the clone")
+            if default_model.get("provider") != "zed.dev":
+                failures.append(".zed/settings.json default_model "
+                                "provider is %r, not 'zed.dev'"
+                                % default_model.get("provider"))
+            if default_model.get("model") != want_model:
+                failures.append(".zed/settings.json default_model "
+                                "model is %r, not %r (the default tier "
+                                "in adapters/zed/models.yaml)"
+                                % (default_model.get("model"),
+                                   want_model))
+            for key in ("hooks", "context_servers", "mcp"):
+                if key in settings:
+                    failures.append(".zed/settings.json carries a %r "
+                                    "entry, but Zed has no hook "
+                                    "mechanism" % key)
+        hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        with open(hook, "rb") as handle:
+            hook_bytes = handle.read()
+        run(["git", "init", "-q", project], project)
+        planted = os.path.join(project, "planted-secret.py")
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write("api_key = \"sk-live-%s\"\n"
+                         % secrets.token_hex(24))
+        clean = os.path.join(project, "clean.py")
+        with open(clean, "w", encoding="utf-8") as handle:
+            handle.write("print(\"hello devpeak\")\n")
+        run(["git", "add", "planted-secret.py", "clean.py"], project)
+        hooks_dir = os.path.join(project, ".git", "hooks")
+        installed = os.path.join(hooks_dir, "pre-commit")
+
+        def install_hook():
+            """Copy the hook in AFTER the last git command (this
+            environment quarantines repo hooks in temp repos) and
+            prove it byte-identical; return True when it matches."""
+            os.makedirs(hooks_dir, exist_ok=True)
+            shutil.copy2(hook, installed)
+            os.chmod(installed, 0o755)
+            with open(installed, "rb") as handle:
+                return handle.read() == hook_bytes
+
+        checks["hook_precommit_installed"] = install_hook()
+        if not checks["hook_precommit_installed"]:
+            failures.append("installed .git/hooks/pre-commit differs "
+                            "from core/hooks/studio-check.py")
+        code, _secs, tail = run([installed], project,
+                                stdin_devnull=True)
+        checks["hook_precommit_blocked_secret"] = code != 0
+        if code == 0:
+            failures.append("pre-commit hook passed the staged secret")
+        if code != 0 and "generic-secret-assignment" not in tail:
+            failures.append("pre-commit hook blocked the staged "
+                            "secret but did not name the check")
+        run(["git", "reset", "-q"], project)
+        run(["git", "add", "clean.py"], project)
+        # Re-install after those git commands, for the same
+        # quarantine reason — the cmp proves the file survived.
+        checks["hook_precommit_installed_clean"] = install_hook()
+        if not checks["hook_precommit_installed_clean"]:
+            failures.append("installed .git/hooks/pre-commit differs "
+                            "from core/hooks/studio-check.py")
+        code, _secs, _tail = run([installed], project,
+                                 stdin_devnull=True)
+        checks["hook_precommit_passed_clean"] = code == 0
+        if code != 0:
+            failures.append("pre-commit hook blocked a clean staged file")
     elif harness["hook_mode"] == "precommit":
         # The manifest must list the whole roster — the name sets,
         # not just the counts (a manifest with the right count but
@@ -630,6 +773,13 @@ def render_doc(results):
              "generated view + the hook's PreToolUse exit-code "
              "protocol (Kimi's with Kimi-shaped events, since its "
              "Write/Edit take `path`), not a live run. "
+             "For Zed the install test proves the generated view + "
+             "the settings file (default model, no hook entry) + "
+             "the pre-commit hook proof (installed hook blocks a "
+             "staged secret, passes a clean file), not a live Zed "
+             "run — Zed 1.30.2 runs headless under Xvfb but no model "
+             "is configured, so the golden run is blocked on a Zed "
+             "plan or an Anthropic key. "
              "The first win (a shipped feature in 10 minutes) is proved "
              "separately by the Phase 12 stranger test, which shipped "
              "a feature using only the public docs.",

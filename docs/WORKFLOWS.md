@@ -1094,7 +1094,83 @@ CLI binary, all `/tmp` scratch trees) and the spec step needed
 three attempts. A run on the real Kimi model still needs
 `/login` OAuth with a Kimi account or an API key from the Kimi
 Code console.
-What remains in Wave 1: Zed, the last harness of the wave, one at a time.
+What remains in Wave 1: nothing — Zed is the last harness of the
+wave. Wave 1 is COMPLETE: Gemini CLI, Qoder, Kimi Code, Zed — four
+harnesses, one core.
+
+Zed is the fourth Wave 1 harness, and the one that differs most
+from the other three. The adapter (`adapters/zed/`) maps the
+three tiers to fixed model names from Zed's own docs — strong to
+`claude-opus-5.5` (1M context), default to `claude-sonnet-4-5`
+(200K), fast to `claude-haiku-5.5` (100K) — checked 2026-12-01,
+re-checked 2026-12-02 against the zed-hosted-models page, with
+the default ID seen verbatim in Zed's agent-profiles doc. Sync
+generates a `.zed/` view: 316 skills and `.zed/settings.json`
+only — no agents, commands or rules directory, because Zed has
+none of those mechanisms. Skills ARE the slash commands (invoked
+as `/<name>`); the loop runs by asking the Agent Panel to follow
+the canonical command files in `.agents/commands/`. Zed reads
+`AGENTS.md` natively from the project root, so there is no
+`ZED.md` — with the caveat that a project carrying a `.rules`
+file loses the constitution, because Zed's priority list reads
+`.rules` first and ignores `AGENTS.md`.
+
+Zed needs its own copies for a reason proved from its own
+source, not assumed: `crates/agent_skills/agent_skills.rs`,
+`extract_frontmatter` requires the file to start with `---`,
+and the shared `.agents/skills/` copies start with the HTML
+generated header, so Zed rejects every one of the 316 outright.
+The `.zed/` copies carry the generated marker as a YAML comment
+inside the frontmatter (the file still starts with `---`),
+exactly like the Gemini, Qoder and Kimi copies. And the copies
+are an install source, not a live directory: Zed loads skills
+only from `<worktree>/.agents/skills/` and `~/.agents/skills/`,
+so the install is `cp -r .zed/skills/* ~/.agents/skills/`.
+The eval matrix grows with it: 316 skills × 7 harnesses, 2,212
+simulated parity cells, and `eval_matrix.py` checks the Zed copy
+against exactly what sync writes, with a studio test asserting
+the two agree.
+
+The hook has no wiring inside Zed at all: Zed has no hook
+mechanism, so the secret-scan hook runs as a git pre-commit
+check, like Codex — copy `core/hooks/studio-check.py` to
+`.git/hooks/pre-commit` and git runs it with no arguments and
+stdin from /dev/null. The fresh-install test proves the wiring
+the harness actually uses: the settings file names
+`agent.default_model` (provider `zed.dev`, the default-tier
+model from `adapters/zed/models.yaml`) with no hook entry, the
+installed hook is byte-identical to the script, a staged secret
+is blocked (exit 1, check named) and a clean staged file passes
+(exit 0). No repo hook is executed by git itself in that test —
+the run proves the no-args staged-files fallback the installed
+hook relies on.
+
+**The 50KB catalog budget, measured not hidden:** Zed caps the
+total size of skill descriptions at 50KB
+(`MAX_SKILL_DESCRIPTIONS_SIZE`), and DevPeak's 316 descriptions
+total 60,968 bytes — 9,768 (19.1%) over — so roughly the last
+fifth of the catalog is dropped from the agent's view. Which
+skills Zed drops is unproved until the real editor runs;
+dropped skills stay invocable by hand. The studio test asserts
+the over-budget fact on every run; the description-trim pass
+that brings the catalog under 50KB is separate best-work.
+
+The golden run is blocked on a model, honestly recorded: Zed
+1.30.2 is installed on the build machine and runs headless
+under a persistent `Xvfb :99` + lavapipe (software Vulkan), but
+no model is configured — the log says "cannot fetch Anthropic
+models without an API key". Unblocking it needs a Zed plan login
+(Pro/Business include all hosted models; the Pro trial includes
+GPT-6 Luna only) or the user's own Anthropic key. What was
+provable without a model is proved in
+`workspace/devpeak-live-tests-proof/wave1-zed/` (the view, the
+frontmatter check 316/316, the settings check, the pre-commit
+hook proof, the source quotes, and the launch recipe). The open
+design question — move the generated marker inside the
+frontmatter for the SHARED `.agents/skills/` view so Zed could
+load project-local skills directly — is recorded in
+`adapters/zed/adapter.yaml` as a decision for Sir, not taken
+here.
 
 ## Working rules
 

@@ -1,0 +1,113 @@
+# DevPeak adapter for Zed.
+# Thin translation only: folder mapping, model names, settings.
+# The words inside every agent and skill live in core/ and never change here.
+harness: zed
+display_name: Zed
+version: "0.1.0"
+skills_dir: .zed/skills
+agents_dir: ""
+commands_dir: ""
+rules_dir: ""
+settings_file: .zed/settings.json
+main_file: AGENTS.md
+shared_constitution: AGENTS.md
+models_file: models.yaml
+hooks_template: ""
+notes:
+  - Zed reads AGENTS.md natively: its agent instructions pick the
+    first match in the order `.rules`, `.cursorrules`,
+    `.windsurfrules`, `.clinerules`,
+    `.github/copilot-instructions.md`, `AGENT.md`, `AGENTS.md`,
+    `CLAUDE.md`, `GEMINI.md` (plus the user's
+    `~/.config/zed/AGENTS.md`), so there is no ZED.md: the shared
+    constitution IS the Zed main file. Caveat in that order: if a
+    project carries a `.rules` file, Zed reads it and ignores
+    `AGENTS.md` — the studio's rules live in core/rules/ and are
+    copied into every other harness view, but Zed has no rules
+    directory, so a project that adds `.rules` loses the shared
+    constitution silently.
+  - Skills are COPIED into .zed/skills/ — the shared
+    .agents/skills/ view cannot serve Zed, PROVED from Zed's own
+    source (crates/agent_skills/agent_skills.rs,
+    `extract_frontmatter`, read 2026-12-01 from zed-industries/zed
+    main): the loader trims leading whitespace, then requires the
+    file to start with `---` ("SKILL.md must start with YAML
+    frontmatter (---)"), and every shared copy starts with the HTML
+    generated header — so Zed rejects every one of the 316
+    outright, the same failure class as Gemini/Qoder, but louder.
+    The .zed copies are the core file verbatim except for one YAML
+    comment line inside the frontmatter carrying the generated
+    marker — the file still starts with `---`, the marker stays
+    inside the first five lines for the hook's generated-file
+    check, and the YAML parser ignores comments. Sync owns both
+    copies; the parity eval checks the Zed copy against core/ with
+    that one comment line accounted for.
+  - The copies are an install source, not a live directory: Zed
+    loads skills ONLY from `<worktree>/.agents/skills/` and
+    `~/.agents/skills/` (`AGENTS_DIR_NAME = ".agents"`;
+    `global_skills_dir()` joins the home dir + `.agents` +
+    `skills`). There is no `.zed/skills/` lookup — the install is
+    `cp -r .zed/skills/* ~/.agents/skills/`. Do NOT point Zed at
+    the project's `.agents/skills/` — those copies carry the HTML
+    header Zed rejects.
+  - Skills ARE the slash commands in Zed: there are no
+    agents/commands/rules directories in the view, because Zed has
+    none of those mechanisms (its old Rules Library is gone:
+    always-on rules became Instructions, reusable rules became
+    Skills). The loop runs by invoking skills as `/<name>` from
+    the message editor and by asking the Agent Panel to follow the
+    canonical command files (`.agents/commands/<name>.md`).
+  - Per-agent `model:` binding: there is none in Zed. The view
+    carries no agents dir at all, and agent frontmatter cannot
+    bind a model — the panel runs `agent.default_model` from
+    settings for every thread. The model that runs is the one in
+    `.zed/settings.json` (the default tier from models.yaml).
+  - The secret-scan hook (core/hooks/studio-check.py) has NO
+    wiring inside Zed: Zed has no hook mechanism at all. It runs
+    as a git pre-commit check, like Codex: copy the hook to
+    `.git/hooks/pre-commit` and git runs it with no arguments and
+    stdin from /dev/null (the hook falls back to the staged files
+    in that mode). Proved by direct invocation (see
+    workspace/devpeak-live-tests-proof/wave1-zed/hook-zed-runs.log):
+    staged token-shaped secret → BLOCK exit 1, check named,
+    secret never printed; clean staged file → PASS exit 0; the
+    installed file is byte-identical to the hook. A real
+    `git commit` firing the hook is NOT proved on this machine —
+    the environment quarantines repo hooks in temp repos — prove
+    it on a machine without that quarantine.
+  - The 50KB skill-catalog budget — measured, not hidden:
+    `MAX_SKILL_DESCRIPTIONS_SIZE = 50 * 1024` (same source file;
+    the docs say skills that do not fit are dropped from the
+    catalog with a warning in the UI). DevPeak's 316 descriptions
+    total 61,816 bytes — 10,616 bytes (20.7%) OVER — so in Zed
+    roughly the last fifth of the catalog is dropped from the
+    agent's view. Which skills Zed drops (first-fit? last-in?
+    alphabetical?) is unproved until the real editor runs. Dropped
+    skills stay invocable by hand (`/<name>`, `@skill`). The
+    per-file limits are fine: 0 descriptions over the 1,024-char
+    limit, largest file 59,231 bytes (studio-help, under the
+    100KB per-file limit), longest 717 lines (studio-help, over
+    Zed's 500-line guidance). The description-trim pass that
+    brings the catalog under 50KB is separate best-work, NOT done
+    in this adapter — the adapter is restored as verified, over
+    budget and all.
+  - Zed 1.30.2 is installed on the build machine (Sir's go
+    22:51, 2026-12-01) and runs headless under a persistent
+    Xvfb :99 + lavapipe (software Vulkan) — the launch recipe is
+    in the proof log. The golden run is still blocked on a MODEL:
+    the editor logs "cannot fetch Anthropic models without an API
+    key" — it needs a Zed plan login (Pro/Business include all
+    hosted models; the Pro trial includes GPT-6 Luna only) or the
+    user's own Anthropic key. Xvfb + the editor die on a VM
+    restart — restart both before any live run. Do not fake the
+    run.
+  - OPEN DESIGN QUESTION — for Sir, do NOT decide silently: move
+    the generated marker inside the frontmatter for the SHARED
+    `.agents/skills/` view, so Zed could load project-local skills
+    directly from `<worktree>/.agents/skills/` instead of needing
+    the `cp -r .zed/skills/* ~/.agents/skills/` install step. It
+    changes 316+110+110 shared files plus the hook's
+    generated-file check, the eval expectations and the
+    strict-YAML test, and it changes the shared view every other
+    harness reads — so it stays an open decision, recorded here,
+    not taken in this adapter.

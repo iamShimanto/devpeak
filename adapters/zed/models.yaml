@@ -1,0 +1,41 @@
+# Zed model mapping: model_tier (core) -> Zed model.
+# Zed has no single "Zed model": the Agent Panel runs a model from a
+# provider, picked in settings as agent.default_model {provider,
+# model}. The mapping below uses Zed-hosted models (provider
+# "zed.dev", billed through Zed) — the default path, no API key of
+# your own needed beyond a Zed plan.
+# Checked 2026-12-01 from Zed's own docs:
+# - the model IDs follow the kebab-case form Zed itself uses in its
+#   settings examples: Zed's agent-profiles doc shows
+#   {"provider": "zed.dev", "model": "claude-sonnet-4-5"} verbatim,
+#   so the default tier below is seen in settings form, not derived.
+# - strong / fast are the kebab-case IDs of the hosted display names
+#   on the zed-hosted-models page the same day ("Claude Opus 5.5",
+#   1M context, $4.00 in / $20.00 out per 1M tokens through Zed;
+#   "Claude Haiku 5.5", 100k context, $0.10 in / $0.50 out) —
+#   VERIFY AT BUILD TIME against the installed Zed's model picker,
+#   because only the default ID is seen verbatim in a settings
+#   example. Zed retires hosted models regularly (the same page
+#   lists Claude Sonnet 4 -> Sonnet 5.5, Gemini 2.5 Pro -> 3.1 Pro
+#   and the xAI retirements) — re-check before launch.
+# - Plan caveat (same page, 2026-12-01): Zed Pro and Zed Business
+#   include all hosted models; the Student plan includes GPT-6 Luna
+#   and GPT-5.6 Luna only, and the Pro trial includes GPT-6 Luna
+#   only. On a trial/Student plan the Claude tiers below are not
+#   available hosted — bring your own Anthropic key instead (the
+#   same model IDs under provider "anthropic") or pick a hosted
+#   model your plan includes.
+# Re-checked 2026-12-02 (rebuild) against
+# https://zed.dev/docs/account/zed-hosted-models — all three
+# display names still listed with the same provider prices
+# (Opus 5.5 $4.00/$20.00, Sonnet 4.5 $3.00/$15.00, Haiku 5.5
+# $0.10/$0.50 per 1M tokens); newer models exist on the page now
+# (Sonnet 5.5, Fable 5.2), the tiers below stay as verified. The
+# picker check (model IDs vs the installed Zed) is still owed.
+# Change a model name here, never in core/. Core files name only
+# the tier. The generated .zed/settings.json carries the default
+# tier's model; sync overwrites it from this file on every run.
+provider: zed.dev
+strong: claude-opus-5.5
+default: claude-sonnet-4-5
+fast: claude-haiku-5.5

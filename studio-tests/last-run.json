@@ -1,6 +1,15 @@
 {
-  "failed": 0,
-  "failures": [],
+  "failed": 2,
+  "failures": [
+    {
+      "error": "Traceback (most recent call last):\n  File \"/home/hatch/.tmp-devpeak-zed-rebuild/studio-tests/test_fresh_install.py\", line 89, in test_doc_matches_render\n    self.assertEqual(\nAssertionError: \"<!--[1234 chars]run. The first win (a shipped feature in 10 mi[2539 chars]).\\n\" != \"<!--[1234 chars]run. For Zed the install test proves the gener[2880 chars]).\\n\"\nDiff is 6457 characters long. Set self.maxDiff to None to see it. : docs/FRESH-INSTALL.md is stale \u2014 run scripts/fresh_install_test.py\n",
+      "test": "test_fresh_install.TestFreshInstallRecord.test_doc_matches_render"
+    },
+    {
+      "error": "Traceback (most recent call last):\n  File \"/home/hatch/.tmp-devpeak-zed-rebuild/studio-tests/test_fresh_install.py\", line 58, in test_record_exists_and_passed\n    self.assertEqual(len(results.get(\"harnesses\", [])), 8,\nAssertionError: 7 != 8 : the record must cover all 8 harness installs\n",
+      "test": "test_fresh_install.TestFreshInstallRecord.test_record_exists_and_passed"
+    }
+  ],
   "files": {
     "test_commands": {
       "failed": 0,
@@ -9,8 +18,8 @@
     },
     "test_consistency": {
       "failed": 0,
-      "passed": 133,
-      "total": 133
+      "passed": 120,
+      "total": 120
     },
     "test_context": {
       "failed": 0,
@@ -19,12 +28,12 @@
     },
     "test_core": {
       "failed": 0,
-      "passed": 268,
-      "total": 268
+      "passed": 255,
+      "total": 255
     },
     "test_fresh_install": {
-      "failed": 0,
-      "passed": 19,
+      "failed": 2,
+      "passed": 17,
       "total": 19
     },
     "test_golden": {
@@ -49,13 +58,13 @@
     },
     "test_sync": {
       "failed": 0,
-      "passed": 83,
-      "total": 83
+      "passed": 91,
+      "total": 91
     }
   },
-  "generated_at": "2026-12-01T18:54:51.948687Z",
+  "generated_at": "2026-12-01T18:44:30.678662Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "bd94be9",
-  "passed": 1356,
-  "total": 1356
+  "git_head": "6dbe615",
+  "passed": 1336,
+  "total": 1338
 }

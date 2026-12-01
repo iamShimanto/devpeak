@@ -11,7 +11,7 @@ tests, reviews and ships real development work.
 You describe a goal in plain language. The studio breaks it into a plan,
 writes the code, tests it, reviews it and prepares the release — following
 your rules at every step. It works in Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Cursor and OpenCode, from one shared core: agents and skills
+Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Zed, Cursor and OpenCode, from one shared core: agents and skills
 are written once in `core/` and adapted per harness, never rewritten per harness.
 
 Coding and development first. Worldwide target, English only in v1.
@@ -75,6 +75,11 @@ Qoder rows are adapter-verified, not live-run.
 Copy `.kimi-code/` and `AGENTS.md` into your project root, then open the project in Kimi Code CLI. Skills live in `.kimi-code/skills/`, agents in `.kimi-code/agents/`, rules in `.kimi-code/rules/`, and there is no commands directory — Kimi Code has no custom slash-command mechanism; skills take on the command role (the 16 commands whose names match a skill run as `/skill:<name>`, the rest by asking the model to follow `.agents/commands/<name>.md`). The secret-scan hook is NOT wired in the project: Kimi Code has no project-level hook file, so the wiring ships as `adapters/kimi/hooks-config.toml.tmpl`, a `[[hooks]]` snippet you append to `~/.kimi-code/config.toml` (PreToolUse on `Write|Edit`, exit 2 blocks). Kimi reads `AGENTS.md` natively, so there is no separate main file.
 Full steps, install, auth (`/login` or API key) and the model tiers (k3 / kimi-for-coding / kimi-for-coding-highspeed): [docs/INSTALL-KIMI-CODE.md](docs/INSTALL-KIMI-CODE.md).
 **Golden run PASS 2026-12-01** (full loop, loans M1, 43/43 tests) — through LLMSwitch + Step-5-Preview, so it proves harness mechanics, not the Kimi model; proof in `workspace/devpeak-live-tests-proof/wave1-kimi/`.
+
+### Zed
+
+Copy `.zed/` and `AGENTS.md` into your project root, then install the skills where Zed looks for them: `cp -r .zed/skills/* ~/.agents/skills/` (Zed loads skills only from `<worktree>/.agents/skills/` and `~/.agents/skills/`, never from `.zed/` itself). Skills live in `.zed/skills/` and ARE the slash commands (invoked as `/<name>`); there is no agents, commands or rules directory — Zed has none of those mechanisms — and no `ZED.md`, because Zed reads `AGENTS.md` natively. `.zed/settings.json` names `agent.default_model` only (provider `zed.dev`, model `claude-sonnet-4-5`); the secret-scan hook is NOT wired in the project, because Zed has no hook mechanism — it runs as a git pre-commit check (`cp core/hooks/studio-check.py .git/hooks/pre-commit`). One honest limit: the 316 skill descriptions total 60,968 bytes, 19.1% over Zed's 50KB catalog cap, so roughly the last fifth of the catalog is dropped from the agent's view (dropped skills stay invocable by hand). Full steps, install, model tiers (claude-opus-5.5 / claude-sonnet-4-5 / claude-haiku-5.5) and the headless launch recipe: [docs/INSTALL-ZED.md](docs/INSTALL-ZED.md).
+No live Zed run has happened on the studio's own machine yet — the editor is installed (1.30.2) and runs headless under Xvfb, but no model is configured there, so the Zed rows are adapter-verified, not live-run.
 
 ### Cursor / OpenCode
 

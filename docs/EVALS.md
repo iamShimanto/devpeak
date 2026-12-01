@@ -11,10 +11,11 @@ numbers. The live-harness eval — actually running each golden run
 through Claude Code, Codex, and Antigravity and judging the output
 — still needs a real harness run. Until then, the matrix rows are
 labelled simulated, never presented as live harness runs. Wave 1
-adds a fourth harness, Gemini CLI, a fifth, Qoder, and a sixth,
-Kimi Code CLI: the matrix is now 316 skills × 6 harnesses (1,896
-simulated parity cells), and the Gemini, Qoder and Kimi copies are
-checked against exactly what sync writes.
+adds a fourth harness, Gemini CLI, a fifth, Qoder, a sixth,
+Kimi Code CLI, and a seventh, Zed: the matrix is now 316 skills
+× 7 harnesses (2,212 simulated parity cells), and the Gemini,
+Qoder, Kimi and Zed copies are checked against exactly what sync
+writes.
 
 The honest scope: the repo has 316 skills, and the plan's 320 are
 all built. The Phase 2 remainder is complete, finished after Phase
