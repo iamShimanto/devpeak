@@ -20,8 +20,11 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | 1 | agent:research-lead | Runs the research-first gate: every unfamiliar item in the spec has a citation (source URL, version, date checked), none stale — a plan with a missing citation is refused. |
 | 2 | skill:research-first | Assembles the evidence pack for the plan's unfamiliar items, so the gate has citations to check. |
 | 3 | agent:technical-director | Orders the work by dependency and risk, hardest first where it de-risks the rest. |
-| 4 | skill:spec-writer | Keeps the plan tied to the spec sections it comes from. |
-| 5 | agent:producer | Turns the order into milestones and a task list the team can follow. |
+| 4 | skill:milestone-plan | Defines each milestone: exit criteria, scope in and out, date, and dependencies. |
+| 5 | skill:task-breakdown | Splits the milestones into one-job tasks in build order, each with inputs, outputs, and a done-checklist. |
+| 6 | skill:dependency-map | Records what blocks what and reorders the list where an edge proves the order wrong. |
+| 7 | skill:spec-writer | Keeps the plan tied to the spec sections it comes from. |
+| 8 | agent:producer | Turns the order into milestones and a task list the team can follow. |
 
 ## Inputs
 

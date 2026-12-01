@@ -82,7 +82,8 @@ from validate_data import (
     PROTOTYPE_SKILLS, RESEARCH_AGENTS,
     RESEARCH_SKILLS, RESEARCH_TEMPLATES, SECURITY_AGENTS,
     SECURITY_EXAMPLES, SECURITY_SKILLS, SECURITY_TEMPLATES,
-    SHIP_AGENTS, SHIP_SKILLS, SHIP_TEMPLATES, TEMPLATE_GROUPS)
+    SHIP_AGENTS, SHIP_SKILLS, SHIP_TEMPLATES, START_PLAN_AGENTS,
+    START_PLAN_SKILLS, TEMPLATE_GROUPS)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, "core")
@@ -1263,6 +1264,139 @@ class Checker:
                 self.fail("core/skills/%s/SKILL.md: must name %r, so the "
                           "two are never confused" % (skill, other))
 
+    def check_start_plan(self):
+        """Start and plan (Phase 2 remainder, slice 4): the 22 family
+        skills exist, the 3 serving agents exist, and the distinction
+        lines between near-neighbour skills stay visible, so no two
+        are ever confused."""
+        for name in START_PLAN_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Start and plan family is missing skill %r"
+                          % name)
+        for name in START_PLAN_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("Start and plan family is missing agent %r"
+                          % name)
+        distinctions = (
+            ("brainstorm", "discovery",
+             "brainstorm explores solution approaches once the goal is "
+             "fixed; discovery explores the problem before the goal is "
+             "fixed"),
+            ("brainstorm", "compare-options",
+             "brainstorm generates the approaches and recommends one; "
+             "compare-options scores options on agreed criteria"),
+            ("discovery", "feasibility",
+             "discovery learns the problem from people; feasibility "
+             "tests a proposed solution against reality"),
+            ("discovery", "research-first",
+             "discovery learns the problem from people; research-first "
+             "checks versions and official docs"),
+            ("estimate", "task-breakdown",
+             "estimate sizes the work; task-breakdown splits it into "
+             "tasks"),
+            ("estimate", "feasibility",
+             "estimate sizes a goal assumed buildable; feasibility "
+             "decides whether that assumption holds"),
+            ("estimate", "capacity-plan",
+             "estimate sizes the work; capacity-plan sizes the team's "
+             "available time"),
+            ("feasibility", "discovery",
+             "feasibility tests a proposed solution; discovery learns "
+             "the problem"),
+            ("feasibility", "estimate",
+             "feasibility decides whether the goal can be built; "
+             "estimate says how big it is"),
+            ("risk-register", "assumption-log",
+             "risk-register tracks what may go wrong; assumption-log "
+             "records what the plan takes as true"),
+            ("risk-register", "sprint-status",
+             "risk-register tracks what may go wrong later; "
+             "sprint-status reports what is blocked now"),
+            ("roadmap", "milestone-plan",
+             "roadmap orders the milestones; milestone-plan defines "
+             "one of them"),
+            ("roadmap", "backlog-groom",
+             "roadmap is the themes the items serve; backlog-groom "
+             "orders the items themselves"),
+            ("milestone-plan", "roadmap",
+             "milestone-plan defines one milestone; roadmap orders "
+             "them"),
+            ("milestone-plan", "sprint-plan",
+             "milestone-plan is the checkpoint the sprints serve; "
+             "sprint-plan fills one sprint"),
+            ("sprint-plan", "task-breakdown",
+             "sprint-plan selects which tasks fit this sprint; "
+             "task-breakdown splits the milestone into tasks"),
+            ("sprint-plan", "capacity-plan",
+             "sprint-plan fills the sprint; capacity-plan is the "
+             "supply it fills against"),
+            ("sprint-status", "sprint-retro",
+             "sprint-status reports where the work stands while it "
+             "happens; sprint-retro judges how the sprint went"),
+            ("sprint-status", "risk-register",
+             "sprint-status measures the work against the plan; "
+             "risk-register tracks what may go wrong later"),
+            ("stakeholder-map", "kickoff",
+             "stakeholder-map names the people; kickoff meets them"),
+            ("stakeholder-map", "discovery",
+             "stakeholder-map names the decision-makers; discovery "
+             "learns the problem from the people in pain"),
+            ("task-breakdown", "dependency-map",
+             "task-breakdown produces the task list; dependency-map "
+             "records the edges between its tasks"),
+            ("task-breakdown", "sprint-plan",
+             "task-breakdown splits the milestone into tasks; "
+             "sprint-plan selects which fit one sprint"),
+            ("dependency-map", "task-breakdown",
+             "dependency-map records the edges; task-breakdown "
+             "produces the list"),
+            ("dependency-map", "roadmap",
+             "dependency-map records the actual edges; roadmap "
+             "orders the themes"),
+            ("assumption-log", "risk-register",
+             "assumption-log records what the plan takes as true; "
+             "risk-register tracks what may go wrong"),
+            ("assumption-log", "discovery",
+             "assumption-log gives each relied-on question a test; "
+             "discovery writes unknowns as open questions"),
+            ("capacity-plan", "estimate",
+             "capacity-plan sizes the team's available time; "
+             "estimate sizes the work"),
+            ("capacity-plan", "sprint-plan",
+             "capacity-plan measures the supply; sprint-plan "
+             "consumes it"),
+            ("backlog-groom", "roadmap",
+             "backlog-groom orders the items; roadmap is the themes "
+             "they serve"),
+            ("backlog-groom", "sprint-plan",
+             "backlog-groom keeps the list ready; sprint-plan "
+             "consumes the groomed backlog"),
+            ("sprint-retro", "sprint-status",
+             "sprint-retro judges how the sprint went after it ends; "
+             "sprint-status reports where the work stands"),
+            ("sprint-retro", "sprint-plan",
+             "sprint-retro's improvements are inputs to the next "
+             "sprint-plan, not a second plan"),
+            ("success-criteria", "spec-writer",
+             "success-criteria are for the whole goal; spec-writer's "
+             "acceptance criteria are per feature"),
+            ("success-criteria", "feasibility",
+             "success-criteria say what counts as built well; "
+             "feasibility asks whether the goal can be built"),
+            ("kickoff", "start",
+             "kickoff aligns the people after the goal is approved; "
+             "start is the onboarding loop that fixes the goal"),
+            ("kickoff", "stakeholder-map",
+             "kickoff meets the people; stakeholder-map names them"),
+        )
+        for skill, other, _why in distinctions:
+            path = os.path.join(CORE_SKILLS, skill, "SKILL.md")
+            if os.path.isfile(path) and other not in read_text(path):
+                self.fail("core/skills/%s/SKILL.md: must name %r, so the "
+                          "two are never confused" % (skill, other))
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -1487,6 +1621,7 @@ class Checker:
         self.check_prototype()
         self.check_build_backend()
         self.check_build_frontend()
+        self.check_start_plan()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

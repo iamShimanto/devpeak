@@ -16,8 +16,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:producer | Lays out two or three approaches with honest trade-offs and one recommendation. |
-| 2 | skill:project-brief | Records the chosen approach in the brief once the user picks it. |
+| 1 | agent:producer | Frames the goal and the constraints that rule approaches out. |
+| 2 | skill:brainstorm | Explores two or three approaches with honest trade-offs and one recommendation. |
+| 3 | skill:project-brief | Records the chosen approach in the brief once the user picks it. |
 
 ## Inputs
 

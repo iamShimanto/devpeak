@@ -9,7 +9,7 @@ One check per item, via subTests:
 - every rule: the file exists, is non-empty, has a title heading.
 
 Pinned counts (update deliberately when the roster grows):
-101 agents + 110 commands + 35 rules = 246 checks.
+105 agents + 110 commands + 35 rules = 250 checks.
 """
 import os
 import re

@@ -37,6 +37,24 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - studio-help — this skill: what the studio offers and what to do next.
 - project-brief — turn a goal into a one-page brief.
 - spec-writer — turn an approved brief into a buildable spec.
+- discovery — learn the problem before fixing the goal: who hurts, how, and what was already tried.
+- brainstorm — explore two or three approaches for a goal, with trade-offs and one recommendation.
+- feasibility — test whether a goal can be built at all: technical, data, access, cost, time.
+- success-criteria — make the goal measurable: three to five criteria, each with a number, a measurement, and a deadline.
+- stakeholder-map — name every stakeholder: interest, influence, what they decide, and how they are kept informed.
+- kickoff — align the people before work starts: roles, cadence, comms, and the decisions needed first.
+- roadmap — sequence the work beyond the current milestone: themes in order, dependencies, and change-triggers.
+- milestone-plan — define one milestone: date, exit criteria, scope in and out, and dependencies.
+- estimate — size a spec in writing: a size per milestone, its uncertainty, and what would move it.
+- task-breakdown — split a milestone into one-job tasks in build order, each with inputs, outputs, and a done-checklist.
+- dependency-map — record what blocks what: task on task, task on decision, task on the outside world.
+- assumption-log — record what the plan takes as true, with an owner, a test, and what breaks if it is wrong.
+- risk-register — keep the living list of what could go wrong: likelihood, impact, owner, mitigation, and trigger.
+- capacity-plan — size the team's available capacity per sprint against the planned load.
+- backlog-groom — keep the backlog ordered, sized, and ready, so a sprint is never filled from an unready list.
+- sprint-plan — fill one fixed-length sprint from the groomed backlog within capacity: in, waiting, and the done line.
+- sprint-status — report where the sprint stands: done, in flight, blocked, and next, every claim cited.
+- sprint-retro — look back at the end of a sprint: what worked, what did not, and one or two improvements with owners.
 
 **Research**
 

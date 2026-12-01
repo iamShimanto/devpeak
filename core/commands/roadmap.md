@@ -17,8 +17,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:producer | Lays out the milestones after the current one, in order. |
-| 2 | agent:technical-director | Flags the technical decisions each later milestone depends on. |
-| 3 | skill:project-brief | Records the roadmap against the brief. |
+| 2 | skill:roadmap | Orders the themes, names what each depends on and unlocks, and writes the change-triggers. |
+| 3 | agent:technical-director | Flags the technical decisions each later milestone depends on. |
+| 4 | skill:project-brief | Records the roadmap against the brief. |
 
 ## Inputs
 

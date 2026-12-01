@@ -17,7 +17,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:producer | Reads the brief, spec and task list and reports done, in-flight, blocked and next. |
-| 2 | skill:project-brief | Keeps the status tied to the brief milestones, not to memory. |
+| 2 | skill:sprint-status | Writes the cited status, reviews the risk-register, and judges the done line. |
+| 3 | skill:project-brief | Keeps the status tied to the brief milestones, not to memory. |
 
 ## Inputs
 

@@ -105,6 +105,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 46,
+      "full_tokens": 1194,
+      "name": "assumption-log",
+      "over_budget": false
+    },
+    {
       "description_tokens": 43,
       "full_tokens": 877,
       "name": "auth-audit",
@@ -123,6 +129,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 48,
+      "full_tokens": 1242,
+      "name": "backlog-groom",
+      "over_budget": false
+    },
+    {
       "description_tokens": 43,
       "full_tokens": 1105,
       "name": "backup-plan",
@@ -138,6 +150,12 @@
       "description_tokens": 45,
       "full_tokens": 1926,
       "name": "billing-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 51,
+      "full_tokens": 1220,
+      "name": "brainstorm",
       "over_budget": false
     },
     {
@@ -186,6 +204,12 @@
       "description_tokens": 42,
       "full_tokens": 1814,
       "name": "cache-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 50,
+      "full_tokens": 1257,
+      "name": "capacity-plan",
       "over_budget": false
     },
     {
@@ -387,6 +411,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 57,
+      "full_tokens": 1234,
+      "name": "dependency-map",
+      "over_budget": false
+    },
+    {
       "description_tokens": 50,
       "full_tokens": 1064,
       "name": "dependency-scan",
@@ -426,6 +456,12 @@
       "description_tokens": 46,
       "full_tokens": 1211,
       "name": "disaster-recovery",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 62,
+      "full_tokens": 1249,
+      "name": "discovery",
       "over_budget": false
     },
     {
@@ -519,6 +555,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 47,
+      "full_tokens": 1171,
+      "name": "estimate",
+      "over_budget": false
+    },
+    {
       "description_tokens": 49,
       "full_tokens": 1014,
       "name": "eval-set",
@@ -558,6 +600,12 @@
       "description_tokens": 60,
       "full_tokens": 1847,
       "name": "fastapi-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 56,
+      "full_tokens": 1249,
+      "name": "feasibility",
       "over_budget": false
     },
     {
@@ -711,6 +759,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 40,
+      "full_tokens": 1247,
+      "name": "kickoff",
+      "over_budget": false
+    },
+    {
       "description_tokens": 57,
       "full_tokens": 1327,
       "name": "kubernetes-setup",
@@ -828,6 +882,12 @@
       "description_tokens": 57,
       "full_tokens": 878,
       "name": "migration-guide",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1119,
+      "name": "milestone-plan",
       "over_budget": false
     },
     {
@@ -1227,6 +1287,18 @@
       "over_budget": false
     },
     {
+      "description_tokens": 52,
+      "full_tokens": 1189,
+      "name": "risk-register",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 1163,
+      "name": "roadmap",
+      "over_budget": false
+    },
+    {
       "description_tokens": 47,
       "full_tokens": 1188,
       "name": "rollback-plan",
@@ -1353,6 +1425,30 @@
       "over_budget": false
     },
     {
+      "description_tokens": 51,
+      "full_tokens": 1161,
+      "name": "sprint-plan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1215,
+      "name": "sprint-retro",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 53,
+      "full_tokens": 1120,
+      "name": "sprint-status",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1130,
+      "name": "stakeholder-map",
+      "over_budget": false
+    },
+    {
       "description_tokens": 45,
       "full_tokens": 1733,
       "name": "start",
@@ -1384,9 +1480,15 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 12262,
+      "full_tokens": 12747,
       "name": "studio-help",
       "over_budget": true
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 1174,
+      "name": "success-criteria",
+      "over_budget": false
     },
     {
       "description_tokens": 35,
@@ -1404,6 +1506,12 @@
       "description_tokens": 41,
       "full_tokens": 877,
       "name": "support-docs",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1135,
+      "name": "task-breakdown",
       "over_budget": false
     },
     {

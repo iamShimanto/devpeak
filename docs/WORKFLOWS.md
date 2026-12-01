@@ -697,6 +697,43 @@ table box in Chrome (fixed with a `.table-scroll` wrapper div).
 All fixed and recorded in the proof log. Proof log + project:
 `workspace/devpeak-live-tests-proof/phase2-slice3-frontend/`.
 
+## Phase 2 remainder — slice 4: Start and plan family, the whole plan before the build
+
+Slice 4 finishes the biggest remaining gap: Start and plan,
+4/22 → 22/22 (105 agents, 268 skills — coverage 273 of 320,
+85.3%). The plan names 14 of the 22 (start, studio-help,
+brainstorm, project-brief, spec-writer, estimate, task-breakdown,
+sprint-plan, sprint-status, roadmap, risk-register,
+stakeholder-map, discovery, feasibility) and leaves 8 slots unnamed
+("+ 8 more"); the slice names the other 8 — milestone-plan,
+dependency-map, assumption-log, capacity-plan, backlog-groom,
+sprint-retro, success-criteria, kickoff. The plan names no agent
+group for this family — producer, technical-director, and estimator
+already exist and serve it — so no new agents. The plan's 14 Start +
+plan commands all existed; 8 are now wired to their skills:
+ /brainstorm, /estimate, /tasks, /roadmap, /sprint, /status, /scope,
+and /plan, whose chain now runs milestone-plan, task-breakdown, and
+dependency-map between the research gate and the spec tie-back. No
+new commands invented. Each skill states its distinction from its
+near neighbour in its own file; `validate_core.py` gains
+`check_start_plan()` enforcing all 37 distinction lines. Every
+Context line matches `peak_context.py measure` exactly (18/18) —
+none over the 2,000-token budget, the largest at 1,249 tokens, so
+no pruning was needed; `studio-help` grew 12,262 → 12,747 tokens,
+still the one budget exception, its recorded count updated. Proof:
+the full Start-and-plan loop run on monthly statements for the
+loans app in a fresh temp repo — discovery → brainstorm →
+feasibility → success-criteria → stakeholder-map → kickoff → brief
+→ spec → roadmap → milestone-plan → estimate → task-breakdown →
+dependency-map → assumption-log → risk-register → capacity-plan →
+backlog-groom → sprint-plan — then sprint 1 executed end to end:
+the statement-data service with 8/8 tests green, including the
+float trap the fixtures were designed to catch (10010 × 9% / 12 =
+75.075, which a naive round gives as 75.07 — the service returns
+75.08, half-up). Sprint-status verdict "on track"; milestone M1 met.
+Proof log + project:
+`workspace/devpeak-live-tests-proof/phase2-slice4-start-plan/`.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
@@ -786,7 +823,11 @@ and slice 3 the Build frontend family (28/28: the 7 plan-named
 skills still missing plus 16 slots the plan left unnamed, named in
 the slice), proven by a loans dashboard built from the 23 new
 skills alone and rendered in a real browser (8/8 contract tests,
-13/13 rendered checks). Next slices take the remaining ~65 missing skills family
+13/13 rendered checks), and slice 4 the Start and plan family
+(22/22: the 10 plan-named skills still missing plus 8 slots the plan
+left unnamed, named in the slice), proven by the full Start-and-plan
+loop run on monthly statements and one sprint executed end to end
+(8/8 tests green). Next slices take the remaining ~47 missing skills family
 by family — then the
 harness waves (Gemini CLI, Qoder, Kimi Code, Zed, then VS
 Code/Copilot, Qwen, Trae, Kiro, then CodeBuddy, Grok, OpenClaw, Pi,

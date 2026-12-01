@@ -18,7 +18,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:technical-director | Sizes each milestone from the spec and names the uncertainty on each. |
-| 2 | skill:spec-writer | Records the estimate against the spec tasks it sizes. |
+| 2 | skill:estimate | Writes the estimate: size per milestone with its reason and uncertainty, what would move each number, and the biggest risk. |
+| 3 | skill:spec-writer | Records the estimate against the spec tasks it sizes. |
 
 ## Inputs
 

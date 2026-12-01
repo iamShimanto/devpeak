@@ -191,6 +191,29 @@ FRONTEND_AGENTS = (
     "design-system-engineer", "animation-engineer", "form-engineer",
     "state-engineer")
 
+# Start and plan (Phase 2 remainder, slice 4). The plan §8 names 14
+# skills (start, studio-help, brainstorm, project-brief, spec-writer,
+# estimate, task-breakdown, sprint-plan, sprint-status, roadmap,
+# risk-register, stakeholder-map, discovery, feasibility) and leaves
+# 8 slots unnamed ("+ 8 more"). Four of the named skills already
+# exist (start, studio-help, project-brief, spec-writer); the other
+# 10 were built in slice 4, along with the 8 unnamed slots, named in
+# slice 4: milestone-plan, dependency-map, assumption-log,
+# capacity-plan, backlog-groom, sprint-retro, success-criteria,
+# kickoff. The plan names no agent group for this family — it is
+# served by producer and technical-director (Tier 1, both exist)
+# and the estimator (Docs + process, exists); those three are listed
+# as the serving agents, not as new seats.
+START_PLAN_SKILLS = (
+    "start", "studio-help", "brainstorm", "project-brief",
+    "spec-writer", "estimate", "task-breakdown", "sprint-plan",
+    "sprint-status", "roadmap", "risk-register", "stakeholder-map",
+    "discovery", "feasibility", "milestone-plan", "dependency-map",
+    "assumption-log", "capacity-plan", "backlog-groom", "sprint-retro",
+    "success-criteria", "kickoff")
+START_PLAN_AGENTS = (
+    "producer", "technical-director", "estimator")
+
 # Prototype and explore (Phase 2 remainder, slice 1). The plan §8
 # names 6 skills (prototype, spike, poc-to-production, cut-scope,
 # mvp-scope, experiment) and leaves 6 slots unnamed ("+ 6 more").
@@ -319,8 +342,7 @@ FAMILY_PLAN_NAMED = {
 # Audit assignment: every skill on disk, exactly one family. The
 # "extra" families hold the 5 skills no plan family names.
 FAMILY_MEMBERS = {
-    "Start and plan": (
-        "start", "studio-help", "project-brief", "spec-writer"),
+    "Start and plan": START_PLAN_SKILLS,
     "Research": RESEARCH_SKILLS,
     "Build frontend": FRONTEND_SKILLS,
     "Build backend": BACKEND_SKILLS,

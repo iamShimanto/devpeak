@@ -18,7 +18,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:producer | Picks the tasks that fit the sprint and says plainly what waits. |
-| 2 | skill:project-brief | Records the sprint against the brief milestones. |
+| 2 | skill:sprint-plan | Checks the fill against capacity, writes the done line, and orders the dependencies inside the sprint. |
+| 3 | skill:project-brief | Records the sprint against the brief milestones. |
 
 ## Inputs
 

@@ -780,7 +780,7 @@ See [docs/EVALS.md](docs/EVALS.md) for how evals work,
 [docs/EVAL-REPORT.md](docs/EVAL-REPORT.md) for the published report
 — generated from a real run, never hand-written.
 
-Current: 105 agents, 250 skills, 35 rules, 110 commands, 180 templates.
+Current: 105 agents, 268 skills, 35 rules, 110 commands, 180 templates.
 
 - **Coverage audit (new):** `scripts/coverage.py` generates
   `core/skills/INDEX.md`, `core/agents/INDEX.md` and
@@ -1071,6 +1071,66 @@ frontend, 5/28 → 28/28. Current: 105 agents, 250 skills, 35 rules,
   `workspace/devpeak-live-tests-proof/phase2-slice3-frontend/`.
   Evals: 250/250 skills + 110/110 commands, all globals PASS;
   studio tests 1128/1128.
+
+## Phase 2 remainder — slice 4: Start and plan family (18 skills, no new agents)
+
+The fourth slice finishes the biggest remaining gap: Start and plan,
+4/22 → 22/22. Current: 105 agents, 268 skills, 35 rules,
+110 commands, 180 templates. Coverage: 273 of 320 (85.3%),
+47 skills still missing (12 named in the plan, 35 unnamed slots).
+
+- **The 18 skills:** the 10 the plan names that were still missing —
+  brainstorm (two or three approaches with honest trade-offs, one
+  recommendation, the user's pick recorded), discovery (learn the
+  problem from the people who feel it before fixing the goal),
+  feasibility (technical, data, access, cost, time — a GO, NO-GO, or
+  GO-IF verdict with the blocking question named), estimate (a size
+  per milestone with its uncertainty and what would move it),
+  task-breakdown (one-job tasks in build order, each with inputs,
+  outputs, and a done-checklist), sprint-plan (fill one sprint
+  within capacity: in, waiting, and the done line), sprint-status
+  (done, in flight, blocked, next — every claim cited), roadmap
+  (themes in order with dependencies and change-triggers),
+  risk-register (the living list of what could go wrong, with
+  likelihood, impact, owner, mitigation, and trigger),
+  stakeholder-map (every stakeholder with interest, influence,
+  decisions, and comms) —
+  plus the 8 slots the plan leaves unnamed ("+ 8 more"), named in
+  this slice and recorded as slice-named, never as plan-named:
+  milestone-plan, dependency-map, assumption-log, capacity-plan,
+  backlog-groom, sprint-retro, success-criteria, kickoff. No new
+  agents: the plan names no agent group for this family — producer,
+  technical-director, and estimator already exist and serve it. The
+  plan's 14 Start + plan commands all existed; 8 of them are now
+  wired to their skills (/brainstorm, /estimate, /tasks, /roadmap,
+  /sprint, /status, /scope, /plan — the last now chains
+  milestone-plan, task-breakdown, and dependency-map). No new
+  commands invented. Each skill states its distinction from its near
+  neighbour in its own file; `validate_core.py` gains
+  `check_start_plan()` enforcing all 37 distinction lines. Every
+  Context line matches `peak_context.py measure` exactly (18/18) —
+  none came in over the 2,000-token budget (the largest is 1,249),
+  so no pruning was needed. `studio-help` lists all 18 skills and
+  grew 12,262 → 12,747 tokens — still the one budget exception, its
+  recorded count updated.
+- **Proof run:** the full Start-and-plan loop run on a fresh feature
+  (monthly statements for the loans app) in a fresh temp repo, using
+  only the new skills — discovery → brainstorm → feasibility →
+  success-criteria → stakeholder-map → kickoff → brief → spec →
+  roadmap → milestone-plan → estimate → task-breakdown →
+  dependency-map → assumption-log → risk-register → capacity-plan →
+  backlog-groom → sprint-plan — then one sprint task executed end to
+  end: the statement-data service (`statementRows`, Node 24 stdlib
+  only) with **8/8 tests green**, including the float trap the
+  fixtures were designed to catch (10010 × 9% / 12 = 75.075, which a
+  naive round gives as 75.07 — the service returns 75.08, half-up).
+  Sprint-status verdict "on track"; milestone M1 met. Proof saved at
+  `workspace/devpeak-live-tests-proof/phase2-slice4-start-plan/`.
+  Honest limits are recorded in the proof log: a one-person run (no
+  team in the kickoff or retro), risk R1 not retired (the accountant
+  has not confirmed the rounding against the real spreadsheet), M2/M3
+  planned but not built, no live harness run. Evals: 268/268 skills
+  + 110/110 commands, all globals PASS; studio tests 1164/1164.
 
 ## Contributing
 

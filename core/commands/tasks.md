@@ -17,7 +17,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:producer | Splits the milestone into one-job tasks in build order. |
-| 2 | skill:project-brief | Keeps the task list tied to the brief milestones. |
+| 2 | skill:task-breakdown | Writes each task's inputs, outputs, and done-checklist, and checks the order against the dependency-map. |
+| 3 | skill:project-brief | Keeps the task list tied to the brief milestones. |
 
 ## Inputs
 

@@ -18,7 +18,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:producer | Writes the in-list and the out-list for the milestone, and names the expansion trigger. |
-| 2 | skill:project-brief | Records the scope against the brief milestones. |
+| 2 | skill:milestone-plan | Checks the scope against the milestone's exit criteria and records in, out, and the trigger. |
+| 3 | skill:project-brief | Records the scope against the brief milestones. |
 
 ## Inputs
 
