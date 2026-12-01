@@ -13,6 +13,7 @@ build-page, crud-module, a11y-check, threat-model, and pentest-run.
 
 ```bash
 node server.js          # listens on PORT (default 37106)
+curl -s http://127.0.0.1:37106/health   # {"ok":true,"version":"0.1.0"} — the server is up (root / serves the blog home page)
 node --test test.js     # boots the server on a test port and runs the checks
 python3 ../../scripts/peak_security.py review --example blog-cms
 ```

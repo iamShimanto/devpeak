@@ -11,6 +11,16 @@ and prints the true total. It writes studio-tests/last-run.json
 (total, passed, failed, per-file counts, git head, timestamp) —
 the input scripts/eval_report.py reads for the published report.
 Exit 1 on any failure. Stdlib only.
+
+One exclusion exists, and only one: when the environment variable
+DEVPEAK_SKIP_FRESH_INSTALL_TESTS=1 is set, test_fresh_install.py is
+dropped from the suite. That file checks the fresh-install record,
+which is the fresh-install test's own output — the gate it runs
+inside a fresh clone cannot depend on the record existing yet, and
+a skipped test counts as a failure in this runner, so skipping is
+not an option. scripts/fresh_install_test.py sets the variable for
+the clone's gate run only; every other run (developer, CI) runs the
+file, and a missing record fails there.
 """
 import json
 import os
@@ -115,11 +125,28 @@ def aggregate_per_file(result):
     return per_file
 
 
+def _filter_suite(suite, skip_fresh_install):
+    """Drop test_fresh_install when the exclusion is set (see the
+    module docstring). Suites nest, so filter recursively."""
+    if not skip_fresh_install:
+        return suite
+    kept = unittest.TestSuite()
+    for test in suite:
+        if isinstance(test, unittest.TestSuite):
+            kept.addTest(_filter_suite(test, skip_fresh_install))
+        elif not test.id().split(".")[0] == "test_fresh_install":
+            kept.addTest(test)
+    return kept
+
+
 def main():
     sys.path.insert(0, TESTS_DIR)
     loader = unittest.TestLoader()
     suite = loader.discover(start_dir=TESTS_DIR, pattern="test_*.py",
                             top_level_dir=TESTS_DIR)
+    suite = _filter_suite(
+        suite,
+        os.environ.get("DEVPEAK_SKIP_FRESH_INSTALL_TESTS") == "1")
     runner = unittest.TextTestRunner(
         verbosity=1, resultclass=CountingResult)
     result = runner.run(suite)

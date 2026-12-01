@@ -16,8 +16,13 @@ node --test test.js      # checks the files on disk (no server, no network)
 python3 ../../scripts/peak_security.py review --example landing-page
 ```
 
-Serve the folder with any static host to see the page. There is no
-server.js — this example has no backend by design.
+Serve the folder with any static host to see the page — for example:
+
+```bash
+python3 -m http.server 8000   # then open http://127.0.0.1:8000/
+```
+
+There is no server.js — this example has no backend by design.
 
 ## Data
 
@@ -35,6 +40,7 @@ nothing is stored, and there is nothing kept to delete.
 
 ## What ran vs written-only
 
-- Ran here: `node --test test.js` (5 tests).
+- Ran here: `node --test test.js` (5 tests). The page was served with
+  `python3 -m http.server` and `index.html` answered HTTP 200.
 - Written-only: the rendered page itself was not opened in a browser
-  in this run; the files were checked on disk only.
+  in this run; the files were checked on disk and served once only.

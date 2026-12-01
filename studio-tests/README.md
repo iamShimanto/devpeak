@@ -33,8 +33,9 @@ always deliberate.
 | `test_memory.py` | 11 | Peak Memory flows in a fresh temp dir — init, session, fact, propose, approve, reject, prune, list, search, self-test (pending instincts are never searchable) |
 | `test_context.py` | 198 | The budget gate per skill (191) + pack/prune/retrieve/record/report flows |
 | `test_commands.py` | 111 | Every command in the generated index and the quick reference |
+| `test_fresh_install.py` | 16 | The fresh-install record exists and passed; every gate step in the fresh clone exited 0; every harness install inside the 5-minute budget; the published doc matches a fresh render; the `--skip-fresh-install-check` flag works (excluded from the clone's gate run via `DEVPEAK_SKIP_FRESH_INSTALL_TESTS=1` — see that file's docstring) |
 
-**Total: 971 checks, 0 fail.**
+**Total: 987 checks, 0 fail.**
 
 ## How the counts grow
 

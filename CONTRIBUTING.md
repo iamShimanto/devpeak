@@ -111,6 +111,15 @@ exactly. CI runs the same four commands plus a sync-drift check, PeakShield
 fixture tests, and hook tests, and it fails the PR if a generated file
 differs from what sync produces.
 
+## Questions and discussions
+
+Not sure whether something is a bug, a feature, or a misunderstanding?
+Ask in
+[GitHub Discussions](https://github.com/iamShimanto/devpeak/discussions)
+first — ideas, "how do I…", and "should the studio do X?" belong there,
+not in the issue tracker. Good first issues live in
+`docs/GOOD-FIRST-ISSUES.md`; start there if you want a first change.
+
 ## Pull requests
 
 - One change per PR, with a short description of what it does and how you

@@ -104,6 +104,18 @@ jobs:
         # `python3 scripts/eval_report.py` locally and commit it.
         run: python3 scripts/eval_report.py --check
 
+      - name: Fresh-install test — clone, gate, one install per harness
+        # The Phase 14 fresh-install test: clones this repo into a
+        # fresh temp dir, runs the full gate inside the clone, then
+        # installs each harness view into a fresh empty project the
+        # way the README says to. It rewrites
+        # scripts/fresh-install-results.json and docs/FRESH-INSTALL.md
+        # in this checkout (uncommitted — CI only verifies the test
+        # passes on this commit; the committed record is refreshed
+        # by running the test locally before a release).
+        # This is a test of the harness views, not a live harness run.
+        run: python3 scripts/fresh_install_test.py
+
       - name: Peak Memory end-to-end — init, fact, session, instinct, search
         # The memory CLI proves its own flow in a fresh temp dir:
         # a fact records, a duplicate is refused, an instinct is

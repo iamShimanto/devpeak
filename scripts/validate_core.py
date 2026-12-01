@@ -48,6 +48,10 @@ Checks:
   - no file or directory name contains phase / step / numbered-prefix
     patterns (phase names belong in the changelog, not in the tree)
   - every relative .md link in core files resolves to an existing file
+  - the coverage audit files match a fresh generation, the published
+    eval report matches the latest runs, and the fresh-install record
+    (results JSON + docs/FRESH-INSTALL.md) exists, passed, and matches
+    a fresh render from the JSON
 
 Usage:
   python3 scripts/validate_core.py        (run from the repo root)
@@ -167,13 +171,19 @@ def has_anatomy_section(body, words):
 
 
 class Checker:
-    def __init__(self, skip_report_check=False):
+    def __init__(self, skip_report_check=False, skip_fresh_install_check=False):
         # skip_report_check: the eval harness regenerates the report
         # at the end of its own run, so its in-run validate must not
         # fail on the previous run's report (see run_evals.py). The
         # standalone run — and CI — always checks the report.
+        # skip_fresh_install_check: the fresh-install test runs this
+        # validator inside a fresh clone, and the record it produces
+        # is the test's own output — the clone's gate cannot depend
+        # on it existing yet (see scripts/fresh_install_test.py).
+        # The standalone run — and CI — always checks the record.
         self.errors = []
         self.skip_report_check = skip_report_check
+        self.skip_fresh_install_check = skip_fresh_install_check
         self.counts = {"agents": 0, "skills": 0, "rules": 0, "commands": 0}
 
     def fail(self, message):
@@ -1108,6 +1118,48 @@ class Checker:
             self.fail("docs/EVAL-REPORT.md is stale — run "
                       "scripts/eval_report.py")
 
+    # -------------------------------------- fresh install (Phase 14)
+    def check_fresh_install(self):
+        """The fresh-install record is present, true and fresh: the
+        results JSON exists and its run passed, and the published doc
+        matches a fresh render from that JSON except for the timestamp
+        line. The record names the commit it was run on; a later
+        commit does not fail this check (the record is the last
+        release run, re-run by the CI fresh-install step), but the
+        doc must never claim a commit it was not run on."""
+        results_path = os.path.join(ROOT, "scripts",
+                                    "fresh-install-results.json")
+        doc_path = os.path.join(ROOT, "docs", "FRESH-INSTALL.md")
+        if not os.path.isfile(results_path):
+            self.fail("scripts/fresh-install-results.json is missing — "
+                      "run scripts/fresh_install_test.py")
+            return
+        if not os.path.isfile(doc_path):
+            self.fail("docs/FRESH-INSTALL.md is missing — run "
+                      "scripts/fresh_install_test.py")
+            return
+        try:
+            data = json.loads(read_text(results_path))
+        except ValueError as exc:
+            self.fail("scripts/fresh-install-results.json is not valid "
+                      "JSON: %s" % exc)
+            return
+        if not data.get("commit"):
+            self.fail("fresh-install results name no commit")
+        if not data.get("pass"):
+            self.fail("fresh-install results record a failed run")
+        try:
+            sys.path.insert(0, os.path.join(ROOT, "scripts"))
+            import fresh_install_test
+            fresh = fresh_install_test.render_doc(data)
+        except Exception as exc:  # noqa: BLE001 — a broken import is a fail
+            self.fail("docs/FRESH-INSTALL.md cannot be rendered: %s" % exc)
+            return
+        if fresh_install_test.normalize(read_text(doc_path)) != \
+                fresh_install_test.normalize(fresh):
+            self.fail("docs/FRESH-INSTALL.md is stale — run "
+                      "scripts/fresh_install_test.py")
+
     # ------------------------------------------------------------ run
     def run(self):
         print("validate_core: checking core/ ...")
@@ -1126,6 +1178,8 @@ class Checker:
         self.check_names()
         self.check_links()
         self.check_coverage()
+        if not self.skip_fresh_install_check:
+            self.check_fresh_install()
         if not self.skip_report_check:
             self.check_eval_report()
         if self.errors:
@@ -1149,5 +1203,11 @@ if __name__ == "__main__":
                         help="Skip the eval-report freshness check "
                              "(for the eval harness, which regenerates "
                              "the report at the end of its own run).")
+    parser.add_argument("--skip-fresh-install-check", action="store_true",
+                        help="Skip the fresh-install record check "
+                             "(for the fresh-install test, which "
+                             "produces the record it would check).")
     args = parser.parse_args()
-    sys.exit(Checker(skip_report_check=args.skip_report_check).run())
+    sys.exit(Checker(skip_report_check=args.skip_report_check,
+                     skip_fresh_install_check=args.skip_fresh_install_check
+                     ).run())

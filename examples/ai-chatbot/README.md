@@ -15,6 +15,7 @@ prompt-injection-review.
 
 ```bash
 node server.js          # listens on PORT (default 37105)
+curl -s http://127.0.0.1:37105/health   # {"ok":true,"version":"0.1.0"} — the server is up (root / has no route and answers 404 by design)
 node --test test.js     # boots the server on a test port and runs the checks
 python3 ../../scripts/peak_security.py review --example ai-chatbot
 ```
