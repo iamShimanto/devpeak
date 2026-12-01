@@ -2,9 +2,9 @@
 
 # Fresh-install test
 
-Generated: 2026-12-01T15:09:01Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
+Generated: 2026-12-01T15:40:40Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
 
-What this is: a clone of DevPeak at commit `8f914965b6c94bc2f3aa8af424a27eb32b97f239` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
+What this is: a clone of DevPeak at commit `24085a456dc4b2ac876f684dd8704aa866d66ddc` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
 
 What this is NOT: a live harness run. No live harness exists on the machine that ran this (Codex CLI is not logged in; Claude Code and Antigravity CLIs are absent; Gemini CLI 0.71.1 is installed but not authenticated), so the harness rows test the generated VIEWS — the files a harness reads — not a run through a harness. For Gemini CLI the install test proves the generated view + the hook's BeforeTool JSON protocol, not a live Gemini run. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
 
@@ -12,25 +12,26 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 
 | Step | Seconds | Exit |
 | --- | --- | --- |
-| validate_core | 0.8 | 0 |
-| sync_harnesses | 0.3 | 0 |
+| validate_core | 0.5 | 0 |
+| sync_harnesses | 0.2 | 0 |
 | sync_drift | 0.1 | 0 |
-| studio_tests | 18.9 | 0 |
-| run_evals | 31.9 | 0 |
-| eval_report_check | 0.1 | 0 |
-| peak_shield | 1.7 | 0 |
+| studio_tests | 12.9 | 0 |
+| run_evals | 28.1 | 0 |
+| eval_report_check | 0.0 | 0 |
+| peak_shield | 1.1 | 0 |
 | coverage_check | 0.1 | 0 |
-| **Total** | **53.9** | — |
+| **Total** | **43.0** | — |
 
 ## Harness installs — budget 5 minutes each
 
 | Harness | Install (s) | Within budget | Result |
 | --- | --- | --- | --- |
-| Claude Code | 0.3 | yes | PASS |
-| Codex | 1.1 | yes | PASS |
-| Google Antigravity | 0.3 | yes | PASS |
-| Cursor / OpenCode | 0.6 | yes | PASS |
-| Gemini CLI | 1.0 | yes | PASS |
+| Claude Code | 0.2 | yes | PASS |
+| Codex | 0.5 | yes | PASS |
+| Google Antigravity | 0.2 | yes | PASS |
+| Cursor / OpenCode | 0.2 | yes | PASS |
+| Gemini CLI | 0.3 | yes | PASS |
+| Qoder CLI | 0.3 | yes | PASS |
 
 ### Claude Code
 
@@ -81,7 +82,20 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 - hook_passed_clean: True
 - hook_wiring: .gemini/settings.json
 
+### Qoder CLI
+
+- .qoder/agents: 110
+- .qoder/commands: 110
+- .qoder/rules: 35
+- .qoder/skills: 316
+- hook_blocked_secret: True
+- hook_passed_clean: True
+- hook_qoder_clean: 0
+- hook_qoder_edit-secret: 2
+- hook_qoder_secret: 2
+- hook_wiring: .qoder/settings.json
+
 ## Verdict
 
-**PASS** — clone 4.6 s, gate 53.9 s, slowest harness install 1.1 s (budget 300 s).
+**PASS** — clone 3.8 s, gate 43.0 s, slowest harness install 0.5 s (budget 300 s).
 

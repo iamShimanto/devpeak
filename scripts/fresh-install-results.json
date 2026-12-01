@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-01T15:09:01Z",
-  "commit": "8f914965b6c94bc2f3aa8af424a27eb32b97f239",
+  "generated_at": "2026-12-01T15:40:40Z",
+  "commit": "24085a456dc4b2ac876f684dd8704aa866d66ddc",
   "dirty": false,
-  "clone_seconds": 4.6,
+  "clone_seconds": 3.8,
   "gate": [
     {
       "step": "validate_core",
-      "seconds": 0.8,
+      "seconds": 0.5,
       "exit": 0
     },
     {
       "step": "sync_harnesses",
-      "seconds": 0.3,
+      "seconds": 0.2,
       "exit": 0
     },
     {
@@ -21,22 +21,22 @@
     },
     {
       "step": "studio_tests",
-      "seconds": 18.9,
+      "seconds": 12.9,
       "exit": 0
     },
     {
       "step": "run_evals",
-      "seconds": 31.9,
+      "seconds": 28.1,
       "exit": 0
     },
     {
       "step": "eval_report_check",
-      "seconds": 0.1,
+      "seconds": 0.0,
       "exit": 0
     },
     {
       "step": "peak_shield",
-      "seconds": 1.7,
+      "seconds": 1.1,
       "exit": 0
     },
     {
@@ -45,11 +45,11 @@
       "exit": 0
     }
   ],
-  "gate_seconds": 53.9,
+  "gate_seconds": 43.0,
   "harnesses": [
     {
       "harness": "Claude Code",
-      "install_seconds": 0.3,
+      "install_seconds": 0.2,
       "within_budget": true,
       "checks": {
         ".claude/skills": 316,
@@ -63,7 +63,7 @@
     },
     {
       "harness": "Codex",
-      "install_seconds": 1.1,
+      "install_seconds": 0.5,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -79,7 +79,7 @@
     },
     {
       "harness": "Google Antigravity",
-      "install_seconds": 0.3,
+      "install_seconds": 0.2,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -93,7 +93,7 @@
     },
     {
       "harness": "Cursor / OpenCode",
-      "install_seconds": 0.6,
+      "install_seconds": 0.2,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -106,7 +106,7 @@
     },
     {
       "harness": "Gemini CLI",
-      "install_seconds": 1.0,
+      "install_seconds": 0.3,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -120,9 +120,27 @@
         "hook_passed_clean": true
       },
       "failures": []
+    },
+    {
+      "harness": "Qoder CLI",
+      "install_seconds": 0.3,
+      "within_budget": true,
+      "checks": {
+        ".qoder/skills": 316,
+        ".qoder/agents": 110,
+        ".qoder/commands": 110,
+        ".qoder/rules": 35,
+        "hook_wiring": ".qoder/settings.json",
+        "hook_qoder_secret": 2,
+        "hook_qoder_clean": 0,
+        "hook_qoder_edit-secret": 2,
+        "hook_blocked_secret": true,
+        "hook_passed_clean": true
+      },
+      "failures": []
     }
   ],
-  "install_seconds_max": 1.1,
+  "install_seconds_max": 0.5,
   "install_budget_s": 300,
   "pass": true
 }
