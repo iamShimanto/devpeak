@@ -540,6 +540,57 @@ locally; the release notes and announcement state the true coverage
 instead of claiming the planned 120/320. No new commands in this
 phase.
 
+## Phase 2 remainder — slice 1: Prototype family, the smallest thing that answers the question
+
+Slice 1 finishes the least-built family: Prototype and explore,
+0/12 → 12/12 (95 agents, 203 skills — coverage 208 of 320,
+65.0%). The plan names 6 of the 12 (prototype, spike,
+poc-to-production, cut-scope, mvp-scope, experiment) and leaves
+6 slots unnamed ("+ 6 more"); the slice names those 6 — wireframe,
+clickable-prototype, stub-api, prototype-review, demo-prototype,
+prototype-measure — and records them as slice-named in
+`scripts/validate_data.py` and the coverage audit, never as
+plan-named. No new agents: the prototyper already exists in the
+Docs + process roster. No new commands: the plan names none for
+this family.
+
+Each skill follows the v6 anatomy (frontmatter with invoked-by
+and cost, Purpose, Inputs, numbered Steps, Outputs, Skip excuses,
+Red flags, a golden run with all five markers, Done means), and
+each states its distinction from its near neighbour in its own
+file — prototype vs spike (a working thing a user can touch vs a
+written answer), experiment vs experiment-design (runs the
+experiment vs designs it), cut-scope vs mvp-scope (shrinks an
+existing scope vs defines the floor), wireframe vs
+clickable-prototype (static layout vs interactive flow),
+prototype-review vs code-review (judges a prototype against its
+question vs reviews production code), prototype-measure vs
+experiment and context-measure (judges the prototype against its
+original question vs runs a control-vs-variant test vs measures
+tokens). The validator enforces all nine distinction lines, so a
+later edit cannot silently drop one. Every skill's Context line
+is measured, not guessed — 12/12 match
+`scripts/peak_context.py measure` exactly.
+
+The proof is the family's own proof: a clickable loans prototype
+built following only the 12 new skills, in a fresh temp repo —
+floor (mvp-scope) → cut record (cut-scope) → wireframe → spike
+report (spike) → stub API (stub-api) → clickable flow
+(clickable-prototype) → measurement (prototype-measure) →
+verdict (prototype-review) → gate (poc-to-production) → demo
+(demo-prototype), with the experiment (experiment) run as a
+scripted control-vs-variant walk. The verifier (`verify.js`,
+stdlib Node) ran 13/13 checks green on the first run: every link
+leads somewhere, the stub answers the contract, the apply form
+reaches the confirmation, no backend anywhere. The proof log
+records its two honest limits in writing: the stranger-timing
+criterion was proved mechanically, not by a timed human run
+(still owed before the rebuild), and the email-first experiment
+lost on step count with no real users, so no preference is
+claimed. The gate on the prototype itself returned rebuild
+properly, NOT ship. Proof log + project:
+`workspace/devpeak-live-tests-proof/phase2-slice1-prototype/`.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
@@ -619,8 +670,12 @@ budget), the Codex pre-commit no-op fixed, all 12 examples cleaned
 and re-run (84 tests, 0 fail), the community files, the head-to-head
 published (star counts checked live on 1 Dec 2026), the changelog
 and announcement with the true coverage, and the v1.0.0 tag created
-locally. Next comes the Phase 2 remainder — the ~66 build-family
-skills still missing (the Prototype family first, 0/12) — then the
+locally. The Phase 2 remainder has begun — slice 1 finished the
+Prototype family (12/12: the 6 plan-named skills plus 6 slots the
+plan left unnamed, named in the slice), proven by a clickable
+loans prototype built from the 12 new skills alone (13/13 checks
+green). Next slices take the remaining ~112 missing skills family
+by family — then the
 harness waves (Gemini CLI, Qoder, Kimi Code, Zed, then VS
 Code/Copilot, Qwen, Trae, Kiro, then CodeBuddy, Grok, OpenClaw, Pi,
 Adal, Hermes), each with a golden run in that harness, not just a

@@ -159,6 +159,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 49,
+      "full_tokens": 1097,
+      "name": "clickable-prototype",
+      "over_budget": false
+    },
+    {
       "description_tokens": 51,
       "full_tokens": 1866,
       "name": "code-review",
@@ -255,9 +261,21 @@
       "over_budget": false
     },
     {
+      "description_tokens": 46,
+      "full_tokens": 1004,
+      "name": "cut-scope",
+      "over_budget": false
+    },
+    {
       "description_tokens": 48,
       "full_tokens": 975,
       "name": "deep-links",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 57,
+      "full_tokens": 1028,
+      "name": "demo-prototype",
       "over_budget": false
     },
     {
@@ -378,6 +396,12 @@
       "description_tokens": 54,
       "full_tokens": 1030,
       "name": "example-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 960,
+      "name": "experiment",
       "over_budget": false
     },
     {
@@ -699,6 +723,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 38,
+      "full_tokens": 1007,
+      "name": "mvp-scope",
+      "over_budget": false
+    },
+    {
       "description_tokens": 69,
       "full_tokens": 1963,
       "name": "nextjs-app-router",
@@ -783,6 +813,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 30,
+      "full_tokens": 958,
+      "name": "poc-to-production",
+      "over_budget": false
+    },
+    {
       "description_tokens": 40,
       "full_tokens": 1177,
       "name": "postmortem",
@@ -828,6 +864,24 @@
       "description_tokens": 43,
       "full_tokens": 913,
       "name": "prompt-versioning",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 872,
+      "name": "prototype",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 66,
+      "full_tokens": 1073,
+      "name": "prototype-measure",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 61,
+      "full_tokens": 1095,
+      "name": "prototype-review",
       "over_budget": false
     },
     {
@@ -1035,6 +1089,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 40,
+      "full_tokens": 922,
+      "name": "spike",
+      "over_budget": false
+    },
+    {
       "description_tokens": 45,
       "full_tokens": 1733,
       "name": "start",
@@ -1059,8 +1119,14 @@
       "over_budget": false
     },
     {
+      "description_tokens": 64,
+      "full_tokens": 1018,
+      "name": "stub-api",
+      "over_budget": false
+    },
+    {
       "description_tokens": 42,
-      "full_tokens": 10792,
+      "full_tokens": 11109,
       "name": "studio-help",
       "over_budget": true
     },
@@ -1140,6 +1206,12 @@
       "description_tokens": 44,
       "full_tokens": 917,
       "name": "webhook-consume",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1047,
+      "name": "wireframe",
       "over_budget": false
     },
     {

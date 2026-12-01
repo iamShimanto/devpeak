@@ -1,8 +1,8 @@
 {
   "budget_tokens": 2000,
-  "generated_at": "2026-12-01T11:20:39.055971Z",
+  "generated_at": "2026-12-01T11:35:57.097513Z",
   "generated_by": "scripts/run_evals.py",
-  "git_head": "de856e9",
+  "git_head": "5c62e50",
   "harnesses": [
     "claude-code",
     "codex",
@@ -87,7 +87,7 @@
       "name": "agent-build",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -191,7 +191,7 @@
       "name": "ai-privacy",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -269,7 +269,7 @@
       "name": "api-client-gen",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -295,7 +295,7 @@
       "name": "api-docs",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -321,7 +321,7 @@
       "name": "api-explore",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "high",
@@ -373,7 +373,7 @@
       "name": "auth-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -413,7 +413,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "codex": {
@@ -425,7 +425,7 @@
       "name": "backup-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -477,7 +477,7 @@
       "name": "bug-fix",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -529,7 +529,7 @@
       "name": "build-component",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0008
     },
     {
       "cost": "medium",
@@ -555,7 +555,7 @@
       "name": "build-fix",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -581,7 +581,7 @@
       "name": "build-form",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -633,7 +633,7 @@
       "name": "changelog",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -686,6 +686,32 @@
       "over_budget": false,
       "static_eval": "PASS",
       "static_eval_seconds": 0.0003
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 49,
+      "full_tokens": 1097,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "clickable-prototype",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -841,7 +867,7 @@
       "name": "context-measure",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "low",
@@ -945,7 +971,7 @@
       "name": "context-retrieve",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -971,7 +997,7 @@
       "name": "contract-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -1075,7 +1101,7 @@
       "name": "cost-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -1104,6 +1130,32 @@
       "static_eval_seconds": 0.0004
     },
     {
+      "cost": "low",
+      "description_tokens": 46,
+      "full_tokens": 1004,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "cut-scope",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0002
+    },
+    {
       "cost": "medium",
       "description_tokens": 48,
       "full_tokens": 975,
@@ -1125,6 +1177,32 @@
         }
       },
       "name": "deep-links",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 57,
+      "full_tokens": 1028,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "demo-prototype",
       "over_budget": false,
       "static_eval": "PASS",
       "static_eval_seconds": 0.0002
@@ -1167,7 +1245,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "codex": {
@@ -1179,7 +1257,7 @@
       "name": "dependency-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -1309,7 +1387,7 @@
       "name": "django-orm",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -1465,7 +1543,7 @@
       "name": "docs-gap",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -1647,6 +1725,32 @@
       "name": "example-scan",
       "over_budget": false,
       "static_eval": "PASS",
+      "static_eval_seconds": 0.0003
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 48,
+      "full_tokens": 960,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "experiment",
+      "over_budget": false,
+      "static_eval": "PASS",
       "static_eval_seconds": 0.0002
     },
     {
@@ -1699,7 +1803,7 @@
       "name": "fastapi-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -1881,7 +1985,7 @@
       "name": "go-concurrency",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -1907,7 +2011,7 @@
       "name": "go-services",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "high",
@@ -2150,7 +2254,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "claude-code": {
@@ -2233,7 +2337,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -2280,7 +2384,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "claude-code": {
@@ -2290,14 +2394,14 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
       "name": "laravel-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -2323,7 +2427,7 @@
       "name": "launch-checklist",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -2394,14 +2498,14 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
       "name": "llm-caching",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -2453,7 +2557,7 @@
       "name": "llm-feature",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -2479,7 +2583,7 @@
       "name": "llm-streaming",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "high",
@@ -2505,7 +2609,7 @@
       "name": "load-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -2531,7 +2635,7 @@
       "name": "logging-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -2557,7 +2661,7 @@
       "name": "maps-integrate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -2661,7 +2765,7 @@
       "name": "migration-guide",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -2687,7 +2791,7 @@
       "name": "mobile-accessibility",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -2739,7 +2843,7 @@
       "name": "mobile-error-states",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -2765,7 +2869,7 @@
       "name": "mobile-forms",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -3028,6 +3132,32 @@
       "static_eval_seconds": 0.0003
     },
     {
+      "cost": "low",
+      "description_tokens": 38,
+      "full_tokens": 1007,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "mvp-scope",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0006
+    },
+    {
       "cost": "medium",
       "description_tokens": 69,
       "full_tokens": 1963,
@@ -3051,7 +3181,7 @@
       "name": "nextjs-app-router",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "medium",
@@ -3129,7 +3259,7 @@
       "name": "node-queues",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "high",
@@ -3155,7 +3285,7 @@
       "name": "oauth-integrate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -3169,7 +3299,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -3181,7 +3311,7 @@
       "name": "offline-sync",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -3259,7 +3389,7 @@
       "name": "pattern-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -3392,6 +3522,32 @@
       "static_eval_seconds": 0.0002
     },
     {
+      "cost": "high",
+      "description_tokens": 30,
+      "full_tokens": 958,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "poc-to-production",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0002
+    },
+    {
       "cost": "medium",
       "description_tokens": 40,
       "full_tokens": 1177,
@@ -3493,7 +3649,7 @@
       "name": "project-brief",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -3585,7 +3741,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "codex": {
@@ -3595,6 +3751,84 @@
         }
       },
       "name": "prompt-versioning",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 47,
+      "full_tokens": 872,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "prototype",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 66,
+      "full_tokens": 1073,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "prototype-measure",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 61,
+      "full_tokens": 1095,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "prototype-review",
       "over_budget": false,
       "static_eval": "PASS",
       "static_eval_seconds": 0.0002
@@ -3649,7 +3883,7 @@
       "name": "queue-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -3753,7 +3987,7 @@
       "name": "react-native-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -3831,7 +4065,7 @@
       "name": "refactor",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -3857,7 +4091,7 @@
       "name": "release",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -3909,7 +4143,7 @@
       "name": "release-rollout",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -3935,7 +4169,7 @@
       "name": "remember",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4065,7 +4299,7 @@
       "name": "rollback-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -4143,7 +4377,7 @@
       "name": "rust-services",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -4169,7 +4403,7 @@
       "name": "schema-design",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -4365,7 +4599,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -4485,6 +4719,32 @@
     },
     {
       "cost": "low",
+      "description_tokens": 40,
+      "full_tokens": 922,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "spike",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "low",
       "description_tokens": 45,
       "full_tokens": 1733,
       "harness": {
@@ -4507,7 +4767,7 @@
       "name": "start",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -4559,7 +4819,7 @@
       "name": "storage-integrate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4589,8 +4849,34 @@
     },
     {
       "cost": "low",
+      "description_tokens": 64,
+      "full_tokens": 1018,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "stub-api",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "low",
       "description_tokens": 42,
-      "full_tokens": 10792,
+      "full_tokens": 11109,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4599,19 +4885,19 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0004,
           "status": "PASS"
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0003,
           "status": "PASS"
         }
       },
       "name": "studio-help",
       "over_budget": true,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0025
+      "static_eval_seconds": 0.0028
     },
     {
       "cost": "high",
@@ -4767,7 +5053,7 @@
       "name": "tutorial-writer",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -4845,7 +5131,7 @@
       "name": "uptime-slo",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -4871,7 +5157,7 @@
       "name": "user-guide",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -4923,7 +5209,7 @@
       "name": "vue-patterns",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -4947,6 +5233,32 @@
         }
       },
       "name": "webhook-consume",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0003
+    },
+    {
+      "cost": "low",
+      "description_tokens": 44,
+      "full_tokens": 1047,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "wireframe",
       "over_budget": false,
       "static_eval": "PASS",
       "static_eval_seconds": 0.0003
@@ -4979,13 +5291,13 @@
     }
   ],
   "summary": {
-    "harness_cells": 573,
-    "harness_pass": 573,
+    "harness_cells": 609,
+    "harness_pass": 609,
     "over_budget": [
       "studio-help"
     ],
-    "skills": 191,
-    "static_pass": 191,
-    "total_seconds": 0.112
+    "skills": 203,
+    "static_pass": 203,
+    "total_seconds": 0.119
   }
 }

@@ -780,7 +780,7 @@ See [docs/EVALS.md](docs/EVALS.md) for how evals work,
 [docs/EVAL-REPORT.md](docs/EVAL-REPORT.md) for the published report
 — generated from a real run, never hand-written.
 
-Current: 95 agents, 191 skills, 35 rules, 110 commands, 180 templates.
+Current: 95 agents, 203 skills, 35 rules, 110 commands, 180 templates.
 
 - **Coverage audit (new):** `scripts/coverage.py` generates
   `core/skills/INDEX.md`, `core/agents/INDEX.md` and
@@ -903,6 +903,52 @@ for the release announcement (draft — not published anywhere yet).
   ships as-is or waits for the remainder is a decision for the
   maintainer, recorded in the announcement and the changelog, not
   assumed here.
+
+## Phase 2 remainder — slice 1: Prototype family (12 skills)
+
+The first slice of the Phase 2 remainder finishes the least-built
+family: Prototype and explore, 0/12 → 12/12. Current: 95 agents,
+203 skills, 35 rules, 110 commands, 180 templates. Coverage:
+208 of 320 (65.0%), 112 skills still missing (36 named in the
+plan, 76 unnamed slots).
+
+- **The 12 skills:** the 6 the plan names — prototype, spike,
+  poc-to-production, cut-scope, mvp-scope, experiment — plus the
+  6 slots the plan leaves unnamed ("+ 6 more"), named in this
+  slice: wireframe, clickable-prototype, stub-api,
+  prototype-review, demo-prototype, prototype-measure. No new
+  agents (the prototyper already exists in the Docs + process
+  roster) and no new commands (the plan names none for this
+  family).
+- **Validators extended:** `validate_core.py` gains
+  `check_prototype()` — the 12 skills, the prototyper agent, and
+  the distinction lines between near neighbours (prototype vs
+  spike, experiment vs experiment-design, cut-scope vs mvp-scope,
+  wireframe vs clickable-prototype, prototype-review vs
+  code-review, prototype-measure vs experiment and
+  context-measure). The coverage audit regenerates with the
+  family at 12/12. `studio-help` lists all 12 in the roster
+  (203 skills) and grew to 11,109 tokens — still the one
+  context-budget exception, its recorded token count updated in
+  `scripts/context-budget-exceptions.json`.
+- **Proof run:** a clickable loans prototype built following only
+  the 12 new skills, in a fresh temp repo (proof log + project
+  saved under `workspace/devpeak-live-tests-proof/
+  phase2-slice1-prototype/`): floor → wireframe → stub API →
+  clickable flow → measurement → review → gate → demo. The
+  verifier (`verify.js`, stdlib Node) ran **13/13 checks green
+  on the first run** — every link leads somewhere, the stub
+  answers the contract (5 loans, not-found error), the apply
+  form reaches the confirmation, no backend anywhere. Two
+  honest limits are recorded in the proof itself: the
+  stranger-timing criterion was proved mechanically, not by a
+  timed human run (still owed before the rebuild), and the
+  email-first experiment lost on step count (2 vs 1) with no
+  real users, so no preference is claimed. The
+  poc-to-production gate on the prototype itself returned
+  rebuild properly, NOT ship — every gate failed, as it should.
+  Evals: 203/203 skills + 110/110 commands, all globals PASS;
+  studio tests 1014/1014.
 
 ## Contributing
 

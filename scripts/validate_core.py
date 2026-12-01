@@ -41,6 +41,12 @@ Checks:
     when-to-use notes, scripts/peak_ship.py exists, /docker and /ci
     chain the new crew and carry no Requires note, and the ship
     commands chain the new skills
+  - Prototype and explore is complete: the 12 Prototype-family skills
+    exist, the prototyper agent exists, and the distinction lines
+    between near-neighbour skills (prototype vs spike, experiment vs
+    experiment-design, cut-scope vs mvp-scope, wireframe vs
+    clickable-prototype, prototype-review vs code-review,
+    prototype-measure vs experiment and context-measure) stay visible
   - no harness model names anywhere in core/ (opus, sonnet, haiku, gemini,
     carbon, neon, hydrogen, gpt-4, gpt-5, claude -- case-insensitive).
     The word "claude" is allowed only in adapters/ and scripts/, never
@@ -70,7 +76,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from validate_data import (
     AI_AGENTS, AI_SKILLS, AI_TEMPLATES, CONTEXT_SKILLS,
     DOCS_AGENTS, DOCS_SKILLS, GROWTH_SKILLS, INTEGRATION_SKILLS,
-    MOBILE_SKILLS, MOBILE_TEMPLATES, RESEARCH_AGENTS,
+    MOBILE_SKILLS, MOBILE_TEMPLATES, PROTOTYPE_AGENTS,
+    PROTOTYPE_SKILLS, RESEARCH_AGENTS,
     RESEARCH_SKILLS, RESEARCH_TEMPLATES, SECURITY_AGENTS,
     SECURITY_EXAMPLES, SECURITY_SKILLS, SECURITY_TEMPLATES,
     SHIP_AGENTS, SHIP_SKILLS, SHIP_TEMPLATES, TEMPLATE_GROUPS)
@@ -953,6 +960,57 @@ class Checker:
                     self.fail("core/commands/%s.md: its Chain must name "
                               "%s" % (command, ref))
 
+    def check_prototype(self):
+        """Prototype and explore (Phase 2 remainder, slice 1): the 12
+        family skills exist, the prototyper agent exists, and the
+        distinction lines between near-neighbour skills stay visible,
+        so no two are ever confused."""
+        for name in PROTOTYPE_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Prototype and explore family is missing skill "
+                          "%r" % name)
+        for name in PROTOTYPE_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("Prototype and explore family is missing agent "
+                          "%r" % name)
+        distinctions = (
+            ("prototype", "spike",
+             "a prototype is a working thing a user can touch; a spike "
+             "investigates and writes an answer"),
+            ("experiment", "experiment-design",
+             "experiment runs the controlled experiment; "
+             "experiment-design designs it"),
+            ("cut-scope", "mvp-scope",
+             "cut-scope shrinks an existing scope; mvp-scope defines "
+             "the floor"),
+            ("mvp-scope", "cut-scope",
+             "mvp-scope defines the floor; cut-scope shrinks an "
+             "existing scope"),
+            ("wireframe", "clickable-prototype",
+             "a wireframe is static low-fidelity layout; a "
+             "clickable-prototype is interactive with fake data"),
+            ("clickable-prototype", "wireframe",
+             "a clickable-prototype is interactive with fake data; a "
+             "wireframe is static low-fidelity layout"),
+            ("prototype-review", "code-review",
+             "prototype-review judges a prototype against its "
+             "question; code-review reviews production code"),
+            ("prototype-measure", "experiment",
+             "prototype-measure judges the prototype against its "
+             "original question; experiment runs a control-vs-variant "
+             "test"),
+            ("prototype-measure", "context-measure",
+             "prototype-measure judges the prototype; context-measure "
+             "measures tokens"),
+        )
+        for skill, other, _why in distinctions:
+            path = os.path.join(CORE_SKILLS, skill, "SKILL.md")
+            if os.path.isfile(path) and other not in read_text(path):
+                self.fail("core/skills/%s/SKILL.md: must name %r, so the "
+                          "two are never confused" % (skill, other))
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -1174,6 +1232,7 @@ class Checker:
         self.check_ship()
         self.check_mobile_ai()
         self.check_docs_growth_integrations()
+        self.check_prototype()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

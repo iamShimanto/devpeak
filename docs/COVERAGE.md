@@ -21,7 +21,7 @@ built here and not claimed here.
 | Integrations | 8 | 8 | 0 |
 | Memory and learning | 10 | 10 | 0 |
 | Mobile | 16 | 16 | 0 |
-| Prototype and explore | 12 | 0 | 12 |
+| Prototype and explore | 12 | 12 | 0 |
 | Quality review | 18 | 7 | 11 |
 | Quality testing | 24 | 7 | 17 |
 | Research | 16 | 16 | 0 |
@@ -31,9 +31,9 @@ built here and not claimed here.
 | Start and plan | 22 | 4 | 18 |
 | Team views | 10 | 10 | 0 |
 
-Plan-family skills present: **196 of 320 (61.2%)**.
+Plan-family skills present: **208 of 320 (65.0%)**.
 
-Plus 5 skills beyond the plan's families (extras, not counted toward the 320): pentest-run and supply-chain-sign (Security depth, Phase 11) and context-measure, context-pin, context-retrieve (Context Engine, Phase 8). Skills on disk total 191.
+Plus 5 skills beyond the plan's families (extras, not counted toward the 320): pentest-run and supply-chain-sign (Security depth, Phase 11) and context-measure, context-pin, context-retrieve (Context Engine, Phase 8). Skills on disk total 203.
 ## Named skills still missing, per family
 
 The plan names only representatives per family; the rest of each gap is unnamed "+ N more" slots. Only the named ones can be listed exactly.
@@ -76,10 +76,9 @@ Complete.
 
 Complete.
 
-### Prototype and explore — 0 of 12 present
+### Prototype and explore — 12 of 12 present
 
-Named and missing: `cut-scope`, `experiment`, `mvp-scope`, `poc-to-production`, `prototype`, `spike`.
-Unnamed slots still to name: 6.
+Complete.
 
 ### Quality review — 7 of 18 present
 
@@ -116,7 +115,7 @@ Unnamed slots still to name: 8.
 ## Two honest findings
 
 1. **Ship is 22 of 24, not 24 of 24.** The plan §8 names `backup-plan` under Data and `load-test` under Quality testing; Phase 9 counted both inside Ship. This audit assigns each skill to exactly one family, following the plan — so Ship has 2 unnamed slots open, and Data and Quality testing each gain one.
-2. **The Prototype family is empty (0 of 12).** No prototype, spike, poc-to-production, cut-scope, mvp-scope, or experiment skill exists yet. It is the least-built family and the first Phase 2 remainder work after Phase 14.
+2. **The Prototype family is complete (12 of 12).** Slice 1 of the Phase 2 remainder built all 12: the 6 plan-named skills (prototype, spike, poc-to-production, cut-scope, mvp-scope, experiment) plus 6 slots the plan left unnamed, named in the slice — wireframe, clickable-prototype, stub-api, prototype-review, demo-prototype, prototype-measure.
 ## Agents — roster by group
 
 | Group | Seats | Present | Missing |
@@ -145,8 +144,8 @@ Roster seats present: **91 of 120**. Missing seats:
 Agents on disk outside the roster: context-engineer, instinct-reviewer, memory-keeper (Phase 6/8 additions) and laravel-framework-specialist — the PHP/Laravel framework seat, which the roster names php-laravel-framework-specialist. That seat exists; only its name differs.
 ## Totals
 
-- Skills on disk: 191 (186 in plan families + 5 extras).
-- Plan coverage: 196 of 320 (61.2%) counting the 10 Team views as commands.
-- Skills still missing: 124 (42 named in the plan, 82 unnamed slots).
+- Skills on disk: 203 (198 in plan families + 5 extras).
+- Plan coverage: 208 of 320 (65.0%) counting the 10 Team views as commands.
+- Skills still missing: 112 (36 named in the plan, 76 unnamed slots).
 - Agents on disk: 95 (91 roster seats + 4 extras).
 - Commands on disk: 110 (including all 10 Team views).

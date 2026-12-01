@@ -136,6 +136,21 @@ DOCS_AGENTS = (
     "technical-writer", "api-documenter", "scaffolder", "prototyper",
     "estimator")
 
+# Prototype and explore (Phase 2 remainder, slice 1). The plan §8
+# names 6 skills (prototype, spike, poc-to-production, cut-scope,
+# mvp-scope, experiment) and leaves 6 slots unnamed ("+ 6 more").
+# The 6 unnamed slots were named in slice 1: wireframe,
+# clickable-prototype, stub-api, prototype-review, demo-prototype,
+# prototype-measure. No new agents: the plan's prototyper agent
+# already exists in the Docs + process roster. No new commands:
+# the plan names none for this family.
+PROTOTYPE_SKILLS = (
+    "prototype", "spike", "poc-to-production", "cut-scope",
+    "mvp-scope", "experiment", "wireframe", "clickable-prototype",
+    "stub-api", "prototype-review", "demo-prototype",
+    "prototype-measure")
+PROTOTYPE_AGENTS = ("prototyper",)
+
 # Evals at scale (Phase 13) — coverage audit data.
 #
 # The Grand Plan v6 §8 names 320 skills in 18 families, but only
@@ -278,7 +293,7 @@ FAMILY_MEMBERS = {
     "Ship and operate": tuple(
         s for s in SHIP_SKILLS if s not in ("backup-plan", "load-test")),
     "Docs and handover": DOCS_SKILLS,
-    "Prototype and explore": (),
+    "Prototype and explore": PROTOTYPE_SKILLS,
     "Memory and learning": (
         "remember", "session-summary", "instinct-create",
         "instinct-review", "memory-search", "context-pack",

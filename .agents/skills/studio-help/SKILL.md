@@ -57,6 +57,21 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - compatibility-scan — check one candidate against the project's stack, versions, and platforms: the matrix, the conflicts.
 - evidence-pack — assemble the citation pack the spec cites: one entry per claim, source URL, version, date checked.
 
+**Prototype and explore**
+
+- prototype — build the smallest working thing that answers one question, meant to be thrown away.
+- spike — run a timeboxed investigation that ends in a written answer, never in production code.
+- poc-to-production — promote a proof of concept to production safely, or kill it, through the four gates.
+- cut-scope — shrink an existing scope to fit a fixed box without cutting the question it must answer.
+- mvp-scope — define the minimum viable slice: the smallest set that still proves value to a real user.
+- experiment — run a controlled experiment on a prototype: control against variant, measured, decided.
+- wireframe — draw low-fidelity screens and the flow between them before any code exists.
+- clickable-prototype — build an interactive prototype a stranger can click through end to end, with no backend.
+- stub-api — build a fake API behind the real contract so a prototype runs standalone.
+- prototype-review — review a prototype against its question and give the verdict: KEEP, KILL, or EXTEND.
+- demo-prototype — demo a prototype to stakeholders: the script, what is shown, what is not promised, and the record.
+- prototype-measure — measure whether a prototype answered its question, against criteria set before the build.
+
 **Build**
 
 - crud-module — build one CRUD module: route, service, repository, schema, test.
@@ -560,14 +575,14 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 191 skills, 95 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 203 skills, 95 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
-- **Context:** ~10792 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~11109 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 
-- [ ] The user has seen all 191 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 203 skills, grouped by job, with no missing or invented entries.
 - [ ] The user has seen all 95 agents and all 35 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
 - [ ] Anything the studio does not cover was named as missing, not glossed over.

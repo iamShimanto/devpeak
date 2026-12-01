@@ -34,6 +34,7 @@ it carries (all five are required).
 | changelog | Docs and handover | Input, Expected output, Pass criteria, Cost, Context |
 | changelog-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
 | ci-setup | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
+| clickable-prototype | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | code-review | Quality review | Input, Expected output, Pass criteria, Cost, Context |
 | compare-options | Research | Input, Expected output, Pass criteria, Cost, Context |
 | compatibility-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
@@ -50,7 +51,9 @@ it carries (all five are required).
 | cost-monitor | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | cost-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
 | crud-module | Build backend | Input, Expected output, Pass criteria, Cost, Context |
+| cut-scope | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | deep-links | Mobile | Input, Expected output, Pass criteria, Cost, Context |
+| demo-prototype | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | dependency-audit | Security | Input, Expected output, Pass criteria, Cost, Context |
 | dependency-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
 | deploy | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
@@ -71,6 +74,7 @@ it carries (all five are required).
 | eval-set | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
 | evidence-pack | Research | Input, Expected output, Pass criteria, Cost, Context |
 | example-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
+| experiment | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | experiment-design | Growth and product | Input, Expected output, Pass criteria, Cost, Context |
 | fastapi-setup | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | feedback-loop | Growth and product | Input, Expected output, Pass criteria, Cost, Context |
@@ -124,6 +128,7 @@ it carries (all five are required).
 | model-compare | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
 | model-fallback | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
 | monitoring-setup | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
+| mvp-scope | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | nextjs-app-router | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | nextjs-testing | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | node-api-patterns | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
@@ -138,6 +143,7 @@ it carries (all five are required).
 | pentest-run | Security depth (extra) | Input, Expected output, Pass criteria, Cost, Context |
 | performance-review | Quality review | Input, Expected output, Pass criteria, Cost, Context |
 | permission-audit | Security | Input, Expected output, Pass criteria, Cost, Context |
+| poc-to-production | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | postmortem | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | pricing-page | Growth and product | Input, Expected output, Pass criteria, Cost, Context |
 | privacy-audit | Security | Input, Expected output, Pass criteria, Cost, Context |
@@ -146,6 +152,9 @@ it carries (all five are required).
 | prompt-design | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
 | prompt-injection-review | Security | Input, Expected output, Pass criteria, Cost, Context |
 | prompt-versioning | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
+| prototype | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
+| prototype-measure | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
+| prototype-review | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | push-setup | Mobile | Input, Expected output, Pass criteria, Cost, Context |
 | queue-setup | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | rag-chunking | AI and LLM | Input, Expected output, Pass criteria, Cost, Context |
@@ -180,10 +189,12 @@ it carries (all five are required).
 | smoke-check | Quality testing | Input, Expected output, Pass criteria, Cost, Context |
 | source-verify | Research | Input, Expected output, Pass criteria, Cost, Context |
 | spec-writer | Start and plan | Input, Expected output, Pass criteria, Cost, Context |
+| spike | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | start | Start and plan | Input, Expected output, Pass criteria, Cost, Context |
 | state-setup | Build frontend | Input, Expected output, Pass criteria, Cost, Context |
 | storage-integrate | Integrations | Input, Expected output, Pass criteria, Cost, Context |
 | store-listing | Mobile | Input, Expected output, Pass criteria, Cost, Context |
+| stub-api | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | studio-help | Start and plan | Input, Expected output, Pass criteria, Cost, Context |
 | supply-chain-audit | Security | Input, Expected output, Pass criteria, Cost, Context |
 | supply-chain-sign | Security depth (extra) | Input, Expected output, Pass criteria, Cost, Context |
@@ -198,6 +209,7 @@ it carries (all five are required).
 | version-tag | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | vue-patterns | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | webhook-consume | Integrations | Input, Expected output, Pass criteria, Cost, Context |
+| wireframe | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | wordpress-setup | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 
-Total: 191 skills.
+Total: 203 skills.

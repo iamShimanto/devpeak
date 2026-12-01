@@ -202,7 +202,8 @@ def build_coverage_doc():
     lines.append("Plan-family skills present: **%d of 320 (%.1f%%)**."
                  % (plan_present, 100.0 * plan_present / 320))
     lines.append("")
-    lines.append("Plus 5 skills beyond the plan's families (extras, not counted toward the 320): pentest-run and supply-chain-sign (Security depth, Phase 11) and context-measure, context-pin, context-retrieve (Context Engine, Phase 8). Skills on disk total 191.")
+    lines.append("Plus 5 skills beyond the plan's families (extras, not counted toward the 320): pentest-run and supply-chain-sign (Security depth, Phase 11) and context-measure, context-pin, context-retrieve (Context Engine, Phase 8). Skills on disk total %d."
+                 % len(on_disk))
     lines.append("## Named skills still missing, per family")
     lines.append("")
     lines.append("The plan names only representatives per family; the rest of each gap is unnamed \"+ N more\" slots. Only the named ones can be listed exactly.")
@@ -238,7 +239,7 @@ def build_coverage_doc():
     lines.append("## Two honest findings")
     lines.append("")
     lines.append("1. **Ship is 22 of 24, not 24 of 24.** The plan §8 names `backup-plan` under Data and `load-test` under Quality testing; Phase 9 counted both inside Ship. This audit assigns each skill to exactly one family, following the plan — so Ship has 2 unnamed slots open, and Data and Quality testing each gain one.")
-    lines.append("2. **The Prototype family is empty (0 of 12).** No prototype, spike, poc-to-production, cut-scope, mvp-scope, or experiment skill exists yet. It is the least-built family and the first Phase 2 remainder work after Phase 14.")
+    lines.append("2. **The Prototype family is complete (12 of 12).** Slice 1 of the Phase 2 remainder built all 12: the 6 plan-named skills (prototype, spike, poc-to-production, cut-scope, mvp-scope, experiment) plus 6 slots the plan left unnamed, named in the slice — wireframe, clickable-prototype, stub-api, prototype-review, demo-prototype, prototype-measure.")
     lines.append("## Agents — roster by group")
     lines.append("")
     lines.append("| Group | Seats | Present | Missing |")
@@ -267,7 +268,10 @@ def build_coverage_doc():
     lines.append("Agents on disk outside the roster: context-engineer, instinct-reviewer, memory-keeper (Phase 6/8 additions) and laravel-framework-specialist — the PHP/Laravel framework seat, which the roster names php-laravel-framework-specialist. That seat exists; only its name differs.")
     lines.append("## Totals")
     lines.append("")
-    lines.append("- Skills on disk: 191 (186 in plan families + 5 extras).")
+    extras = sum(len(FAMILY_MEMBERS[f]) for f in
+                 ("Security depth (extra)", "Context Engine (extra)"))
+    lines.append("- Skills on disk: %d (%d in plan families + %d extras)."
+                 % (len(on_disk), len(on_disk) - extras, extras))
     lines.append("- Plan coverage: %d of 320 (%.1f%%) counting the 10 "
                  "Team views as commands."
                  % (plan_present, 100.0 * plan_present / 320))

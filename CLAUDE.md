@@ -146,6 +146,7 @@ Claude-specific notes:
 - **changelog** — Write the changelog entry for one release — what changed, what broke, and what to do about it — in the project's own changelog; use it when a release is cut.
 - **changelog-scan** — Read the release notes and changelog between the version in use and the target version — breaking changes, deprecations, and migration notes — and list what the upgrade must handle; use it before any version moves.
 - **ci-setup** — Define the continuous-integration pipeline for a project — the steps every change must pass, in the order they must run — and prove the same steps run green locally; use it when a project has no pipeline yet or the pipeline needs to change.
+- **clickable-prototype** — Build an interactive prototype with fake navigation and stub data that a stranger can click through end to end, with no backend; use it when a flow must be proved with real clicks before it is built.
 - **code-review** — Review a change before merge — scope, correctness, security basics, readability, and test coverage, with findings by severity and an APPROVED / NEEDS CHANGES verdict; use it on every change before it merges.
 - **compare-options** — Compare two or more approaches for one decision — stack, library, or shape — on the same criteria, agreed before scoring, and record the decision with its reversal cost; use it when a choice is contested or expensive to reverse.
 - **compatibility-scan** — Check one candidate against the project's stack, versions, and platforms — the version matrix, the conflicts, and what must change — before the candidate is adopted; use it whenever a new library, tool, or service is proposed.
@@ -162,7 +163,9 @@ Claude-specific notes:
 - **cost-monitor** — Watch what a service costs to run — compute, storage, traffic, and third-party calls — against the budget the project set; use it every month and whenever a bill surprises.
 - **cost-scan** — Research the cost of one option — tokens, time, money, and maintenance — with the numbers and their conditions, so the decision weighs what the option really costs; use it when a choice has a price the spec must carry.
 - **crud-module** — Build one CRUD module module-wise — route, service, repository, schema, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a create/read/update/delete feature.
+- **cut-scope** — Shrink an existing scope to fit a fixed box of time or budget without cutting the question the prototype must answer; use it when the box is fixed and the scope no longer fits inside it.
 - **deep-links** — Wire deep links and universal links — every link lands on the right screen with the right parameters, or on a named fallback; use it when anything outside the app must open a screen inside it.
+- **demo-prototype** — Demo a prototype to stakeholders — the script, what is shown and what is explicitly not promised — and leave a record of the decisions and open questions; use it when a prototype is ready to be shown to people who did not build it.
 - **dependency-audit** — Audit one project's dependencies: known vulnerable versions, unpinned versions, unused packages; use it when dependencies change and before every release.
 - **dependency-scan** — Evaluate one candidate dependency before adopting it — size, transitive dependencies, maintenance signals, and licence pointer — and say whether it earns its place; use it before a new package is added.
 - **deploy** — Run one deploy from the reviewed change: production build, migrations, traffic switch, and the live check that proves it worked; use it when a reviewed change is ready for production.
@@ -183,6 +186,7 @@ Claude-specific notes:
 - **eval-set** — Write an eval set that proves a feature — questions or cases with expected answers and a pass bar, before the feature is built; use it when an AI feature, a RAG system, or a prompt must be judged.
 - **evidence-pack** — Assemble the citation pack the spec cites — one entry per claim, with source URL, version, and date checked — and keep it true as the research changes; use it at the end of every research run, before the spec is written.
 - **example-scan** — Find and vet official examples and starter code for one library — check each runs against the cited version and proves what it claims — before a pattern is copied from it; use it whenever a build starts from an example.
+- **experiment** — Run a controlled experiment on a prototype — control against variant, measured, decided — and record the result; use it whenever a prototype must be judged by what users do, not by what they say.
 - **experiment-design** — Design one experiment — the hypothesis, the measurement, and the decision — before it runs; use it whenever a change must be judged by its result, not by who proposed it.
 - **fastapi-setup** — Set up one FastAPI service the standard way — project layout, routers, Pydantic schemas, dependencies, error shape, health endpoint, and a test with the test client; use it when the spec calls for a new FastAPI service or a new feature in one.
 - **feedback-loop** — Build the loop that turns user feedback into decisions — collect it, sort it, act on it, and tell the user what happened; use it when feedback piles up unread or decisions ignore it.
@@ -236,6 +240,7 @@ Claude-specific notes:
 - **model-compare** — Compare models on the same eval set — quality, cost, and latency side by side — so the choice is a number, not a preference; use it when a feature needs a model, or the current one is questioned.
 - **model-fallback** — Design what happens when the model fails — the fallback chain, the degraded answer, and the moment a human is called; use it when an AI feature must keep working when its model does not.
 - **monitoring-setup** — Set up monitoring for one service — what is measured, what alerts, and who is woken; use it when a service ships and before it matters.
+- **mvp-scope** — Define the minimum viable slice — the smallest set that still proves value to a real user; use it when a prototype needs a floor before anything is built.
 - **nextjs-app-router** — Build one App Router route or page group the right way — route, layout, loading and error states, Server Component data fetching, metadata, and the caching and revalidation choice, with a test; use it when the spec calls for a new route or a group of related pages in Next.js.
 - **nextjs-testing** — Add tests for one Next.js page or route handler — what to test, test setup, mocking data fetching instead of the framework, loading, error, and empty states, and accessibility assertions; use it when a page or route handler needs tests.
 - **node-api-patterns** — Set up the recurring patterns for one Node API service — project layout, router and middleware shape, shared error shape, request validation, and a health endpoint; use it when a new Node service starts or an existing one needs its patterns made consistent.
@@ -250,6 +255,7 @@ Claude-specific notes:
 - **pentest-run** — Run the executable pentest for a feature: boot its server and run the scripted black-box checks — auth, ownership, input safety, headers, cookies — with a pass/fail per check; use it after pentest-prep wrote the test pack, never as a substitute for an external test.
 - **performance-review** — Review a change against the performance budget — page, API, and query timings, profiling, and concrete fixes; use it when a change could make something slow.
 - **permission-audit** — Audit permissions end to end: workflow permissions, plugin permissions, MCP server scopes, file modes, service accounts; use it when permissions change and before every release.
+- **poc-to-production** — Promote a proof of concept to production safely, or kill it; use it whenever a working PoC is proposed as the real thing.
 - **postmortem** — Write the postmortem after an incident — what happened, why, and what changes so it does not happen again; use it within days of every incident, never during it.
 - **pricing-page** — Build or fix one pricing page — the plans, the prices, and what each plan actually includes — so a buyer can choose without asking; use it when pricing changes or buyers keep asking what is included.
 - **privacy-audit** — Audit personal data handling: collection, flow, storage, retention, and deletion; use it when a feature touches personal data.
@@ -258,6 +264,9 @@ Claude-specific notes:
 - **prompt-design** — Write a prompt that does the job every time — instructions, examples, and the output shape, with the failure cases tested; use it when an LLM feature needs its prompt.
 - **prompt-injection-review** — Review agent, skill, and command files for prompt-injection surface: hidden instructions, untrusted content treated as instruction, scope creep; use it on every new agent, skill, or prompt.
 - **prompt-versioning** — Version every prompt like code — a registry, a change log, and a rollback that works — so a prompt change can be compared, reverted, and blamed; use it when a prompt changes.
+- **prototype** — Build the smallest working thing that answers one question and can be touched, meant to be thrown away; use it whenever an idea must be felt before the team commits to building it properly.
+- **prototype-measure** — Measure whether a prototype answered its question — success criteria set before the build, evidence collected during it, verdict after — so the prototype is judged on its question, not on how it looked; use it when a prototype is done and its answer needs proving.
+- **prototype-review** — Review a prototype against the question it was built to answer and give the verdict — KEEP, KILL, or EXTEND — so a prototype never drifts into a product by accident; use it when a prototype is finished and the team must decide what happens to it.
 - **push-setup** — Set up push notifications end to end — permission asked at the right moment, tokens stored and refreshed, topics and deep links wired; use it when the app must reach the user when it is closed.
 - **queue-setup** — Add one background job via a queue — job definition, retry policy, failure visibility, and an idempotency note on Node with PostgreSQL; use it when the spec calls for work that runs after the request finishes.
 - **rag-chunking** — Split documents into chunks a retriever can use — small enough to be relevant, large enough to make sense, with headings kept as context; use it when the RAG index is built or rebuilt.
@@ -292,10 +301,12 @@ Claude-specific notes:
 - **smoke-check** — Check a change or a deploy still works at the surface — health endpoint, main pages load, login works, no console errors; use it after every change and every deploy.
 - **source-verify** — Verify one claim against its source — find the source, check the claim matches it word for word where it matters, and mark the claim verified or unverified; use it whenever a spec, a doc, or a plan states something the studio did not check.
 - **spec-writer** — Turn an approved brief into a buildable spec — data model, API contract, tasks, risks, and a done-checklist; use it after the brief is approved and before any building starts.
+- **spike** — Run a timeboxed technical investigation that ends in a written answer, never in production code; use it whenever a plan cannot commit until one unknown is settled.
 - **start** — Guided onboarding for a new project — ask the goal, stack, and constraints, then create the project brief; use it when starting anything new or when someone says "make me a project".
 - **state-setup** — Set up state for one feature — server state versus client state, caching, and no duplicated server data in local state; use it when a feature needs data fetched, cached, or shared across components.
 - **storage-integrate** — Integrate one object storage provider — uploads, downloads, and access rules — so files are stored safely and served only to those allowed; use it when a product stores user files.
 - **store-listing** — Write the store listing — screenshots that show the real app, copy that says what it does, and the privacy answers the store asks for; use it when the app is about to be listed.
+- **stub-api** — Build a fake API and data layer so a prototype runs standalone — static data or an in-memory store behind the real contract — so the prototype can be tested before the real API exists; use it whenever a prototype needs data but the real API is not built yet.
 - **studio-help** — Show what DevPeak can do — list every skill, agent, and rule grouped by job, and say what to do next; use it when someone asks what the studio offers or where to start.
 - **supply-chain-audit** — Audit the supply chain: lockfiles, package sources, provenance, and build integrity; use it when the build changes and before every release.
 - **supply-chain-sign** — Sign and verify the shipped content: write the hash manifest over every skill file and every example file, and verify the tree against it before a release; use it when a release is cut and whenever content changes.
@@ -310,6 +321,7 @@ Claude-specific notes:
 - **version-tag** — Tag a release version the semantic way — the number, the reason, and the record that ties the tag to the change; use it with every release and whenever a version is cut.
 - **vue-patterns** — Build one Vue feature the standard way — single-file components, Composition API, composables, and state — with a test; use it when the spec calls for a feature in Vue.
 - **webhook-consume** — Consume one inbound webhook — verify it, handle it once, and fail safely — so another system's events change this system correctly; use it when a provider or partner sends events.
+- **wireframe** — Draw low-fidelity screens and the flow between them on paper or in simple markup before any code exists; use it when a screen's layout and flow must be agreed before it is built.
 - **wordpress-setup** — Set up one WordPress feature the standard way — content model, templates, hooks, and the theme-versus-plugin line — with a test; use it when the spec calls for a feature on a WordPress site.
 
 ## Rules

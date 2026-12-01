@@ -107,7 +107,7 @@ must still be 10/10.
 ## 7. Shrink `studio-help` under the context budget
 
 **The gap:** `studio-help` is the one skill over the 2,000-token
-full-load budget (10,792 tokens — it lists the whole roster) and
+full-load budget (11,109 tokens — it lists the whole roster) and
 lives on the single named exception in
 `scripts/context-budget-exceptions.json`. The exception is honest,
 but it is still a debt.
