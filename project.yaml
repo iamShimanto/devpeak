@@ -1,0 +1,35 @@
+# Example DevPeak project config.
+# Copy this file into your own project root and adjust it to your stack.
+# The studio reads it to know what to build with and how to test.
+schema_version: 1
+
+# Rigor profile (Grand Plan v6): how much process a run carries.
+# light (default) — ask once, build, review, ship. standard — adds a
+# written estimate and a risk note per milestone. full — adds a formal
+# review gate per stage and a second reviewer on security work.
+# Light is the default because heavy process ranked last in blind tests.
+rigor: light
+
+framework:
+  name: devpeak
+  version: 0.1.0
+
+project:
+  name: example-app
+  language: english
+
+stack:
+  frontend: nextjs
+  backend: node
+  database: postgres
+
+package_manager: pnpm
+
+commands:
+  install: pnpm install
+  dev: pnpm dev
+  test: pnpm test
+  build: pnpm build
+
+database:
+  engine: postgres

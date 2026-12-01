@@ -1,0 +1,38 @@
+# CLAUDE.md — Claude Code view
+
+DevPeak is an open-source AI development studio: one shared core of agents,
+skills, rules and templates, shipped to Claude Code, Codex, Google
+Antigravity, Cursor and OpenCode through thin adapters.
+
+## Source of truth
+
+`AGENTS.md` in the repo root is the shared constitution for every harness.
+It is generated from `core/` by `scripts/sync_harnesses.py`. Read it first
+and treat it as the source of truth; this file is only the Claude Code view
+of the same studio.
+
+Claude-specific notes:
+
+- Skills live in `.claude/skills/`; agents live in `.claude/agents/`.
+- Agent frontmatter uses `model:` with the Claude model resolved from the
+  core `model_tier` by `adapters/claude/models.yaml`.
+- The secret-scan hook (`core/hooks/studio-check.py`) is wired in
+  `.claude/settings.json` on PreToolUse for Write and Edit.
+
+## Agents
+
+{{AGENTS_LIST}}
+
+## Skills
+
+{{SKILLS_LIST}}
+
+## Rules
+
+{{RULES_LIST}}
+
+## Collaboration protocol
+
+Ask before writing, show drafts, no commits without instruction, one job per
+agent, follow the rules in `core/rules/`, and never commit secrets. The full
+protocol lives in `AGENTS.md`.

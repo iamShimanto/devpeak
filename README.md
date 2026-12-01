@@ -1,0 +1,140 @@
+# DevPeak
+
+DevPeak is an open-source AI development studio: one install turns the
+harness you already use into a small software team that plans, builds,
+tests, reviews and ships real development work.
+
+You describe a goal in plain language. The studio breaks it into a plan,
+writes the code, tests it, reviews it and prepares the release — following
+your rules at every step. It works in Claude Code, Codex, Google
+Antigravity, Cursor and OpenCode, from one shared core: agents and skills
+are written once in `core/` and adapted per harness, never rewritten three
+times.
+
+Coding and development first. Worldwide target, English only in v1.
+
+## Install
+
+Pick the harness you use. Every view is generated from `core/` by
+`scripts/sync_harnesses.py`, so clone the repo and copy the view for your
+tool into your project — or run the studio from this repo directly.
+
+### Claude Code
+
+Copy `.claude/`, `AGENTS.md` and `CLAUDE.md` into your project root, then
+open the project in Claude Code. Skills land in `.claude/skills/`, agents
+in `.claude/agents/`, and the secret-scan hook is already wired in
+`.claude/settings.json`.
+
+### Codex
+
+Copy `.agents/` and `AGENTS.md` into your project root, then install the
+plugin from `.codex-plugin/plugin.json`. Skills live in `.agents/skills/`;
+agents in `.agents/agents/`. The secret-scan hook runs as a git
+pre-commit check, because Codex has no native hook event for it.
+
+### Google Antigravity
+
+Copy `.agents/` and `AGENTS.md` into your project root. Skills live in
+`.agents/skills/`, agents in `.agents/agents/`, rules in `.agents/rules/`,
+and the secret-scan hook is wired in `.agents/hooks.json`.
+
+### Cursor / OpenCode
+
+Copy `.agents/` and `AGENTS.md` into your project root. These harnesses
+need no extra files: they read `AGENTS.md` directly and share the
+`.agents/` view with Antigravity.
+
+## 5-minute quickstart
+
+Use the MVP proof stack: Next.js + Node, PostgreSQL, pnpm.
+
+1. Install for your harness (above) and open your project.
+2. `/start` — say the goal in one sentence, for example "a task tracker
+   with login, lists and due dates". The producer asks the stack and
+   constraints, then writes the brief.
+3. `/spec-writer` — the technical director turns the brief into a spec: data
+   model, API contract, tasks and risks.
+4. `/crud-module` + `/build-page` — the developers build it task by task, one module at a time:
+   route, service, repository, schema and test.
+5. `/code-review` — the code reviewer checks the change for correctness,
+   security basics, readability and test coverage.
+6. `/release` — the release skill prepares the changelog, version and deploy
+   checklist.
+
+That is the whole loop: brief to shipped, in one harness, following the
+same rules every time.
+
+## How it is organised
+
+- `core/` — the source of truth, hand-written only. Agents (one file each,
+  `model_tier` only, never a harness model name), skills (one folder each
+  with `SKILL.md`), rules (always-on standards), hooks (one check engine)
+  and templates.
+- `adapters/` — one thin folder per harness: folder mapping, model names
+  and hook wiring. The only place a harness model name may appear.
+- `scripts/sync_harnesses.py` — reads `core/` + `adapters/` and generates
+  `.claude/`, `.agents/`, `.codex-plugin/`, `AGENTS.md` and `CLAUDE.md`.
+- `scripts/validate_core.py` — checks frontmatter, sections, links,
+  naming and the no-model-names rule in `core/`.
+- `docs/` — install guides per harness, the harness map, workflows and
+  FAQ. Start with [docs/getting-started.md](docs/getting-started.md).
+
+Generated views are committed on purpose, so a clone works without
+running anything — but nobody edits them by hand. Change `core/`, run
+sync, commit both together.
+
+## MVP scope (v0.1.0)
+
+The smallest studio that proves the idea in all three primary harnesses:
+
+- **5 agents:** producer, technical-director, backend-developer,
+  frontend-developer, code-reviewer.
+- **8 skills:** start, studio-help, project-brief, spec-writer,
+  crud-module, build-page, code-review, release.
+- **4 rules:** coding-standards, test-standards, security-baseline,
+  git-workflow.
+- **1 hook:** secret scan only.
+- **First stack:** Next.js + Node, proven with one full run from `/start`
+  to `/release` on a small CRUD feature, separately in Claude Code, Codex
+  and Antigravity.
+
+## Phase 2 — core build workflows
+
+Phase 2 adds the frontend, backend and data build families on top of the
+MVP, plus the v6 skill-anatomy standard (every skill now carries
+`invoked-by`, a `cost` tier, a skip-excuses table, red flags and a golden
+run) and a `rigor` knob in `project.yaml` (`light` by default,
+`standard`, `full` as opt-ins).
+
+- **8 more agents (13 total):** frontend-lead, backend-lead, data-lead,
+  ui-engineer, form-engineer, api-developer, auth-engineer,
+  database-engineer.
+- **10 more skills (18 total):** build-component, build-form, state-setup,
+  responsive-fix, build-api, auth-setup, file-upload, queue-setup,
+  schema-design, migration.
+- **3 more rules (7 total):** frontend-code, api-code, database-code.
+- **4 more templates (10 total):** component, form, api-endpoint,
+  migration.
+- **Customisation:** your overrides live in `custom/` — sync never reads
+  or writes it, so you can adapt the studio without forking it.
+
+The full studio grows from here — 120 agents, 320 skills, 110 commands,
+32 rules in the Grand Plan v6 — by adding more files of the same shape,
+never by changing the shape. See
+[docs/FUTURE-STUDIOS.md](docs/FUTURE-STUDIOS.md).
+
+## Contributing
+
+One job per agent, numbered steps per skill, a test for every addition,
+and never hand-edit a generated file. Run sync and validate before every
+pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+
+Never commit secrets — the hook blocks them, and the rule is absolute.
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

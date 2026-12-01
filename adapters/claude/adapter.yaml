@@ -1,0 +1,21 @@
+# DevPeak adapter for Claude Code.
+# Thin translation only: folder mapping, model names, hook wiring.
+# The words inside every agent and skill live in core/ and never change here.
+harness: claude-code
+display_name: Claude Code
+version: "0.1.0"
+skills_dir: .claude/skills
+agents_dir: .claude/agents
+settings_file: .claude/settings.json
+main_file: CLAUDE.md
+shared_constitution: AGENTS.md
+models_file: models.yaml
+hooks_template: hooks-settings.json.tmpl
+claude_view_template: CLAUDE.md.tmpl
+notes:
+  - Claude Code is the only v1 harness with its own CLAUDE.md view.
+  - Skills are copied unchanged from core/skills/.
+  - Each agent's frontmatter model_tier is replaced by the resolved
+    Claude model from models.yaml.
+  - The secret-scan hook (core/hooks/studio-check.py) is wired in
+    .claude/settings.json on PreToolUse for Write and Edit.

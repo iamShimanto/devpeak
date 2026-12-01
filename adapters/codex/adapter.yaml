@@ -1,0 +1,20 @@
+# DevPeak adapter for Codex.
+# Thin translation only: folder mapping, model names, plugin manifest.
+# The words inside every agent and skill live in core/ and never change here.
+harness: codex
+display_name: Codex
+version: "0.1.0"
+skills_dir: .agents/skills
+agents_dir: .agents/agents
+plugin_manifest: .codex-plugin/plugin.json
+shared_constitution: AGENTS.md
+models_file: models.yaml
+plugin_template: plugin.json.tmpl
+notes:
+  - Codex shares the .agents/ view with Antigravity (skills, agents, rules).
+  - Codex has no native hook event like Claude Code, so the secret-scan
+    hook (core/hooks/studio-check.py) is run as a git pre-commit check
+    where no native hook exists.
+  - Agents inherit the user's model choice unless the tier is strong,
+    which maps to model: pro in the generated .agents view.
+  - The plugin manifest is generated from core/ by the sync script.

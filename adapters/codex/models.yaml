@@ -1,0 +1,8 @@
+# Codex model mapping: model_tier (core) -> Codex GPT coding model.
+# VERIFY AT BUILD TIME: confirm the current Codex model names in the
+# official Codex docs before release. The names below are placeholders
+# in the "gpt-5-codex" style, not confirmed model identifiers.
+# Change a model name here, never in core/. Core files name only the tier.
+strong: gpt-5-codex
+default: gpt-5-codex
+fast: gpt-5-codex-mini

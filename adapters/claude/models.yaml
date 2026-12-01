@@ -1,0 +1,5 @@
+# Claude Code model mapping: model_tier (core) -> Claude model.
+# Change a model name here, never in core/. Core files name only the tier.
+strong: opus
+default: sonnet
+fast: haiku

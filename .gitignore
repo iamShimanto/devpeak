@@ -1,0 +1,23 @@
+# DevPeak .gitignore
+
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+dist/
+build/
+
+# Environment files — never commit real secrets.
+# Commit a .env.example with placeholder names instead.
+.env
+.env.*
+!.env.example
+
+# Logs and OS files
+*.log
+.DS_Store
+
+# NOTE: generated harness views ARE committed on purpose, so a clone works
+# without running sync. Do NOT ignore .claude/, .agents/, .codex-plugin/,
+# AGENTS.md or CLAUDE.md. They are generated, but they are part of the repo.

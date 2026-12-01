@@ -1,0 +1,48 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate core
+        run: python3 scripts/validate_core.py
+
+      - name: Sync harness views
+        run: python3 scripts/sync_harnesses.py
+
+      - name: Check for sync drift
+        # The generated views must match the sync output exactly.
+        # If this fails, run `python3 scripts/sync_harnesses.py` locally
+        # and commit the regenerated files with the core change.
+        run: git diff --exit-code -- .claude .agents .codex-plugin AGENTS.md CLAUDE.md
+
+      - name: Hook test — planted secret is blocked
+        # Contract for core/hooks/studio-check.py: it takes file paths as
+        # arguments, exits non-zero to block a write, and exits 0 to pass.
+        # It must never print the secret back in its message.
+        # The fixture value is generated at runtime (fake, random-looking
+        # on purpose — the hook rightly passes obvious placeholders such
+        # as all-zero strings), so no secret-like string is stored in
+        # this repo; the repo's own hook must pass on its own files.
+        run: |
+          python3 -c "import secrets; print('api_key = \"sk-live-' + secrets.token_hex(24) + '\"')" > /tmp/devpeak-secret-fixture.py
+          if python3 core/hooks/studio-check.py /tmp/devpeak-secret-fixture.py; then
+            echo "hook failed to block the planted secret"
+            exit 1
+          fi
+
+      - name: Hook test — clean file passes
+        run: |
+          printf 'print("hello devpeak")\n' > /tmp/devpeak-clean-fixture.py
+          python3 core/hooks/studio-check.py /tmp/devpeak-clean-fixture.py

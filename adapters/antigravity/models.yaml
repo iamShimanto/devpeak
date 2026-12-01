@@ -1,0 +1,5 @@
+# Antigravity model mapping: model_tier (core) -> Gemini tier.
+# Change a model name here, never in core/. Core files name only the tier.
+strong: carbon
+default: neon
+fast: hydrogen
