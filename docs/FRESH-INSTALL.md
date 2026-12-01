@@ -2,9 +2,9 @@
 
 # Fresh-install test
 
-Generated: 2026-12-01T19:13:03Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
+Generated: 2026-12-01T19:17:26Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
 
-What this is: a clone of DevPeak at commit `78228738775c5b17d30d9b670a255c67f913f7bb` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
+What this is: a clone of DevPeak at commit `8bd36e60300bc267d79bdba12a9c0642768d9085` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
 
 What this is NOT: a live harness run. This test itself runs no harness — the harness rows test the generated VIEWS (the files a harness reads), not a run through a harness. Live runs are proved separately: the Gemini CLI golden run PASSED 2026-12-01 on the real model (API key), and the Kimi Code CLI golden run PASSED 2026-12-01 via LLMSwitch + Step-5-Preview (harness mechanics, not the Kimi model). Qoder CLI 1.1.103 is installed but not logged in; Codex CLI is not logged in; Claude Code and Antigravity CLIs are absent. For Gemini CLI the install test proves the generated view + the hook's BeforeTool JSON protocol, not a live Gemini run. For Qoder and Kimi Code the install tests prove the generated view + the hook's PreToolUse exit-code protocol (Kimi's with Kimi-shaped events, since its Write/Edit take `path`), not a live run. For VS Code / Copilot the install test proves the generated view + the hook's PreToolUse permissionDecision protocol, via the translator fed Copilot-shaped events, not a live VS Code run. For Zed the install test proves the generated view + the settings file (default model, no hook entry) + the pre-commit hook proof (installed hook blocks a staged secret, passes a clean file), not a live Zed run — Zed 1.30.2 runs headless under Xvfb but no model is configured, so the golden run is blocked on a Zed plan or an Anthropic key. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
 
@@ -12,29 +12,29 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 
 | Step | Seconds | Exit |
 | --- | --- | --- |
-| validate_core | 0.6 | 0 |
-| sync_harnesses | 0.2 | 0 |
+| validate_core | 0.5 | 0 |
+| sync_harnesses | 0.3 | 0 |
 | sync_drift | 0.0 | 0 |
-| studio_tests | 15.9 | 0 |
-| run_evals | 29.1 | 0 |
-| eval_report_check | 0.0 | 0 |
-| peak_shield | 1.2 | 0 |
+| studio_tests | 25.2 | 0 |
+| run_evals | 34.8 | 0 |
+| eval_report_check | 0.1 | 0 |
+| peak_shield | 2.0 | 0 |
 | coverage_check | 0.1 | 0 |
-| **Total** | **47.1** | — |
+| **Total** | **63.0** | — |
 
 ## Harness installs — budget 5 minutes each
 
 | Harness | Install (s) | Within budget | Result |
 | --- | --- | --- | --- |
-| Claude Code | 0.2 | yes | PASS |
-| Codex | 0.5 | yes | PASS |
-| Google Antigravity | 0.2 | yes | PASS |
-| Cursor / OpenCode | 0.2 | yes | PASS |
+| Claude Code | 0.3 | yes | PASS |
+| Codex | 0.9 | yes | PASS |
+| Google Antigravity | 0.4 | yes | PASS |
+| Cursor / OpenCode | 0.3 | yes | PASS |
 | Gemini CLI | 0.5 | yes | PASS |
-| Qoder CLI | 0.4 | yes | PASS |
-| Kimi Code CLI | 0.4 | yes | PASS |
-| Zed | 0.5 | yes | PASS |
-| VS Code / Copilot | 0.6 | yes | PASS |
+| Qoder CLI | 0.6 | yes | PASS |
+| Kimi Code CLI | 0.5 | yes | PASS |
+| Zed | 0.7 | yes | PASS |
+| VS Code / Copilot | 1.4 | yes | PASS |
 
 ### Claude Code
 
@@ -138,5 +138,5 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 
 ## Verdict
 
-**PASS** — clone 3.0 s, gate 47.1 s, slowest harness install 0.6 s (budget 300 s).
+**PASS** — clone 2.0 s, gate 63.0 s, slowest harness install 1.4 s (budget 300 s).
 
