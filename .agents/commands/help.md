@@ -30,7 +30,7 @@ Run this command when the user names it. Follow the chain in order; each step ha
 When the run finishes, print exactly this shape — no silent runs:
 
 ```text
-Done: roster shown (110 commands, 47 skills, 64 agents, 34 rules) + one recommended next step.
+Done: roster shown (110 commands, 153 skills, 90 agents, 35 rules) + one recommended next step.
 ```
 
 ## Done means

@@ -171,6 +171,48 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - load-test — run a load test: the traffic shape, the limits it must hold, the breaking point.
 - disaster-recovery — write and rehearse the disaster recovery plan: what counts, how the service comes back.
 
+**Mobile**
+
+- mobile-screen — build one screen: layout, state, data, test, in the project's mobile stack.
+- mobile-nav — draw the navigation map: every screen, every route, back behaviour, deep links.
+- mobile-state — decide what state lives where: local, server truth, persisted, one owner each.
+- mobile-forms — build a form the phone way: per-field validation, matching keyboards, fixable errors.
+- mobile-api-client — build the app's API client once: auth, retries, timeouts, the offline queue.
+- offline-sync — make the app work without a connection: visible queue, ordered drain, conflict rule.
+- push-setup — set up push end to end: permission at the right moment, tokens, topics, deep links.
+- mobile-notifications — the notifications the app schedules itself: local reminders, badges, quiet hours.
+- deep-links — wire deep and universal links: every link lands on the right screen, or a named fallback.
+- store-listing — write the store listing: real screenshots, honest copy, privacy answers that match the audit.
+- app-release — release to the stores: staged rollout, signals, stop number, rehearsed rollback.
+- mobile-testing — test the app as it will be used: unit, widget, and device checks, offline path included.
+- mobile-accessibility — make the app usable by everyone: labels, contrast, enlarged text, screen reader.
+- mobile-performance — make the app fast on a slow phone: startup, scroll, memory, measured on a real device.
+- mobile-theming — build the theme once from tokens: colour, type, spacing, dark mode as a second palette.
+- mobile-error-states — design every failure a screen can meet: plain message, retry, crash reported.
+
+**AI and LLM**
+
+- llm-feature — design one LLM feature: prompt, evals, and guardrails before any code.
+- llm-endpoint — build the endpoint behind an LLM feature: contract, validation, timeout, telemetry.
+- llm-streaming — stream tokens to the UI as they arrive: partial render, a stop that works, validated final answer.
+- llm-caching — cache what the model already said: exact and near matches, retired when the source changes.
+- prompt-design — write a prompt that does the job every time: instructions, examples, output shape.
+- prompt-versioning — version every prompt like code: registry, change log, eval score, one-step rollback.
+- rag-setup — set up RAG: documents in, grounded answers out, eval set proving the answers come from the docs.
+- rag-chunking — split documents into chunks a retriever can use: joints, overlap, file, line, heading.
+- rag-retrieval — tune how the RAG system finds answers: count, ranking, relevance bar, before-and-after evals.
+- agent-build — build one agent: the loop, the tools, the stop rules, tested on done, stuck, and ask-a-human.
+- agent-tools — define the tools an agent may call: input, output, failure, cost — and the ones it must never call.
+- agent-handoff — hand work between agents or to a human: state, evidence, next step, nothing lost.
+- eval-set — write the eval set that proves a feature: cases, expected answers, pass bar, before the build.
+- model-compare — compare models on the same eval set: quality, cost, latency, side by side.
+- model-fallback — design what happens when the model fails: fallback chain, degraded answer, human call.
+- cost-audit-ai — audit what the AI features actually cost: per feature, per call, and the spend that buys nothing.
+- guardrails — design the runtime guardrails: input and output checks, trip responses, every trip logged.
+- ai-privacy — keep personal data out of AI calls: redaction, retention, proof.
+- ai-telemetry — log every AI call: latency, tokens, cost, outcome — never the user's data in full.
+- ai-incident — run the AI failure runbook: stop the harm, tell the user, fix the cause, record the prevention.
+
 ### Commands — grouped by job
 
 Commands are how a user drives the studio on purpose: each one chains named agents and skills into one run and prints what "done" looks like at the end. There are 110 commands in 7 groups.
@@ -334,6 +376,15 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - flutter-specialist — stack lead for Flutter: widget structure, state management, platform channels.
 - rust-specialist — stack lead for Rust: service and binary structure, ownership and concurrency.
 
+**AI + product**
+
+- llm-engineer — owns the LLM feature end to end: prompt, evals, guardrails, endpoint, model choice.
+- rag-engineer — owns the path from the project's documents to a grounded answer: chunks, index, retrieval, evals.
+- prompt-engineer — owns the prompts: wording, examples, versions, and the eval score that decides each one.
+- agent-engineer — owns the agents: the loop, the tools, the stop rules, and the handoff.
+- product-analyst — owns the evidence behind product decisions: usage, drop-offs, support themes, the numbers.
+- growth-engineer — owns the experiments that move the numbers: hypothesis, measurement, decision.
+
 **Specialists**
 
 - frontend-developer — builds pages, components, forms, and state.
@@ -453,14 +504,14 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 117 skills, 84 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 153 skills, 90 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
-- **Context:** ~8331 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~9434 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 
-- [ ] The user has seen all 117 skills, grouped by job, with no missing or invented entries.
-- [ ] The user has seen all 84 agents and all 35 rules by name.
+- [ ] The user has seen all 153 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 90 agents and all 35 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
 - [ ] Anything the studio does not cover was named as missing, not glossed over.

@@ -17,8 +17,12 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:technical-director | Owns the design: prompt, evals, guardrails, and what the feature must never do. |
-| 2 | agent:backend-developer | Builds the endpoint behind the feature. |
-| 3 | skill:build-api | Runs the endpoint flow for the feature. |
+| 2 | agent:llm-engineer | Owns the LLM feature end to end: prompt, evals, guardrails, endpoint, and the model choice. |
+| 3 | skill:prompt-design | Writes the prompt: instructions, examples, and the output shape. |
+| 4 | skill:eval-set | Writes the eval set the feature is judged against. |
+| 5 | skill:guardrails | Designs the runtime guardrails and their trip responses. |
+| 6 | agent:backend-developer | Builds the endpoint behind the feature. |
+| 7 | skill:llm-endpoint | Runs the endpoint flow: contract, validation, timeout, telemetry. |
 
 ## Inputs
 

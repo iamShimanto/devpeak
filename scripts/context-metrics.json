@@ -3,9 +3,51 @@
   "estimate": "characters divided by 4",
   "skills": [
     {
+      "description_tokens": 43,
+      "full_tokens": 954,
+      "name": "agent-build",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 916,
+      "name": "agent-handoff",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 897,
+      "name": "agent-tools",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 949,
+      "name": "ai-incident",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 964,
+      "name": "ai-privacy",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 945,
+      "name": "ai-telemetry",
+      "over_budget": false
+    },
+    {
       "description_tokens": 62,
       "full_tokens": 1115,
       "name": "api-explore",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 993,
+      "name": "app-release",
       "over_budget": false
     },
     {
@@ -142,6 +184,12 @@
     },
     {
       "description_tokens": 43,
+      "full_tokens": 933,
+      "name": "cost-audit-ai",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
       "full_tokens": 1100,
       "name": "cost-monitor",
       "over_budget": false
@@ -156,6 +204,12 @@
       "description_tokens": 45,
       "full_tokens": 1938,
       "name": "crud-module",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 975,
+      "name": "deep-links",
       "over_budget": false
     },
     {
@@ -237,6 +291,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 49,
+      "full_tokens": 1014,
+      "name": "eval-set",
+      "over_budget": false
+    },
+    {
       "description_tokens": 55,
       "full_tokens": 1238,
       "name": "evidence-pack",
@@ -282,6 +342,12 @@
       "description_tokens": 56,
       "full_tokens": 1836,
       "name": "go-services",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1017,
+      "name": "guardrails",
       "over_budget": false
     },
     {
@@ -369,6 +435,30 @@
       "over_budget": false
     },
     {
+      "description_tokens": 43,
+      "full_tokens": 1003,
+      "name": "llm-caching",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 1017,
+      "name": "llm-endpoint",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1011,
+      "name": "llm-feature",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1000,
+      "name": "llm-streaming",
+      "over_budget": false
+    },
+    {
       "description_tokens": 47,
       "full_tokens": 1207,
       "name": "load-test",
@@ -399,6 +489,84 @@
       "over_budget": false
     },
     {
+      "description_tokens": 44,
+      "full_tokens": 975,
+      "name": "mobile-accessibility",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 970,
+      "name": "mobile-api-client",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 945,
+      "name": "mobile-error-states",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 948,
+      "name": "mobile-forms",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 961,
+      "name": "mobile-nav",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 939,
+      "name": "mobile-notifications",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 964,
+      "name": "mobile-performance",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1029,
+      "name": "mobile-screen",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 978,
+      "name": "mobile-state",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 974,
+      "name": "mobile-testing",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 890,
+      "name": "mobile-theming",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 949,
+      "name": "model-compare",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 980,
+      "name": "model-fallback",
+      "over_budget": false
+    },
+    {
       "description_tokens": 33,
       "full_tokens": 1226,
       "name": "monitoring-setup",
@@ -426,6 +594,12 @@
       "description_tokens": 54,
       "full_tokens": 1831,
       "name": "node-queues",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1096,
+      "name": "offline-sync",
       "over_budget": false
     },
     {
@@ -483,15 +657,51 @@
       "over_budget": false
     },
     {
+      "description_tokens": 41,
+      "full_tokens": 930,
+      "name": "prompt-design",
+      "over_budget": false
+    },
+    {
       "description_tokens": 47,
       "full_tokens": 893,
       "name": "prompt-injection-review",
       "over_budget": false
     },
     {
+      "description_tokens": 43,
+      "full_tokens": 913,
+      "name": "prompt-versioning",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 998,
+      "name": "push-setup",
+      "over_budget": false
+    },
+    {
       "description_tokens": 52,
       "full_tokens": 1757,
       "name": "queue-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 928,
+      "name": "rag-chunking",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 945,
+      "name": "rag-retrieval",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 58,
+      "full_tokens": 1004,
+      "name": "rag-setup",
       "over_budget": false
     },
     {
@@ -645,8 +855,14 @@
       "over_budget": false
     },
     {
+      "description_tokens": 44,
+      "full_tokens": 965,
+      "name": "store-listing",
+      "over_budget": false
+    },
+    {
       "description_tokens": 42,
-      "full_tokens": 8331,
+      "full_tokens": 9434,
       "name": "studio-help",
       "over_budget": true
     },

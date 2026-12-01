@@ -21,6 +21,7 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | 2 | skill:unit-test | Provides the test the golden run is judged by. |
 | 3 | skill:tdd | Keeps the golden run test-first where it builds behaviour. |
 | 4 | skill:context-measure | Records the context the golden run used, full load and descriptions-first. |
+| 5 | skill:eval-set | Writes the eval set the golden run is judged by, when the skill is an AI or RAG skill. |
 
 ## Inputs
 

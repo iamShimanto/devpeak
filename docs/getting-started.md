@@ -60,8 +60,8 @@ every time.
 ## 3. Learn the workflow
 
 [WORKFLOWS.md](WORKFLOWS.md) explains each skill in the loop, what it
-needs and what "done" means. The full skill catalogue is 117 skills after
-Phase 9 and grows to 320 in the Grand Plan v6; the shape never changes.
+needs and what "done" means. The full skill catalogue is 153 skills after
+Phase 10 and grows to 320 in the Grand Plan v6; the shape never changes.
 Commands drive the studio on purpose: 110 slash commands in 7 groups after
 Phase 5, each chaining named agents and skills into one run — see
 [COMMANDS.md](COMMANDS.md) for the one-page list.
@@ -166,7 +166,44 @@ proof run. Prune on a schedule and before every long run — a prune keeps
 every pinned item and records itself in the pack's history. See
 [CONTEXT-ENGINE.md](CONTEXT-ENGINE.md) and [RESEARCH.md](RESEARCH.md).
 
-## 7. Next steps
+## 7. Build a mobile screen and a RAG feature
+
+A mobile screen starts with `/mobile`:
+
+```
+/mobile — a loans list screen: loading, content, empty, and error states
+```
+
+The screen is built from the mobile-screen template in the project's
+stack, checked against the navigation map, wired to the state map and
+the API client, and proven by the mobile-testing skill in all four
+states — including the offline path: write offline, reconnect, watch
+the queue drain. The proof run for Phase 10 did exactly this for a
+loans list screen, and its logic runs 10/10 tests with Node. See
+[MOBILE.md](MOBILE.md).
+
+An AI feature starts with `/ai-feature` — prompt, evals, and
+guardrails first, then the endpoint:
+
+```
+/ai-feature — a loan summary: three lines, and never an invented number
+```
+
+For a RAG feature, index the documents and ask — no model call, no
+external service, just retrieval over plain files:
+
+```bash
+python3 scripts/peak_rag.py index --docs docs/
+python3 scripts/peak_rag.py ask --query "How do I deploy?"
+python3 scripts/peak_rag.py eval --eval-set core/ai/rag-eval-set.json --docs docs/
+```
+
+`ask` prints the ranked chunks with file, line, score, and snippet.
+`eval` runs an eval set — questions with expected source files — and
+exits 1 on any failure. A question the documents cannot answer
+returns "I do not know", never an invented answer. See [AI.md](AI.md).
+
+## 8. Next steps
 
 - Read the [FAQ](FAQ.md) — including what v1 does not do yet.
 - Read [FUTURE-STUDIOS.md](FUTURE-STUDIOS.md) to see where the studio

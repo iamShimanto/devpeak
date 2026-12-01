@@ -42,6 +42,14 @@ Then the global checks, run as subprocesses:
   flow in a fresh temp dir: a good version deploys, a bad version
   fails health and rolls back on its own, a manual rollback returns
   to the good version.
+- `scripts/peak_rag.py self-test` — the RAG tool proves its own flow
+  in a fresh temp dir: index, ask, eval, and a question the docs
+  cannot answer returning nothing.
+- `scripts/peak_rag.py eval --eval-set core/ai/rag-eval-set.json
+  --docs docs/` — the RAG eval set: ten questions about the studio's
+  own docs, each with the doc file the answer must come from; a
+  question passes when its expected source is in the top 5 retrieved
+  chunks.
 - The context-metrics check — `scripts/context-metrics.json` must
   match what `peak_context.py measure` produces now, cover every
   skill on disk, and the top context users are printed so a bloated

@@ -133,6 +133,46 @@ SHIP_TEMPLATES = (
     "release-notes.md", "env-audit.md", "logging-config.md",
     "backup-restore.md", "on-call-handover.md")
 PEAK_SHIP_SCRIPT = os.path.join(ROOT, "scripts", "peak_ship.py")
+
+# Mobile + AI depth (Phase 10): the 16-skill Mobile family and the
+# 20-skill AI and LLM family. The Mobile family is the cross-platform
+# workflow (screens, nav, offline, push, store, release, deep links);
+# the stack deep-dives stay in their stacks — react-native-setup and
+# flutter-setup are the stack skills, and the React Native / Flutter
+# specialist agents are the mobile crew, so no separate
+# mobile-engineer is created. The AI family counts guardrails, which
+# is the runtime guardrail design for a shipped feature — distinct
+# from prompt-injection-review (Phase 7 Security), which scans
+# prompts for injection.
+MOBILE_SKILLS = (
+    "mobile-screen", "mobile-nav", "mobile-state", "mobile-forms",
+    "mobile-api-client", "offline-sync", "push-setup",
+    "mobile-notifications", "deep-links", "store-listing",
+    "app-release", "mobile-testing", "mobile-accessibility",
+    "mobile-performance", "mobile-theming", "mobile-error-states")
+AI_SKILLS = (
+    "llm-feature", "llm-endpoint", "llm-streaming", "llm-caching",
+    "prompt-design", "prompt-versioning", "rag-setup", "rag-chunking",
+    "rag-retrieval", "agent-build", "agent-tools", "agent-handoff",
+    "eval-set", "model-compare", "model-fallback", "cost-audit-ai",
+    "guardrails", "ai-privacy", "ai-telemetry", "ai-incident")
+AI_AGENTS = (
+    "llm-engineer", "rag-engineer", "prompt-engineer",
+    "agent-engineer", "product-analyst", "growth-engineer")
+MOBILE_TEMPLATES = (
+    "mobile-screen.md", "mobile-navigation-map.md",
+    "mobile-offline-sync-plan.md", "mobile-push-notification.md",
+    "mobile-store-listing.md", "mobile-app-release-checklist.md",
+    "mobile-deep-link-map.md", "mobile-error-states.md",
+    "mobile-form.md", "mobile-theme.md", "mobile-api-client.md",
+    "mobile-test-plan.md")
+AI_TEMPLATES = (
+    "llm-feature-spec.md", "rag-pipeline.md", "prompt-template.md",
+    "eval-set.md", "guardrail-policy.md", "model-comparison.md",
+    "ai-cost-budget.md", "agent-spec.md", "ai-incident-runbook.md",
+    "llm-endpoint-contract.md")
+PEAK_RAG_SCRIPT = os.path.join(ROOT, "scripts", "peak_rag.py")
+RAG_EVAL_SET = os.path.join(ROOT, "core", "ai", "rag-eval-set.json")
 PROVENANCE_PATH = os.path.join(CORE, "shield", "PROVENANCE.md")
 
 VALID_GROUPS = {"start-plan", "build", "quality", "security", "ship",
@@ -720,6 +760,87 @@ class Checker:
                       "the release skill prepares, so the line between "
                       "preparing and rolling out stays visible")
 
+    def check_mobile_ai(self):
+        """Mobile + AI depth: the families, the crew, the templates,
+        the RAG tool and its eval set, and the command wiring."""
+        for name in MOBILE_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Mobile family is missing skill %r" % name)
+        for name in AI_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("AI and LLM family is missing skill %r" % name)
+        for name in AI_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("AI + product roster is missing agent %r" % name)
+        for template in MOBILE_TEMPLATES + AI_TEMPLATES:
+            path = os.path.join(CORE_TEMPLATES, template)
+            if not os.path.isfile(path):
+                self.fail("core/templates/%s is missing" % template)
+                continue
+            if "When to use:" not in read_text(path):
+                self.fail("core/templates/%s: missing when-to-use note"
+                          % template)
+        if not os.path.isfile(PEAK_RAG_SCRIPT):
+            self.fail("scripts/peak_rag.py is missing")
+        if not os.path.isfile(RAG_EVAL_SET):
+            self.fail("core/ai/rag-eval-set.json is missing")
+        # The mobile crew is the stack specialists — no separate
+        # mobile-engineer may exist, or the family would have two owners.
+        if os.path.isfile(os.path.join(CORE_AGENTS, "mobile-engineer.md")):
+            self.fail("core/agents/mobile-engineer.md must not exist — "
+                      "the React Native / Flutter specialists are the "
+                      "mobile crew")
+        # The guardrails / prompt-injection-review line must stay
+        # visible in both skills, so the two are never confused.
+        guardrails_path = os.path.join(CORE_SKILLS, "guardrails",
+                                       "SKILL.md")
+        if os.path.isfile(guardrails_path) \
+                and "prompt-injection-review" not in read_text(
+                    guardrails_path):
+            self.fail("core/skills/guardrails/SKILL.md: must name "
+                      "prompt-injection-review, so the runtime-bounds "
+                      "skill is never confused with the injection scan")
+        injection_path = os.path.join(CORE_SKILLS,
+                                      "prompt-injection-review", "SKILL.md")
+        if os.path.isfile(injection_path) \
+                and "guardrails" not in read_text(injection_path):
+            self.fail("core/skills/prompt-injection-review/SKILL.md: "
+                      "must name guardrails, so the injection scan is "
+                      "never confused with the runtime-bounds skill")
+        # The commands chain the new crew and skills.
+        expected = {
+            "mobile": ("agent:react-native-specialist",
+                       "skill:react-native-setup",
+                       "agent:flutter-specialist", "skill:flutter-setup",
+                       "skill:mobile-screen", "skill:mobile-nav",
+                       "skill:mobile-state", "skill:mobile-testing"),
+            "ai-feature": ("agent:llm-engineer", "skill:llm-feature",
+                           "skill:prompt-design", "skill:eval-set",
+                           "skill:guardrails", "agent:backend-developer",
+                           "skill:llm-endpoint"),
+            "golden": ("skill:eval-set",),
+            "team-mobile": ("agent:react-native-specialist",
+                            "skill:mobile-nav", "skill:offline-sync",
+                            "skill:mobile-testing"),
+            "team-ai": ("agent:llm-engineer", "skill:prompt-design",
+                        "skill:eval-set", "skill:guardrails",
+                        "skill:llm-endpoint"),
+        }
+        for command, refs in sorted(expected.items()):
+            path = os.path.join(CORE_COMMANDS, command + ".md")
+            if not os.path.isfile(path):
+                self.fail("core/commands/%s.md is missing" % command)
+                continue
+            _fm, body = parse_frontmatter(read_text(path))
+            chain = self.chain_section(body)
+            for ref in refs:
+                if ref not in chain:
+                    self.fail("core/commands/%s.md: its Chain must name "
+                              "%s" % (command, ref))
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -817,6 +938,7 @@ class Checker:
         self.check_memory()
         self.check_research()
         self.check_ship()
+        self.check_mobile_ai()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

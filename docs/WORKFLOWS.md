@@ -309,6 +309,60 @@ way. The release skill prepares; the release-rollout skill moves
 the version to users — the two name each other so the line stays
 visible.
 
+## Phase 10 — Mobile + AI depth, screens with four states, answers with sources
+
+Phase 10 adds the Mobile family and the AI and LLM family. One
+screen is a sequence, and one AI feature is a sequence — see
+[MOBILE.md](MOBILE.md) and [AI.md](AI.md) for the full guides.
+
+| Skill | Agent | What it does | Done means |
+| --- | --- | --- | --- |
+| `mobile-screen` | react-native-specialist / flutter-specialist | Builds one screen: layout, states, data, test | All four states exist, navigation matches the map, the test passes |
+| `mobile-nav` | react-native-specialist / flutter-specialist | Draws the navigation map: screens, routes, back, deep links | Every screen has a route, every route has a screen, back is named per flow |
+| `mobile-state` | react-native-specialist / flutter-specialist | Decides what state lives where: local, server, persisted | Every piece of state has one owner; the draft survives a restart |
+| `mobile-forms` | react-native-specialist / flutter-specialist | Builds a form the phone way: validation, keyboards, fixable errors | Every field has a rule, a keyboard, and an error that names the fix |
+| `mobile-api-client` | react-native-specialist / flutter-specialist | Builds the app's API client once: auth, retry, timeout, offline queue | No screen calls the network by hand; offline writes are queued and visible |
+| `offline-sync` | react-native-specialist / flutter-specialist | Makes the app work without a connection: queue, drain, conflict rule | The drain runs in order once per write; a failed write stays queued |
+| `push-setup` | react-native-specialist / flutter-specialist | Sets up push end to end: permission, tokens, topics, deep links | Permission asked at the right moment; every notification opens its screen |
+| `mobile-notifications` | react-native-specialist / flutter-specialist | The notifications the app schedules itself: reminders, badges, quiet hours | Every reminder cancellable; the badge counts unread things |
+| `deep-links` | react-native-specialist / flutter-specialist | Wires deep and universal links | Every link lands on the right screen, or on a named fallback |
+| `store-listing` | producer | Writes the store listing: real screenshots, honest copy, privacy answers | Screenshots are the real app; privacy answers match the audit |
+| `app-release` | react-native-deploy-specialist / flutter-deploy-specialist | Releases to the stores: staged rollout, signals, rollback | The rollout advanced only on green signals; the rollback is named and rehearsed |
+| `mobile-testing` | react-native-testing-specialist / flutter-testing-specialist | Tests the app as it will be used: unit, widget, device | Unit, widget, and device checks pass; the offline path is proven |
+| `mobile-accessibility` | react-native-specialist / flutter-specialist | Makes the app usable by everyone: labels, contrast, enlarged text | The screen reader completes the flow; nothing clips at the largest size |
+| `mobile-performance` | performance-engineer | Makes the app fast on a slow phone: budget, measurement, gate | The budget has numbers; the measurement ran on the slowest device |
+| `mobile-theming` | react-native-specialist / flutter-specialist | Builds the theme once from tokens, dark mode included | No hard-coded colour or size remains; dark mode is readable everywhere |
+| `mobile-error-states` | react-native-specialist / flutter-specialist | Designs every failure a screen can meet | Every failure mode has a plain message and a retry; crashes are reported |
+| `llm-feature` | llm-engineer | Designs one LLM feature: prompt, evals, guardrails before code | The eval set is green; the endpoint sits behind the guardrails |
+| `llm-endpoint` | llm-engineer | Builds the endpoint behind an LLM feature | Contract, validation both sides, timeout, telemetry — and no duplicate on timeout |
+| `llm-streaming` | llm-engineer | Streams tokens to the UI as they arrive | Stop cancels the call; the final answer is validated whole |
+| `llm-caching` | llm-engineer | Caches what the model already said | Repeats cost nothing; entries retire when their source changes |
+| `prompt-design` | prompt-engineer | Writes a prompt that does the job every time | Role, job, rules, examples, output shape — and the evals pass |
+| `prompt-versioning` | prompt-engineer | Versions every prompt like code | Every change has a reason and an eval score; the rollback works |
+| `rag-setup` | rag-engineer | Sets up RAG: documents in, grounded answers out | Every question retrieves its expected source; no answer without a source |
+| `rag-chunking` | rag-engineer | Splits documents into chunks a retriever can use | Chunks split at the joints, every chunk carrying file, line, heading |
+| `rag-retrieval` | rag-engineer | Tunes how the RAG system finds answers | The count and ranking are tuned by the evals; below the bar, "I do not know" |
+| `agent-build` | agent-engineer | Builds one agent: loop, tools, stop rules | Done, stuck, and ask-a-human all tested and observed |
+| `agent-tools` | agent-engineer | Defines the tools an agent may call | Every tool has input, output, failure, and cost; the forbidden ones are named |
+| `agent-handoff` | agent-engineer | Hands work between agents or to a human | The handover reads alone, with state, evidence, and the next step |
+| `eval-set` | eval-engineer | Writes the eval set that proves a feature | Ordinary, edge, and trap cases; a failing case is fixed in the feature |
+| `model-compare` | llm-engineer | Compares models on the same eval set | Quality, cost, and latency recorded for each; the winner follows the weights |
+| `model-fallback` | llm-engineer | Designs what happens when the model fails | Every failure mode lands on its fallback; the degraded answer is labelled |
+| `cost-audit-ai` | cost-engineer | Audits what the AI features actually cost | Cost per feature, per call; the waste named and quantified |
+| `guardrails` | llm-engineer | Designs the runtime guardrails | Every rule has a runtime check; every trip is tested and logged |
+| `ai-privacy` | compliance-engineer | Keeps personal data out of AI calls | Redaction tested in every format; retention decided and recorded |
+| `ai-telemetry` | llm-engineer | Logs every AI call | Latency, tokens, cost, outcome — never the user's data in full |
+| `ai-incident` | incident-engineer | Runs the AI failure runbook | The harm stopped, the users told, the failure now a case in the eval set |
+
+The mobile crew is the stack specialists — there is no separate
+mobile-engineer, and the validator refuses one. The AI rule is
+fixed: prompt, evals, guardrails first, then the endpoint.
+`scripts/peak_rag.py` runs retrieval locally: `index` builds
+`.devpeak/rag/index.json`, `ask` prints ranked chunks with file,
+line, score, and snippet, `eval` runs an eval set and exits 1 on
+any failure. A question the documents cannot answer returns
+nothing — the answer is "I do not know", never an invented answer.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
@@ -357,8 +411,13 @@ then added Ship and operate: 24 Ship-family skills and 8 ship agents,
 14 Docker + CI + nginx templates, `scripts/peak_ship.py` (deploy,
 verify, roll back, self-test), the `/docker` and `/ci` commands wired
 — no command fronts a later phase now — and the ship commands chained
-to the new crew. Next comes Phase 10 — Mobile + AI depth — and the
-rest of the Grand Plan v6. Each new skill follows
+to the new crew. Phase 10 then added Mobile + AI depth: 16 Mobile
+skills and 20 AI and LLM skills, 6 AI + product agents, 22 mobile and
+AI templates, `scripts/peak_rag.py` (index, ask, eval, self-test) with
+a 10-question eval set over the studio's own docs, and the `/mobile`
+`/ai-feature` `/golden` `/team-mobile` `/team-ai` commands wired to
+the new crew. Next comes Phase 11 — Security + compliance depth —
+and the rest of the Grand Plan v6. Each new skill follows
 the same shape — see
 `CONTRIBUTING.md` for the rules on adding one, and the "Adding a command"
 section there for commands.

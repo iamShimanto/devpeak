@@ -482,8 +482,8 @@ the user's own project (`.devpeak/memory/`), never a hosted backend.
   the roster, the templates, the tool, and the command wiring, plus
   the release/release-rollout line; `run_evals.py` runs the Peak Ship
   self-test as a global; CI gains a Peak Ship step. Provenance covers
-  all 117 skills; context metrics cover all 117 skills, top user
-  `studio-help` at 8,331 tokens — the one honest over-budget skill,
+  all 153 skills; context metrics cover all 153 skills, top user
+  `studio-help` at 9,434 tokens — the one honest over-budget skill,
   it lists the whole roster.
 - Proof run: an example app deployed end to end using only the
   studio's own checklists, skills, and templates — good version
@@ -495,6 +495,90 @@ the user's own project (`.devpeak/memory/`), never a hosted backend.
   validated, not executed against a real runtime — the proof uses
   `peak_ship.py` as the local equivalent, and says so. See
   [docs/SHIP.md](docs/SHIP.md).
+
+## Phase 10 — Mobile + AI depth
+
+- **Mobile family — 16 skills (153 total):** `mobile-screen`,
+  `mobile-nav`, `mobile-state`, `mobile-forms`, `mobile-api-client`,
+  `offline-sync`, `push-setup`, `mobile-notifications`, `deep-links`,
+  `store-listing`, `app-release`, `mobile-testing`,
+  `mobile-accessibility`, `mobile-performance`, `mobile-theming`,
+  `mobile-error-states`. The family is the cross-platform workflow
+  (screens, nav, offline, push, store, release, deep links); the
+  stack deep-dives stay in their stacks — `react-native-setup` and
+  `flutter-setup` are the stack skills, and the React Native /
+  Flutter specialists are the mobile crew, so no separate
+  mobile-engineer is created.
+- **AI and LLM family — 20 skills (153 total):** `llm-feature`,
+  `llm-endpoint`, `llm-streaming`, `llm-caching`, `prompt-design`,
+  `prompt-versioning`, `rag-setup`, `rag-chunking`, `rag-retrieval`,
+  `agent-build`, `agent-tools`, `agent-handoff`, `eval-set`,
+  `model-compare`, `model-fallback`, `cost-audit-ai`, `guardrails`,
+  `ai-privacy`, `ai-telemetry`, `ai-incident`. `guardrails` is the
+  runtime guardrail design for a shipped feature — distinct from
+  `prompt-injection-review` (Phase 7 Security), which scans prompts
+  for injection; the two name each other so the line stays visible.
+  `eval-set` writes the eval set a feature is judged against, before
+  the feature is built.
+- **6 agents (90 total):** `llm-engineer` (strong; owns the LLM
+  feature end to end), `rag-engineer`, `prompt-engineer`,
+  `agent-engineer` (strong; owns the agents, their tools, and their
+  stop rules), `product-analyst`, `growth-engineer`.
+- **22 templates (66 total):** mobile screens (12) — mobile-screen,
+  mobile-navigation-map, mobile-offline-sync-plan,
+  mobile-push-notification, mobile-store-listing,
+  mobile-app-release-checklist, mobile-deep-link-map,
+  mobile-error-states, mobile-form, mobile-theme, mobile-api-client,
+  mobile-test-plan; AI features (10) — llm-feature-spec, rag-pipeline,
+  prompt-template, eval-set, guardrail-policy, model-comparison,
+  ai-cost-budget, agent-spec, ai-incident-runbook,
+  llm-endpoint-contract.
+- **The tool (`scripts/peak_rag.py`, stdlib only):** honest local
+  retrieval over plain files — chunking at the document's joints
+  (headings and paragraph breaks), TF-IDF with a
+  light stemmer, number-word normalisation (`five` matches `5`),
+  and a heading boost; HTML comments are skipped at chunk time, so
+  boilerplate never outranks content. `index` builds
+  `.devpeak/rag/index.json`, `ask` prints ranked chunks with file,
+  line, score, and snippet, `eval` runs an eval set (questions with
+  expected source files) and exits 1 on any failure. A question the
+  documents cannot answer returns nothing — the answer is "I do not
+  know", never an invented answer. `self-test` proves the flow in a
+  fresh temp dir. The default eval set
+  (`core/ai/rag-eval-set.json`) asks ten questions about the studio's
+  own docs.
+- **Commands wired:** `/mobile` (stack specialists + mobile-screen,
+  mobile-nav, mobile-state, mobile-testing), `/ai-feature`
+  (llm-engineer + llm-feature, prompt-design, eval-set, guardrails,
+  llm-endpoint), `/golden` (eval-set for AI and RAG skills),
+  `/team-mobile` (mobile-nav, offline-sync, mobile-testing),
+  `/team-ai` (llm-engineer + prompt-design, eval-set, guardrails,
+  llm-endpoint). No new commands in this phase.
+- **Validators extended:** `validate_core.py` checks both families,
+  the AI + product roster, the templates, the RAG tool and its eval
+  set, the guardrails / prompt-injection-review line, and the command
+  wiring — and refuses a `mobile-engineer` agent, so the family
+  never gains a second owner; `run_evals.py` runs the Peak RAG
+  self-test and the RAG eval over the studio's own docs as globals;
+  CI gains both Peak RAG steps. Provenance covers all 153 skills;
+  context metrics cover all 153 skills, top user `studio-help` at
+  9,434 tokens — the one honest over-budget skill, it lists the
+  whole roster.
+- Proof run (fresh temp repos, `/tmp/devpeak-phase10-proof/`): one
+  mobile app feature and one RAG feature, both with evals green. The
+  mobile feature is a loans list screen with navigation map and
+  offline-sync plan, built from the studio's own skills and
+  templates — its logic (four screen states, screen-local filter,
+  plain-word error messages, offline queue draining in order once
+  each, failed write staying queued, last-write-wins conflict) is
+  executed with Node: `node --test` 10/10 pass. The `.tsx` screen
+  file is written-only — no React Native toolchain exists on this
+  machine, so it is not executed or typechecked, and the proof says
+  so. The RAG feature indexes three loans docs with `peak_rag.py`
+  and runs its eval set 3/3 green, with an unanswerable question
+  returning "I do not know"; the studio-docs eval set runs 10/10.
+  Evals: 153/153 skills + 110/110 commands, 15 globals PASS. See
+  [docs/MOBILE.md](docs/MOBILE.md) and [docs/AI.md](docs/AI.md).
 
 ## Contributing
 

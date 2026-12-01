@@ -21,6 +21,10 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | 2 | skill:react-native-setup | Runs the screen flow for React Native. |
 | 3 | agent:flutter-specialist | Builds the screen when the stack is Flutter. |
 | 4 | skill:flutter-setup | Runs the screen flow for Flutter. |
+| 5 | skill:mobile-screen | Builds the screen: layout, states, data, and test. |
+| 6 | skill:mobile-nav | Checks the screen against the navigation map. |
+| 7 | skill:mobile-state | Wires the screen's state: local, server, persisted. |
+| 8 | skill:mobile-testing | Proves the screen in every state, with the offline path. |
 
 ## Inputs
 

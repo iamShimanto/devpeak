@@ -39,7 +39,11 @@ disk, and the top context users are printed so a bloated skill is
 visible in CI. It also runs the Peak Ship self-test
 (scripts/peak_ship.py self-test): a good version deploys, a bad
 version fails its health check and rolls back, and a manual
-rollback returns to the good version.
+rollback returns to the good version. And the Peak RAG self-test
+(scripts/peak_rag.py self-test) plus the RAG eval over the studio's
+own docs (scripts/peak_rag.py eval --eval-set
+core/ai/rag-eval-set.json --docs docs/): ten questions, each with
+the doc file the answer must come from.
 
 This is a STATIC eval, stated honestly: it proves structure,
 references and drift, not that a skill performs well when a real
@@ -76,6 +80,8 @@ PEAK_MEMORY = os.path.join(ROOT, "scripts", "peak_memory.py")
 PEAK_CONTEXT = os.path.join(ROOT, "scripts", "peak_context.py")
 PEAK_RESEARCH = os.path.join(ROOT, "scripts", "peak_research.py")
 PEAK_SHIP = os.path.join(ROOT, "scripts", "peak_ship.py")
+PEAK_RAG = os.path.join(ROOT, "scripts", "peak_rag.py")
+RAG_EVAL_SET = os.path.join(ROOT, "core", "ai", "rag-eval-set.json")
 
 VALID_INVOKED_BY = {"user", "model", "both"}
 VALID_COST = {"low", "medium", "high"}
@@ -422,6 +428,20 @@ def main():
                         [sys.executable, PEAK_SHIP, "self-test"])
     if ok:
         print("EVAL global: PASS (peak_ship.py self-test)")
+    global_ok = global_ok and ok
+
+    ok, _out = run_step("peak_rag.py self-test",
+                        [sys.executable, PEAK_RAG, "self-test"])
+    if ok:
+        print("EVAL global: PASS (peak_rag.py self-test)")
+    global_ok = global_ok and ok
+
+    ok, _out = run_step(
+        "peak_rag.py eval",
+        [sys.executable, PEAK_RAG, "--root", ROOT, "eval",
+         "--eval-set", RAG_EVAL_SET, "--docs", "docs"])
+    if ok:
+        print("EVAL global: PASS (peak_rag.py eval — 10/10 on docs/)")
     global_ok = global_ok and ok
 
     # Context metrics: the committed table must match what measure

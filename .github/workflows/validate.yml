@@ -99,6 +99,20 @@ jobs:
         # version with health green.
         run: python3 scripts/peak_ship.py self-test
 
+      - name: Peak RAG end-to-end — index, ask, eval
+        # The RAG tool proves its own flow in a fresh temp dir: an
+        # index builds over three docs, ask retrieves the expected
+        # file first, a question the docs cannot answer returns
+        # nothing, and an eval set with a wrong expectation fails.
+        run: python3 scripts/peak_rag.py self-test
+
+      - name: Peak RAG eval — ten questions on the studio's own docs
+        # The RAG eval set asks ten questions about the studio's own
+        # docs, each with the doc file the answer must come from.
+        # A question passes when its expected source is in the top 5
+        # retrieved chunks.
+        run: python3 scripts/peak_rag.py eval --eval-set core/ai/rag-eval-set.json --docs docs/
+
   release-gate:
     # The release gate: on every tag, the full Shield suite must be
     # green or the tag build fails. A red Shield result blocks the
