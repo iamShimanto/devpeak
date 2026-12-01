@@ -155,7 +155,12 @@ class TestReportCheckFlag(unittest.TestCase):
     run, so its in-run validate must not fail on the previous run's
     report. Without the flag a stale report fails; with it, the
     same stale report passes. The report is restored byte-for-byte
-    even if an assertion fails.
+    even if an assertion fails. Both cases also pass
+    --skip-fresh-install-check: the fresh-install record is a
+    separate check, held constant here so this test isolates the
+    report flag (the fresh-install test's own gate runs in a clone
+    where the record does not exist yet — see
+    test_fresh_install.py).
     """
 
     def test_stale_report_flag(self):
@@ -166,16 +171,20 @@ class TestReportCheckFlag(unittest.TestCase):
             with open(report, "a", encoding="utf-8") as handle:
                 handle.write("\n<!-- stale-marker -->\n")
             cases = (
-                ([sys.executable, validator, "--skip-report-check"], 0),
-                ([sys.executable, validator], 1),
+                ([sys.executable, validator, "--skip-report-check",
+                  "--skip-fresh-install-check"], 0),
+                ([sys.executable, validator,
+                  "--skip-fresh-install-check"], 1),
             )
             for argv, expected in cases:
-                with self.subTest(flag=argv[-1]):
+                label = ("skip-report-check" if "--skip-report-check"
+                         in argv else "no-skip")
+                with self.subTest(flag=label):
                     code, out, _err = run_cli(argv)
                     self.assertEqual(
                         code, expected,
                         "validate_core %s exited %d, expected %d:\n%s"
-                        % (argv[-1], code, expected, out))
+                        % (" ".join(argv[2:]), code, expected, out))
         finally:
             with open(report, "w", encoding="utf-8") as handle:
                 handle.write(original)
