@@ -105,6 +105,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 40,
+      "full_tokens": 1596,
+      "name": "api-review",
+      "over_budget": false
+    },
+    {
       "description_tokens": 54,
       "full_tokens": 1730,
       "name": "api-test",
@@ -315,6 +321,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 54,
+      "full_tokens": 1626,
+      "name": "config-review",
+      "over_budget": false
+    },
+    {
       "description_tokens": 49,
       "full_tokens": 2000,
       "name": "connection-pool",
@@ -477,6 +489,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 50,
+      "full_tokens": 1566,
+      "name": "dead-code-review",
+      "over_budget": false
+    },
+    {
       "description_tokens": 48,
       "full_tokens": 975,
       "name": "deep-links",
@@ -501,6 +519,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 48,
+      "full_tokens": 1680,
+      "name": "dependency-review",
+      "over_budget": false
+    },
+    {
       "description_tokens": 50,
       "full_tokens": 1064,
       "name": "dependency-scan",
@@ -522,6 +546,12 @@
       "description_tokens": 43,
       "full_tokens": 1186,
       "name": "deploy-verification",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 52,
+      "full_tokens": 1671,
+      "name": "design-review",
       "over_budget": false
     },
     {
@@ -630,6 +660,12 @@
       "description_tokens": 42,
       "full_tokens": 1770,
       "name": "error-handling",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 1630,
+      "name": "error-handling-review",
       "over_budget": false
     },
     {
@@ -945,6 +981,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 42,
+      "full_tokens": 1643,
+      "name": "logging-review",
+      "over_budget": false
+    },
+    {
       "description_tokens": 45,
       "full_tokens": 1254,
       "name": "logging-setup",
@@ -984,6 +1026,12 @@
       "description_tokens": 57,
       "full_tokens": 878,
       "name": "migration-guide",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 55,
+      "full_tokens": 1726,
+      "name": "migration-review",
       "over_budget": false
     },
     {
@@ -1443,6 +1491,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 43,
+      "full_tokens": 1668,
+      "name": "review-response",
+      "over_budget": false
+    },
+    {
       "description_tokens": 52,
       "full_tokens": 1189,
       "name": "risk-register",
@@ -1660,7 +1714,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 13957,
+      "full_tokens": 14363,
       "name": "studio-help",
       "over_budget": true
     },
@@ -1698,6 +1752,12 @@
       "description_tokens": 40,
       "full_tokens": 976,
       "name": "tdd",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1620,
+      "name": "tech-debt",
       "over_budget": false
     },
     {
@@ -1740,6 +1800,12 @@
       "description_tokens": 47,
       "full_tokens": 840,
       "name": "tutorial-writer",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 50,
+      "full_tokens": 1546,
+      "name": "ui-review",
       "over_budget": false
     },
     {

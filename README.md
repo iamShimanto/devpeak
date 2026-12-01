@@ -780,7 +780,7 @@ See [docs/EVALS.md](docs/EVALS.md) for how evals work,
 [docs/EVAL-REPORT.md](docs/EVAL-REPORT.md) for the published report
 — generated from a real run, never hand-written.
 
-Current: 110 agents, 302 skills, 35 rules, 110 commands, 180 templates.
+Current: 110 agents, 313 skills, 35 rules, 110 commands, 180 templates.
 
 - **Coverage audit (new):** `scripts/coverage.py` generates
   `core/skills/INDEX.md`, `core/agents/INDEX.md` and
@@ -809,7 +809,7 @@ Current: 110 agents, 302 skills, 35 rules, 110 commands, 180 templates.
   full-load budget now FAILS the eval run, unless it is listed in
   `scripts/context-budget-exceptions.json` with its reason and its
   measured token count — and a stale exception fails too. The only
-  exception is `studio-help` (13,957 tokens — it lists the whole
+  exception is `studio-help` (14,363 tokens — it lists the whole
   roster; its sections load through `context-retrieve` instead of
   whole).
 - **Studio tests (new):** `studio-tests/` — 971 checks, 0 fail,
@@ -1252,6 +1252,57 @@ templates. Coverage: 307 of 320 (95.9%), 13 skills still missing
   `workspace/devpeak-live-tests-proof/phase2-slice6-quality-testing/`.
   Evals: 302/302 skills + 110/110 commands, all globals PASS;
   studio tests 1242/1242.
+
+## Phase 2 remainder — slice 7: Quality review family (11 skills, no new agents)
+
+The seventh slice finishes the Quality review family: 7/18 → 18/18.
+Current: 110 agents, 313 skills, 35 rules, 110 commands, 180
+templates. Coverage: 318 of 320 (99.4%), 2 skills still missing
+(1 named in the plan — `nextjs-upgrade`, with an extra holding the
+seat — and 1 unnamed Ship slot).
+
+- **The 11 skills:** the 1 the plan names that was still missing —
+  tech-debt (the register of known shortcuts — what was cut, what it
+  costs every week, and what to pay down first) — plus the 10 slots
+  the plan leaves unnamed ("+ 10 more"), named in this slice and
+  recorded as slice-named, never as plan-named: api-review, ui-review,
+  dependency-review, migration-review, config-review, logging-review,
+  error-handling-review, dead-code-review, design-review,
+  review-response. No new agents (the plan names no agent group for
+  this family — the Quality group of 9 already exists in full and
+  serves it). The plan's Quality commands all existed; none chains a
+  slice-7 skill — /review stays per-change (code-review) and tech-debt
+  is a register, not a per-change step. No new commands invented. Each
+  skill states its distinction from its near neighbour in its own
+  file; `validate_core.py` gains `check_quality_review()` enforcing
+  all 33 distinction lines. Every Context line matches
+  `peak_context.py measure` exactly (11/11) — none came in over the
+  2,000-token budget (largest 1,726), so no pruning was needed.
+  `studio-help` lists all 11 skills and grew 13,957 → 14,363 tokens
+  — still the one budget exception, its recorded count updated.
+- **Proof run:** a full review loop on a real loans feature in a fresh
+  temp repo using only the new skills (Node 24 stdlib only) — a code
+  review that found 31 findings (13 blocking, 12 major, 6 minor) with
+  file and line references, including a float trap reproduced for real
+  (10010 at 9% over 12 months computed as 75.07499999999999, naive
+  rounding gave 75.07 not 75.08); a tech-debt register of 10 items
+  (17 hours a week interest, 47 hours principal, 5 sprints to clear);
+  an author response answering all 31 (29 fixed, 1 pushed back with a
+  reason — design v2 changed the spacing token — 1 deferred with an
+  owner and a date); and a re-review to APPROVED with no new findings.
+  The suite went 0/12 on the flawed code to 12/12 on the fixed code;
+  the migration was proven on a real PostgreSQL 16 (the flawed one
+  failed with "column contains null values", the two-step fix applied
+  and its down migration undid it); the page was rendered in
+  chrome-headless-shell (before: "Submit" button, no empty state;
+  after: "Create loan", empty state rendering "No loans yet."). Three
+  real bugs found and fixed along the way (the float trap first did
+  not reproduce — the computation order matters; `node --test test/`
+  is not a valid invocation; PostgreSQL was gone from the VM after a
+  restart and had to be reinstalled). Proof saved at
+  `workspace/devpeak-live-tests-proof/phase2-slice7-quality-review/`.
+  Evals: 313/313 skills + 110/110 commands, all globals PASS;
+  studio tests 1264/1264.
 
 ## Contributing
 

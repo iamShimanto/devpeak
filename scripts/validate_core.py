@@ -79,7 +79,8 @@ from validate_data import (
     FRONTEND_AGENTS, FRONTEND_SKILLS,
     DOCS_AGENTS, DOCS_SKILLS, GROWTH_SKILLS, INTEGRATION_SKILLS,
     MOBILE_SKILLS, MOBILE_TEMPLATES, PROTOTYPE_AGENTS,
-    PROTOTYPE_SKILLS, QUALITY_TESTING_AGENTS,
+    PROTOTYPE_SKILLS, QUALITY_REVIEW_AGENTS,
+    QUALITY_REVIEW_SKILLS, QUALITY_TESTING_AGENTS,
     QUALITY_TESTING_SKILLS, RESEARCH_AGENTS,
     RESEARCH_SKILLS, RESEARCH_TEMPLATES, SECURITY_AGENTS,
     SECURITY_EXAMPLES, SECURITY_SKILLS, SECURITY_TEMPLATES,
@@ -1704,6 +1705,132 @@ class Checker:
                 self.fail("core/commands/%s.md: chain must name "
                           "skill:%s" % (command, skill))
 
+    def check_quality_review(self):
+        """Quality review (Phase 2 remainder, slice 7): the 18
+        family skills exist, the 9 Quality agents exist, and the
+        distinction lines between near-neighbour skills stay visible,
+        so no two are ever confused. tech-debt is the plan-named
+        skill that was still missing; the other 10 slots were
+        unnamed in the plan and named in slice 7. No command chains
+        a slice-7 skill — /review stays per-change (code-review)
+        and tech-debt is a register, not a per-change step."""
+        for name in QUALITY_REVIEW_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Quality review family is missing skill %r"
+                          % name)
+        for name in QUALITY_REVIEW_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("Quality review family is missing agent %r"
+                          % name)
+        distinctions = (
+            ("tech-debt", "refactor",
+             "tech-debt decides what to pay down; refactor does the "
+             "restructuring"),
+            ("tech-debt", "root-cause",
+             "tech-debt tracks known shortcuts; root-cause finds why "
+             "a failure recurred"),
+            ("tech-debt", "code-review",
+             "tech-debt is the register across the codebase; "
+             "code-review flags debt in one change"),
+            ("api-review", "contract-test",
+             "api-review judges the contract itself; contract-test "
+             "tests the API against it"),
+            ("api-review", "api-test",
+             "api-review judges the design of API behaviour; "
+             "api-test checks behaviour at the wire"),
+            ("api-review", "code-review",
+             "api-review reviews the API as a promise to callers; "
+             "code-review reviews the change as code"),
+            ("ui-review", "a11y-check",
+             "ui-review judges the screen against its design and "
+             "states; a11y-check audits accessibility"),
+            ("ui-review", "design-to-code",
+             "ui-review checks the translation after it is built; "
+             "design-to-code translates the design"),
+            ("ui-review", "animation-pass",
+             "ui-review checks the still screen first; "
+             "animation-pass judges motion"),
+            ("dependency-review", "dependency-audit",
+             "dependency-review judges one change's dependency diff; "
+             "dependency-audit audits the whole project"),
+            ("dependency-review", "dependency-scan",
+             "dependency-review checks the change that adopts a "
+             "dependency; dependency-scan evaluates the candidate"),
+            ("dependency-review", "licence-audit",
+             "dependency-review flags a licence change in the diff; "
+             "licence-audit checks licences across the project"),
+            ("migration-review", "migration",
+             "migration-review judges whether a migration is safe to "
+             "apply; migration applies it"),
+            ("migration-review", "schema-review",
+             "migration-review judges the run itself; schema-review "
+             "reviews the schema change"),
+            ("migration-review", "database-test",
+             "migration-review is the judgement before the test; "
+             "database-test tests the data layer"),
+            ("config-review", "env-audit",
+             "config-review judges one change's config diff; "
+             "env-audit audits all environment values"),
+            ("config-review", "secrets-audit",
+             "config-review flags a secret in the diff; "
+             "secrets-audit sweeps for secrets"),
+            ("config-review", "deploy-checklist",
+             "config-review checks the config the deploy steps "
+             "depend on; deploy-checklist writes the steps"),
+            ("logging-review", "logging-setup",
+             "logging-review judges the log lines one change adds; "
+             "logging-setup sets up logging"),
+            ("logging-review", "audit-log",
+             "logging-review checks operational logs; audit-log "
+             "records who changed which row"),
+            ("logging-review", "ai-telemetry",
+             "logging-review applies the never-user-data rule to "
+             "every log line; ai-telemetry logs AI calls"),
+            ("error-handling-review", "error-handling",
+             "error-handling-review judges whether error paths "
+             "follow the shape; error-handling defines the shape"),
+            ("error-handling-review", "error-states",
+             "error-handling-review checks the paths behind the UI; "
+             "error-states builds the failure UI"),
+            ("error-handling-review", "bug-fix",
+             "error-handling-review checks paths before a failure is "
+             "reported; bug-fix fixes one reported failure"),
+            ("dead-code-review", "refactor",
+             "dead-code-review removes code that is not alive; "
+             "refactor restructures code that is alive"),
+            ("dead-code-review", "code-review",
+             "dead-code-review sweeps a module on a schedule; "
+             "code-review reviews a change as it arrives"),
+            ("dead-code-review", "test-review",
+             "dead-code-review checks whether dead code is kept "
+             "alive only by a test; test-review reviews the tests"),
+            ("design-review", "design-to-code",
+             "design-review judges the design before it is approved "
+             "for translation; design-to-code translates it"),
+            ("design-review", "prototype-review",
+             "design-review reviews the design itself; "
+             "prototype-review reviews a prototype"),
+            ("design-review", "doc-review",
+             "design-review reviews a design for buildability; "
+             "doc-review reviews a document for accuracy"),
+            ("review-response", "code-review",
+             "review-response answers the findings; code-review "
+             "writes them"),
+            ("review-response", "bug-fix",
+             "review-response fixes findings, which are not all "
+             "bugs; bug-fix fixes one reported failure"),
+            ("review-response", "build-fix",
+             "review-response fixes what a reviewer found; "
+             "build-fix fixes a broken build"),
+        )
+        for skill, other, _why in distinctions:
+            path = os.path.join(CORE_SKILLS, skill, "SKILL.md")
+            if os.path.isfile(path) and other not in read_text(path):
+                self.fail("core/skills/%s/SKILL.md: must name %r, so the "
+                          "two are never confused" % (skill, other))
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -1931,6 +2058,7 @@ class Checker:
         self.check_start_plan()
         self.check_data()
         self.check_quality_testing()
+        self.check_quality_review()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

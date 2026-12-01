@@ -273,6 +273,32 @@ QUALITY_TESTING_AGENTS = (
     "refactor-engineer", "performance-engineer", "debugger",
     "build-fixer", "eval-engineer")
 
+# Quality review (Phase 2 remainder, slice 7). The plan §8 names 8
+# skills (code-review, security-review, performance-review, bug-fix,
+# refactor, build-fix, root-cause, tech-debt) and leaves 10 slots
+# unnamed ("+ 10 more"). Seven of the named skills already exist;
+# tech-debt was built in slice 7, along with the 10 unnamed slots,
+# named in slice 7: api-review, ui-review, dependency-review,
+# migration-review, config-review, logging-review,
+# error-handling-review, dead-code-review, design-review,
+# review-response. The plan names no new agents for this family —
+# the Quality group (test-engineer, e2e-engineer, qa-tester,
+# code-reviewer, refactor-engineer, performance-engineer, debugger,
+# build-fixer, eval-engineer) already exists in full, and serves it.
+# The plan's Quality commands (/tdd, /test, /e2e, /review,
+# /security-review, /perf, /a11y, /smoke, /fix, /debug, /refactor,
+# /verify, + 8 more) all exist; none chains a slice-7 skill —
+# /review stays per-change (code-review) and tech-debt is a register,
+# not a per-change step. No new commands invented.
+QUALITY_REVIEW_SKILLS = (
+    "code-review", "security-review", "performance-review",
+    "bug-fix", "refactor", "build-fix", "root-cause", "tech-debt",
+    "api-review", "ui-review", "dependency-review",
+    "migration-review", "config-review", "logging-review",
+    "error-handling-review", "dead-code-review", "design-review",
+    "review-response")
+QUALITY_REVIEW_AGENTS = QUALITY_TESTING_AGENTS
+
 # Prototype and explore (Phase 2 remainder, slice 1). The plan §8
 # names 6 skills (prototype, spike, poc-to-production, cut-scope,
 # mvp-scope, experiment) and leaves 6 slots unnamed ("+ 6 more").
@@ -409,9 +435,7 @@ FAMILY_MEMBERS = {
     "Mobile": MOBILE_SKILLS,
     "AI and LLM": AI_SKILLS,
     "Quality testing": QUALITY_TESTING_SKILLS,
-    "Quality review": (
-        "code-review", "security-review", "performance-review",
-        "bug-fix", "refactor", "build-fix", "root-cause"),
+    "Quality review": QUALITY_REVIEW_SKILLS,
     "Security": (
         "threat-model", "auth-audit", "secrets-audit",
         "dependency-audit", "shield-scan", "pentest-prep",

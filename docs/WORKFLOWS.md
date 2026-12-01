@@ -489,7 +489,7 @@ cells are simulated parity checks, labelled simulated, never
 presented as live harness runs. The context budget became a gate:
 a skill over 2,000 tokens fails the eval run unless it is listed in
 `scripts/context-budget-exceptions.json` with its reason and
-measured tokens — the only exception is `studio-help` (13,957
+measured tokens — the only exception is `studio-help` (14,363
 tokens; it lists the whole roster). The studio-tests suite
 (`studio-tests/`, 971 checks, 0 fail) proves the core, the golden
 runs, the consistency rules, the sync, the hook, the shield, the
@@ -822,6 +822,46 @@ along the way (a shared mutable store making contract tests
 order-dependent, and a p95 budget judged under parallel load).
 Proof log + project:
 `workspace/devpeak-live-tests-proof/phase2-slice6-quality-testing/`.
+
+## Phase 2 remainder — slice 7: Quality review family, the loop that judges
+
+Slice 7 finishes the Quality review family: 7/18 → 18/18 (110
+agents, 313 skills — coverage 318 of 320, 99.4%). The plan names 8
+of the 18 (code-review, security-review, performance-review, bug-fix,
+refactor, build-fix, root-cause, tech-debt) and leaves 10 slots
+unnamed ("+ 10 more"); the slice names the other 10 — api-review,
+ui-review, dependency-review, migration-review, config-review,
+logging-review, error-handling-review, dead-code-review,
+design-review, review-response. The plan names no new agents for
+this family — the Quality group of 9 already exists in full and
+serves it. The plan's Quality commands all existed; none chains a
+slice-7 skill — /review stays per-change (code-review) and tech-debt
+is a register, not a per-change step. No new commands invented. Each
+skill states its distinction from its near neighbour in its own file;
+`validate_core.py` gains `check_quality_review()` enforcing all 33
+distinction lines. Every Context line matches `peak_context.py
+measure` exactly (11/11) — none over the 2,000-token budget, the
+largest at 1,726 tokens, so no pruning was needed; `studio-help`
+grew 13,957 → 14,363 tokens, still the one budget exception, its
+recorded count updated. Proof: a full review loop on a real loans
+feature in a fresh temp repo, using only the new skills — a code
+review with 31 findings (13 blocking, 12 major, 6 minor), each with
+a file and line; a tech-debt register of 10 items (17 hours a week
+interest, 47 hours principal, 5 sprints to clear); an author
+response answering all 31 (29 fixed, 1 pushed back with a reason,
+1 deferred with an owner and a date); and a re-review to APPROVED.
+The suite went 0/12 on the flawed code to 12/12 on the fixed code;
+the migration was proven on a real PostgreSQL 16 (the flawed one
+failed with "column contains null values", the two-step fix applied
+and the down migration undid it); the page was rendered in
+chrome-headless-shell (before: "Submit" button and no empty state;
+after: "Create loan" and the empty state rendering "No loans yet.").
+Three real bugs found and fixed along the way (the float trap first
+did not reproduce — the computation order matters; `node --test
+test/` is not a valid invocation; PostgreSQL was gone from the VM
+after a restart and had to be reinstalled).
+Proof log + project:
+`workspace/devpeak-live-tests-proof/phase2-slice7-quality-review/`.
 
 ## Working rules
 

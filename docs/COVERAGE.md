@@ -22,7 +22,7 @@ built here and not claimed here.
 | Memory and learning | 10 | 10 | 0 |
 | Mobile | 16 | 16 | 0 |
 | Prototype and explore | 12 | 12 | 0 |
-| Quality review | 18 | 7 | 11 |
+| Quality review | 18 | 18 | 0 |
 | Quality testing | 24 | 24 | 0 |
 | Research | 16 | 16 | 0 |
 | Security | 18 | 18 | 0 |
@@ -31,9 +31,9 @@ built here and not claimed here.
 | Start and plan | 22 | 22 | 0 |
 | Team views | 10 | 10 | 0 |
 
-Plan-family skills present: **307 of 320 (95.9%)**.
+Plan-family skills present: **318 of 320 (99.4%)**.
 
-Plus 5 skills beyond the plan's families (extras, not counted toward the 320): pentest-run and supply-chain-sign (Security depth, Phase 11) and context-measure, context-pin, context-retrieve (Context Engine, Phase 8). Skills on disk total 302.
+Plus 5 skills beyond the plan's families (extras, not counted toward the 320): pentest-run and supply-chain-sign (Security depth, Phase 11) and context-measure, context-pin, context-retrieve (Context Engine, Phase 8). Skills on disk total 313.
 ## Named skills still missing, per family
 
 The plan names only representatives per family; the rest of each gap is unnamed "+ N more" slots. Only the named ones can be listed exactly.
@@ -77,10 +77,9 @@ Complete.
 
 Complete.
 
-### Quality review — 7 of 18 present
+### Quality review — 18 of 18 present
 
-Named and missing: `tech-debt`.
-Unnamed slots still to name: 10.
+Complete.
 
 ### Quality testing — 24 of 24 present
 
@@ -136,8 +135,8 @@ Roster seats present: **106 of 120**. Missing seats:
 Agents on disk outside the roster: context-engineer, instinct-reviewer, memory-keeper (Phase 6/8 additions) and laravel-framework-specialist — the PHP/Laravel framework seat, which the roster names php-laravel-framework-specialist. That seat exists; only its name differs.
 ## Totals
 
-- Skills on disk: 302 (297 in plan families + 5 extras).
-- Plan coverage: 307 of 320 (95.9%) counting the 10 Team views as commands.
-- Skills still missing: 13 (2 named in the plan, 11 unnamed slots).
+- Skills on disk: 313 (308 in plan families + 5 extras).
+- Plan coverage: 318 of 320 (99.4%) counting the 10 Team views as commands.
+- Skills still missing: 2 (1 named in the plan, 1 unnamed slots).
 - Agents on disk: 110 (106 roster seats + 4 extras).
 - Commands on disk: 110 (including all 10 Team views).

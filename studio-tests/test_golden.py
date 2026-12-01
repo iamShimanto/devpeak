@@ -5,7 +5,7 @@ markers — Input, Expected output, Pass criteria, Cost, Context —
 as bold labels (`- **Input:** ...`). A skill whose golden run is
 missing a marker has not proven what it costs or how it is judged.
 
-Pinned count: 302 skills = 302 checks. Update EXPECTED_SKILLS
+Pinned count: 313 skills = 313 checks. Update EXPECTED_SKILLS
 deliberately when the roster grows.
 """
 import re
@@ -14,7 +14,7 @@ import unittest
 from helpers import (has_section, list_skill_names, parse_frontmatter,
                      read_text, skill_path)
 
-EXPECTED_SKILLS = 302
+EXPECTED_SKILLS = 313
 GOLDEN_LABELS = ("**Input:**", "**Expected output:**",
                  "**Pass criteria:**", "**Cost:**", "**Context:**")
 GOLDEN_HEADING_RE = re.compile(r"(?m)^##\s+golden run\s*$", re.IGNORECASE)

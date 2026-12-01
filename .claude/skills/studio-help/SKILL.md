@@ -221,6 +221,17 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - refactor — refactor one module safely: tests green before, small steps, tests green after.
 - build-fix — fix a broken build or CI run: read the failure, fix the cause, verify green.
 - root-cause — find the root cause of a recurring failure, fix it there, and guard against its return.
+- tech-debt — keep the register of known shortcuts — what was cut, what it costs every week, and what to pay down first.
+- api-review — review one API change at the contract — versioning, error shape, pagination, and breaking changes — before it ships.
+- ui-review — review one finished screen against its design, its copy, and its states — spacing, wording, empty, loading, and error — before it ships.
+- dependency-review — review dependency changes in one change — new packages, version bumps, and lockfile drift — before they merge.
+- migration-review — review one schema migration before it runs — backwards compatibility, data volume, locking, and the rollback — before it reaches production.
+- config-review — review environment and config changes in one change — required values, defaults, per-environment behaviour, and secrets that must never be committed.
+- logging-review — review the logs one change adds — what is logged, what must never be logged, levels, and the request id — before it ships.
+- error-handling-review — review the error paths in one change — every failure answered, nothing swallowed, no leak, a message the user can act on — before it ships.
+- dead-code-review — find code nothing calls and remove it safely — reachability proven, tests green, deletion recorded — before it rots further.
+- design-review — review one design before it is built — completeness, states, flows, and component coverage — so the build starts from a design with no gaps.
+- review-response — answer review findings as the author — fix what is right, push back on what is not with a reason, and re-request review clean.
 
 **Security**
 
@@ -692,7 +703,7 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - **Expected output:** the 250 skills, 105 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
-- **Context:** ~13957 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~14363 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 
