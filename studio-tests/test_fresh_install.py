@@ -8,7 +8,7 @@ scripts/fresh_install_test.py`):
 - every gate step inside the fresh clone exited 0 (8 checks, one per
   step);
 - every harness install is inside the 5-minute budget with no
-  failures (5 checks, one per harness);
+  failures (6 checks, one per harness);
 - the published doc matches a fresh render from the JSON (1 check);
 - validate_core.py --skip-fresh-install-check lets the
   fresh-install test's own gate run in a clone where the record does
@@ -55,8 +55,8 @@ class TestFreshInstallRecord(unittest.TestCase):
                         "the fresh-install record says the run failed")
         self.assertTrue(results.get("commit"),
                         "the fresh-install record names no commit")
-        self.assertEqual(len(results.get("harnesses", [])), 5,
-                         "the record must cover all 5 harness installs")
+        self.assertEqual(len(results.get("harnesses", [])), 6,
+                         "the record must cover all 6 harness installs")
 
     def test_gate_steps_all_passed(self):
         results = self._load()

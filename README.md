@@ -11,7 +11,7 @@ tests, reviews and ships real development work.
 You describe a goal in plain language. The studio breaks it into a plan,
 writes the code, tests it, reviews it and prepares the release — following
 your rules at every step. It works in Claude Code, Codex, Google
-Antigravity, Gemini CLI, Cursor and OpenCode, from one shared core: agents and skills
+Antigravity, Gemini CLI, Qoder, Cursor and OpenCode, from one shared core: agents and skills
 are written once in `core/` and adapted per harness, never rewritten per harness.
 
 Coding and development first. Worldwide target, English only in v1.
@@ -55,6 +55,20 @@ transition caveat: [docs/INSTALL-GEMINI-CLI.md](docs/INSTALL-GEMINI-CLI.md).
 No live Gemini run has happened on the studio's own machine yet —
 the CLI is installed (0.71.1) but not authenticated there, so the
 Gemini rows are adapter-verified, not live-run.
+
+### Qoder
+
+Copy `.qoder/` and `AGENTS.md` into your project root, then open the
+project in Qoder CLI. Skills live in `.qoder/skills/`, agents in
+`.qoder/agents/`, commands as Markdown in `.qoder/commands/`, rules
+in `.qoder/rules/`, and the secret-scan hook is already wired in
+`.qoder/settings.json` (PreToolUse on `Write|Edit`, exit 2 blocks).
+Qoder reads `AGENTS.md` natively, so there is no separate main file.
+Full steps, auth (`qoder login`) and the model tiers (Ultimate /
+Auto / Efficient): [docs/INSTALL-QODER.md](docs/INSTALL-QODER.md).
+No live Qoder run has happened on the studio's own machine yet —
+the CLI is installed (1.1.103) but not logged in there, so the
+Qoder rows are adapter-verified, not live-run.
 
 ### Cursor / OpenCode
 

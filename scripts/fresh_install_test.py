@@ -14,10 +14,12 @@ This is a fresh-install test of the harness VIEWS, not a live harness
 run: no live harness exists on this machine (Codex CLI is not logged
 in; Claude Code and Antigravity CLIs are absent; Gemini CLI 0.71.1
 is installed but not authenticated — no API key or Google sign-in
-here). The report says so plainly, and nothing here is presented
+here; Qoder CLI 1.1.103 is installed but not logged in — no Qoder
+account here). The report says so plainly, and nothing here is presented
 as a run through a harness. For Gemini CLI the install test proves
 the generated view + the hook's BeforeTool JSON protocol, not a
-live Gemini run.
+live Gemini run. For Qoder CLI it proves the generated view + the
+hook's PreToolUse exit-code protocol, not a live Qoder run.
 
 Usage:
     python3 scripts/fresh_install_test.py [--keep] [--allow-dirty]
@@ -126,6 +128,22 @@ HARNESSES = (
         "hook_mode": "gemini-settings",
         "hook_wiring": ".gemini/settings.json",
     },
+    {
+        "name": "Qoder CLI",
+        "copies": [(".qoder", ".qoder"), ("AGENTS.md", "AGENTS.md")],
+        "counts": [(".qoder/skills", "SKILL.md"),
+                   (".qoder/agents", ".md"),
+                   (".qoder/commands", ".md"),
+                   (".qoder/rules", ".md")],
+        # .qoder/settings.json wires the hook to PreToolUse in
+        # --qoder-hook mode: the hook reads a PreToolUse JSON event
+        # and exits 2 with the reason on stderr to block, 0 to
+        # allow. The exit-code test below proves the wiring this
+        # harness actually uses. Qoder reads AGENTS.md natively,
+        # so there is no QODER.md to copy.
+        "hook_mode": "qoder-settings",
+        "hook_wiring": ".qoder/settings.json",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -140,7 +158,8 @@ GATE_STEPS = (
                        "--skip-report-check", "--skip-fresh-install-check"]),
     ("sync_harnesses", ["python3", "scripts/sync_harnesses.py"]),
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
-                    ".agents", ".codex-plugin", ".gemini", "AGENTS.md",
+                    ".agents", ".codex-plugin", ".gemini", ".qoder",
+                    "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
     ("studio_tests", ["python3", "studio-tests/run_tests.py"]),
@@ -223,13 +242,17 @@ def check_harness(clone, project, harness, core):
     expected = {".claude/skills": core["skills"],
                 ".agents/skills": core["skills"],
                 ".gemini/skills": core["skills"],
+                ".qoder/skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
                 ".gemini/agents": core["agents"],
+                ".qoder/agents": core["agents"],
                 ".claude/commands": core["commands"],
                 ".agents/commands": core["commands"],
                 ".gemini/commands": core["commands"],
-                ".agents/rules": core["rules"]}
+                ".qoder/commands": core["commands"],
+                ".agents/rules": core["rules"],
+                ".qoder/rules": core["rules"]}
     for rel, suffix in harness["counts"]:
         got = count_files(os.path.join(project, rel), suffix)
         checks[rel] = got
@@ -301,6 +324,64 @@ def check_harness(clone, project, harness, core):
                 failures.append("Gemini hook answered %r (exit %d) for "
                                 "the %s write_file event, want %r"
                                 % (decision, code, label, want))
+    elif harness["hook_mode"] == "qoder-settings":
+        with open(wiring, encoding="utf-8") as handle:
+            wiring_text = handle.read()
+        checks["hook_wiring"] = harness["hook_wiring"]
+        if "core/hooks/studio-check.py --qoder-hook" not in wiring_text:
+            failures.append("hook wiring %s does not name "
+                            "core/hooks/studio-check.py --qoder-hook"
+                            % harness["hook_wiring"])
+        # The Qoder hook speaks exit codes: feed it a PreToolUse
+        # event for a Write carrying a planted secret in the
+        # PROPOSED content (the file does not exist on disk yet) and
+        # one carrying clean content. It must exit 2 with the reason
+        # on stderr for the secret and exit 0 for the clean file —
+        # exactly the protocol .qoder/settings.json wires. An Edit
+        # carrying the secret in new_string must exit 2 as well.
+        hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        planted = os.path.join(project, "planted-secret.py")
+        # The Edit event applies old_string -> new_string to the
+        # on-disk file in memory, so the file must exist with the
+        # old content for the Edit case to reach the check.
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write('print("hello devpeak")\n')
+        for tool_name, tool_input, want_code, label in (
+                ("Write",
+                 {"file_path": planted,
+                  "content": 'api_key = "sk-live-%s"\n'
+                             % secrets.token_hex(24)},
+                 2, "secret"),
+                ("Write",
+                 {"file_path": planted,
+                  "content": 'print("hello devpeak")\n'},
+                 0, "clean"),
+                ("Edit",
+                 {"file_path": planted,
+                  "old_string": 'print("hello devpeak")\n',
+                  "new_string": 'api_key = "sk-live-%s"\n'
+                                % secrets.token_hex(24)},
+                 2, "edit-secret")):
+            event = {
+                "session_id": "fresh-install-test",
+                "transcript_path": os.path.join(project, "t.json"),
+                "cwd": project,
+                "hook_event_name": "PreToolUse",
+                "tool_name": tool_name,
+                "tool_input": tool_input,
+            }
+            code, _secs, tail = run(
+                ["python3", hook, "--qoder-hook"], project,
+                stdin_text=json.dumps(event))
+            checks["hook_qoder_%s" % label] = code
+            if code != want_code:
+                failures.append("Qoder hook exited %d for the %s %s "
+                                "event, want %d"
+                                % (code, label, tool_name, want_code))
+            if want_code == 2 and "generic-secret-assignment" not in tail:
+                failures.append("Qoder hook blocked the %s event but "
+                                "its stderr did not name the check"
+                                % label)
     elif harness["hook_mode"] == "precommit":
         # The manifest must list the whole roster — the name sets,
         # not just the counts (a manifest with the right count but

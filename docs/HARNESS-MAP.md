@@ -14,6 +14,7 @@ else — the words inside every agent and skill — stays identical.
 | Codex (v1, primary) | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | GPT coding models — see `adapters/codex/models.yaml`, verify at build time | git pre-commit check |
 | Google Antigravity (v1, primary) | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | carbon / neon / hydrogen | `.agents/hooks.json`, PreToolUse Write/Edit |
 | Gemini CLI (Wave 1, first) | `.gemini/skills/` | `.gemini/agents/` | `GEMINI.md` (+ `AGENTS.md`) | gemini-2.5-pro / gemini-3.5-flash / gemini-3.1-flash-lite | `.gemini/settings.json`, BeforeTool write_file/replace |
+| Qoder (Wave 1, second) | `.qoder/skills/` | `.qoder/agents/` | `AGENTS.md` (read natively) | Ultimate / Auto / Efficient | `.qoder/settings.json`, PreToolUse Write/Edit |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -37,6 +38,7 @@ else — the words inside every agent and skill — stays identical.
 | `adapters/codex/` | `.agents/` mapping (shared), GPT model placeholders, `plugin.json` template |
 | `adapters/antigravity/` | `.agents/` mapping (shared), Gemini tier names, `hooks.json` template |
 | `adapters/gemini/` | `.gemini/` mapping, Gemini CLI model names, `settings.json` template, `GEMINI.md` template, command TOML generation |
+| `adapters/qoder/` | `.qoder/` mapping, Qoder routing tiers, `settings.json` template (no main-file template — Qoder reads `AGENTS.md` natively) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -54,11 +56,35 @@ starts with `---`), and commands are TOML files (`.gemini/commands/`,
 one per command) whose prompt points at the canonical
 `.agents/commands/<name>.md` — the words stay in `core/`.
 
+### Qoder — why it gets its own copies
+
+Qoder CLI needs its own skill and agent copies for the same reason
+Gemini CLI does: it does not parse frontmatter past a leading HTML
+comment. Verified 2026-12-01 with the installed CLI 1.1.103 — a
+skill whose SKILL.md starts with the HTML generated header is
+discovered with that comment as its description, and an agent file
+with the header fails to load entirely ("1 error loading agent
+configs"). The `.qoder/` copies are the core files with the
+generated marker as a YAML comment inside the frontmatter, exactly
+like the Gemini copies, and commands are plain Markdown files
+(`.qoder/commands/`, one per command) — Qoder commands are prompt
+files, not TOML. Qoder reads `AGENTS.md` natively (its
+`context.fileName` defaults to `AGENTS.md`), so there is no
+`QODER.md`. Its models are routing tiers, not fixed model names:
+strong maps to Ultimate (~2.0×), default to Auto (~0.3×, the
+default), fast to Efficient (0.0× limited-time free for paid
+users) — named-model alternatives are listed in
+`adapters/qoder/models.yaml`, with multipliers checked against the
+official model-selector page 2026-12-01. The hook is wired in
+`.qoder/settings.json` as a PreToolUse hook on `Write|Edit`, and it
+speaks Qoder's exit-code protocol: exit 2 with the reason on
+stderr blocks the call, exit 0 allows it.
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
-`.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `AGENTS.md`,
-`CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
+`AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 

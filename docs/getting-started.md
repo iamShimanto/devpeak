@@ -11,6 +11,7 @@ clone to a shipped feature in about five minutes.
 - **Codex** — see [INSTALL-CODEX.md](INSTALL-CODEX.md)
 - **Google Antigravity** — see [INSTALL-ANTIGRAVITY.md](INSTALL-ANTIGRAVITY.md)
 - **Gemini CLI** — see [INSTALL-GEMINI-CLI.md](INSTALL-GEMINI-CLI.md)
+- **Qoder** — see [INSTALL-QODER.md](INSTALL-QODER.md)
 - **Cursor / OpenCode** — see [INSTALL-CURSOR-OPENCODE.md](INSTALL-CURSOR-OPENCODE.md)
 
 Every harness reads the same shared core. Only the folder the files live

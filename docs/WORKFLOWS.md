@@ -964,19 +964,64 @@ choose. The fresh-install test proves the wiring the harness
 actually uses: a BeforeTool event carrying a planted secret is
 denied, a clean one allowed.
 
-The golden run is blocked on auth, honestly recorded: Gemini CLI
-0.71.1 is installed on the build machine but not authenticated —
-no API key or Google sign-in there — and the registered Gemini API
-key is not wired in without the owner's go. The adapter verification
+Qoder is the second Wave 1 harness. The adapter
+(`adapters/qoder/`) maps the three tiers to Qoder's routing
+tiers — strong to Ultimate (~2.0×), default to Auto (~0.3×, the
+default), fast to Efficient (0.0× limited-time free for paid
+users) — tier names and multipliers checked 2026-12-01 against
+the official model-selector page, with named-model alternatives
+(Qwen4-Max, Qwen3.8-Max, DeepSeek-V4-Pro, GLM-5.3, Kimi-K3.1-Pro
+and the Flash variants) listed in `adapters/qoder/models.yaml`.
+Sync generates a full `.qoder/` view: 316 skills, 110 agents,
+110 commands as Markdown, 35 rules, and `.qoder/settings.json`.
+Qoder reads `AGENTS.md` natively (its `context.fileName`
+defaults to `AGENTS.md`), so there is no `QODER.md`.
+
+Qoder CLI needs its own copies for the same reason Gemini CLI
+does: it does not parse frontmatter past a leading HTML comment.
+Verified 2026-12-01 with the installed CLI 1.1.103 — a skill
+whose SKILL.md starts with the HTML generated header is
+discovered with that comment as its description, and an agent
+file with the header fails to load entirely ("1 error loading
+agent configs"). The `.qoder/` copies are the core files with
+the generated marker as a YAML comment inside the frontmatter
+(the file still starts with `---`), exactly like the Gemini
+copies; commands are Markdown because Qoder commands are prompt
+files. The eval matrix grows with it: 316 skills × 5 harnesses,
+1,580 simulated parity cells, and `eval_matrix.py` (split out of
+`run_evals.py` in this step — that file had grown to 999 lines
+and the hook warns over 1,000) checks the Qoder copy against
+exactly what sync writes, with a studio test asserting the two
+agree.
+
+The hook speaks Qoder's PreToolUse exit-code protocol: the CLI
+sends one JSON event on stdin, the hook checks the PROPOSED
+content (`Write`'s `content`, `Edit`'s `new_string` applied to
+the on-disk file in memory) and exits 2 with the reason on
+stderr to block, 0 to allow — stdout stays silent. The mode flag
+is `--qoder-hook`: the hook lives in `core/`, where harness
+model names are forbidden, and the flag names the protocol, not
+a model. The fresh-install test proves the wiring the harness
+actually uses: a PreToolUse event carrying a planted secret is
+blocked (exit 2), a clean one allowed (exit 0), and an Edit
+carrying the secret in `new_string` is blocked too. Discovery is
+proved with the real CLI in the repo root: `qodercli skills list`
+finds 316 skills + 94 commands (110 commands minus the 16
+names that are both a skill and a command) with 0 bad
+descriptions, and 115 agents (110 project + 5 built-in) with no
+load errors.
+
+The golden run is blocked on auth, honestly recorded: Qoder CLI
+1.1.103 is installed on the build machine but not logged in —
+no Qoder account there — and `qodercli --list-models` refuses
+with "Not logged in. Run `qodercli login` to authenticate."
+Unblocking it needs an interactive `qoder login` with a Qoder
+account; there is no API-key path. The adapter verification
 that was possible without auth is proved in
-`workspace/devpeak-live-tests-proof/wave1-gemini-cli/` (installed
-version, `--list-models` output, the hook's JSON-mode runs, the
-`gemini skills list` refusal as the auth-block evidence). A Google
-sign-in may also fail with "no Code Assist tier": since 18 June
-2026 Google has moved free and Pro/Ultra accounts to Antigravity
-CLI, and Gemini CLI now serves Gemini Code Assist licences — the
-API-key path is the reliable headless one. What remains in Wave 1:
-Qoder, Kimi Code, Zed, one at a time.
+`workspace/devpeak-live-tests-proof/wave1-qoder/` (installed
+version, the list-models refusal, the `qoder -p` refusal, the
+skills/agents discovery output, the hook's PreToolUse runs).
+What remains in Wave 1: Kimi Code, Zed, one at a time.
 
 ## Working rules
 

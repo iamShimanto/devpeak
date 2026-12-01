@@ -496,5 +496,85 @@ class TestGeminiHookMode(unittest.TestCase):
                                  % out)
 
 
+class TestQoderHookMode(unittest.TestCase):
+    """--qoder-hook: the PreToolUse exit-code protocol (Wave 1 Qoder).
+
+    Qoder CLI calls the hook with one JSON event on stdin. A BLOCK
+    finding must exit 2 with the reason on stderr (the CLI feeds
+    stderr back to the agent and blocks the call); everything else
+    exits 0 and stays silent on stdout. The planted secret is built
+    from fragments at runtime, so no trigger appears literally in
+    this file.
+    """
+
+    def _run_qoder_hook(self, event_text, tmp):
+        proc = subprocess.run(
+            [python(), HOOK, "--qoder-hook"], cwd=tmp,
+            input=event_text, capture_output=True, text=True,
+            timeout=60)
+        return proc.returncode, proc.stdout, proc.stderr
+
+    @staticmethod
+    def _event(tool_name, tool_input):
+        return {
+            "session_id": "studio-test",
+            "transcript_path": "/tmp/devpeak-test-transcript.json",
+            "cwd": "/tmp",
+            "hook_event_name": "PreToolUse",
+            "tool_name": tool_name,
+            "tool_input": tool_input,
+        }
+
+    def test_qoder_hook_mode(self):
+        planted = ("api_" + "key" + " = \"sk-live-"
+                   + secrets.token_hex(24) + "\"\n")
+        with tempfile.TemporaryDirectory(
+                prefix="devpeak-hook-qoder-") as tmp:
+            target = os.path.join(tmp, "config.py")
+            with open(target, "w", encoding="utf-8") as handle:
+                handle.write("x = 1\n")
+            cases = (
+                ("write-secret-blocks", "Write",
+                 {"file_path": os.path.join(tmp, "new.py"),
+                  "content": planted}, 2),
+                ("write-clean-allows", "Write",
+                 {"file_path": os.path.join(tmp, "new.py"),
+                  "content": "print(\"hello devpeak\")\n"}, 0),
+                ("edit-secret-blocks", "Edit",
+                 {"file_path": target, "old_string": "x = 1\n",
+                  "new_string": planted}, 2),
+            )
+            for name, tool, tool_input, want in cases:
+                with self.subTest(case=name):
+                    code, out, err = self._run_qoder_hook(
+                        json.dumps(self._event(tool, tool_input)), tmp)
+                    self.assertEqual(code, want,
+                                     "%s exited %d, expected %d:\n%s"
+                                     % (name, code, want, err))
+                    self.assertEqual(out, "",
+                                     "%s printed on stdout:\n%s"
+                                     % (name, out))
+                    if want == 2:
+                        self.assertIn("generic-secret-assignment", err,
+                                      "%s blocked but stderr did not name "
+                                      "the check:\n%s" % (name, err))
+            with self.subTest(case="malformed-json-allows"):
+                code, out, _err = self._run_qoder_hook("not json {", tmp)
+                self.assertEqual(code, 0,
+                                 "malformed event exited %d, expected 0:\n%s"
+                                 % (code, _err))
+            with self.subTest(case="non-string-content-allows"):
+                # A Write event whose content is not a string must
+                # not crash the hook — allow, exit 0.
+                event = self._event("Write",
+                                    {"file_path": os.path.join(tmp, "new.py"),
+                                     "content": 42})
+                code, out, _err = self._run_qoder_hook(
+                    json.dumps(event), tmp)
+                self.assertEqual(code, 0,
+                                 "non-string content exited %d, expected 0:\n%s"
+                                 % (code, _err))
+
+
 if __name__ == "__main__":
     unittest.main()

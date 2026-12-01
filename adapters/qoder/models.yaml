@@ -1,0 +1,30 @@
+# Qoder CLI model mapping: model_tier (core) -> Qoder model.
+# Verified 2026-12-01 from the official model selector
+# (docs.qoder.com/qoder/model-selector) and the installed Qoder CLI
+# 1.1.103 (`qodercli --list-models` refuses without a login, so the
+# names below are the selector's, not the CLI's output — re-check
+# them against `qodercli --list-models` once the CLI is logged in).
+# Qoder's first-class selections are routing tiers, not one model
+# each: Auto routes each request, Ultimate is the deep-reasoning
+# tier, Efficient is the low-cost tier. The tiers are the stable
+# selections — the named models churn (Qwen3.7-Max retired
+# 20 Oct 2026, replaced by Qwen4-Max; GLM-5.2 by GLM-5.3;
+# MiniMax-M2.7/M3 by MiniMax-M3.1-Flash — see the retirement
+# notice at docs.qoder.com/release-notes/model-retirement-notice).
+# Change a model name here, never in core/. Core files name only
+# the tier.
+# Named-model alternatives, with the credit multiplier the selector
+# showed on 2026-12-01 (re-check before launch):
+#   strong: Qwen4-Max (0.4x) — Qwen's latest foundation model
+#   default: Qwen3.8-Max (0.5x) — 2.4T parameters, software
+#     engineering + deep reasoning
+#   fast: Qwen3.8-Flash (0.1x) — open-weight MoE, capability /
+#     latency / cost balance
+# Other named models on the selector the same day: DeepSeek-V4-Pro
+# (0.5x), DeepSeek-Flash (0.1x), GLM-5.3 (0.8x), GLM-5.3-Flash
+# (0.1x), Kimi-K3.1-Pro (1.0x), Kimi-K2.8-Preview (0.8x),
+# MiniMax-M3.1-Flash (0.1x). Efficient is 0.0x for paid users
+# under a limited-time free offer (was 0.1x).
+strong: Ultimate
+default: Auto
+fast: Efficient

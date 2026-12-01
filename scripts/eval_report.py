@@ -232,20 +232,22 @@ def render():
     lines.append("")
     lines.append("## Golden-run matrix (simulated)")
     lines.append("")
-    lines.append("Every skill × Claude Code, Codex, Antigravity and "
-                 "Gemini CLI. A "
+    lines.append("Every skill × Claude Code, Codex, Antigravity, "
+                 "Gemini CLI and Qoder CLI. A "
                  "cell passes when the skill reaches that harness's "
                  "generated view intact (the view file is the core file "
                  "with the generated header prepended — for Gemini CLI "
-                 "the marker is a YAML comment inside the frontmatter, "
-                 "see scripts/run_evals.py). This is a parity "
-                 "check, not a live harness run: no live harness exists "
-                 "on this machine — Codex CLI is not logged in, Claude "
-                 "Code and Antigravity CLIs are absent, and Gemini CLI "
+                 "and Qoder CLI the marker is a YAML comment inside the "
+                 "frontmatter, see scripts/eval_matrix.py). This is a "
+                 "parity check, not a live harness run: no live harness "
+                 "exists on this machine — Codex CLI is not logged in, "
+                 "Claude Code and Antigravity CLIs are absent, Gemini CLI "
                  "0.71.1 is installed but not authenticated (no API key "
-                 "or Google sign-in on this machine). A simulated run "
-                 "is labelled simulated everywhere, never presented as "
-                 "a live harness run.")
+                 "or Google sign-in on this machine), and Qoder CLI "
+                 "1.1.103 is installed but not logged in (no Qoder "
+                 "account on this machine). A simulated run is labelled "
+                 "simulated everywhere, never presented as a live harness "
+                 "run.")
     lines.append("")
     lines.append("| Harness | Cells passed |")
     lines.append("| --- | --- |")
@@ -344,10 +346,11 @@ def render():
     lines.append("")
     lines.append("| # | Row | Target | Status |")
     lines.append("| --- | --- | --- | --- |")
-    lines.append("| 1 | Harness parity | 100%% in all 4 harnesses | "
+    lines.append("| 1 | Harness parity | 100%% in all %d harnesses | "
                  "SIMULATED — %d/%d cells pass as parity checks; no live "
                  "harness run yet |"
-                 % (summary["harness_pass"], summary["harness_cells"]))
+                 % (len(matrix["harnesses"]), summary["harness_pass"],
+                    summary["harness_cells"]))
     lines.append("| 2 | Test suite | 600+ tests, 0 fail | "
                  "GREEN — %d checks, %d fail |"
                  % (test_total, test_failed))
@@ -370,7 +373,7 @@ def render():
     lines.append("")
     lines.append("- No live harness run anywhere yet. The matrix is a "
                  "parity check, not a run through Claude Code, Codex, "
-                 "Antigravity or Gemini CLI.")
+                 "Antigravity, Gemini CLI or Qoder CLI.")
     lines.append("- The fresh-install clone is from the local repo path, "
                  "not over the network — a stranger cloning over the "
                  "network waits on their connection, not on the clone "
