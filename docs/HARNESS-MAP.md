@@ -82,32 +82,44 @@ the CLI's policy denies the model from writing `package.json` in
 (`/tasks`, `/privacy`, `/plan`, `/help`, `/docs`, `/auth`) collide
 with CLI built-ins and get namespaced to `/workspace.*`.
 
-### Codex — golden run BLOCKED 2026-12-01 (missing code-mode host)
+### Codex — golden run COMPLETE 2026-12-02, RELEASE BLOCKED
 
 Auth is solved: `codex login status` says "Logged in using ChatGPT"
 (Sir authorised the device code 2026-12-01) and the CLI answers a
 live probe (model gpt-6.1-terra, 1,944 tokens, exit 0). Model names
 are verified against the CLI's own model cache: strong gpt-6-astra,
-default gpt-6.1-terra, fast gpt-6-luna. But the golden run cannot
-start: since CLI 0.147, ALL tool and shell execution runs through a
-separate `codex-code-mode-host` binary, and this machine's Codex
-install (0.164.0-alpha.9, `/opt/hatch-image/bin/codex`) does not
-ship it — every tool call fails with `failed to spawn code-mode
-host ... No such file or directory`, code mode fails closed, and
-disabling the feature disables tool execution entirely. The model
-can only reply in text. The npm package does NOT ship the helper
-either. Unblock: download the exact-match asset
-`codex-code-mode-host-x86_64-unknown-linux-musl.tar.gz` from the
-`rust-v0.164.0-alpha.9` GitHub release and place the binary next to
-`codex` (see `docs/INSTALL-CODEX.md` Prerequisites). The loop is
-fully prepared — project, prompts and driver at
-`workspace/devpeak-live-tests-proof/wave1-codex/golden-run/` — and
-runs the moment the host lands. Also recorded there: the runtime
-quarantines `.git/hooks` on this VM ("repo hooks never run here"),
-so the install doc's pre-commit step cannot run here — run the hook
-by hand instead. The hook's deny itself IS proved (direct run:
-planted `api_key` secret -> BLOCKED exit 1 naming
-`generic-secret-assignment`; clean file -> OK exit 0).
+default gpt-6.1-terra, fast gpt-6-luna. The blocker was the missing
+`codex-code-mode-host` binary — since CLI 0.147, ALL tool and shell
+execution runs through it, and the `/opt/hatch-image/bin` copy does
+not ship it (and that dir is read-only, so the host could not go
+there either; PATH lookup does not work). Unblocked 2026-12-02 00:20
+by copying the CLI + host + `codex-resources/` to `~/.local/bin/`
+— the copy shares `~/.codex` auth and persists in `~`; invoke it by
+absolute path (`~/.local/bin/codex`), plain `codex` still resolves
+to the broken `/opt` copy. The full loop then ran in the real CLI
+on the loans feature (model gpt-6.1-terra on every step, 175,613
+tokens): /start → /brief → /spec → /crud → /tdd → /review →
+/release, all 8 artefacts written, skills followed live (session
+traces show the model reading `.agents/commands/` +
+`.agents/agents/`), server smoke 4/4 on :4100 (POST 201,
+monthlyInterest 75.08). But `npm test` is 3/4 — one real validation
+bug (createLoan never throws; validation lives in the route) — and
+the review verdict is NEEDS CHANGES, so the release is correctly
+BLOCKED, not faked green. Two harness findings: (1) the Codex
+sandbox intermittently denies localhost binding (`listen EPERM`),
+so in-session HTTP test results are flaky — the independent run is
+the verdict; (2) Codex IGNORES the `model:` frontmatter for model
+selection (the exec header stayed terra on every step, even for
+`model: pro` agents) — the tier mapping lives only in
+`adapters/codex/models.yaml`. The hook's deny is proved by direct
+run; the live probe showed the model honouring the AGENTS.md secret
+rule (it refused the write, no file created) — but the deny through
+a live tool call is NOT proved, because the runtime quarantines
+`.git/hooks` on this VM ("repo hooks never run here"), so the
+pre-commit wiring cannot be installed here; run the hook by hand or
+in CI. Full record:
+`workspace/devpeak-live-tests-proof/wave1-codex/` (PROOF-LOG.md
+§11).
 
 ### Qoder — why it gets its own copies
 

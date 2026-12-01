@@ -32,11 +32,25 @@ Codex shares the `.agents/` view with Antigravity and reads the shared
    sudo chmod +x "$(dirname "$(command -v codex)")/codex-code-mode-host"
    ```
 
+   **If the CLI lives in a read-only dir, copy the CLI too (proved
+   2026-12-02 on this VM):** `/opt/hatch-image/bin` is read-only,
+   so the host could not go there, and the CLI resolves the host as
+   a sibling of the running executable — PATH lookup does NOT work
+   either (the model still reports "code-mode host is missing").
+   The working layout is a copy in `~/.local/bin/` — the 306 MB
+   `codex` binary + the 77 MB `codex-code-mode-host` + the
+   `codex-resources/` dir beside them. The copy shares `~/.codex`
+   auth (no re-login) and persists in `~` across restarts — but a
+   VM replacement wipes `~/.local/bin` too, so keep the download
+   steps above. **Invoke the copy by absolute path
+   (`~/.local/bin/codex`)** — plain `codex` still resolves to the
+   broken copy without a host sibling.
+
    Smoke test (must create the file — if it only replies in text,
    the host is still missing):
 
    ```bash
-   codex exec --skip-git-repo-check --approve-for-me \
+   ~/.local/bin/codex exec --skip-git-repo-check --approve-for-me \
      "Create a file named host-smoke.txt containing exactly the word SMOKE"
    test -f host-smoke.txt && echo HOST-OK
    ```
