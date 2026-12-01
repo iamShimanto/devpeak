@@ -12,13 +12,16 @@ One check per Shield behaviour:
 - generic-key placeholder and short values pass (no finding);
 - a 4-file clean project passes (the 4 clean fixtures together);
 - --test-fixtures passes end to end;
+- three concurrent --test-fixtures runs all pass (each run uses
+  its own temp directory for the runtime probes);
 - --check-provenance passes;
 - the Shield self-scan of the repo is clean;
 - the fixtures directory holds exactly the 9 planted + 6 clean
   files the scanner expects.
 
-Total: 9 + 6 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 23 checks.
+Total: 9 + 6 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 24 checks.
 """
+import concurrent.futures
 import os
 import shutil
 import sys
@@ -160,6 +163,26 @@ class TestShieldFixtures(unittest.TestCase):
         self.assertIn("all passed", out,
                       "--test-fixtures did not report all passed:\n%s"
                       % out)
+
+    def test_fixture_suite_concurrent_runs(self):
+        # Three --test-fixtures runs at once must all pass: the
+        # runtime probes used to share one fixed /tmp probe file, so
+        # a second runner could overwrite it mid-case (a BLOCK value
+        # landing in a placeholder's turn) and fail the run. Each
+        # run now uses its own temp directory.
+        with concurrent.futures.ThreadPoolExecutor(
+                max_workers=3) as pool:
+            runs = list(pool.map(
+                lambda _i: run_cli(
+                    [python(), SHIELD, "--test-fixtures"]),
+                range(3)))
+        for code, out, _err in runs:
+            self.assertEqual(code, 0,
+                             "concurrent --test-fixtures exited %d\n%s"
+                             % (code, out))
+            self.assertIn("all passed", out,
+                          "concurrent --test-fixtures did not report "
+                          "all passed:\n%s" % out)
 
     def test_provenance_check_passes(self):
         code, out, _err = run_cli([python(), SHIELD, "--check-provenance"])

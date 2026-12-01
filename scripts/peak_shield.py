@@ -674,7 +674,13 @@ def run_fixture_tests():
     # ever stored in the repo. The value is never printed back.
     import secrets as _secrets
     token = _secrets.token_hex(24)
-    probe_path = "/tmp/devpeak-secret-fixture.py"
+    # One private directory per run: the old fixed /tmp path was
+    # shared by every concurrent --test-fixtures run, so a second
+    # runner could overwrite the probe file mid-case (a BLOCK value
+    # landing in a placeholder's turn) and fail the run. mkdtemp
+    # also respects TMPDIR, so the suite survives a small /tmp.
+    probe_dir = tempfile.mkdtemp(prefix="devpeak-secret-fixture-")
+    probe_path = os.path.join(probe_dir, "probe.py")
     try:
         with open(probe_path, "w", encoding="utf-8") as handle:
             handle.write('api_key = "sk-live-%s"\n' % token)
@@ -736,6 +742,13 @@ def run_fixture_tests():
                 os.unlink(probe_path)
             except OSError:
                 pass
+    # The per-case unlink leaves the private directory empty; remove
+    # it so a run leaves nothing behind. (OSError is ignored: a
+    # leftover empty directory is harmless.)
+    try:
+        os.rmdir(probe_dir)
+    except OSError:
+        pass
     print("FIXTURES: %s" % ("all passed" if all_ok else "FAILED"))
     return 0 if all_ok else 1
 
