@@ -3,6 +3,46 @@
 Codex shares the `.agents/` view with Antigravity and reads the shared
 `AGENTS.md` constitution.
 
+## Prerequisites — read this first
+
+1. **Codex CLI installed and logged in** (`codex login status` →
+   "Logged in using ChatGPT", or an API key). The golden run needs a
+   real model behind the CLI; the adapter's static checks do not.
+2. **`codex-code-mode-host` must sit next to the `codex` binary.**
+   Since CLI 0.147, all tool and shell execution runs through this
+   helper binary, and Codex **fails closed** without it: the model can
+   only reply in text — no file write, no shell command, no skill
+   execution. The symptom is `failed to spawn code-mode host
+   .../codex-code-mode-host: No such file or directory (os error 2)`
+   and the warning `Code Mode is unavailable ... Code mode will fail
+   closed`. Disabling the feature (`features.code_mode_host = false`)
+   does NOT help — it disables tool execution entirely.
+   The npm package does NOT ship the helper. Get it from the GitHub
+   release matching your CLI version (tag `rust-v<your-version>`,
+   asset `codex-code-mode-host-<platform>.tar.gz`) and place the
+   extracted binary next to `codex`:
+
+   ```bash
+   # CLI 0.164.0-alpha.9, Linux x86_64 (exact-match asset, 28,128,048 bytes):
+   TAG=rust-v0.164.0-alpha.9
+   ASSET=codex-code-mode-host-x86_64-unknown-linux-musl.tar.gz
+   curl -L -o "$ASSET" "https://github.com/openai/codex/releases/download/$TAG/$ASSET"
+   tar -xzf "$ASSET"
+   sudo cp codex-code-mode-host "$(dirname "$(command -v codex)")/codex-code-mode-host"
+   sudo chmod +x "$(dirname "$(command -v codex)")/codex-code-mode-host"
+   ```
+
+   Smoke test (must create the file — if it only replies in text,
+   the host is still missing):
+
+   ```bash
+   codex exec --skip-git-repo-check --approve-for-me \
+     "Create a file named host-smoke.txt containing exactly the word SMOKE"
+   test -f host-smoke.txt && echo HOST-OK
+   ```
+
+   The host must match the CLI version for the IPC handshake.
+
 ## Steps
 
 1. Clone the DevPeak repo:
@@ -58,13 +98,30 @@ Codex shares the `.agents/` view with Antigravity and reads the shared
    its arguments or stdin only, so the installed hook checked nothing
    and passed every commit; the staged-files fallback fixed that.)
 
+   Note: some managed runtimes quarantine `.git/hooks` outright (on
+   this VM, installing the hook moves the whole hooks directory aside
+   with "repo hooks never run here"). If that happens, do NOT work
+   around it — run the check by hand instead
+   (`python3 core/hooks/studio-check.py <files>`) or in CI. The hook
+   itself is unchanged; only the git installation is blocked.
+
 ## Model names
 
 Codex agents inherit your model choice, except the `strong` tier, which
-maps to `model: pro` in the generated `.agents/` view. The exact GPT
-coding model names live in `adapters/codex/models.yaml` — verify the
-current names in the official Codex docs before release; the values
-there are placeholders.
+maps to `model: pro` in the generated `.agents/` view. The tier mapping
+in `adapters/codex/models.yaml` is **verified 2026-12-01** against the
+CLI's own model cache (`~/.codex/models_cache.json`, fetched
+2026-12-01T17:20:51Z) and live probes:
+
+- strong → `gpt-6-astra` (complex coding and professional work)
+- default → `gpt-6.1-terra` (priority 1, the CLI default at verification)
+- fast → `gpt-6-luna` (fast and affordable, easier tasks)
+
+The CLI serves its highest-priority cached model by default, and the
+default moves when the cache refreshes: it was `gpt-6.1-sol` at 17:05
+UTC and `gpt-6.1-terra` at 17:22 UTC on 2026-12-01. Record the exact
+model at run time. `codex exec -m <model>` accepts any cached slug;
+`gpt-6-astra` was probed live and accepted.
 
 ## Try it
 

@@ -17,4 +17,11 @@ notes:
     where no native hook exists.
   - Agents inherit the user's model choice unless the tier is strong,
     which maps to model: pro in the generated .agents view.
+  - Model names verified 2026-12-01 against the CLI's own model cache
+    (see models.yaml). The CLI serves its highest-priority cached model
+    by default, and the default moves when the cache refreshes.
+  - Tool execution requires the codex-code-mode-host sibling binary
+    (since CLI 0.147, code mode fails closed without it). See
+    docs/INSTALL-CODEX.md — without the host, Codex can only reply in
+    text; no file write, no shell command, no skill execution runs.
   - The plugin manifest is generated from core/ by the sync script.

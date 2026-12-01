@@ -1,8 +1,28 @@
 # Codex model mapping: model_tier (core) -> Codex GPT coding model.
-# VERIFY AT BUILD TIME: confirm the current Codex model names in the
-# official Codex docs before release. The names below are placeholders
-# in the "gpt-5-codex" style, not confirmed model identifiers.
+# VERIFIED 2026-12-01 against the CLI's own model cache
+# (~/.codex/models_cache.json, fetched 2026-12-01T17:20:51Z, client
+# 0.164.0-alpha.9) and live probes (codex exec -m <model> accepted;
+# default model served by the CLI observed directly).
 # Change a model name here, never in core/. Core files name only the tier.
-strong: gpt-5-codex
-default: gpt-5-codex
-fast: gpt-5-codex-mini
+#
+# The CLI serves its highest-priority cached model by default, and the
+# default MOVES when the cache refreshes: it was gpt-6.1-sol at 17:05 UTC
+# and gpt-6.1-terra at 17:22 UTC (cache refreshed 17:20:51Z). Record the
+# exact model at run time; never assume the default is fixed.
+strong: gpt-6-astra
+default: gpt-6.1-terra
+fast: gpt-6-luna
+# Notes, from the cache descriptions (2026-12-01):
+# - gpt-6-astra: "Previous generation model for complex coding and
+#   professional work" — the strongest coding model available.
+# - gpt-6.1-terra: "Efficient model that excels at visual understanding
+#   and computer use" — priority 1, the CLI default at verification.
+# - gpt-6-luna: "Fast and affordable model for easier tasks".
+# - gpt-reserve ("Fast and affordable agentic coding model") is the
+#   alternate fast-tier pick; gpt-6.1-sol ("Previous generation model
+#   for coding and everyday work") is the alternate default pick.
+# - codex-auto-review is the automatic approval-review model, not a tier.
+# - The shared .agents/ view does NOT use this file: sync writes
+#   model: pro (strong) / model: inherit (others) there, shared with
+#   Antigravity, Cursor and OpenCode. This file is the Codex-side
+#   tier mapping for explicit -m use and for the docs.

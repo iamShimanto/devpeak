@@ -8,10 +8,13 @@ else — the words inside every agent and skill — stays identical.
 
 ### Which harnesses DevPeak supports, and where their generated views live
 
+This page lists every harness DevPeak supports and the folders their
+generated views live in — one row per harness, one folder per view.
+
 | Harness | Skills live in | Agents live in | Main file | Models (strong / default / fast) | Hooks |
 | --- | --- | --- | --- | --- | --- |
 | Claude Code (v1, primary) | `.claude/skills/` | `.claude/agents/` | `CLAUDE.md` (+ `AGENTS.md`) | opus / sonnet / haiku | `.claude/settings.json`, PreToolUse Write/Edit |
-| Codex (v1, primary) | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | GPT coding models — see `adapters/codex/models.yaml`, verify at build time | git pre-commit check |
+| Codex (v1, primary) | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | gpt-6-astra / gpt-6.1-terra / gpt-6-luna (verified 2026-12-01) | git pre-commit check (hook runs as a check, not a native event) |
 | Google Antigravity (v1, primary) | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | carbon / neon / hydrogen | `.agents/hooks.json`, PreToolUse Write/Edit |
 | Gemini CLI (Wave 1, first) | `.gemini/skills/` | `.gemini/agents/` | `GEMINI.md` (+ `AGENTS.md`) | gemini-2.5-pro / gemini-3.5-flash / gemini-3.1-flash-lite | `.gemini/settings.json`, BeforeTool write_file/replace |
 | Qoder (Wave 1, second) | `.qoder/skills/` | `.qoder/agents/` | `AGENTS.md` (read natively) | Ultimate / Auto / Efficient | `.qoder/settings.json`, PreToolUse Write/Edit |
@@ -38,7 +41,7 @@ else — the words inside every agent and skill — stays identical.
 | Adapter | Owns |
 | --- | --- |
 | `adapters/claude/` | `.claude/` mapping, Claude model names, `settings.json` template, `CLAUDE.md` template |
-| `adapters/codex/` | `.agents/` mapping (shared), GPT model placeholders, `plugin.json` template |
+| `adapters/codex/` | `.agents/` mapping (shared), GPT model names (verified 2026-12-01), `plugin.json` template |
 | `adapters/antigravity/` | `.agents/` mapping (shared), Gemini tier names, `hooks.json` template |
 | `adapters/gemini/` | `.gemini/` mapping, Gemini CLI model names, `settings.json` template, `GEMINI.md` template, command TOML generation |
 | `adapters/qoder/` | `.qoder/` mapping, Qoder routing tiers, `settings.json` template (no main-file template — Qoder reads `AGENTS.md` natively) |
@@ -78,6 +81,33 @@ the CLI's policy denies the model from writing `package.json` in
 `-p` mode even under yolo; 6 command names
 (`/tasks`, `/privacy`, `/plan`, `/help`, `/docs`, `/auth`) collide
 with CLI built-ins and get namespaced to `/workspace.*`.
+
+### Codex — golden run BLOCKED 2026-12-01 (missing code-mode host)
+
+Auth is solved: `codex login status` says "Logged in using ChatGPT"
+(Sir authorised the device code 2026-12-01) and the CLI answers a
+live probe (model gpt-6.1-terra, 1,944 tokens, exit 0). Model names
+are verified against the CLI's own model cache: strong gpt-6-astra,
+default gpt-6.1-terra, fast gpt-6-luna. But the golden run cannot
+start: since CLI 0.147, ALL tool and shell execution runs through a
+separate `codex-code-mode-host` binary, and this machine's Codex
+install (0.164.0-alpha.9, `/opt/hatch-image/bin/codex`) does not
+ship it — every tool call fails with `failed to spawn code-mode
+host ... No such file or directory`, code mode fails closed, and
+disabling the feature disables tool execution entirely. The model
+can only reply in text. The npm package does NOT ship the helper
+either. Unblock: download the exact-match asset
+`codex-code-mode-host-x86_64-unknown-linux-musl.tar.gz` from the
+`rust-v0.164.0-alpha.9` GitHub release and place the binary next to
+`codex` (see `docs/INSTALL-CODEX.md` Prerequisites). The loop is
+fully prepared — project, prompts and driver at
+`workspace/devpeak-live-tests-proof/wave1-codex/golden-run/` — and
+runs the moment the host lands. Also recorded there: the runtime
+quarantines `.git/hooks` on this VM ("repo hooks never run here"),
+so the install doc's pre-commit step cannot run here — run the hook
+by hand instead. The hook's deny itself IS proved (direct run:
+planted `api_key` secret -> BLOCKED exit 1 naming
+`generic-secret-assignment`; clean file -> OK exit 0).
 
 ### Qoder — why it gets its own copies
 

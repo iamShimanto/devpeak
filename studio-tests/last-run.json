@@ -1,6 +1,15 @@
 {
-  "failed": 0,
-  "failures": [],
+  "failed": 2,
+  "failures": [
+    {
+      "error": "Traceback (most recent call last):\n  File \"/home/hatch/.tmp-codex-base/studio-tests/test_fresh_install.py\", line 89, in test_doc_matches_render\n    self.assertEqual(\nAssertionError: \"<!--[611 chars]cated), so the harness rows test the generated[2461 chars]).\\n\" != \"<!--[611 chars]cated; Qoder CLI 1.1.103 is installed but not [2744 chars]).\\n\"\nDiff is 5287 characters long. Set self.maxDiff to None to see it. : docs/FRESH-INSTALL.md is stale \u2014 run scripts/fresh_install_test.py\n",
+      "test": "test_fresh_install.TestFreshInstallRecord.test_doc_matches_render"
+    },
+    {
+      "error": "Traceback (most recent call last):\n  File \"/home/hatch/.tmp-codex-base/studio-tests/test_fresh_install.py\", line 58, in test_record_exists_and_passed\n    self.assertEqual(len(results.get(\"harnesses\", [])), 7,\nAssertionError: 6 != 7 : the record must cover all 7 harness installs\n",
+      "test": "test_fresh_install.TestFreshInstallRecord.test_record_exists_and_passed"
+    }
+  ],
   "files": {
     "test_commands": {
       "failed": 0,
@@ -9,8 +18,8 @@
     },
     "test_consistency": {
       "failed": 0,
-      "passed": 133,
-      "total": 133
+      "passed": 120,
+      "total": 120
     },
     "test_context": {
       "failed": 0,
@@ -19,13 +28,13 @@
     },
     "test_core": {
       "failed": 0,
-      "passed": 268,
-      "total": 268
+      "passed": 255,
+      "total": 255
     },
     "test_fresh_install": {
-      "failed": 0,
-      "passed": 21,
-      "total": 21
+      "failed": 2,
+      "passed": 16,
+      "total": 18
     },
     "test_golden": {
       "failed": 0,
@@ -34,8 +43,8 @@
     },
     "test_hooks": {
       "failed": 0,
-      "passed": 81,
-      "total": 81
+      "passed": 72,
+      "total": 72
     },
     "test_memory": {
       "failed": 0,
@@ -49,13 +58,13 @@
     },
     "test_sync": {
       "failed": 0,
-      "passed": 111,
-      "total": 111
+      "passed": 83,
+      "total": 83
     }
   },
-  "generated_at": "2026-12-01T19:13:53.956244Z",
+  "generated_at": "2026-12-01T17:34:24.918442Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "7822873",
-  "passed": 1395,
-  "total": 1395
+  "git_head": "2b51f92",
+  "passed": 1327,
+  "total": 1329
 }
