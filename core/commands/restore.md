@@ -17,7 +17,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:database-engineer | Restores the copy and proves it before cutover. |
-| 2 | skill:migration | Keeps the restore with the migration flow so it is repeatable. |
+| 2 | skill:restore-runbook | Runs the restore — safe place first, proof, then cutover. |
+| 3 | skill:deploy-verification | Proves the restored service works after the cutover. |
 
 ## Inputs
 

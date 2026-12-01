@@ -58,13 +58,17 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **backend-developer** — Use when an approved spec needs server-side work: APIs, services, data access, validation, or background jobs.
 - **backend-lead** — Use when a backend feature needs an owner for API and service boundaries, module architecture, or backend quality before the specialists start building.
 - **build-fixer** — Use when a build or CI run is red: read the actual failure, fix its cause, keep the fix minimal, and verify green.
+- **ci-engineer** — Use when a project needs its continuous-integration pipeline — the steps every change must pass, and the proof that a red step blocks the merge.
 - **code-reviewer** — Use when a change is finished and needs review before merge: scope, correctness, security basics, readability, and test coverage.
 - **compliance-engineer** — Use when a feature must meet rules: privacy, data handling, licences, and the project's own baselines.
 - **context-engineer** — Use when a run needs its context engineered — packs, pin lists, pruning, and metrics — or when a skill is over its token budget and needs splitting or pruning.
+- **cost-engineer** — Use when a service's running cost needs watching — what it spends, against the budget, and the fix when it drifts over.
 - **data-lead** — Use when a feature needs an owner for its data model, data integrity, migrations, and query performance before any table is created.
 - **database-engineer** — Use when an approved spec needs database work: a schema change, an index, a query that must stay fast, or a migration written safely.
 - **debugger** — Use when something is broken and the cause is unknown: reproduce it first, narrow the cause with evidence, fix the cause not the symptom.
 - **dependency-auditor** — Use when dependencies need watching: vulnerable versions, pins, lockfiles, and the supply chain.
+- **devops-engineer** — Use when a service needs to ship or keep running — deploys, rollbacks, environments, and the release checklist — or when the deploy itself needs an owner.
+- **docker-engineer** — Use when a service needs to run as a container — image, compose file, build, and the health proof inside the container.
 - **e2e-engineer** — Use when a user journey needs an end-to-end test: seeded data, stable selectors, the real app running, and flaky-test triage.
 - **eval-engineer** — Use when a skill or behaviour needs a golden run or an eval: write it, run it, record the cost, and rewrite or delete the skill when it loses twice.
 - **flutter-deploy-specialist** — Use when a Flutter app needs to ship — the store build, versioning, signing, and the live check that proves the release worked.
@@ -78,9 +82,12 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **go-deploy-specialist** — Use when a Go service or binary needs to ship — the release build, the binary, the service unit, and the live check that proves the deploy worked.
 - **go-services-specialist** — Use when a Go service needs its HTTP layer built — standard-library handlers, middleware, routing, graceful shutdown, environment config, or structured logging.
 - **go-specialist** — Use when Go work needs an owner — service architecture, module layout, standard-library-first choices, or the quality of Go work across a service.
+- **incident-engineer** — Use when production is broken — run the incident: stop the bleeding, restore service, communicate, and hand the cause to the debugger.
 - **instinct-reviewer** — Use when a proposed instinct needs judging — evidence, scope, conflicts, and guardrails checked — before the user approves, edits, or rejects it.
+- **kubernetes-engineer** — Use when a service needs to run on a cluster — manifests, probes, rollout, and the undo that brings the old version back.
 - **laravel-framework-specialist** — Use when a Laravel feature needs its framework pattern decided — routing, Eloquent models and queries, jobs and queues, or the service layer for one feature.
 - **memory-keeper** — Use when the studio needs its memory kept — session summaries, project facts, and handovers written, searched, and kept true, with no secret ever recorded.
+- **monitoring-engineer** — Use when a service needs watching — signals, dashboards, alerts, and the on-call rotation behind them — or when an alert fires and nobody knows why.
 - **nextjs-deploy-specialist** — Use when a Next.js app needs to ship — the production build, hosting, cache and revalidation, environment values, and the live check that proves the deploy worked.
 - **nextjs-rsc-specialist** — Use when a Next.js page or component needs its rendering split decided — Server Components first, client components only where interactivity genuinely needs them, with data fetching, streaming, and suspense boundaries done right.
 - **nextjs-specialist** — Use when Next.js work needs an owner — App Router structure, rendering and caching decisions, or the quality of Next.js work across the project.
@@ -122,6 +129,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **security-director** — Use when a project needs its threat posture owned: PeakShield policy, release-gate verdicts, exceptions, and incident response.
 - **security-lead** — Use when a change touches auth, secrets, user data, or dependencies, or when a project needs its PeakShield policy set and enforced.
 - **shield-engineer** — Use when PeakShield itself needs work: the scanner, its fixtures, the CI gate, or a scan of a user project.
+- **support-engineer** — Use when a user reports a problem with a running service — reproduce it, fix it or route it, and tell the user what happened.
 - **technical-director** — Use when a brief needs to become a technical spec, a data model, and an API contract, or when a technical risk or trade-off needs a decision.
 - **test-engineer** — Use when a module needs unit or integration tests written test-first: a failing test before the code, minimal code to green, tests that can fail.
 - **ui-engineer** — Use when a task needs a reusable component or a design-system piece built, fixed, or extended in React and Next.js.
@@ -135,6 +143,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **api-explore** — Explore one unfamiliar API before the spec uses it — endpoints, auth, errors, limits, and pagination, from the official docs — and write the contract the build may rely on; use it whenever a feature calls a third-party API or a new internal service.
 - **auth-audit** — Audit authentication and authorisation across one service: every route's check, sessions, roles, and failures; use it when a service gains a route, a role, or a login flow.
 - **auth-setup** — Add session-cookie authentication to a project — login, logout, password hashing, protected routes, and session expiry, with tests on Next.js + Node with PostgreSQL; use it when the spec calls for users signing in.
+- **backup-plan** — Write the backup plan for one project's data — what is copied, how often, where it lives, and how long it is kept; use it before the data matters and on a schedule after that.
 - **benchmark-scan** — Scan published benchmarks for one option — what was measured, on what hardware, by whom — and report the numbers with their conditions, never a bare number; use it when a performance claim decides between options.
 - **bug-fix** — Fix one bug — reproduce it first, find the root cause, make the minimal fix, add a regression test, verify the original report is resolved; use it on every bug report.
 - **build-api** — Build one contract-first API endpoint that is not plain CRUD — contract, validation, service, route, error shape, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a search, a calculation, an action, or a webhook endpoint.
@@ -143,6 +152,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **build-form** — Build one accessible form — labels, field errors, client and server validation, submit states, and no lost input; use it when the spec calls for a form on a page.
 - **build-page** — Build one Next.js page from the spec — App Router, Server Components first, accessible forms, loading and error states; use it when the spec calls for a new page or screen.
 - **changelog-scan** — Read the release notes and changelog between the version in use and the target version — breaking changes, deprecations, and migration notes — and list what the upgrade must handle; use it before any version moves.
+- **ci-setup** — Define the continuous-integration pipeline for a project — the steps every change must pass, in the order they must run — and prove the same steps run green locally; use it when a project has no pipeline yet or the pipeline needs to change.
 - **code-review** — Review a change before merge — scope, correctness, security basics, readability, and test coverage, with findings by severity and an APPROVED / NEEDS CHANGES verdict; use it on every change before it merges.
 - **compare-options** — Compare two or more approaches for one decision — stack, library, or shape — on the same criteria, agreed before scoring, and record the decision with its reversal cost; use it when a choice is contested or expensive to reverse.
 - **compatibility-scan** — Check one candidate against the project's stack, versions, and platforms — the version matrix, the conflicts, and what must change — before the candidate is adopted; use it whenever a new library, tool, or service is proposed.
@@ -153,15 +163,22 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **context-prune** — Prune a context pack or a bloated skill — drop the exploration output, keep every pinned item intact, and record the prune with its reason and date; use it on a schedule and before every long run.
 - **context-retrieve** — Retrieve filed exploration output on demand — find the one filed item a later step asks for, load only that item, never the whole filing cabinet; use it whenever a run needs something the pack filed away.
 - **contract-test** — Test an API against its written contract — request and response shapes, status codes, breaking-change detection; use it when an endpoint is added or changed.
+- **cost-monitor** — Watch what a service costs to run — compute, storage, traffic, and third-party calls — against the budget the project set; use it every month and whenever a bill surprises.
 - **cost-scan** — Research the cost of one option — tokens, time, money, and maintenance — with the numbers and their conditions, so the decision weighs what the option really costs; use it when a choice has a price the spec must carry.
 - **crud-module** — Build one CRUD module module-wise — route, service, repository, schema, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a create/read/update/delete feature.
 - **dependency-audit** — Audit one project's dependencies: known vulnerable versions, unpinned versions, unused packages; use it when dependencies change and before every release.
 - **dependency-scan** — Evaluate one candidate dependency before adopting it — size, transitive dependencies, maintenance signals, and licence pointer — and say whether it earns its place; use it before a new package is added.
+- **deploy** — Run one deploy from the reviewed change: production build, migrations, traffic switch, and the live check that proves it worked; use it when a reviewed change is ready for production.
+- **deploy-checklist** — Write and run the deploy checklist for one service — the ordered steps a deploy must follow, with a gate at each step; use it before every deploy and whenever the deploy steps change.
+- **deploy-verification** — Prove a deploy worked on the live service — health, surface, and the one metric that says the new version is doing its job; use it after every deploy and after every rollback.
+- **disaster-recovery** — Write and rehearse the disaster recovery plan — what counts as a disaster, how the service comes back, and in what order; use it before the service matters and rehearse it on a schedule.
 - **django-orm** — Build one Django feature with the ORM — app, models, migration, queries that stay fast with select_related and prefetch_related where they matter and no N+1, and tests, with admin registration where it helps; use it when the spec calls for a Django feature that reads or writes the database.
+- **docker-setup** — Write the container definition for one service — image, build, and compose file — and prove the image builds and the service answers health inside it; use it when a service needs to ship as a container.
 - **docs-check** — Check the current official documentation for one library, API, or pattern — version-checked at build time — and record what the spec may cite and what the docs did not answer; use it for every unfamiliar item before the spec cites it.
 - **docs-gap** — Record what the official docs did not answer as open questions with owners and dates — never as guesses — and track each gap until it is answered or the spec is changed; use it whenever a docs check finds silence.
 - **e2e-test** — Write an end-to-end test for one user journey — seeded data, stable selectors, the real app running, no flaky waits; use it when a journey must be proven from the user's side.
 - **encryption-audit** — Audit encryption: in transit, at rest, key management, and algorithms; use it when sensitive data is stored or sent.
+- **env-audit** — Audit the environment values a project needs — what is required, what is set, what is missing, and what must never be committed; use it before every deploy and whenever a variable is added or changed.
 - **evidence-pack** — Assemble the citation pack the spec cites — one entry per claim, with source URL, version, and date checked — and keep it true as the research changes; use it at the end of every research run, before the spec is written.
 - **example-scan** — Find and vet official examples and starter code for one library — check each runs against the cited version and proves what it claims — before a pattern is copied from it; use it whenever a build starts from an example.
 - **fastapi-setup** — Set up one FastAPI service the standard way — project layout, routers, Pydantic schemas, dependencies, error shape, health endpoint, and a test with the test client; use it when the spec calls for a new FastAPI service or a new feature in one.
@@ -170,6 +187,8 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **go-cli** — Build one Go command-line tool the standard way — commands, flags, exit codes, and output — with a test; use it when the spec calls for a CLI tool in Go.
 - **go-concurrency** — Add concurrency to one Go feature the safe way — goroutines, channels, context cancellation, errgroup, worker pools, and the race detector; use it when a feature must do work in parallel or handle many things at once.
 - **go-services** — Build one Go HTTP service the standard-library-first way — module layout, handler, middleware, config, graceful shutdown, health endpoint, and test; use it when the spec calls for a new Go service or a new feature inside one.
+- **health-check** — Define and run the health check for one service — its endpoint, its dependency checks, and what healthy actually means; use it after every deploy and whenever a service feels wrong.
+- **incident-comms** — Run the communication during an incident — who is told what, when, and through which channel; use it the moment an incident is declared.
 - **incident-plan** — Write the incident response plan before an incident: severities, detection, containment, recovery, review; use it before a feature ships and after every incident review.
 - **incident-response** — Run the incident response when an incident happens: detect, contain, eradicate, recover, learn; use it the moment an incident is declared.
 - **input-validation-audit** — Audit input validation at every boundary: injection, traversal, oversized input, wrong types; use it on every change that adds an input.
@@ -177,21 +196,27 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **instinct-prune** — Review the approved instincts on a schedule — remove the stale, the duplicated, and the superseded — with the user approving each removal; use it when the project changes, or once a month.
 - **instinct-review** — Review the studio's proposed instincts — check the evidence, the scope and the guardrails — and record the user's approve, edit or reject decision; use it whenever pending instincts are waiting, or before a release.
 - **integration-test** — Test across module boundaries — service plus repository plus route against a real test database; use it when layers must be proven to work together, not just alone.
+- **kubernetes-setup** — Write the Kubernetes manifests for one service — deployment, service, and config — with resource limits, health probes, and a rollout that can roll back; use it when a service moves to a cluster and whenever its manifests change.
 - **laravel-queues** — Add one Laravel queue job the standard way — job, retry policy, idempotency, and visible failures — with a test; use it when the spec calls for background work in Laravel.
 - **laravel-setup** — Set up one Laravel feature the standard way — routes, controller, service, models, and migration — with a test; use it when the spec calls for a feature in Laravel.
 - **licence-audit** — Audit licences: dependency licences, the project's own licence, and content licences; use it when dependencies change and before every release.
 - **license-check** — Compare the licences of candidate libraries before adopting one — what each licence allows, forbids, and requires — against the project's licence policy; use it when choosing between options, before a dependency is added.
+- **load-test** — Run a load test against one service — the traffic shape, the limits it must hold, and the breaking point; use it before a launch, after a scaling change, and whenever slowness is suspected.
+- **logging-setup** — Set up structured logging for one service — what is logged, at which level, in which shape, and where the logs go; use it when a service starts and whenever debugging means guessing.
 - **mcp-audit** — Audit MCP server configs: what each server can do, what it can reach, and what secrets it holds; use it when an MCP server is added or changed and before every release.
 - **memory-search** — Search Peak Memory before planning — sessions, project facts, and approved instincts, ranked — so the same mistake is not made twice; use it at the start of any plan or build, and whenever a decision is about to be re-made.
 - **migration** — Write one safe database migration — forward-only, re-runnable where possible, with a rollback note and a test on a copy first on PostgreSQL; use it when an approved design needs to change the schema.
+- **monitoring-setup** — Set up monitoring for one service — what is measured, what alerts, and who is woken; use it when a service ships and before it matters.
 - **nextjs-app-router** — Build one App Router route or page group the right way — route, layout, loading and error states, Server Component data fetching, metadata, and the caching and revalidation choice, with a test; use it when the spec calls for a new route or a group of related pages in Next.js.
 - **nextjs-testing** — Add tests for one Next.js page or route handler — what to test, test setup, mocking data fetching instead of the framework, loading, error, and empty states, and accessibility assertions; use it when a page or route handler needs tests.
 - **node-api-patterns** — Set up the recurring patterns for one Node API service — project layout, router and middleware shape, shared error shape, request validation, and a health endpoint; use it when a new Node service starts or an existing one needs its patterns made consistent.
 - **node-queues** — Add one BullMQ background job to a Node service — job definition, queue, retry and backoff policy, idempotency, and failure visibility; use it when a request must hand slow work to a worker instead of doing it inline.
+- **on-call-handover** — Hand over on-call duty cleanly — what is running, what is fragile, what is already broken, and who to wake; use it at every rotation change and before any holiday.
 - **pattern-scan** — Find the idiomatic pattern for one problem in the ecosystem — from the official docs and examples — before inventing a shape of your own; use it when a feature needs a pattern the studio has not used before.
 - **pentest-prep** — Prepare a feature for a penetration test: scope, accounts, data rules and the findings process; use it before an external test is booked.
 - **performance-review** — Review a change against the performance budget — page, API, and query timings, profiling, and concrete fixes; use it when a change could make something slow.
 - **permission-audit** — Audit permissions end to end: workflow permissions, plugin permissions, MCP server scopes, file modes, service accounts; use it when permissions change and before every release.
+- **postmortem** — Write the postmortem after an incident — what happened, why, and what changes so it does not happen again; use it within days of every incident, never during it.
 - **privacy-audit** — Audit personal data handling: collection, flow, storage, retention, and deletion; use it when a feature touches personal data.
 - **project-brief** — Turn a goal into a one-page project brief — ask one round of questions first, then write design/project-brief.md; use it after start or whenever a goal needs pinning down before any spec work.
 - **project-memory** — Keep the project's durable memory true — add, correct, or remove facts in facts.md with their reasons and dates; use it when a decision changes, a convention is set, or a fact is found wrong.
@@ -201,13 +226,17 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **react-patterns** — Build one React feature the standard way — components, hooks, state, and data fetching — with a test; use it when the spec calls for a feature in React.
 - **refactor** — Refactor one module safely — tests green before, small behaviour-preserving moves, tests green after; use it when a module is hard to read, test, or extend.
 - **release** — Prepare a release — run the release checklist, write the changelog entry and PR description, bump the version, and note rollout and rollback; use it when a reviewed, tested change is ready to ship.
+- **release-rollout** — Roll a release out to users in stages — the order, the traffic share at each stage, and the signal that lets the next stage start; use it when a release reaches users and whenever the rollout needs to change.
 - **remember** — Record one durable fact about the project — a decision, a convention, or a lesson — into Peak Memory so the studio does not learn it twice; use it whenever a decision is made or a mistake is found.
 - **research-first** — Research first, code second — decide what the plan must check before the spec cites it, write the research brief, and assemble the citation pack the spec may use; use it whenever the plan touches a library, API, or pattern the studio has not used before.
 - **responsive-fix** — Find and fix a responsive or layout break — reproduce it at the failing width, fix the layout rather than adding a per-device hack, and verify at mobile, tablet, and desktop widths; use it when a page or component breaks at some screen size.
+- **restore-runbook** — Restore a project's data from a backup — pick the copy, restore it to a safe place first, prove it, then cut over; use it when data is lost or corrupted and whenever a backup must be proven.
+- **rollback-plan** — Write the rollback plan for one deploy — how the last good version comes back, in what order, and how the service is proven working again; use it before every deploy and the moment one fails.
 - **root-cause** — Find the root cause of a recurring failure — evidence, five-whys, the fix at the cause, and a guard so it cannot return silently; use it when a failure keeps coming back.
 - **rust-services** — Build one Rust service the standard way — modules, handlers, error shape, and graceful shutdown — with a test; use it when the spec calls for a service in Rust.
 - **schema-design** — Design the data model for one feature — entities, fields, relations, indexes, and what not to store on PostgreSQL; use it when a spec needs a data model before any table is created.
 - **secrets-audit** — Sweep one repo or change for secrets: keys, tokens and passwords in code, logs, tests, config and history; use it on every change and before every release.
+- **secrets-rotation** — Rotate a secret safely — new value in, old value out, with no downtime and no secret ever written down; use it on a schedule and the moment a secret is exposed.
 - **security-review** — Review one change for security — auth, input validation, secrets, dependencies, error leakage, with blocking findings; use it on every change touching auth, secrets, or user data.
 - **session-audit** — Audit sessions, cookies, and tokens: expiry, rotation, fixation, storage, and logout; use it when a login or session flow changes.
 - **session-handover** — Write the handover for the next session — goal, state, next steps, open risks — so work picks up in one read instead of starting over; use it when a session ends with work unfinished, or before a long pause.
@@ -224,6 +253,8 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **threat-model** — Model the threats for one feature: assets, actors, entry points, mitigations, and accepted residual risk; use it before building a feature that touches auth, money, secrets or user data.
 - **unit-test** — Write unit tests for one module — behaviour not implementation, edges and error cases, tests that can fail; use it when a module needs tests or its tests are too weak.
 - **upgrade-scan** — Research the upgrade path between two versions — breaking changes, codemods, the order of steps, and the rollback — and write the plan the upgrade will follow; use it before any version moves.
+- **uptime-slo** — Set and watch the uptime target for one service — the number, what it allows, and what happens when the budget is spent; use it when a service ships and whenever the target needs to change.
+- **version-tag** — Tag a release version the semantic way — the number, the reason, and the record that ties the tag to the change; use it with every release and whenever a version is cut.
 - **vue-patterns** — Build one Vue feature the standard way — single-file components, Composition API, composables, and state — with a test; use it when the spec calls for a feature in Vue.
 - **wordpress-setup** — Set up one WordPress feature the standard way — content model, templates, hooks, and the theme-versus-plugin line — with a test; use it when the spec calls for a feature on a WordPress site.
 

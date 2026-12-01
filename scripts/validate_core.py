@@ -36,6 +36,11 @@ Checks:
     research-first gate, /spec and /plan chain the gate, /context and
     /research chain the new crew and carry no Requires note, and
     scripts/peak_context.py and scripts/peak_research.py exist
+  - Ship and operate is complete: the 24 Ship-family skills and the 8
+    ship agents exist, the 14 Docker + CI + nginx templates exist with
+    when-to-use notes, scripts/peak_ship.py exists, /docker and /ci
+    chain the new crew and carry no Requires note, and the ship
+    commands chain the new skills
   - no harness model names anywhere in core/ (opus, sonnet, haiku, gemini,
     carbon, neon, hydrogen, gpt-4, gpt-5, claude -- case-insensitive).
     The word "claude" is allowed only in adapters/ and scripts/, never
@@ -102,6 +107,32 @@ RESEARCH_TEMPLATES = (
 CORE_CONTEXT = os.path.join(CORE, "context")
 PEAK_CONTEXT_SCRIPT = os.path.join(ROOT, "scripts", "peak_context.py")
 PEAK_RESEARCH_SCRIPT = os.path.join(ROOT, "scripts", "peak_research.py")
+
+# Ship and operate (Phase 9): the 24-skill family counts the release
+# skill, which already existed as the release-preparation skill — the
+# family is complete with 23 new skills beside it. The operate-side
+# incident skills are the runbook, comms, and postmortem; the
+# incident-plan and incident-response skills belong to the Security
+# family and are not counted twice.
+SHIP_SKILLS = (
+    "docker-setup", "ci-setup", "deploy", "deploy-checklist",
+    "env-audit", "logging-setup", "health-check", "rollback-plan",
+    "release", "kubernetes-setup", "monitoring-setup", "backup-plan",
+    "restore-runbook", "on-call-handover", "postmortem",
+    "incident-comms", "deploy-verification", "release-rollout",
+    "version-tag", "secrets-rotation", "cost-monitor", "uptime-slo",
+    "load-test", "disaster-recovery")
+SHIP_AGENTS = (
+    "devops-engineer", "docker-engineer", "ci-engineer",
+    "kubernetes-engineer", "monitoring-engineer", "incident-engineer",
+    "cost-engineer", "support-engineer")
+SHIP_TEMPLATES = (
+    "dockerfile.md", "docker-compose.md", "ci-workflow.md",
+    "nginx-config.md", "deploy-checklist.md", "rollback-plan.md",
+    "health-check.md", "monitoring-dashboard.md", "incident-runbook.md",
+    "release-notes.md", "env-audit.md", "logging-config.md",
+    "backup-restore.md", "on-call-handover.md")
+PEAK_SHIP_SCRIPT = os.path.join(ROOT, "scripts", "peak_ship.py")
 PROVENANCE_PATH = os.path.join(CORE, "shield", "PROVENANCE.md")
 
 VALID_GROUPS = {"start-plan", "build", "quality", "security", "ship",
@@ -603,6 +634,92 @@ class Checker:
         if not os.path.isfile(PEAK_RESEARCH_SCRIPT):
             self.fail("scripts/peak_research.py is missing")
 
+    # ------------------------------------------------------------ ship
+    def check_ship(self):
+        """Ship and operate: the family, the crew, the templates, the
+        tool, and the command wiring."""
+        for name in SHIP_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Ship family is missing skill %r" % name)
+        for name in SHIP_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("Ship roster is missing agent %r" % name)
+        for template in SHIP_TEMPLATES:
+            path = os.path.join(CORE_TEMPLATES, template)
+            if not os.path.isfile(path):
+                self.fail("core/templates/%s is missing" % template)
+                continue
+            if "When to use:" not in read_text(path):
+                self.fail("core/templates/%s: missing when-to-use note"
+                          % template)
+        if not os.path.isfile(PEAK_SHIP_SCRIPT):
+            self.fail("scripts/peak_ship.py is missing")
+        # The ship commands chain the new crew and skills.
+        expected = {
+            "docker": ("agent:docker-engineer", "skill:docker-setup",
+                       "skill:health-check"),
+            "ci": ("agent:ci-engineer", "skill:ci-setup"),
+            "deploy": ("agent:devops-engineer", "skill:deploy",
+                       "skill:deploy-verification"),
+            "release": ("skill:release-rollout",),
+            "rollback": ("agent:devops-engineer", "skill:rollback-plan",
+                         "skill:deploy-verification"),
+            "health": ("agent:monitoring-engineer", "skill:health-check"),
+            "monitor": ("agent:monitoring-engineer",
+                        "skill:monitoring-setup", "skill:uptime-slo"),
+            "incident": ("agent:incident-engineer",
+                         "skill:incident-response", "skill:incident-comms",
+                         "skill:postmortem"),
+            "backup": ("agent:devops-engineer", "skill:backup-plan",
+                       "skill:restore-runbook"),
+            "restore": ("skill:restore-runbook",
+                        "skill:deploy-verification"),
+            "version": ("skill:version-tag",),
+            "tag": ("skill:version-tag",),
+            "checklist": ("skill:deploy-checklist",),
+            "postmortem": ("agent:incident-engineer",
+                           "skill:postmortem"),
+            "publish": ("skill:release-rollout",),
+        }
+        for command, refs in sorted(expected.items()):
+            path = os.path.join(CORE_COMMANDS, command + ".md")
+            if not os.path.isfile(path):
+                self.fail("core/commands/%s.md is missing" % command)
+                continue
+            _fm, body = parse_frontmatter(read_text(path))
+            chain = self.chain_section(body)
+            for ref in refs:
+                if ref not in chain:
+                    self.fail("core/commands/%s.md: its Chain must name "
+                              "%s" % (command, ref))
+        # /docker and /ci no longer front a later phase: their
+        # Requires notes are gone.
+        for command in ("docker", "ci"):
+            path = os.path.join(CORE_COMMANDS, command + ".md")
+            if os.path.isfile(path):
+                _fm, body = parse_frontmatter(read_text(path))
+                if re.search(r"(?m)^## Requires\b", body):
+                    self.fail("core/commands/%s.md: still carries a "
+                              "Requires note — the system it fronted is "
+                              "built now" % command)
+        # The release skill prepares; release-rollout moves the version
+        # to users. The two must say so, so they are never confused.
+        release_path = os.path.join(CORE_SKILLS, "release", "SKILL.md")
+        rollout_path = os.path.join(CORE_SKILLS, "release-rollout",
+                                    "SKILL.md")
+        if os.path.isfile(release_path) \
+                and "release-rollout" not in read_text(release_path):
+            self.fail("core/skills/release/SKILL.md: must name "
+                      "release-rollout, so the line between preparing a "
+                      "release and rolling it out stays visible")
+        if os.path.isfile(rollout_path) \
+                and "release skill prepares" not in read_text(rollout_path):
+            self.fail("core/skills/release-rollout/SKILL.md: must say "
+                      "the release skill prepares, so the line between "
+                      "preparing and rolling out stays visible")
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -699,6 +816,7 @@ class Checker:
         self.check_shield()
         self.check_memory()
         self.check_research()
+        self.check_ship()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

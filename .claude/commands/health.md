@@ -17,8 +17,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:qa-tester | Checks the health endpoint and the surface by hand. |
-| 2 | skill:smoke-check | Runs the smoke-check flow against the live service. |
+| 1 | agent:monitoring-engineer | Owns the health answer: endpoint, dependencies, and what healthy means. |
+| 2 | skill:health-check | Defines the endpoint, the probes, and the three states. |
+| 3 | skill:smoke-check | Runs the smoke-check flow against the live service. |
 
 ## Inputs
 

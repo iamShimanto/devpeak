@@ -91,6 +91,14 @@ jobs:
         # table so a bloated skill is visible on every PR.
         run: python3 scripts/peak_context.py report --metrics scripts/context-metrics.json
 
+      - name: Peak Ship end-to-end — deploy, auto-rollback, manual rollback
+        # The ship tool proves its own flow in a fresh temp dir: a
+        # good version deploys and answers health, a bad version
+        # fails its health check and rolls back to the good version
+        # on its own, and a manual rollback returns to the good
+        # version with health green.
+        run: python3 scripts/peak_ship.py self-test
+
   release-gate:
     # The release gate: on every tag, the full Shield suite must be
     # green or the tag build fails. A red Shield result blocks the

@@ -36,7 +36,10 @@ Peak Research self-test (scripts/peak_research.py self-test), and
 the context-metrics check: scripts/context-metrics.json must match
 what peak_context.py measure produces now, cover every skill on
 disk, and the top context users are printed so a bloated skill is
-visible in CI.
+visible in CI. It also runs the Peak Ship self-test
+(scripts/peak_ship.py self-test): a good version deploys, a bad
+version fails its health check and rolls back, and a manual
+rollback returns to the good version.
 
 This is a STATIC eval, stated honestly: it proves structure,
 references and drift, not that a skill performs well when a real
@@ -72,6 +75,7 @@ PEAK_SHIELD = os.path.join(ROOT, "scripts", "peak_shield.py")
 PEAK_MEMORY = os.path.join(ROOT, "scripts", "peak_memory.py")
 PEAK_CONTEXT = os.path.join(ROOT, "scripts", "peak_context.py")
 PEAK_RESEARCH = os.path.join(ROOT, "scripts", "peak_research.py")
+PEAK_SHIP = os.path.join(ROOT, "scripts", "peak_ship.py")
 
 VALID_INVOKED_BY = {"user", "model", "both"}
 VALID_COST = {"low", "medium", "high"}
@@ -412,6 +416,12 @@ def main():
                         [sys.executable, PEAK_RESEARCH, "self-test"])
     if ok:
         print("EVAL global: PASS (peak_research.py self-test)")
+    global_ok = global_ok and ok
+
+    ok, _out = run_step("peak_ship.py self-test",
+                        [sys.executable, PEAK_SHIP, "self-test"])
+    if ok:
+        print("EVAL global: PASS (peak_ship.py self-test)")
     global_ok = global_ok and ok
 
     # Context metrics: the committed table must match what measure

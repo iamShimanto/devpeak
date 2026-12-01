@@ -17,7 +17,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:quality-director | Owns the checklist verdict: every item checked or the release waits. |
-| 2 | skill:release | Runs the release checklist from the release skill. |
+| 2 | skill:deploy-checklist | Runs the deploy checklist from its template, with gates and owners. |
+| 3 | skill:release | Runs the release checklist from the release skill. |
 
 ## Inputs
 

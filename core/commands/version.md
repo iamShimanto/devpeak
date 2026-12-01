@@ -17,7 +17,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:producer | Decides the bump from what changed: breaking, feature, or fix. |
-| 2 | skill:release | Records the version in the changelog and the release notes. |
+| 2 | skill:version-tag | Cuts the tag with the reasoning, on green gates. |
+| 3 | skill:release | Records the version in the changelog and the release notes. |
 
 ## Inputs
 

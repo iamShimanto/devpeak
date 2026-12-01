@@ -17,7 +17,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:producer | Creates the tag from the release version. |
-| 2 | skill:release | Records the tag in the release notes. |
+| 2 | skill:version-tag | Cuts the tag with the reasoning, on green gates. |
+| 3 | skill:release | Records the tag in the release notes. |
 
 ## Inputs
 

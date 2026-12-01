@@ -40,6 +40,15 @@ project in your harness and run:
    studio scans itself: `python3 scripts/peak_shield.py --project <path>`
    flags hidden instructions, over-broad permissions, secrets, and unsafe
    defaults, with file + line + reason and no secret ever printed back.
+9. `/deploy` — deploy the reviewed change with the deploy checklist:
+   gates, build from the reviewed tag, migrations before the switch,
+   live check, record. A failed live check rolls back — see
+   [SHIP.md](SHIP.md). For a small service, the same order runs locally
+   with `python3 scripts/peak_ship.py deploy --version <v> --source
+   ./build --port <port>`: the version installs under
+   `.devpeak/ship/releases/<v>/`, the `current` link switches, the
+   service starts, and the health check proves it. A bad version fails
+   health and rolls back to the previous version on its own.
 
 That loop is the whole studio: brief to shipped, following the same rules
 every time. The full list of 110 commands lives in
@@ -51,8 +60,8 @@ every time.
 ## 3. Learn the workflow
 
 [WORKFLOWS.md](WORKFLOWS.md) explains each skill in the loop, what it
-needs and what "done" means. The full skill catalogue is 94 skills after
-Phase 8 and grows to 320 in the Grand Plan v6; the shape never changes.
+needs and what "done" means. The full skill catalogue is 117 skills after
+Phase 9 and grows to 320 in the Grand Plan v6; the shape never changes.
 Commands drive the studio on purpose: 110 slash commands in 7 groups after
 Phase 5, each chaining named agents and skills into one run — see
 [COMMANDS.md](COMMANDS.md) for the one-page list.

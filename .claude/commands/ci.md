@@ -17,14 +17,10 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:build-fixer | Writes the pipeline definition and proves the steps run green. |
-| 2 | skill:build-fix | Fixes each step until it is green. |
+| 1 | agent:ci-engineer | Writes the pipeline definition and proves the steps run green. |
+| 2 | skill:ci-setup | Defines the steps, the triggers, and the merge block from the template. |
 | 3 | skill:unit-test | Supplies the test step the pipeline must run. |
 | 4 | skill:release | Records the pipeline in the release checklist. |
-
-## Requires
-
-A dedicated CI skill is a later phase; until then this command writes the pipeline definition and verifies it by running the same steps locally.
 
 ## Inputs
 

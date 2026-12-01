@@ -16,9 +16,11 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:database-engineer | Reverses the migrations the deploy brought, in order. |
-| 2 | skill:migration | Runs the rollback the migration note describes. |
-| 3 | skill:release | Records the rollback in the release notes. |
+| 1 | agent:devops-engineer | Owns the rollback: stops the bad version and brings the good one back. |
+| 2 | skill:rollback-plan | Runs the plan — last good version, steps in order, decider and trigger. |
+| 3 | agent:database-engineer | Reverses the migrations the deploy brought, in order. |
+| 4 | skill:deploy-verification | Proves the restored service works again. |
+| 5 | skill:release | Records the rollback in the release notes. |
 
 ## Inputs
 

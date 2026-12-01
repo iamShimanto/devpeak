@@ -38,6 +38,10 @@ Then the global checks, run as subprocesses:
   own flow in a fresh temp dir.
 - `scripts/peak_research.py self-test` — the research-first gate
   proves itself in a fresh temp dir.
+- `scripts/peak_ship.py self-test` — the ship tool proves its own
+  flow in a fresh temp dir: a good version deploys, a bad version
+  fails health and rolls back on its own, a manual rollback returns
+  to the good version.
 - The context-metrics check — `scripts/context-metrics.json` must
   match what `peak_context.py measure` produces now, cover every
   skill on disk, and the top context users are printed so a bloated

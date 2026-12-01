@@ -17,8 +17,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:performance-engineer | Owns the measurements: timings, errors, budgets. |
-| 2 | skill:performance-review | Checks the measurements against the budget. |
+| 1 | agent:monitoring-engineer | Owns the measurements: signals, dashboard, and alert rules. |
+| 2 | skill:monitoring-setup | Sets up the dashboard and the alert rules from the template. |
+| 3 | skill:uptime-slo | Sets the uptime target and the error budget the alerts guard. |
 
 ## Inputs
 

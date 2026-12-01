@@ -17,7 +17,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | Step | Who | Does what |
 | --- | --- | --- |
 | 1 | agent:producer | Owns the publish: version public, announcement, changelog linked. |
-| 2 | skill:release | Keeps the announcement tied to the changelog entry. |
+| 2 | skill:release-rollout | Moves the version to users in stages, on green signals. |
+| 3 | skill:release | Keeps the announcement tied to the changelog entry. |
 
 ## Inputs
 

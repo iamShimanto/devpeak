@@ -20,6 +20,7 @@ Run this command when the user names it. Follow the chain in order; each step ha
 | 2 | skill:shield-scan | Triages the gate result; a BLOCK finding stops the release unless the security-director grants a written, dated, owned exception. |
 | 3 | agent:producer | Owns the release: checklist, changelog, version, rollout and rollback. |
 | 4 | skill:release | Runs the release flow from the changelog template. |
+| 5 | skill:release-rollout | Plans the rollout in stages, with the start signal per stage and the stop signal for the whole rollout. |
 
 ## Inputs
 

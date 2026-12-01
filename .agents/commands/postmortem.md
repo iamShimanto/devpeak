@@ -17,8 +17,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:debugger | Owns the timeline and the cause, backed by evidence. |
+| 1 | agent:incident-engineer | Owns the timeline and the cause, backed by evidence. |
 | 2 | skill:root-cause | Runs the root-cause flow and guards against return. |
+| 3 | skill:postmortem | Writes the postmortem and records the lesson as an instinct. |
 
 ## Inputs
 

@@ -17,9 +17,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:node-deploy-specialist | Ships the service when the stack is Node; pick the deploy specialist for the project's stack. |
-| 2 | agent:nextjs-deploy-specialist | Ships the app when the stack is Next.js; pick the deploy specialist for the project's stack. |
-| 3 | skill:smoke-check | Proves the deployed surface still works. |
+| 1 | agent:devops-engineer | Owns the deploy: gates, switch, live check, and record; picks the stack deploy specialist for the stack-specific steps. |
+| 2 | skill:deploy | Runs the deploy in order — build, migrations, switch, live check. |
+| 3 | skill:deploy-verification | Proves the live service works; a failed check rolls back. |
 | 4 | skill:release | Records the deploy in the release checklist. |
 
 ## Inputs

@@ -264,6 +264,51 @@ a spec file directly. A prune that removes a pinned item is a bug, not
 a prune: `scripts/peak_context.py` checks the pinned list before and
 after, and refuses a prune that moved one.
 
+## Phase 9 — Ship and operate, gates, switch, live check, record
+
+Phase 9 adds the Ship and operate family. One deploy is a sequence,
+not a moment, and the order is fixed — see
+[SHIP.md](SHIP.md) for the full guide.
+
+| Skill | Agent | What it does | Done means |
+| --- | --- | --- | --- |
+| `docker-setup` | docker-engineer | Writes the image definition and compose file, proves the clean build and the health proof | The image builds from a clean checkout, the container answers health, no secret is in the image |
+| `ci-setup` | ci-engineer | Defines the pipeline: steps, triggers, merge block | Every step runs green locally with the same commands, and a red step blocks the merge |
+| `deploy` | devops-engineer | Runs one deploy in order: build, migrations, switch, live check | The artefact matches the reviewed tag, migrations ran first, the live check passed |
+| `deploy-checklist` | devops-engineer | Writes and runs the deploy checklist, a gate at each step | Every step is marked with a result and a time, or marked not applicable with a reason |
+| `env-audit` | devops-engineer | Audits the environment values the target needs | Every required value is checked with evidence, and no secret lives in the repo |
+| `logging-setup` | devops-engineer | Sets up structured logging: one shape, levels that mean something, secrets redacted | Every line carries time, level, service, request id, message; the redaction proof holds only the marker |
+| `health-check` | monitoring-engineer | Defines the health endpoint, the probes, the three states | A dead dependency turns the answer down — proven, not assumed |
+| `rollback-plan` | devops-engineer | Writes the rollback plan before the deploy | The last good version is named, every step has an owner and a proof, the decider and trigger are named |
+| `kubernetes-setup` | kubernetes-engineer | Writes the manifests: deployment, service, config, probes, rollout | The manifests apply from version control, every pod becomes ready, the previous version is kept for undo |
+| `monitoring-setup` | monitoring-engineer | Sets up monitoring: signals, dashboard, alert rules | Every signal has a panel and a budget line, every alert names an action and an owner |
+| `backup-plan` | devops-engineer | Writes the backup plan: what is copied, how often, where it lives | Every irreplaceable data set has a copy, away from the original, with a named owner |
+| `restore-runbook` | devops-engineer | Restores from a backup: safe place first, proof, then cutover | The copy was proven before the cutover, the cutover ran once with writes stopped |
+| `on-call-handover` | incident-engineer | Hands over on-call duty: state, fragile areas, escalation | The incoming person read it, and confirmed alerts, dashboards, and rollback |
+| `postmortem` | incident-engineer | Writes the postmortem within days, blameless | The timeline matches the logs, the cause carries evidence, every change has an owner and a date |
+| `incident-comms` | incident-engineer | Runs the communication on the plan's schedule | The first message is on time, the audiences are separate, the all-clear waited for proof |
+| `deploy-verification` | devops-engineer | Proves a deploy worked on the live service | The health answer names the deployed version, the change is visible, the metric is in range |
+| `release-rollout` | devops-engineer | Rolls a release out in stages, on green signals | Every stage started on evidence, no stage was skipped, the readings are recorded |
+| `version-tag` | devops-engineer | Tags a release version the semantic way | The bump matches the change, the gates were green before the cut, the tag is recorded |
+| `secrets-rotation` | secrets-engineer | Rotates a secret safely: new value in, old value out | Every reader moved before the old value died, no value was written down anywhere |
+| `cost-monitor` | cost-engineer | Watches what a service costs to run against the budget | Every overrun names its driver and its fix, with an owner and a date |
+| `uptime-slo` | monitoring-engineer | Sets and watches the uptime target and its error budget | The target names its measurement and period, the budget is a number in minutes |
+| `load-test` | performance-engineer | Runs a load test: traffic shape, limits, breaking point | The test ran against a copy, the breaking point names its resource, the fix has an owner |
+| `disaster-recovery` | incident-engineer | Writes and rehearses the disaster recovery plan | Every disaster has a declaring signal, the order and targets are numbers, the rehearsal fixed the plan |
+| `release` | producer | Prepares a release: checklist, changelog, version, rollout note, rollback note | The checklist is complete, the changelog lists every user-visible change, nothing deployed without asking |
+
+The deploy order never changes: gates, build, migrations, switch,
+live check, record. A failed live check rolls back — it never waits
+to see if the errors settle. `scripts/peak_ship.py` runs the same
+order locally: `deploy` installs a version into
+`.devpeak/ship/releases/<version>/`, switches the `current` link,
+starts the service, and proves it with a health check on 127.0.0.1;
+a failed check rolls back to the previous version automatically.
+`rollback` returns to the previous version and proves it the same
+way. The release skill prepares; the release-rollout skill moves
+the version to users — the two name each other so the line stays
+visible.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
@@ -307,8 +352,13 @@ researcher and context-engineer agents, the research-standards rule
 (35 rules total, three over the plan's 32), the research-first gate in
 `/spec` and `/plan`, the context-pack format and
 `scripts/peak_context.py` and `scripts/peak_research.py`, the `/context`
-and `/research` commands wired, and the hook grown to 25 checks. Next
-comes Phase 9 — Ship and operate — and the rest of the Grand Plan v6. Each new skill follows
+and `/research` commands wired, and the hook grown to 25 checks. Phase 9
+then added Ship and operate: 24 Ship-family skills and 8 ship agents,
+14 Docker + CI + nginx templates, `scripts/peak_ship.py` (deploy,
+verify, roll back, self-test), the `/docker` and `/ci` commands wired
+— no command fronts a later phase now — and the ship commands chained
+to the new crew. Next comes Phase 10 — Mobile + AI depth — and the
+rest of the Grand Plan v6. Each new skill follows
 the same shape — see
 `CONTRIBUTING.md` for the rules on adding one, and the "Adding a command"
 section there for commands.

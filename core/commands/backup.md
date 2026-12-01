@@ -16,8 +16,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:database-engineer | Takes the backup from the data model. |
-| 2 | skill:migration | Keeps the backup with the migration flow so it stays repeatable. |
+| 1 | agent:devops-engineer | Owns the backup schedule and the copies. |
+| 2 | skill:backup-plan | Writes the plan — what is copied, how often, where it lives. |
+| 3 | skill:restore-runbook | Proves the copy restores, on a safe copy first. |
 
 ## Inputs
 

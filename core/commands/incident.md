@@ -16,9 +16,11 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:debugger | Reproduces and narrows the cause while service is restored. |
-| 2 | skill:root-cause | Runs the root-cause flow once service is back. |
-| 3 | skill:release | Records the incident and its fix in the release notes. |
+| 1 | agent:incident-engineer | Runs the incident: declare, contain, recover, communicate. |
+| 2 | skill:incident-response | Runs the response — confirm, contain, eradicate, recover, learn. |
+| 3 | skill:incident-comms | Runs the communication on the plan's schedule. |
+| 4 | skill:root-cause | Runs the root-cause flow once service is back. |
+| 5 | skill:postmortem | Writes the postmortem and records the lesson. |
 
 ## Inputs
 

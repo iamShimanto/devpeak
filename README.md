@@ -436,6 +436,66 @@ the user's own project (`.devpeak/memory/`), never a hosted backend.
   filed file stays on disk. See [docs/CONTEXT-ENGINE.md](docs/CONTEXT-ENGINE.md) and
   [docs/RESEARCH.md](docs/RESEARCH.md).
 
+## Phase 9 — Ship and operate
+
+- **Ship and operate family — 24 skills (117 total):** `docker-setup`,
+  `ci-setup`, `deploy`, `deploy-checklist`, `env-audit`,
+  `logging-setup`, `health-check`, `rollback-plan`, `release` (the
+  release-preparation skill, already there — the family counts it,
+  it is not duplicated), `kubernetes-setup`, `monitoring-setup`,
+  `backup-plan`, `restore-runbook`, `on-call-handover`, `postmortem`,
+  `incident-comms`, `deploy-verification`, `release-rollout`,
+  `version-tag`, `secrets-rotation`, `cost-monitor`, `uptime-slo`,
+  `load-test`, `disaster-recovery`. The operate-side incident skills
+  are the runbook, comms, and postmortem; `incident-plan` and
+  `incident-response` stay in the Security family and are not counted
+  twice. `release` prepares (checklist, changelog, version, rollout
+  note, rollback note); `release-rollout` moves the version to users
+  in stages, on green signals, never on a timer — the two name each
+  other so the line stays visible.
+- **8 agents (84 total):** `devops-engineer` (owns the path from a
+  reviewed change to a running service), `docker-engineer`,
+  `ci-engineer`, `kubernetes-engineer`, `monitoring-engineer`,
+  `incident-engineer`, `cost-engineer`, `support-engineer`.
+- **14 templates (44 total):** dockerfile, docker-compose,
+  ci-workflow, nginx-config, deploy-checklist, rollback-plan,
+  health-check, monitoring-dashboard, incident-runbook, release-notes,
+  env-audit, logging-config, backup-restore, on-call-handover.
+- **The tool (`scripts/peak_ship.py`, stdlib only):** deploys one
+  version of a small service into versioned release directories
+  under `.devpeak/ship/`, switches the `current` link, starts the
+  service, and proves it with a health check on 127.0.0.1. A deploy
+  whose health check fails rolls back to the previous version
+  automatically, then reports the failure. `self-test` proves the
+  whole flow in a fresh temp dir: good version deploys, bad version
+  fails health and rolls back on its own, fixed version deploys,
+  manual rollback returns to the good version.
+- **Commands wired:** `/docker` (docker-engineer + docker-setup +
+  health-check) and `/ci` (ci-engineer + ci-setup) no longer carry
+  their Phase 5 `Requires` notes — no command fronts a later phase
+  now. `/deploy`, `/rollback`, `/health`, `/monitor`, `/incident`,
+  `/backup`, `/restore`, `/version`, `/tag`, `/checklist`,
+  `/postmortem`, `/publish` chain the new crew and skills;
+  `/release` gains the rollout step and keeps the Shield gate. No new
+  commands in this phase.
+- **Validators extended:** `validate_core.py` checks the Ship family,
+  the roster, the templates, the tool, and the command wiring, plus
+  the release/release-rollout line; `run_evals.py` runs the Peak Ship
+  self-test as a global; CI gains a Peak Ship step. Provenance covers
+  all 117 skills; context metrics cover all 117 skills, top user
+  `studio-help` at 8,331 tokens — the one honest over-budget skill,
+  it lists the whole roster.
+- Proof run: an example app deployed end to end using only the
+  studio's own checklists, skills, and templates — good version
+  live and healthy, bad version deployed and rolled back by its
+  failed health check, fixed version live, manual rollback back to
+  the good version, every step proven by the health endpoint naming
+  the live version. Docker and Kubernetes are not available on this
+  VM, so the container and cluster skills are written and statically
+  validated, not executed against a real runtime — the proof uses
+  `peak_ship.py` as the local equivalent, and says so. See
+  [docs/SHIP.md](docs/SHIP.md).
+
 ## Contributing
 
 One job per agent, numbered steps per skill, a test for every addition,

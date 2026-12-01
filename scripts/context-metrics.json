@@ -21,6 +21,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 43,
+      "full_tokens": 1105,
+      "name": "backup-plan",
+      "over_budget": false
+    },
+    {
       "description_tokens": 53,
       "full_tokens": 1146,
       "name": "benchmark-scan",
@@ -66,6 +72,12 @@
       "description_tokens": 53,
       "full_tokens": 1056,
       "name": "changelog-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 60,
+      "full_tokens": 1321,
+      "name": "ci-setup",
       "over_budget": false
     },
     {
@@ -129,6 +141,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 43,
+      "full_tokens": 1100,
+      "name": "cost-monitor",
+      "over_budget": false
+    },
+    {
       "description_tokens": 54,
       "full_tokens": 1066,
       "name": "cost-scan",
@@ -153,9 +171,39 @@
       "over_budget": false
     },
     {
+      "description_tokens": 45,
+      "full_tokens": 1323,
+      "name": "deploy",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 1108,
+      "name": "deploy-checklist",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1186,
+      "name": "deploy-verification",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1211,
+      "name": "disaster-recovery",
+      "over_budget": false
+    },
+    {
       "description_tokens": 72,
       "full_tokens": 1863,
       "name": "django-orm",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 50,
+      "full_tokens": 1390,
+      "name": "docker-setup",
       "over_budget": false
     },
     {
@@ -180,6 +228,12 @@
       "description_tokens": 29,
       "full_tokens": 765,
       "name": "encryption-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 50,
+      "full_tokens": 1168,
+      "name": "env-audit",
       "over_budget": false
     },
     {
@@ -231,6 +285,18 @@
       "over_budget": false
     },
     {
+      "description_tokens": 45,
+      "full_tokens": 1173,
+      "name": "health-check",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 1195,
+      "name": "incident-comms",
+      "over_budget": false
+    },
+    {
       "description_tokens": 42,
       "full_tokens": 834,
       "name": "incident-plan",
@@ -273,6 +339,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 57,
+      "full_tokens": 1327,
+      "name": "kubernetes-setup",
+      "over_budget": false
+    },
+    {
       "description_tokens": 42,
       "full_tokens": 1338,
       "name": "laravel-queues",
@@ -297,6 +369,18 @@
       "over_budget": false
     },
     {
+      "description_tokens": 47,
+      "full_tokens": 1207,
+      "name": "load-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 1254,
+      "name": "logging-setup",
+      "over_budget": false
+    },
+    {
       "description_tokens": 42,
       "full_tokens": 812,
       "name": "mcp-audit",
@@ -312,6 +396,12 @@
       "description_tokens": 49,
       "full_tokens": 1547,
       "name": "migration",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 33,
+      "full_tokens": 1226,
+      "name": "monitoring-setup",
       "over_budget": false
     },
     {
@@ -339,6 +429,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 40,
+      "full_tokens": 1234,
+      "name": "on-call-handover",
+      "over_budget": false
+    },
+    {
       "description_tokens": 51,
       "full_tokens": 1099,
       "name": "pattern-scan",
@@ -360,6 +456,12 @@
       "description_tokens": 44,
       "full_tokens": 756,
       "name": "permission-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 1177,
+      "name": "postmortem",
       "over_budget": false
     },
     {
@@ -412,8 +514,14 @@
     },
     {
       "description_tokens": 49,
-      "full_tokens": 1838,
+      "full_tokens": 1886,
       "name": "release",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 52,
+      "full_tokens": 1190,
+      "name": "release-rollout",
       "over_budget": false
     },
     {
@@ -432,6 +540,18 @@
       "description_tokens": 60,
       "full_tokens": 1917,
       "name": "responsive-fix",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 1180,
+      "name": "restore-runbook",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 1188,
+      "name": "rollback-plan",
       "over_budget": false
     },
     {
@@ -456,6 +576,12 @@
       "description_tokens": 38,
       "full_tokens": 852,
       "name": "secrets-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 1187,
+      "name": "secrets-rotation",
       "over_budget": false
     },
     {
@@ -520,7 +646,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 7549,
+      "full_tokens": 8331,
       "name": "studio-help",
       "over_budget": true
     },
@@ -552,6 +678,18 @@
       "description_tokens": 48,
       "full_tokens": 1101,
       "name": "upgrade-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 1184,
+      "name": "uptime-slo",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1108,
+      "name": "version-tag",
       "over_budget": false
     },
     {

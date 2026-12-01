@@ -12,7 +12,7 @@ Shipping is a checklist, not a mood. A release that skips steps — unreviewed c
 
 The changelog and the PR description are not paperwork for its own sake. They are the record the next person reads when something breaks at 2 a.m. and they need to know what changed, why, and how to undo it. A release with a one-line changelog entry is a release nobody can roll back with confidence.
 
-Preparing a release and deploying it are two different decisions. This skill prepares; it deploys only when the user explicitly asks, so a release is never shipped by accident at the end of a long day.
+Preparing a release and deploying it are two different decisions. This skill prepares; it deploys only when the user explicitly asks, so a release is never shipped by accident at the end of a long day. Rolling the release out to users in stages is a third job, separate from both — the release-rollout skill owns the stages, the traffic shares, and the signals that let the next stage start.
 
 The version number is a promise, not a label. A patch that breaks a contract teaches every user to fear updates; a minor that is really a patch teaches them the numbers mean nothing. The one line of reasoning for the bump is what keeps the promise honest — write it, even when the answer feels obvious.
 
@@ -68,7 +68,7 @@ The version number is a promise, not a label. A patch that breaks a contract tea
 - **Expected output:** a completed release checklist, a changelog entry (version 0.2.1, patch, reasoning: a fix with no new behaviour), a PR description (what, why, how tested), a rollout note with the metric to watch, and a rollback note with exact steps — nothing deployed.
 - **Pass criteria:** the checklist is complete, the changelog entry carries the right version and reason, the PR description covers what, why, and how tested, and the user approves the package as a whole.
 - **Cost:** low — checklist, changelog, PR description, and notes.
-- **Context:** ~1838 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1886 tokens to load the full skill; ~49 tokens descriptions-first.
 
 ## Done means
 

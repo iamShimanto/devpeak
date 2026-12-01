@@ -144,9 +144,32 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - context-pin — decide what stays pinned in a run: decisions, contracts, test results, each with its source.
 - context-retrieve — retrieve one filed item on demand: load only that item, never the whole filing cabinet.
 
-**Ship**
+**Ship and operate**
 
 - release — prepare a release: checklist, changelog, PR description, version bump.
+- docker-setup — write the container definition for one service: image, build, compose file, health proof.
+- ci-setup — define the pipeline: the steps every change must pass, proven green locally, red blocks the merge.
+- deploy — run one deploy from the reviewed change: build, migrations, switch, live check.
+- deploy-checklist — write and run the deploy checklist: ordered steps, a gate at each step.
+- env-audit — audit the environment values a project needs: required, set, missing, never committed.
+- logging-setup — set up structured logging: one shape, levels that mean something, secrets redacted.
+- health-check — define and run the health check: endpoint, dependency probes, healthy, degraded, down.
+- rollback-plan — write the rollback plan: last good version, steps in order, decider and trigger.
+- kubernetes-setup — write the manifests for one service: deployment, service, config, probes, rollout.
+- monitoring-setup — set up monitoring: signals, dashboard, alerts, and who is woken.
+- backup-plan — write the backup plan: what is copied, how often, where it lives, how long it is kept.
+- restore-runbook — restore from a backup: safe place first, proof, then cutover.
+- on-call-handover — hand over on-call duty: what is running, what is fragile, who to wake.
+- postmortem — write the postmortem after an incident: timeline, cause, changes, lesson recorded.
+- incident-comms — run the communication during an incident: who is told what, when, through which channel.
+- deploy-verification — prove a deploy worked on the live service: health, surface, the metric that says so.
+- release-rollout — roll a release out in stages: the share at each stage, the signal that starts the next.
+- version-tag — tag a release version the semantic way: the number, the reason, the record.
+- secrets-rotation — rotate a secret safely: new value in, old value out, no downtime, nothing written down.
+- cost-monitor — watch what a service costs to run against the budget, and fix the drift.
+- uptime-slo — set and watch the uptime target: the number, the budget, what happens when it is spent.
+- load-test — run a load test: the traffic shape, the limits it must hold, the breaking point.
+- disaster-recovery — write and rehearse the disaster recovery plan: what counts, how the service comes back.
 
 ### Commands — grouped by job
 
@@ -363,6 +386,14 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - node-deploy-specialist — ships Node services: production install, process management, health, workers.
 - python-deploy-specialist — ships Python services: pinned install, migrations, workers, health, live check.
 - go-deploy-specialist — ships Go services: release build, binary, service unit, live check.
+- devops-engineer — owns the path from a reviewed change to a running service: deploys, rollbacks, environments.
+- docker-engineer — owns the container a service ships in: image, compose file, build, health proof.
+- ci-engineer — owns the pipeline every change must pass: steps, local proof, the blocking proof.
+- kubernetes-engineer — owns the service's life on the cluster: manifests, probes, rollout, undo.
+- monitoring-engineer — owns the answer to whether the service is well: signals, dashboard, alerts.
+- incident-engineer — runs the incident: declare, contain, recover, communicate, review.
+- cost-engineer — owns what a service costs to run: the spend, the budget, the driver of any overrun.
+- support-engineer — meets users when something is wrong: reproduce, fix or route, and tell the user what happened.
 
 ### Rules — always on
 
@@ -422,14 +453,14 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 94 skills, 76 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 117 skills, 84 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
-- **Context:** ~7549 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~8331 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 
-- [ ] The user has seen all 94 skills, grouped by job, with no missing or invented entries.
-- [ ] The user has seen all 76 agents and all 35 rules by name.
+- [ ] The user has seen all 117 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 84 agents and all 35 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
 - [ ] Anything the studio does not cover was named as missing, not glossed over.
