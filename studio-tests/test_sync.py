@@ -57,6 +57,8 @@ The generated views agree with core/:
   with_yaml_comment_marker and every .github/ file parses and
   carries the marker, the hook file is flat and wires the
   translator, and the view carries no VSCODE.md (5 checks).
+
+Total: 111 checks.
 """
 import hashlib
 import json
