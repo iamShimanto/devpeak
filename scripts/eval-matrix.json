@@ -1,8 +1,8 @@
 {
   "budget_tokens": 2000,
-  "generated_at": "2026-12-01T15:41:37.215117Z",
+  "generated_at": "2026-12-01T15:42:55.340059Z",
   "generated_by": "scripts/run_evals.py",
-  "git_head": "24085a4",
+  "git_head": "d51b054",
   "harnesses": [
     "claude-code",
     "codex",
@@ -25,7 +25,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "codex": {
@@ -76,14 +76,14 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "acceptance-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -143,7 +143,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -256,7 +256,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -359,7 +359,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -371,7 +371,7 @@
       "name": "ai-privacy",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -390,7 +390,7 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -503,7 +503,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -515,7 +515,7 @@
       "name": "api-client-gen",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -551,7 +551,7 @@
       "name": "api-docs",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -616,7 +616,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -659,7 +659,7 @@
       "name": "api-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -683,7 +683,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -767,7 +767,7 @@
       "name": "app-release",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0001
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -827,7 +827,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -839,7 +839,7 @@
       "name": "audit-log",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -875,7 +875,7 @@
       "name": "auth-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -911,7 +911,7 @@
       "name": "auth-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -935,12 +935,12 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         }
       },
@@ -1084,14 +1084,14 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "billing-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -1163,7 +1163,7 @@
       "name": "bug-fix",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -1192,7 +1192,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -1235,7 +1235,7 @@
       "name": "build-component",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0008
     },
     {
       "cost": "medium",
@@ -1295,7 +1295,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -1307,7 +1307,7 @@
       "name": "build-form",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "medium",
@@ -1379,7 +1379,7 @@
       "name": "cache-layer",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -1415,7 +1415,7 @@
       "name": "cache-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0016
     },
     {
       "cost": "medium",
@@ -1523,7 +1523,7 @@
       "name": "changelog",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0009
     },
     {
       "cost": "low",
@@ -1547,7 +1547,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -1559,7 +1559,7 @@
       "name": "changelog-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -1631,7 +1631,7 @@
       "name": "charts-ui",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -1655,7 +1655,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -1703,7 +1703,7 @@
       "name": "clickable-prototype",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0011
     },
     {
       "cost": "medium",
@@ -1763,7 +1763,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -1871,7 +1871,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -1883,7 +1883,7 @@
       "name": "competitor-watch",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "high",
@@ -1907,7 +1907,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -1955,7 +1955,7 @@
       "name": "component-library",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -2020,7 +2020,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -2113,7 +2113,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "codex": {
@@ -2257,12 +2257,12 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -2279,7 +2279,7 @@
       "name": "contribution-guide",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -2293,12 +2293,12 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -2315,7 +2315,7 @@
       "name": "cost-audit-ai",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -2423,7 +2423,7 @@
       "name": "coverage-gate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -2437,12 +2437,12 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -2459,7 +2459,7 @@
       "name": "cron-job",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -2488,14 +2488,14 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "crud-module",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -2504,7 +2504,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "claude-code": {
@@ -2519,19 +2519,19 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "css-architecture",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -2567,7 +2567,7 @@
       "name": "cut-scope",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -2603,7 +2603,7 @@
       "name": "dark-mode",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -2622,12 +2622,12 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -2639,7 +2639,7 @@
       "name": "data-anonymise",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -2675,7 +2675,7 @@
       "name": "data-dictionary",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -2699,7 +2699,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -2711,7 +2711,7 @@
       "name": "data-export",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -2747,7 +2747,7 @@
       "name": "data-fetching",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -2783,7 +2783,7 @@
       "name": "data-import",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -2812,14 +2812,14 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         }
       },
       "name": "data-partition",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -2843,7 +2843,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -2855,7 +2855,7 @@
       "name": "data-quality",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -2891,12 +2891,48 @@
       "name": "data-retention",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "medium",
       "description_tokens": 51,
       "full_tokens": 1979,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0,
+          "status": "PASS"
+        },
+        "gemini-cli": {
+          "detail": "view matches core",
+          "seconds": 0.0,
+          "status": "PASS"
+        },
+        "qoder": {
+          "detail": "view matches core",
+          "seconds": 0.0,
+          "status": "PASS"
+        }
+      },
+      "name": "data-table",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0003
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 49,
+      "full_tokens": 1780,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2924,46 +2960,10 @@
           "status": "PASS"
         }
       },
-      "name": "data-table",
-      "over_budget": false,
-      "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
-    },
-    {
-      "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 1780,
-      "harness": {
-        "antigravity": {
-          "detail": "view matches core",
-          "seconds": 0.0,
-          "status": "PASS"
-        },
-        "claude-code": {
-          "detail": "view matches core",
-          "seconds": 0.0,
-          "status": "PASS"
-        },
-        "codex": {
-          "detail": "view matches core",
-          "seconds": 0.0,
-          "status": "PASS"
-        },
-        "gemini-cli": {
-          "detail": "view matches core",
-          "seconds": 0.0,
-          "status": "PASS"
-        },
-        "qoder": {
-          "detail": "view matches core",
-          "seconds": 0.0,
-          "status": "PASS"
-        }
-      },
       "name": "database-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -2999,7 +2999,7 @@
       "name": "dead-code-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -3035,7 +3035,7 @@
       "name": "deep-links",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -3059,7 +3059,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -3071,7 +3071,7 @@
       "name": "demo-prototype",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -3107,7 +3107,7 @@
       "name": "dependency-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "low",
@@ -3143,7 +3143,7 @@
       "name": "dependency-map",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -3167,7 +3167,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -3179,7 +3179,7 @@
       "name": "dependency-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -3188,7 +3188,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "claude-code": {
@@ -3203,7 +3203,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -3215,7 +3215,7 @@
       "name": "dependency-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -3251,7 +3251,7 @@
       "name": "deploy",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -3275,7 +3275,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -3323,7 +3323,7 @@
       "name": "deploy-verification",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -3347,7 +3347,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -3359,7 +3359,7 @@
       "name": "design-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -3383,7 +3383,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -3395,7 +3395,7 @@
       "name": "design-system",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -3431,7 +3431,7 @@
       "name": "design-to-code",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -3491,7 +3491,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -3539,7 +3539,7 @@
       "name": "django-orm",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -3575,7 +3575,7 @@
       "name": "doc-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "low",
@@ -3599,7 +3599,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -3611,7 +3611,7 @@
       "name": "doc-structure",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -3647,7 +3647,7 @@
       "name": "doc-sync",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -3683,7 +3683,7 @@
       "name": "docker-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -3719,7 +3719,7 @@
       "name": "docs-check",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -3755,7 +3755,7 @@
       "name": "docs-gap",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -3791,7 +3791,7 @@
       "name": "dto-design",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -3827,7 +3827,7 @@
       "name": "e2e-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -3863,7 +3863,7 @@
       "name": "email-integrate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -3887,7 +3887,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -3899,7 +3899,7 @@
       "name": "email-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -3935,7 +3935,7 @@
       "name": "encryption-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "low",
@@ -3959,7 +3959,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -3971,7 +3971,7 @@
       "name": "env-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4000,14 +4000,14 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         }
       },
       "name": "error-handling",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4043,7 +4043,7 @@
       "name": "error-handling-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -4067,12 +4067,12 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -4129,7 +4129,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "codex": {
@@ -4151,7 +4151,7 @@
       "name": "etl-pipeline",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4187,7 +4187,7 @@
       "name": "eval-set",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -4211,7 +4211,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -4223,7 +4223,7 @@
       "name": "event-handler",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -4259,7 +4259,7 @@
       "name": "evidence-pack",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -4295,7 +4295,7 @@
       "name": "example-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4324,14 +4324,14 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "experiment",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -4367,7 +4367,7 @@
       "name": "experiment-design",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -4403,7 +4403,7 @@
       "name": "fastapi-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4432,14 +4432,14 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "feasibility",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -4468,14 +4468,14 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         }
       },
       "name": "feature-flag",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4511,7 +4511,7 @@
       "name": "feedback-loop",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -4535,19 +4535,19 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "file-upload",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4583,7 +4583,7 @@
       "name": "flaky-fix",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4592,7 +4592,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "claude-code": {
@@ -4619,7 +4619,7 @@
       "name": "flutter-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -4643,19 +4643,19 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "font-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -4691,7 +4691,7 @@
       "name": "form-validation",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4715,7 +4715,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -4727,7 +4727,7 @@
       "name": "funnel-analysis",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "low",
@@ -4763,7 +4763,7 @@
       "name": "glossary-writer",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0008
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -4799,7 +4799,7 @@
       "name": "go-cli",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4823,7 +4823,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -4835,7 +4835,7 @@
       "name": "go-concurrency",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4871,7 +4871,7 @@
       "name": "go-services",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0007
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4907,7 +4907,7 @@
       "name": "graphql-api",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0012
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -4943,7 +4943,7 @@
       "name": "guardrails",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4979,7 +4979,7 @@
       "name": "handover-doc",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "low",
@@ -5015,7 +5015,7 @@
       "name": "health-check",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.001
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -5051,7 +5051,7 @@
       "name": "i18n-ready",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -5075,7 +5075,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -5087,7 +5087,7 @@
       "name": "image-optimise",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0006
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -5116,14 +5116,14 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "incident-comms",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0006
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -5159,7 +5159,7 @@
       "name": "incident-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "high",
@@ -5195,7 +5195,7 @@
       "name": "incident-response",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "low",
@@ -5231,7 +5231,7 @@
       "name": "index-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -5267,7 +5267,7 @@
       "name": "input-validation-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "low",
@@ -5303,7 +5303,7 @@
       "name": "instinct-create",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -5339,7 +5339,7 @@
       "name": "instinct-prune",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0006
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -5363,7 +5363,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -5375,7 +5375,7 @@
       "name": "instinct-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0011
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -5411,7 +5411,7 @@
       "name": "integration-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -5447,7 +5447,7 @@
       "name": "keyboard-navigation",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0026
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -5471,7 +5471,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -5483,7 +5483,7 @@
       "name": "kickoff",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -5555,7 +5555,7 @@
       "name": "landing-optimise",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -5677,7 +5677,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "codex": {
@@ -5699,7 +5699,7 @@
       "name": "licence-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "low",
@@ -5771,7 +5771,7 @@
       "name": "llm-caching",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -5807,7 +5807,7 @@
       "name": "llm-endpoint",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "high",
@@ -5960,7 +5960,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "claude-code": {
@@ -5975,12 +5975,12 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         }
       },
@@ -6059,7 +6059,7 @@
       "name": "maps-integrate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0001
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -6167,7 +6167,7 @@
       "name": "middleware",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -6196,7 +6196,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -6227,7 +6227,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -6335,7 +6335,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -6419,7 +6419,7 @@
       "name": "mobile-error-states",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0001
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -6443,7 +6443,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -6455,7 +6455,7 @@
       "name": "mobile-forms",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0001
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -6520,14 +6520,14 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "mobile-notifications",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0001
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -6563,7 +6563,7 @@
       "name": "mobile-performance",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0001
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -6695,7 +6695,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -6707,7 +6707,7 @@
       "name": "mobile-theming",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0001
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -6772,7 +6772,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -6808,7 +6808,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -6952,7 +6952,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         }
       },
@@ -7067,7 +7067,7 @@
       "name": "nextjs-app-router",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -7163,7 +7163,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -7199,7 +7199,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -7319,7 +7319,7 @@
       "name": "on-call-handover",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -7355,7 +7355,7 @@
       "name": "onboarding-flow",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0001
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -7379,7 +7379,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -7391,7 +7391,7 @@
       "name": "pagination",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -7463,7 +7463,7 @@
       "name": "payment-integrate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0001
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -7679,7 +7679,7 @@
       "name": "poc-to-production",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -7751,7 +7751,7 @@
       "name": "pricing-page",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0001
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "high",
@@ -7816,14 +7816,14 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         }
       },
       "name": "project-brief",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -7847,7 +7847,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -7991,7 +7991,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -8053,7 +8053,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "codex": {
@@ -8063,7 +8063,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -8099,7 +8099,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -8171,7 +8171,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -8351,7 +8351,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -8363,7 +8363,7 @@
       "name": "rag-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -8435,7 +8435,7 @@
       "name": "rbac-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -8459,7 +8459,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -8531,7 +8531,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -8567,7 +8567,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -8783,7 +8783,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -8819,7 +8819,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -8891,7 +8891,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -9047,7 +9047,7 @@
       "name": "retention-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "low",
@@ -9143,7 +9143,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -9380,7 +9380,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "claude-code": {
@@ -9431,7 +9431,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -9443,7 +9443,7 @@
       "name": "search-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -9503,12 +9503,12 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0014,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -9647,7 +9647,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -9755,7 +9755,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -9940,7 +9940,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -10115,7 +10115,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -10136,7 +10136,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "claude-code": {
@@ -10146,12 +10146,12 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -10264,7 +10264,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
@@ -10295,7 +10295,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -10321,7 +10321,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "codex": {
@@ -10393,12 +10393,12 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -10415,7 +10415,7 @@
       "name": "studio-help",
       "over_budget": true,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0023
+      "static_eval_seconds": 0.0022
     },
     {
       "cost": "medium",
@@ -10691,7 +10691,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -10732,7 +10732,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -10758,7 +10758,7 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -10804,7 +10804,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         }
       },
@@ -10883,7 +10883,7 @@
       "name": "toast-notifications",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -10919,7 +10919,7 @@
       "name": "tutorial-writer",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0001
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -10948,7 +10948,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -10991,7 +10991,7 @@
       "name": "unit-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -11051,7 +11051,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -11099,7 +11099,7 @@
       "name": "user-guide",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "low",
@@ -11171,7 +11171,7 @@
       "name": "visual-regression",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -11195,7 +11195,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -11243,7 +11243,7 @@
       "name": "webhook-consume",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0001
     },
     {
       "cost": "medium",
@@ -11267,7 +11267,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0,
           "status": "PASS"
         },
         "qoder": {
@@ -11308,7 +11308,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0,
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -11398,6 +11398,6 @@
     ],
     "skills": 316,
     "static_pass": 316,
-    "total_seconds": 0.093
+    "total_seconds": 0.084
   }
 }
