@@ -237,6 +237,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 62,
+      "full_tokens": 1813,
+      "name": "canary-deploy",
+      "over_budget": false
+    },
+    {
       "description_tokens": 50,
       "full_tokens": 1257,
       "name": "capacity-plan",
@@ -735,6 +741,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 54,
+      "full_tokens": 1654,
+      "name": "feature-flag",
+      "over_budget": false
+    },
+    {
       "description_tokens": 45,
       "full_tokens": 837,
       "name": "feedback-loop",
@@ -1170,6 +1182,12 @@
       "description_tokens": 59,
       "full_tokens": 1862,
       "name": "nextjs-testing",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 69,
+      "full_tokens": 1822,
+      "name": "nextjs-upgrade",
       "over_budget": false
     },
     {
@@ -1714,7 +1732,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 14363,
+      "full_tokens": 14477,
       "name": "studio-help",
       "over_budget": true
     },

@@ -76,7 +76,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from validate_data import (
     AI_AGENTS, AI_SKILLS, AI_TEMPLATES, BACKEND_AGENTS,
     BACKEND_SKILLS, CONTEXT_SKILLS, DATA_AGENTS, DATA_SKILLS,
-    FRONTEND_AGENTS, FRONTEND_SKILLS,
+    FAMILY_MEMBERS, FRONTEND_AGENTS, FRONTEND_SKILLS,
     DOCS_AGENTS, DOCS_SKILLS, GROWTH_SKILLS, INTEGRATION_SKILLS,
     MOBILE_SKILLS, MOBILE_TEMPLATES, PROTOTYPE_AGENTS,
     PROTOTYPE_SKILLS, QUALITY_REVIEW_AGENTS,
@@ -1831,6 +1831,87 @@ class Checker:
                 self.fail("core/skills/%s/SKILL.md: must name %r, so the "
                           "two are never confused" % (skill, other))
 
+    def check_ship_remainder(self):
+        """Phase 2 remainder, slice 8 (the final slice): the Ship
+        family's last 2 unnamed slots, named in the slice, plus the
+        plan-named nextjs-upgrade — and the seat it takes. The plan
+        names 4 Stack deep-dives + 12 unnamed slots = 16; the family
+        held 3 named + 13 unnamed fills = 16 while nextjs-upgrade
+        was still missing, so exactly one unnamed fill was surplus.
+        The recorded call (validate_data.py, CHANGELOG): go-cli is
+        the extra — it stays on disk, evaluated and synced, in the
+        "Stack deep-dives (extra)" family, and no longer counts
+        toward the 320. This check pins that call: go-cli must be
+        in the extra family and nowhere else, and nextjs-upgrade
+        must be in the plan family. The distinction lines between
+        the 3 new skills and their near neighbours stay visible,
+        so no two are ever confused."""
+        for name in ("canary-deploy", "feature-flag", "nextjs-upgrade"):
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Ship remainder is missing skill %r" % name)
+        deep_dives = FAMILY_MEMBERS.get("Stack deep-dives", ())
+        deep_dives_extra = FAMILY_MEMBERS.get(
+            "Stack deep-dives (extra)", ())
+        if "nextjs-upgrade" not in deep_dives:
+            self.fail("nextjs-upgrade must be in the Stack deep-dives "
+                      "plan family")
+        if "go-cli" in deep_dives:
+            self.fail("go-cli must not be in the Stack deep-dives plan "
+                      "family — it is the recorded extra (slice 8)")
+        if deep_dives_extra != ("go-cli",):
+            self.fail("the Stack deep-dives (extra) family must hold "
+                      "exactly go-cli, the recorded extra (slice 8)")
+        if len(deep_dives) != 16:
+            self.fail("Stack deep-dives plan family lists %d skills, "
+                      "not its target of 16" % len(deep_dives))
+        distinctions = (
+            ("canary-deploy", "release-rollout",
+             "canary-deploy runs one stage as a live traffic slice; "
+             "release-rollout plans the stages"),
+            ("canary-deploy", "deploy-verification",
+             "canary-deploy judges a slice while it lands; "
+             "deploy-verification proves a deploy after it lands"),
+            ("canary-deploy", "rollback-plan",
+             "canary-deploy decides to stop; rollback-plan decides "
+             "how to get back"),
+            ("canary-deploy", "feature-flag",
+             "canary-deploy shifts traffic between two deployed "
+             "versions; feature-flag switches behaviour inside one "
+             "version"),
+            ("feature-flag", "release-rollout",
+             "feature-flag exposes behaviour inside a deployed "
+             "version; release-rollout moves a version to users"),
+            ("feature-flag", "release",
+             "feature-flag decides who sees behaviour; release ships "
+             "a version"),
+            ("feature-flag", "canary-deploy",
+             "feature-flag switches behaviour within one version; "
+             "canary-deploy shifts traffic between two versions"),
+            ("feature-flag", "deploy",
+             "feature-flag decides whether live code runs; deploy "
+             "puts code live"),
+            ("nextjs-upgrade", "nextjs-app-router",
+             "nextjs-upgrade changes the framework version under "
+             "every route; nextjs-app-router builds one route on the "
+             "version the app already has"),
+            ("nextjs-upgrade", "upgrade-scan",
+             "nextjs-upgrade executes the upgrade; upgrade-scan "
+             "researches the path between two versions"),
+            ("nextjs-upgrade", "nextjs-testing",
+             "nextjs-upgrade runs the whole suite to prove the "
+             "upgrade changed nothing; nextjs-testing adds tests for "
+             "a page"),
+            ("nextjs-upgrade", "compatibility-scan",
+             "nextjs-upgrade moves the app to the version that "
+             "passed; compatibility-scan vets one candidate version"),
+        )
+        for skill, other, _why in distinctions:
+            path = os.path.join(CORE_SKILLS, skill, "SKILL.md")
+            if os.path.isfile(path) and other not in read_text(path):
+                self.fail("core/skills/%s/SKILL.md: must name %r, so the "
+                          "two are never confused" % (skill, other))
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -2059,6 +2140,7 @@ class Checker:
         self.check_data()
         self.check_quality_testing()
         self.check_quality_review()
+        self.check_ship_remainder()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

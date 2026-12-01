@@ -57,7 +57,7 @@ SHIP_SKILLS = (
     "restore-runbook", "on-call-handover", "postmortem",
     "incident-comms", "deploy-verification", "release-rollout",
     "version-tag", "secrets-rotation", "cost-monitor", "uptime-slo",
-    "load-test", "disaster-recovery")
+    "load-test", "disaster-recovery", "canary-deploy", "feature-flag")
 SHIP_AGENTS = (
     "devops-engineer", "docker-engineer", "ci-engineer",
     "kubernetes-engineer", "monitoring-engineer", "incident-engineer",
@@ -425,7 +425,7 @@ FAMILY_PLAN_NAMED = {
         "pricing-page", "onboarding-flow", "feedback-loop"),
 }
 # Audit assignment: every skill on disk, exactly one family. The
-# "extra" families hold the 5 skills no plan family names.
+# "extra" families hold the 6 skills no plan family names.
 FAMILY_MEMBERS = {
     "Start and plan": START_PLAN_SKILLS,
     "Research": RESEARCH_SKILLS,
@@ -457,9 +457,27 @@ FAMILY_MEMBERS = {
     "Stack deep-dives": (
         "nextjs-app-router", "nextjs-testing", "node-api-patterns",
         "react-patterns", "vue-patterns", "fastapi-setup",
-        "django-orm", "go-cli", "go-concurrency", "go-services",
+        "django-orm", "go-concurrency", "go-services",
         "laravel-setup", "laravel-queues", "flutter-setup",
-        "react-native-setup", "wordpress-setup", "rust-services"),
+        "react-native-setup", "wordpress-setup", "rust-services",
+        "nextjs-upgrade"),
+    # Slice 8 (Phase 2 remainder): go-cli moves out of the plan
+    # family. The plan names 4 Stack deep-dives + 12 unnamed slots
+    # = 16; the family held 3 named + 13 unnamed fills = 16 while
+    # nextjs-upgrade was still missing, so exactly one unnamed fill
+    # was surplus and the plan gives no way to identify it by name.
+    # The call, recorded here and in CHANGELOG: go-cli is the extra.
+    # Go is the only stack holding three deep-dives (go-cli,
+    # go-concurrency, go-services) while the other nine hold one or
+    # two, go-cli was the third Go deep-dive added (Phase 3
+    # remainder, after go-concurrency and go-services in Phase 3),
+    # and building a CLI tool is a general build artefact rather
+    # than a framework deep-dive in the plan's own terms (framework
+    # patterns, testing, deployment, migration, upgrade). go-cli
+    # stays on disk, evaluated, synced, and usable — it simply
+    # stops counting toward the 320, exactly like pentest-run and
+    # supply-chain-sign. One-line reversal if Sir disagrees.
+    "Stack deep-dives (extra)": ("go-cli",),
     "Integrations": INTEGRATION_SKILLS,
     "Growth and product": GROWTH_SKILLS,
 }

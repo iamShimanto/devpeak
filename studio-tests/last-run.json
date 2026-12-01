@@ -14,8 +14,8 @@
     },
     "test_context": {
       "failed": 0,
-      "passed": 320,
-      "total": 320
+      "passed": 323,
+      "total": 323
     },
     "test_core": {
       "failed": 0,
@@ -29,8 +29,8 @@
     },
     "test_golden": {
       "failed": 0,
-      "passed": 313,
-      "total": 313
+      "passed": 316,
+      "total": 316
     },
     "test_hooks": {
       "failed": 0,
@@ -53,9 +53,9 @@
       "total": 43
     }
   },
-  "generated_at": "2026-12-01T14:12:31.701582Z",
+  "generated_at": "2026-12-01T14:42:48.307652Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "7a08a35",
-  "passed": 1264,
-  "total": 1264
+  "git_head": "699178e",
+  "passed": 1270,
+  "total": 1270
 }

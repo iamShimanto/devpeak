@@ -43,6 +43,7 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | build-page | DevPeak | MIT | yes | PASS | none declared |
 | cache-layer | DevPeak | MIT | yes | PASS | none declared |
 | cache-setup | DevPeak | MIT | yes | PASS | none declared |
+| canary-deploy | DevPeak | MIT | yes | PASS | none declared |
 | capacity-plan | DevPeak | MIT | yes | PASS | none declared |
 | changelog | DevPeak | MIT | yes | PASS | none declared |
 | changelog-scan | DevPeak | MIT | yes | PASS | none declared |
@@ -126,6 +127,7 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | experiment-design | DevPeak | MIT | yes | PASS | none declared |
 | fastapi-setup | DevPeak | MIT | yes | PASS | none declared |
 | feasibility | DevPeak | MIT | yes | PASS | none declared |
+| feature-flag | DevPeak | MIT | yes | PASS | none declared |
 | feedback-loop | DevPeak | MIT | yes | PASS | none declared |
 | file-upload | DevPeak | MIT | yes | PASS | none declared |
 | flaky-fix | DevPeak | MIT | yes | PASS | none declared |
@@ -199,6 +201,7 @@ Written by scripts/peak_shield.py --write-provenance. Every skill in core/skills
 | navigation | DevPeak | MIT | yes | PASS | none declared |
 | nextjs-app-router | DevPeak | MIT | yes | PASS | none declared |
 | nextjs-testing | DevPeak | MIT | yes | PASS | none declared |
+| nextjs-upgrade | DevPeak | MIT | yes | PASS | none declared |
 | node-api-patterns | DevPeak | MIT | yes | PASS | none declared |
 | node-queues | DevPeak | MIT | yes | PASS | none declared |
 | oauth-integrate | DevPeak | MIT | yes | PASS | none declared |

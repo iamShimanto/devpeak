@@ -119,9 +119,10 @@ def render():
                          for seat in seats if seat in on_disk_agents)
     # Skills in plan families: on-disk skills the audit assigns to a
     # plan family (the same mapping scripts/coverage.py uses). The
-    # two pseudo-families "Security depth (extra)" and "Context
-    # Engine (extra)" hold the 5 extras — they are not plan
-    # families, so their skills do not count toward the 320.
+    # three pseudo-families "Security depth (extra)", "Context
+    # Engine (extra)" and "Stack deep-dives (extra)" hold the 6
+    # extras — they are not plan families, so their skills do not
+    # count toward the 320.
     mapping = {}
     for family, members in FAMILY_MEMBERS.items():
         for skill in members:
@@ -132,9 +133,29 @@ def render():
     team_views = len(TEAM_VIEWS)
     plan_covered = plan_skills + team_views
     plan_missing = 320 - plan_covered
+    # The named-missing split counts the same way
+    # scripts/coverage.py does it (fixed in slice 8): a plan-named
+    # skill missing in a family BELOW target is one of the
+    # toward-320 gap; a plan-named skill missing in a family AT
+    # target is not — an extra holds its seat. The old line
+    # subtracted all named-missing from the gap, which once read
+    # "2 missing (1 named, 1 unnamed)" while Ship had 2 unnamed
+    # slots open.
+    def _present(family):
+        if family == "Team views":
+            return team_views
+        return sum(1 for s in on_disk_skills
+                   if mapping.get(s) == family)
+
     named_missing = sum(
         len([n for n in FAMILY_PLAN_NAMED.get(f, ())
-             if n not in on_disk_skills])
+             if n not in on_disk_skills
+             and _present(f) < FAMILY_TARGETS[f]])
+        for f in FAMILY_TARGETS if f != "Team views")
+    named_at_target = sum(
+        len([n for n in FAMILY_PLAN_NAMED.get(f, ())
+             if n not in on_disk_skills
+             and _present(f) >= FAMILY_TARGETS[f]])
         for f in FAMILY_TARGETS if f != "Team views")
     unnamed_missing = plan_missing - named_missing
     over_budget = summary["over_budget"]
@@ -179,16 +200,30 @@ def render():
     lines.append("| Commands | %d | 110 |" % commands_on_disk)
     lines.append("| Templates | %d | 180 |" % templates_on_disk)
     lines.append("")
-    lines.append("Plan coverage: **%d of 320 skills (%.1f%%)**, counting "
+    if plan_missing:
+        remainder_note = ("The missing skills are Phase 2 remainder "
+                          "work, scheduled after Phase 14 — they are "
+                          "not built here and not claimed here. ")
+    else:
+        remainder_note = ("The Phase 2 remainder is complete: no "
+                          "skills are missing toward the 320. ")
+    lines.append(("Plan coverage: **%d of 320 skills (%.1f%%)**, counting "
                  "the %d Team views as commands. **%d skills still "
-                 "missing (%d named in the plan, %d unnamed slots).** "
-                 "Agents: **%d of %d roster seats present.** The missing "
-                 "skills are Phase 2 remainder work, scheduled after "
-                 "Phase 14 — they are not built here and not claimed "
-                 "here. Full audit: [docs/COVERAGE.md](COVERAGE.md)."
+                 "missing toward the 320 (%d named in the plan, %d "
+                 "unnamed slots).** "
+                 "Agents: **%d of %d roster seats present.** "
+                 + remainder_note +
+                 "Full audit: [docs/COVERAGE.md](COVERAGE.md).")
                  % (plan_covered, 100.0 * plan_covered / 320, team_views,
                     plan_missing, named_missing, unnamed_missing,
                     roster_present, roster_total))
+    if named_at_target:
+        lines.append("")
+        lines.append("A further **%d plan-named skill(s) are missing "
+                     "although their family is at target** — an extra "
+                     "holds the seat. That is a roster gap, not a "
+                     "coverage gap: it does not reduce the 320 count."
+                     % named_at_target)
     lines.append("")
     lines.append("Rules are over the plan target (35 vs 32): the two "
                  "extra are plan-named php/rust rules, and Phase 8 added "

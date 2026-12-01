@@ -24,20 +24,21 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
 # The forbidden-model list lives in the validator — one source of
 # truth, not a second copy that can drift.
 from validate_core import FORBIDDEN_MODELS  # noqa: E402
-from validate_data import FAMILY_PLAN_NAMED, FAMILY_TARGETS  # noqa: E402
+from validate_data import (FAMILY_MEMBERS, FAMILY_PLAN_NAMED,  # noqa: E402
+                           FAMILY_TARGETS, TEAM_VIEWS)
 
 from helpers import (ROOT, list_agent_names, list_command_names,
                      list_rule_names, list_skill_names, list_template_names,
                      read_text, run_cli)
 
 EXPECTED_AGENTS = 110
-EXPECTED_SKILLS = 313
+EXPECTED_SKILLS = 316
 EXPECTED_RULES = 35
 EXPECTED_COMMANDS = 110
 EXPECTED_TEMPLATES = 180
 # The current-counts line the README must carry (added in Phase 13;
 # update it in the same step as the roster).
-CURRENT_COUNTS_LINE = ("Current: 110 agents, 313 skills, 35 rules, "
+CURRENT_COUNTS_LINE = ("Current: 110 agents, 316 skills, 35 rules, "
                        "110 commands, 180 templates.")
 PHASE_STEP_NAME_RE = re.compile(r"(phase|step)[-_ ]?\d", re.IGNORECASE)
 TREE_DIRS = ("core", "scripts", "docs", "studio-tests", "examples")
@@ -96,26 +97,60 @@ class TestDocsStateTrueCounts(unittest.TestCase):
         text = read_text(os.path.join(ROOT, "docs", "COVERAGE.md"))
         plan_total = sum(FAMILY_TARGETS.values())
         self.assertEqual(plan_total, 320)
-        # Missing = target - present, summed over families; named-missing
-        # = plan-named skills not on disk; unnamed = the rest. The same
-        # arithmetic scripts/coverage.py uses — the doc must state it.
+        # Missing = target - present, summed over families. The
+        # named-missing split counts the same way
+        # scripts/coverage.py does it (fixed in slice 8): a
+        # plan-named skill missing in a family BELOW target is one
+        # of the toward-320 gap; a plan-named skill missing in a
+        # family AT target is not — an extra holds its seat. The
+        # old split subtracted all named-missing from the gap, which
+        # once read "2 missing (1 named, 1 unnamed)" while Ship had
+        # 2 unnamed slots open. This test recomputes both splits
+        # independently, so the conflation can never come back.
         on_disk = set(list_skill_names())
-        missing_named = sum(
+        mapping = {}
+        for family, members in FAMILY_MEMBERS.items():
+            for skill in members:
+                mapping[skill] = family
+
+        def _present(family):
+            if family == "Team views":
+                return sum(1 for c in TEAM_VIEWS
+                           if c in list_command_names())
+            return sum(1 for s in on_disk
+                       if mapping.get(s) == family)
+
+        missing_named_below = sum(
             len([n for n in FAMILY_PLAN_NAMED.get(f, ())
-                 if n not in on_disk])
+                 if n not in on_disk
+                 and _present(f) < FAMILY_TARGETS[f]])
             for f in FAMILY_TARGETS if f != "Team views")
-        missing = 320 - 318  # 318 present (308 skills + 10 Team views)
-        self.assertEqual(missing_named, 1)
-        self.assertEqual(missing - missing_named, 1)
-        self.assertIn("318 of 320", text,
+        missing_named_at_target = sum(
+            len([n for n in FAMILY_PLAN_NAMED.get(f, ())
+                 if n not in on_disk
+                 and _present(f) >= FAMILY_TARGETS[f]])
+            for f in FAMILY_TARGETS if f != "Team views")
+        missing = 320 - 320  # 320 present (310 skills + 10 Team views)
+        self.assertEqual(missing_named_below, 0)
+        self.assertEqual(missing_named_at_target, 0)
+        self.assertEqual(missing - missing_named_below, 0)
+        self.assertIn("320 of 320", text,
                       "docs/COVERAGE.md must state the true skill "
-                      "coverage (318 of 320)")
+                      "coverage (320 of 320)")
         self.assertIn(
-            "- Skills still missing: %d (%d named in the plan, %d "
-            "unnamed slots)." % (missing, missing_named,
-                                 missing - missing_named),
+            "- Skills still missing toward the 320: %d (%d named in "
+            "the plan, %d unnamed slots)."
+            % (missing, missing_named_below,
+               missing - missing_named_below),
             text,
             "docs/COVERAGE.md must state the true missing split")
+        self.assertIn(
+            "- Plan-named skills missing although their family is "
+            "at target (an extra holds the seat): %d."
+            % missing_named_at_target,
+            text,
+            "docs/COVERAGE.md must state the at-target named gap "
+            "separately")
 
     def test_counts_on_disk(self):
         self.assertEqual(len(list_skill_names()), EXPECTED_SKILLS)

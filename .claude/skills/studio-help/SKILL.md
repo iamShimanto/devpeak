@@ -173,6 +173,7 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 
 - nextjs-app-router — build one App Router route or page group: layout, states, metadata, caching choice.
 - nextjs-testing — add tests for one Next.js page or route handler: states, contract, accessibility.
+- nextjs-upgrade — move one Next.js app to a newer framework version and prove nothing changed: changelog, codemods, breaking fixes, green build.
 - node-api-patterns — set up the recurring patterns for one Node API service: layout, router, error shape, health.
 - node-queues — add one BullMQ background job to a Node service: retry policy, idempotency, visible failures.
 - fastapi-setup — set up one FastAPI service the standard way: layout, schemas, dependencies, health.
@@ -292,6 +293,8 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - incident-comms — run the communication during an incident: who is told what, when, through which channel.
 - deploy-verification — prove a deploy worked on the live service: health, surface, the metric that says so.
 - release-rollout — roll a release out in stages: the share at each stage, the signal that starts the next.
+- canary-deploy — release a new version to a small share of traffic first and let its own signals decide whether it spreads: shares, bake window, stop line.
+- feature-flag — ship behaviour behind a flag so it can be switched on, rolled out, and killed without a deploy: audiences, kill switch, removal date.
 - version-tag — tag a release version the semantic way: the number, the reason, the record.
 - secrets-rotation — rotate a secret safely: new value in, old value out, no downtime, nothing written down.
 - cost-monitor — watch what a service costs to run against the budget, and fix the drift.
@@ -703,7 +706,7 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - **Expected output:** the 250 skills, 105 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
-- **Context:** ~14363 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~14477 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

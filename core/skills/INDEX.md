@@ -47,6 +47,7 @@ it carries (all five are required).
 | build-page | Build frontend | Input, Expected output, Pass criteria, Cost, Context |
 | cache-layer | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | cache-setup | Build backend | Input, Expected output, Pass criteria, Cost, Context |
+| canary-deploy | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | capacity-plan | Start and plan | Input, Expected output, Pass criteria, Cost, Context |
 | changelog | Docs and handover | Input, Expected output, Pass criteria, Cost, Context |
 | changelog-scan | Research | Input, Expected output, Pass criteria, Cost, Context |
@@ -130,6 +131,7 @@ it carries (all five are required).
 | experiment-design | Growth and product | Input, Expected output, Pass criteria, Cost, Context |
 | fastapi-setup | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | feasibility | Start and plan | Input, Expected output, Pass criteria, Cost, Context |
+| feature-flag | Ship and operate | Input, Expected output, Pass criteria, Cost, Context |
 | feedback-loop | Growth and product | Input, Expected output, Pass criteria, Cost, Context |
 | file-upload | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | flaky-fix | Quality testing | Input, Expected output, Pass criteria, Cost, Context |
@@ -138,7 +140,7 @@ it carries (all five are required).
 | form-validation | Build frontend | Input, Expected output, Pass criteria, Cost, Context |
 | funnel-analysis | Growth and product | Input, Expected output, Pass criteria, Cost, Context |
 | glossary-writer | Docs and handover | Input, Expected output, Pass criteria, Cost, Context |
-| go-cli | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
+| go-cli | Stack deep-dives (extra) | Input, Expected output, Pass criteria, Cost, Context |
 | go-concurrency | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | go-services | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | graphql-api | Build backend | Input, Expected output, Pass criteria, Cost, Context |
@@ -203,6 +205,7 @@ it carries (all five are required).
 | navigation | Build frontend | Input, Expected output, Pass criteria, Cost, Context |
 | nextjs-app-router | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | nextjs-testing | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
+| nextjs-upgrade | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | node-api-patterns | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 | node-queues | Build backend | Input, Expected output, Pass criteria, Cost, Context |
 | oauth-integrate | Integrations | Input, Expected output, Pass criteria, Cost, Context |
@@ -322,4 +325,4 @@ it carries (all five are required).
 | wireframe | Prototype and explore | Input, Expected output, Pass criteria, Cost, Context |
 | wordpress-setup | Stack deep-dives | Input, Expected output, Pass criteria, Cost, Context |
 
-Total: 313 skills.
+Total: 316 skills.

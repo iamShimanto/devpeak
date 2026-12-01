@@ -780,7 +780,7 @@ See [docs/EVALS.md](docs/EVALS.md) for how evals work,
 [docs/EVAL-REPORT.md](docs/EVAL-REPORT.md) for the published report
 — generated from a real run, never hand-written.
 
-Current: 110 agents, 313 skills, 35 rules, 110 commands, 180 templates.
+Current: 110 agents, 316 skills, 35 rules, 110 commands, 180 templates.
 
 - **Coverage audit (new):** `scripts/coverage.py` generates
   `core/skills/INDEX.md`, `core/agents/INDEX.md` and
@@ -1303,6 +1303,87 @@ seat — and 1 unnamed Ship slot).
   `workspace/devpeak-live-tests-proof/phase2-slice7-quality-review/`.
   Evals: 313/313 skills + 110/110 commands, all globals PASS;
   studio tests 1264/1264.
+
+## Phase 2 remainder — slice 8: Ship family (3 skills, no new agents) — the remainder is complete
+
+The eighth and final slice finishes the Ship family: 22/24 → 24/24.
+Current: 110 agents, 316 skills, 35 rules, 110 commands, 180
+templates. Coverage: 320 of 320 (100.0%), 0 skills missing — the
+Phase 2 remainder is complete.
+
+- **The 3 skills:** the 2 slots the plan leaves unnamed ("+ 2 more"),
+  named in this slice and recorded as slice-named, never as
+  plan-named: canary-deploy (release to a small share first and let
+  its own signals decide whether it spreads — the shares, the bake
+  window, and the stop line) and feature-flag (ship behaviour behind
+  a flag so it can be switched on, rolled out, and killed without a
+  deploy — the flag, its audiences, and its removal date); plus the
+  plan-named nextjs-upgrade (move one Next.js app to a newer
+  framework version and prove nothing changed — the changelog read,
+  the codemods, the breaking fixes, and the green build), which was
+  missing while an extra held its seat. The seat is resolved in the
+  coverage audit and recorded here: go-cli moves to the extra family
+  (it stays on disk, evaluated and synced, and simply stops counting
+  toward the 320) — the plan names 4 Stack deep-dives + 12 unnamed
+  slots = 16 while the family held 3 named + 13 unnamed fills, so
+  exactly one unnamed fill was surplus and the plan gives no way to
+  identify it by name; go-cli is the call because Go is the only
+  stack holding three deep-dives while the other nine hold one or
+  two, it was the third Go deep-dive added, and building a CLI tool
+  is a general build artefact rather than a framework deep-dive in
+  the plan's own terms. One-line reversal if that call is wrong. No
+  new agents (the plan names no agent group for this family — the 8
+  Ship agents from Phase 9 already exist and serve it). The plan's
+  Ship commands all existed; none chains a slice-8 skill — /release
+  and /publish both chain release-rollout, which plans the stages,
+  while canary-deploy runs one stage and feature-flag switches
+  behaviour inside a version. No new commands invented. Each skill
+  states its distinction from its near neighbour in its own file;
+  `validate_core.py` gains `check_ship_remainder()` enforcing all 12
+  distinction lines. Every Context line matches
+  `peak_context.py measure` exactly (3/3) — none came in over the
+  2,000-token budget (canary-deploy 1,813, feature-flag 1,654,
+  nextjs-upgrade 1,822), so no pruning was needed. `studio-help`
+  lists all 3 skills and grew 14,363 → 14,477 tokens — still the one
+  budget exception, its recorded count updated.
+- **The coverage arithmetic fix:** the totals line once read "2
+  missing (1 named, 1 unnamed)" while Ship had 2 unnamed slots open
+  — the old line subtracted ALL plan-named missing skills from the
+  toward-320 gap, even ones whose family was already at target. A
+  plan-named skill missing in a family BELOW target is one of the
+  gap; one missing in a family AT target is not (an extra holds its
+  seat), and the two are now counted and reported separately in both
+  `coverage.py` and `eval_report.py`, so the numbers can never
+  disagree again.
+- **Proof run:** a full ship loop on a real loans service in a fresh
+  temp repo using only the new skills (Node 24 stdlib only) — a
+  versioned release through peak_ship.py (0.3.0 deployed healthy,
+  0.4.0 deployed healthy, rollback to 0.3.0, health naming 0.3.0
+  after each step); a canary in two stages (1%: 100,000 requests,
+  canary 2/1,000 = 0.20% inside the 0.5% line, stable 0/99,000, so
+  promote; 5%: 40,000 requests, canary 20/2,000 = 1.00% past the
+  line, so STOP, and 200/200 requests back on 0.3.0 after the stop);
+  a feature flag through its whole loop (dark deploy 20 renders 0
+  errors, 12 staff on the new page 0 errors, 10%: 100 flag-on renders
+  with 3 failures at 3.00% past the line and 900 flag-off renders 0
+  failures, kill in 1 ms with one config write and no deploy or
+  restart — same process, then the defect fixed as 0.4.1, 50%: 500
+  flag-on 0 failures, 100%: 1,000 flag-on 0 failures, removal date
+  2026-12-31); and a real Next.js upgrade (16.3.3 → 16.4.0: changelog
+  read first with 0 breaking lines, React 19.2.0 satisfying the
+  target peer range, no codemod applying, build + 3/3 tests green
+  before and after, staging health answering
+  `{"status":"healthy","next":"16.4.0"}`). Six real bugs found and
+  fixed along the way (a 1,000-borrower space the 100,000-request
+  drive outgrew, a quadratic borrower lookup, `require` in an ES
+  module, a wrong state-file path, arrival-count canary routing that
+  is racy under concurrency, and error responses that carried no flag
+  header — plus a `node --test` hang from an npx-spawned server).
+  Proof saved at
+  `workspace/devpeak-live-tests-proof/phase2-slice8-ship/`.
+  Evals: 316/316 skills + 110/110 commands, all globals PASS;
+  studio tests 1270/1270 (test_golden 313 → 316, test_context
+  320 → 323).
 
 ## Contributing
 
