@@ -25,6 +25,13 @@ jobs:
       - name: Validate core
         run: python3 scripts/validate_core.py
 
+      - name: Template coverage — 180 templates in 13 groups
+        # The template library is the plan's §12 target: 180 starting
+        # points, every group at target. validate_core.py and the eval
+        # harness check the groups; this step is the plain count, so a
+        # deleted template fails CI even if the other checks are skipped.
+        run: test "$(ls core/templates/*.md | wc -l)" -ge 180
+
       - name: Sync harness views
         run: python3 scripts/sync_harnesses.py
 

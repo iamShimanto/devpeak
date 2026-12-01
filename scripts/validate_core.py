@@ -63,10 +63,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from validate_data import (
     AI_AGENTS, AI_SKILLS, AI_TEMPLATES, CONTEXT_SKILLS,
+    DOCS_AGENTS, DOCS_SKILLS, GROWTH_SKILLS, INTEGRATION_SKILLS,
     MOBILE_SKILLS, MOBILE_TEMPLATES, RESEARCH_AGENTS,
     RESEARCH_SKILLS, RESEARCH_TEMPLATES, SECURITY_AGENTS,
     SECURITY_EXAMPLES, SECURITY_SKILLS, SECURITY_TEMPLATES,
-    SHIP_AGENTS, SHIP_SKILLS, SHIP_TEMPLATES)
+    SHIP_AGENTS, SHIP_SKILLS, SHIP_TEMPLATES, TEMPLATE_GROUPS)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, "core")
@@ -829,6 +830,108 @@ class Checker:
                     self.fail("core/commands/%s.md: its Chain must name "
                               "%s" % (command, ref))
 
+    def check_docs_growth_integrations(self):
+        """Docs, growth, integrations (Phase 12): the three families,
+        the Docs + process roster, the 13 template groups at 180+,
+        and the command wiring."""
+        for name in DOCS_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Docs and handover family is missing skill %r"
+                          % name)
+        for name in GROWTH_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Growth and product family is missing skill %r"
+                          % name)
+        for name in INTEGRATION_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Integrations family is missing skill %r" % name)
+        for name in DOCS_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("Docs + process roster is missing agent %r"
+                          % name)
+        # The distinction lines must stay visible, so near-neighbour
+        # skills are never confused.
+        distinctions = (
+            ("changelog", "changelog-scan",
+             "the changelog skill writes this project's changelog; "
+             "changelog-scan reads an upstream project's"),
+            ("handover-doc", "session-handover",
+             "handover-doc is the maintainer handover; session-handover "
+             "is the next-session note"),
+            ("runbook", "restore-runbook",
+             "runbook writes the runbook for any operation; "
+             "restore-runbook restores data specifically"),
+        )
+        for skill, other, _why in distinctions:
+            path = os.path.join(CORE_SKILLS, skill, "SKILL.md")
+            if os.path.isfile(path) and other not in read_text(path):
+                self.fail("core/skills/%s/SKILL.md: must name %r, so the "
+                          "two are never confused" % (skill, other))
+        # Template groups: every group at its target, every member
+        # present with a when-to-use note, no template in two groups,
+        # and the total at 180+.
+        seen = {}
+        total = 0
+        for group, (target, members) in sorted(TEMPLATE_GROUPS.items()):
+            if len(members) != target:
+                self.fail("template group %r lists %d members for a "
+                          "target of %d" % (group, len(members), target))
+            for member in members:
+                if member in seen:
+                    self.fail("core/templates/%s is in two groups: %r "
+                              "and %r" % (member, seen[member], group))
+                seen[member] = group
+                total += 1
+                path = os.path.join(CORE_TEMPLATES, member)
+                if not os.path.isfile(path):
+                    self.fail("core/templates/%s is missing" % member)
+                    continue
+                text = read_text(path)
+                if "When to use:" not in text:
+                    self.fail("core/templates/%s: missing when-to-use "
+                              "note" % member)
+                if "When not to use:" not in text:
+                    self.fail("core/templates/%s: missing when-not-to-use "
+                              "note" % member)
+        on_disk = {f for f in os.listdir(CORE_TEMPLATES)
+                   if f.endswith(".md")}
+        extra = on_disk - set(seen)
+        if extra:
+            self.fail("core/templates/ has %d file(s) in no group: %s"
+                      % (len(extra), ", ".join(sorted(extra))))
+        if total < 180:
+            self.fail("templates total %d, below the 180 target" % total)
+        # The commands chain the new crew and skills.
+        expected = {
+            "readme": ("agent:technical-writer", "skill:readme",
+                       "skill:doc-review"),
+            "docs": ("agent:technical-writer", "skill:doc-structure",
+                     "skill:doc-sync", "skill:doc-review"),
+            "api-docs": ("agent:api-documenter", "skill:api-docs",
+                         "skill:doc-review"),
+            "handover": ("skill:handover-doc",),
+            "adr": ("skill:adr-writer",),
+            "onboarding": ("agent:technical-writer",
+                           "skill:contribution-guide",
+                           "skill:onboarding-flow"),
+            "faq": ("agent:technical-writer", "skill:support-docs"),
+        }
+        for command, refs in sorted(expected.items()):
+            path = os.path.join(CORE_COMMANDS, command + ".md")
+            if not os.path.isfile(path):
+                self.fail("core/commands/%s.md is missing" % command)
+                continue
+            _fm, body = parse_frontmatter(read_text(path))
+            chain = self.chain_section(body)
+            for ref in refs:
+                if ref not in chain:
+                    self.fail("core/commands/%s.md: its Chain must name "
+                              "%s" % (command, ref))
+
     # ------------------------------------------------------------ rules
     def check_rules(self):
         if not os.path.isdir(CORE_RULES):
@@ -928,6 +1031,7 @@ class Checker:
         self.check_research()
         self.check_ship()
         self.check_mobile_ai()
+        self.check_docs_growth_integrations()
         self.check_no_model_names()
         self.check_names()
         self.check_links()

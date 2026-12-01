@@ -16,8 +16,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:technical-director | Owns the decision record: context, options, decision, consequences. |
-| 2 | skill:spec-writer | Keeps the record tied to the spec it affects. |
+| 1 | agent:technical-director | Owns the decision: context, options, decision, consequences. |
+| 2 | skill:adr-writer | Writes the ADR from the template, filed and linked from the architecture overview. |
 
 ## Inputs
 

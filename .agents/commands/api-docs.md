@@ -17,8 +17,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:api-developer | Owns the API docs: endpoints, shapes, status codes, errors. |
-| 2 | skill:build-api | Keeps the docs tied to the contract the endpoint was built from. |
+| 1 | agent:api-documenter | Owns the API docs: endpoints, shapes, status codes, errors, from the router. |
+| 2 | skill:api-docs | Writes the reference from the contract, with examples from real calls. |
+| 3 | skill:doc-review | Reviews the reference: every endpoint checked, blocking findings stop the ship. |
 
 ## Inputs
 

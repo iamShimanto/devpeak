@@ -16,8 +16,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:producer | Writes the README: what, how to run, how to test. |
-| 2 | skill:project-brief | Keeps the README tied to the brief it describes. |
+| 1 | agent:technical-writer | Owns the README: writes it from the repo as it is, not from memory. |
+| 2 | skill:readme | Writes the README from the template, proving every command and link. |
+| 3 | skill:doc-review | Reviews the README: every claim checked, blocking findings stop the ship. |
 
 ## Inputs
 

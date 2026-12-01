@@ -215,6 +215,51 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - ai-telemetry — log every AI call: latency, tokens, cost, outcome — never the user's data in full.
 - ai-incident — run the AI failure runbook: stop the harm, tell the user, fix the cause, record the prevention.
 
+**Docs and handover**
+
+- readme — write or refresh the README from the repo as it is: what it is, how to run it, how to test it.
+- api-docs — write the API reference from the router: every endpoint, real examples, every error.
+- changelog — write the changelog entry for a release: breaking changes first, each with its migration step.
+- user-guide — write the user guide by using the feature as a user: steps, expected results, common mistakes.
+- handover-doc — write the maintainer handover: done, half done with file and line, fragile parts, next steps.
+- doc-sync — keep the docs in sync with the code: every doc the change made stale, fixed in the same step.
+- adr-writer — write one ADR: context, alternatives, decision, honest consequences, reversal condition.
+- runbook — write a runbook for one operation: steps in order, a check after each, a fix for each failure.
+- doc-review — review one document for accuracy: every claim checked, findings graded, verdict given.
+- doc-structure — design the docs structure: what docs exist, where each lives, what question each answers.
+- migration-guide — write the guide for moving across a breaking change: steps in order, rollback beside each risky step.
+- tutorial-writer — write one tutorial: goal, prerequisites, steps with expected results, proved from clean.
+- release-notes-writer — write the release notes in the users' language: what is new, what is fixed, what to watch.
+- contribution-guide — write the contribution guide: setup, branches, tests, review — proved by a stranger's first change.
+- glossary-writer — write the glossary: every term, one meaning, what it is not, checked against the code.
+- support-docs — write the FAQ and the support page from the questions users actually ask, ordered by frequency.
+
+**Growth and product**
+
+- analytics-setup — set up analytics: what is measured, how it is sent, what is never collected, proved against reality.
+- seo-audit — audit search visibility: crawl, titles, sitemap, robots — fixes ordered by traffic won.
+- landing-optimise — improve one landing page: diagnose, change one thing, measure it, record the result.
+- pricing-page — build the pricing page: plans comparable line by line, honest price, edges named.
+- onboarding-flow — design the flow from signup to the first success: friction removed, success measured.
+- feedback-loop — build the loop: collect in one place, sort, decide in the open, reply — including refusals.
+- funnel-analysis — analyse one funnel: the table, the biggest drop by people lost, the segment split, the fix to try.
+- experiment-design — design one experiment: hypothesis with a number, one thing changed, bar set before the run.
+- retention-plan — write the retention plan: cohorts, the cliff by week, the interventions, the bar.
+- launch-checklist — write and run the launch checklist: every item owned and checked, sign-off recorded.
+- competitor-watch — watch the competitors buyers compare you with: what changed, sourced, what it means here.
+- activation-metric — define the one activation metric by cohort split: the action, the window, the bar.
+
+**Integrations**
+
+- payment-integrate — integrate one payment provider: idempotent charges, verified webhooks, refunds, all proved in test mode.
+- maps-integrate — integrate one maps provider: key on the server, debounced and cached calls, usage counted.
+- storage-integrate — integrate one storage provider: validated uploads, private bucket, signed short-lived downloads.
+- oauth-integrate — integrate one OAuth provider: code flow with PKCE, minimal scopes, tokens server-side.
+- webhook-consume — consume one provider's webhooks: signature verified, handled once, in order, fast answers.
+- api-client-gen — generate the client from the contract: pinned generator, thin layer in one place, regeneration wired.
+- email-integrate — integrate one email provider: verified domain, templates proved, bounces handled.
+- search-integrate — integrate one search provider: indexed fields, relevance first, empty state that guides.
+
 ### Commands — grouped by job
 
 Commands are how a user drives the studio on purpose: each one chains named agents and skills into one run and prints what "done" looks like at the end. There are 110 commands in 7 groups.
@@ -387,6 +432,14 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - product-analyst — owns the evidence behind product decisions: usage, drop-offs, support themes, the numbers.
 - growth-engineer — owns the experiments that move the numbers: hypothesis, measurement, decision.
 
+**Docs + process**
+
+- technical-writer — owns the project's docs: README, guides, reference, runbooks — and their truth.
+- api-documenter — owns the API reference: every endpoint from the router, with examples from real calls.
+- scaffolder — builds the starting shape: layout, config, boilerplate, first test green.
+- prototyper — proves ideas with working things: the smallest thing that answers the question, built to be thrown away.
+- estimator — turns a spec into an estimate: tasks, sizes from evidence, assumptions, and the range.
+
 **Specialists**
 
 - frontend-developer — builds pages, components, forms, and state.
@@ -506,14 +559,14 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 155 skills, 90 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 191 skills, 95 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
-- **Context:** ~9,501 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~10642 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 
-- [ ] The user has seen all 155 skills, grouped by job, with no missing or invented entries.
-- [ ] The user has seen all 90 agents and all 35 rules by name.
+- [ ] The user has seen all 191 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 95 agents and all 35 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
 - [ ] Anything the studio does not cover was named as missing, not glossed over.

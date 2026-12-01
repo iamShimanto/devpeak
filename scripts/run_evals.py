@@ -548,6 +548,59 @@ def main():
             print("EVAL global: PASS (provenance covers all %d skills)"
                   % len(on_disk))
 
+    # Template coverage (Phase 12): every section-12 group at its
+    # target, every member present with when-to-use / when-not-to-use,
+    # no template in two groups, no template in no group, total 180+.
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        from validate_data import TEMPLATE_GROUPS
+        tpl_errors = []
+        tpl_seen = {}
+        tpl_total = 0
+        for group, (target, members) in sorted(TEMPLATE_GROUPS.items()):
+            if len(members) != target:
+                tpl_errors.append(
+                    "group %r lists %d for a target of %d"
+                    % (group, len(members), target))
+            for member in members:
+                if member in tpl_seen:
+                    tpl_errors.append(
+                        "%s in two groups (%r, %r)"
+                        % (member, tpl_seen[member], group))
+                tpl_seen[member] = group
+                tpl_total += 1
+                path = os.path.join(ROOT, "core", "templates", member)
+                if not os.path.isfile(path):
+                    tpl_errors.append("%s is missing" % member)
+                    continue
+                text = read_text(path)
+                if "When to use:" not in text:
+                    tpl_errors.append("%s: no when-to-use note" % member)
+                if "When not to use:" not in text:
+                    tpl_errors.append("%s: no when-not-to-use note"
+                                      % member)
+        on_disk_tpl = {f for f in os.listdir(
+            os.path.join(ROOT, "core", "templates"))
+            if f.endswith(".md")}
+        extra_tpl = sorted(on_disk_tpl - set(tpl_seen))
+        if extra_tpl:
+            tpl_errors.append("templates in no group: %s"
+                              % ", ".join(extra_tpl))
+        if tpl_total < 180:
+            tpl_errors.append("templates total %d, below 180" % tpl_total)
+        if tpl_errors:
+            print("EVAL global: FAIL (template coverage — %s)"
+                  % "; ".join(tpl_errors))
+            global_ok = False
+        else:
+            print("EVAL global: PASS (template coverage — %d templates "
+                  "in %d groups, all at target)"
+                  % (tpl_total, len(TEMPLATE_GROUPS)))
+    except Exception as exc:  # noqa: BLE001 — a broken import is a fail
+        print("EVAL global: FAIL (template coverage could not run: %s)"
+              % exc)
+        global_ok = False
+
     print("EVALS: %d/%d skills passed" % (passed, total))
     if failures:
         print("EVALS: failing skills: %s" % ", ".join(failures))

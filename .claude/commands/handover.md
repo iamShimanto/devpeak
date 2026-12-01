@@ -17,8 +17,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:producer | Writes the handover: done, in flight, blocked, what the next person must know. |
-| 2 | skill:project-brief | Keeps the handover tied to the brief milestones. |
+| 1 | agent:producer | Owns the handover: done, in flight, blocked, what the next person must know. |
+| 2 | skill:handover-doc | Writes the handover document from the repo and Peak Memory, tested by a fresh reader. |
 
 ## Inputs
 

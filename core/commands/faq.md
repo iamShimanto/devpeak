@@ -16,8 +16,8 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:technical-director | Owns the answers: short, true, linked to the detail. |
-| 2 | skill:spec-writer | Keeps the answers tied to the spec and docs they come from. |
+| 1 | agent:technical-writer | Owns the answers: short, true, linked to the detail. |
+| 2 | skill:support-docs | Writes the FAQ from the real questions users asked, ordered by frequency. |
 
 ## Inputs
 

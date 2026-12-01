@@ -67,6 +67,11 @@ Then the global checks, run as subprocesses:
   signing check fails. It boots the example servers, so it needs
   Node — CI sets Node up before the eval step.
 - `docs/COMMANDS.md` lists all 110 commands.
+- The template-coverage global — 180 templates in 13 groups, every
+  group at its Grand Plan v6 §12 target, no template in two groups,
+  no ungrouped template, total at or over 180. The check is the
+  same data `validate_core.py` uses (`scripts/validate_data.py`
+  `TEMPLATE_GROUPS`), so the two cannot drift apart.
 
 ## Usage
 

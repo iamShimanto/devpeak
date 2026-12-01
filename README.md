@@ -676,6 +676,97 @@ the user's own project (`.devpeak/memory/`), never a hosted backend.
   after the fix. Evals: 155/155 skills + 110/110 commands, 17
   globals PASS. See [docs/SECURITY.md](docs/SECURITY.md).
 
+## Phase 12 — Docs, growth, integrations
+
+Phase 12 makes the studio document itself, grow on purpose, and
+connect to the world — and finishes the template library to 180
+starting points. See [docs/DOCS.md](docs/DOCS.md) for the full user
+guide and the template index.
+
+- **Docs and handover family — 16 skills (191 total):** `readme`,
+  `api-docs`, `changelog`, `user-guide`, `handover-doc`, `doc-sync`,
+  `adr-writer`, `runbook`, `doc-review`, `doc-structure`,
+  `migration-guide`, `tutorial-writer`, `release-notes-writer`,
+  `contribution-guide`, `glossary-writer`, `support-docs`. The lines
+  that matter: `changelog` writes this project's changelog while
+  `changelog-scan` reads an upstream one; `handover-doc` is the
+  maintainer handover while `session-handover` is the next-session
+  note; `runbook` covers any operation while `restore-runbook` and
+  `incident-runbook` are the two named cases.
+- **Growth and product family — 12 skills (191 total):**
+  `analytics-setup`, `seo-audit`, `landing-optimise`, `pricing-page`,
+  `onboarding-flow`, `feedback-loop`, `funnel-analysis`,
+  `experiment-design`, `retention-plan`, `launch-checklist`,
+  `competitor-watch`, `activation-metric`. Measure first, change one
+  thing, record the result.
+- **Integrations family — 8 skills (191 total):**
+  `payment-integrate`, `maps-integrate`, `storage-integrate`,
+  `oauth-integrate`, `webhook-consume`, `api-client-gen`,
+  `email-integrate`, `search-integrate`. One provider at a time,
+  proved against the provider's test mode or sandbox.
+- **5 agents (95 total):** `technical-writer` (fast; owns the
+  project's docs), `api-documenter` (fast; owns the API reference),
+  `scaffolder` (fast; builds the starting shape), `prototyper`
+  (default; proves ideas with working things), `estimator` (default;
+  turns a spec into an estimate). The Docs + process roster is now
+  complete: the researcher was already there, and the
+  technical-director owns ADRs.
+- **Templates — 180 in 13 groups:** briefs + specs 14, ADRs +
+  contracts 12, modules + endpoints 24, components + forms 22,
+  data + migrations 14, mobile screens 12, AI features 10, tests +
+  evals 16, Docker + CI + nginx 14, docs + release 16, security +
+  incidents 10, memory + instincts 6, research + reports 10. Every
+  template carries when-to-use and when-not-to-use notes, and each
+  one is a genuinely distinct starting point — no near-duplicates
+  were written to reach the count.
+- **Commands wired:** `/readme` (technical-writer + readme +
+  doc-review), `/docs` (technical-writer + doc-structure + doc-sync
+  + doc-review), `/api-docs` (api-documenter + api-docs +
+  doc-review), `/handover` (producer + handover-doc), `/adr`
+  (technical-director + adr-writer), `/onboarding`
+  (technical-writer + contribution-guide + onboarding-flow), `/faq`
+  (technical-writer + support-docs). No new commands in this phase.
+- **Validators extended:** `validate_core.py` checks the three
+  families, the Docs + process roster, the template groups at
+  target, the command wirings, and the distinction lines;
+  `run_evals.py` runs the per-skill evals and a template-coverage
+  global; CI checks the template count on every run. Provenance
+  covers all 191 skills; context metrics cover all 191 skills, top
+  user `studio-help` at 10,642 tokens — the one honest over-budget
+  skill, it lists the whole roster.
+- **Docs:** this section, `docs/DOCS.md` (the docs system user
+  guide + the full 180-template index), WORKFLOWS.md Phase 12
+  section, getting-started `/readme` example, studio-help roster
+  lists 191 skills and 95 agents. Two stale docs were fixed along
+  the way: getting-started §3 still said "153 skills after Phase
+  10" and carried a duplicated closing line in §2.
+- Proof run: the stranger test — a loans list endpoint shipped
+  following only the public docs (README + getting-started + docs/ +
+  templates, no builder notes): brief → spec → endpoint spec →
+  test plan → module (route + service + repository + schema + test)
+  → **8/8 tests green**, endpoint proved live (page 1 returns
+  L-001/L-002, page 2 returns L-003/L-004, page_size 99 clamps to
+  50 with `clamped: true`, page_size 0 returns 400 naming the
+  parameter), README written from the readme template with every
+  command in it green from a clean run. The doc checks passed too:
+  getting-started's 191-skill count matches the repo, all relative
+  .md links in docs/ + README resolve, every template path the
+  docs name exists, and Shield `--project` is clean on the
+  stranger's project. Two gaps were found by the read-through
+  before the run and fixed in the repo (the §3 count and the §2
+  duplicate line); the run itself found no further gap. The evals
+  caught one more regression this phase: the RAG eval over the
+  studio's own docs fell to 8/10 after the new docs landed — the
+  install guides' "Try it" chunks outranked getting-started §2,
+  whose intro shared one 70-token chunk with the loop list. Fixed
+  without touching the retriever: a "### The loop" sub-heading in
+  getting-started §2, so the quickstart intro is its own short
+  chunk, and one eval question reworded to ask what HARNESS-MAP.md
+  actually answers (which folders the generated views live in).
+  RAG eval back to 10/10. The question fix follows the Phase 10
+  rule — fix the retrieval or the question, never the expected
+  answer. Evals: 191/191 skills + 110/110 commands, 18 globals PASS.
+
 ## Contributing
 
 One job per agent, numbered steps per skill, a test for every addition,

@@ -3,6 +3,18 @@
   "estimate": "characters divided by 4",
   "skills": [
     {
+      "description_tokens": 49,
+      "full_tokens": 879,
+      "name": "activation-metric",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 843,
+      "name": "adr-writer",
+      "over_budget": false
+    },
+    {
       "description_tokens": 43,
       "full_tokens": 954,
       "name": "agent-build",
@@ -36,6 +48,24 @@
       "description_tokens": 44,
       "full_tokens": 945,
       "name": "ai-telemetry",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 52,
+      "full_tokens": 873,
+      "name": "analytics-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 54,
+      "full_tokens": 891,
+      "name": "api-client-gen",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 907,
+      "name": "api-docs",
       "over_budget": false
     },
     {
@@ -111,6 +141,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 39,
+      "full_tokens": 879,
+      "name": "changelog",
+      "over_budget": false
+    },
+    {
       "description_tokens": 53,
       "full_tokens": 1056,
       "name": "changelog-scan",
@@ -138,6 +174,12 @@
       "description_tokens": 56,
       "full_tokens": 1164,
       "name": "compatibility-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 834,
+      "name": "competitor-watch",
       "over_budget": false
     },
     {
@@ -180,6 +222,12 @@
       "description_tokens": 39,
       "full_tokens": 1033,
       "name": "contract-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 792,
+      "name": "contribution-guide",
       "over_budget": false
     },
     {
@@ -255,6 +303,24 @@
       "over_budget": false
     },
     {
+      "description_tokens": 49,
+      "full_tokens": 813,
+      "name": "doc-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 54,
+      "full_tokens": 858,
+      "name": "doc-structure",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 836,
+      "name": "doc-sync",
+      "over_budget": false
+    },
+    {
       "description_tokens": 50,
       "full_tokens": 1390,
       "name": "docker-setup",
@@ -276,6 +342,12 @@
       "description_tokens": 43,
       "full_tokens": 971,
       "name": "e2e-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 899,
+      "name": "email-integrate",
       "over_budget": false
     },
     {
@@ -309,9 +381,21 @@
       "over_budget": false
     },
     {
+      "description_tokens": 42,
+      "full_tokens": 880,
+      "name": "experiment-design",
+      "over_budget": false
+    },
+    {
       "description_tokens": 60,
       "full_tokens": 1850,
       "name": "fastapi-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 837,
+      "name": "feedback-loop",
       "over_budget": false
     },
     {
@@ -324,6 +408,18 @@
       "description_tokens": 39,
       "full_tokens": 1433,
       "name": "flutter-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 835,
+      "name": "funnel-analysis",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 807,
+      "name": "glossary-writer",
       "over_budget": false
     },
     {
@@ -348,6 +444,12 @@
       "description_tokens": 49,
       "full_tokens": 1017,
       "name": "guardrails",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 53,
+      "full_tokens": 907,
+      "name": "handover-doc",
       "over_budget": false
     },
     {
@@ -411,6 +513,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 41,
+      "full_tokens": 862,
+      "name": "landing-optimise",
+      "over_budget": false
+    },
+    {
       "description_tokens": 42,
       "full_tokens": 1338,
       "name": "laravel-queues",
@@ -420,6 +528,12 @@
       "description_tokens": 41,
       "full_tokens": 1389,
       "name": "laravel-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 812,
+      "name": "launch-checklist",
       "over_budget": false
     },
     {
@@ -471,6 +585,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 44,
+      "full_tokens": 852,
+      "name": "maps-integrate",
+      "over_budget": false
+    },
+    {
       "description_tokens": 42,
       "full_tokens": 812,
       "name": "mcp-audit",
@@ -486,6 +606,12 @@
       "description_tokens": 49,
       "full_tokens": 1547,
       "name": "migration",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 57,
+      "full_tokens": 878,
+      "name": "migration-guide",
       "over_budget": false
     },
     {
@@ -597,6 +723,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 44,
+      "full_tokens": 946,
+      "name": "oauth-integrate",
+      "over_budget": false
+    },
+    {
       "description_tokens": 39,
       "full_tokens": 1096,
       "name": "offline-sync",
@@ -609,9 +741,21 @@
       "over_budget": false
     },
     {
+      "description_tokens": 43,
+      "full_tokens": 859,
+      "name": "onboarding-flow",
+      "over_budget": false
+    },
+    {
       "description_tokens": 51,
       "full_tokens": 1099,
       "name": "pattern-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 927,
+      "name": "payment-integrate",
       "over_budget": false
     },
     {
@@ -642,6 +786,12 @@
       "description_tokens": 40,
       "full_tokens": 1177,
       "name": "postmortem",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 860,
+      "name": "pricing-page",
       "over_budget": false
     },
     {
@@ -723,6 +873,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 49,
+      "full_tokens": 865,
+      "name": "readme",
+      "over_budget": false
+    },
+    {
       "description_tokens": 39,
       "full_tokens": 1012,
       "name": "refactor",
@@ -732,6 +888,12 @@
       "description_tokens": 49,
       "full_tokens": 1886,
       "name": "release",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 756,
+      "name": "release-notes-writer",
       "over_budget": false
     },
     {
@@ -765,6 +927,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 42,
+      "full_tokens": 836,
+      "name": "retention-plan",
+      "over_budget": false
+    },
+    {
       "description_tokens": 47,
       "full_tokens": 1188,
       "name": "rollback-plan",
@@ -777,6 +945,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 45,
+      "full_tokens": 901,
+      "name": "runbook",
+      "over_budget": false
+    },
+    {
       "description_tokens": 40,
       "full_tokens": 1522,
       "name": "rust-services",
@@ -786,6 +960,12 @@
       "description_tokens": 45,
       "full_tokens": 1588,
       "name": "schema-design",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 52,
+      "full_tokens": 916,
+      "name": "search-integrate",
       "over_budget": false
     },
     {
@@ -804,6 +984,12 @@
       "description_tokens": 44,
       "full_tokens": 1098,
       "name": "security-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 842,
+      "name": "seo-audit",
       "over_budget": false
     },
     {
@@ -861,6 +1047,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 45,
+      "full_tokens": 877,
+      "name": "storage-integrate",
+      "over_budget": false
+    },
+    {
       "description_tokens": 44,
       "full_tokens": 965,
       "name": "store-listing",
@@ -868,7 +1060,7 @@
     },
     {
       "description_tokens": 42,
-      "full_tokens": 9501,
+      "full_tokens": 10642,
       "name": "studio-help",
       "over_budget": true
     },
@@ -885,6 +1077,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 41,
+      "full_tokens": 877,
+      "name": "support-docs",
+      "over_budget": false
+    },
+    {
       "description_tokens": 40,
       "full_tokens": 976,
       "name": "tdd",
@@ -894,6 +1092,12 @@
       "description_tokens": 46,
       "full_tokens": 1097,
       "name": "threat-model",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 840,
+      "name": "tutorial-writer",
       "over_budget": false
     },
     {
@@ -915,6 +1119,12 @@
       "over_budget": false
     },
     {
+      "description_tokens": 49,
+      "full_tokens": 839,
+      "name": "user-guide",
+      "over_budget": false
+    },
+    {
       "description_tokens": 42,
       "full_tokens": 1108,
       "name": "version-tag",
@@ -924,6 +1134,12 @@
       "description_tokens": 42,
       "full_tokens": 1605,
       "name": "vue-patterns",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 917,
+      "name": "webhook-consume",
       "over_budget": false
     },
     {

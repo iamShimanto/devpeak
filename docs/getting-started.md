@@ -21,6 +21,8 @@ in, the model names and the hook wiring differ — see
 Use the MVP proof stack: Next.js + Node, PostgreSQL, pnpm. Open your
 project in your harness and run:
 
+### The loop
+
 1. `/start` — say the goal in one sentence, for example "a task tracker
    with login, lists and due dates". The producer asks the stack and
    constraints, then writes the brief.
@@ -54,17 +56,17 @@ That loop is the whole studio: brief to shipped, following the same rules
 every time. The full list of 110 commands lives in
 [COMMANDS.md](COMMANDS.md).
 
-That loop is the whole studio: brief to shipped, following the same rules
-every time.
-
 ## 3. Learn the workflow
 
 [WORKFLOWS.md](WORKFLOWS.md) explains each skill in the loop, what it
-needs and what "done" means. The full skill catalogue is 153 skills after
-Phase 10 and grows to 320 in the Grand Plan v6; the shape never changes.
+needs and what "done" means. The full skill catalogue is 191 skills after
+Phase 12 and grows to 320 in the Grand Plan v6; the shape never changes.
 Commands drive the studio on purpose: 110 slash commands in 7 groups after
 Phase 5, each chaining named agents and skills into one run — see
-[COMMANDS.md](COMMANDS.md) for the one-page list.
+[COMMANDS.md](COMMANDS.md) for the one-page list. The docs system
+itself — the 16 Docs and handover skills, the 12 Growth and product
+skills, the 8 Integrations skills, and the 180 templates — is
+explained in [DOCS.md](DOCS.md).
 
 ## 4. Know the rules
 
@@ -242,7 +244,27 @@ then passing again after the fix. The pentest is scripted checks
 against a local server, not a live external test — book one with
 `/pentest-prep` before a real launch. See [SECURITY.md](SECURITY.md).
 
-## 9. Next steps
+## 9. Write the README with /readme
+
+After any change that moves a command, a step, or a number in the
+README, run `/readme`:
+
+```
+/readme — refresh the README after the loans list endpoint landed
+```
+
+The technical-writer reads the repo as it is — the router for the
+endpoints, the test files for the test counts, the scripts for the
+commands — rewrites the README from that evidence, and the
+doc-review skill checks every claim in the result before it is
+saved. The proof run for Phase 12 did exactly this for a loans
+list endpoint: the README it wrote listed the endpoint, the test
+command, and the test count, and a stranger ran every command in
+it from a clean checkout — all green. The README template is
+`core/templates/readme.md`; the full docs system is in
+[DOCS.md](DOCS.md).
+
+## 10. Next steps
 
 - Read the [FAQ](FAQ.md) — including what v1 does not do yet.
 - Read [FUTURE-STUDIOS.md](FUTURE-STUDIOS.md) to see where the studio

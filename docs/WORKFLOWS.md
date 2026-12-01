@@ -391,6 +391,86 @@ does not replace one. **Re-run `sign` after any skill or example
 change, before the release** — otherwise `verify` fails on the
 changed files, which is the point.
 
+## Phase 12 — Docs, growth, integrations, the docs you can ship from
+
+Phase 12 makes the studio document itself, grow on purpose, and connect
+to the world: the three families held from the plan — Docs and handover
+(16 skills), Growth and product (12), Integrations (8) — the Docs +
+process roster completed (technical-writer, api-documenter, scaffolder,
+prototyper, estimator), and the template library finished to 180
+starting points in 13 groups. See [DOCS.md](DOCS.md) for the full
+user guide and the template index.
+
+| Skill | Agent | What it does | Done means |
+| --- | --- | --- | --- |
+| `readme` | technical-writer | Writes or refreshes the README from the repo as it is | Every claim in it checked against the repo; a stranger runs the commands |
+| `api-docs` | api-documenter | Writes the API reference from the router, not the spec | Every endpoint listed; one example per endpoint runs |
+| `changelog` | technical-writer | Writes the changelog entry for a release | Breaking changes first, each with its migration step |
+| `user-guide` | technical-writer | Writes the guide by using the feature as a user | Every step works from clean; the common mistakes are in it |
+| `handover-doc` | producer | Writes the maintainer handover | Half done named with file and line; the next step is a command |
+| `doc-sync` | technical-writer | Keeps the docs in sync with the code | Every stale doc fixed in the same step; the hook stays green |
+| `adr-writer` | technical-director | Writes one ADR | The decision, the alternatives, the consequences, the reversal condition |
+| `runbook` | technical-writer | Writes a runbook for one operation | A stranger runs it; a check after each step; a fix for each failure |
+| `doc-review` | technical-writer | Reviews one document for accuracy | Every claim checked; graded findings; a verdict |
+| `doc-structure` | technical-writer | Designs the docs structure | Every question a reader can ask has a named home |
+| `migration-guide` | technical-writer | Writes the guide across a breaking change | Steps in order; rollback beside each risky step |
+| `tutorial-writer` | technical-writer | Writes one tutorial | Goal, prerequisites, steps proved from clean |
+| `release-notes-writer` | technical-writer | Writes the release notes in the users' language | What is new, what is fixed, what to watch — no jargon |
+| `contribution-guide` | technical-writer | Writes the contribution guide | A stranger's first change lands following only it |
+| `glossary-writer` | technical-writer | Writes the glossary | Every term, one meaning, checked against the code |
+| `support-docs` | technical-writer | Writes the FAQ and the support page | Ordered by how often users ask; every answer from a real source |
+
+The lines that matter: `changelog` writes this project's changelog;
+`changelog-scan` reads an upstream one. `handover-doc` is the
+maintainer handover; `session-handover` is the next-session note.
+`runbook` covers any operation; `restore-runbook` and
+`incident-runbook` are the two named cases.
+
+| Skill | Agent | What it does | Done means |
+| --- | --- | --- | --- |
+| `analytics-setup` | growth-engineer | Sets up analytics: what is measured, how, what is never collected | The numbers match reality on a spot check; nothing personal is sent |
+| `seo-audit` | growth-engineer | Audits search visibility | Fixes ordered by traffic won; the top fix is done, not listed |
+| `landing-optimise` | growth-engineer | Improves one landing page, one change at a time | One change, one measurement, one recorded result |
+| `pricing-page` | growth-engineer | Builds the pricing page | Plans comparable line by line; the honest price is named |
+| `onboarding-flow` | growth-engineer | Designs signup to first success | Friction removed; the success rate is measured |
+| `feedback-loop` | product-analyst | Builds the collect → sort → decide → reply loop | Every item answered, including the refusals |
+| `funnel-analysis` | product-analyst | Analyses one funnel | The biggest drop named by people lost; the segment split shown |
+| `experiment-design` | growth-engineer | Designs one experiment | A hypothesis with a number, one thing changed, the bar set before the run |
+| `retention-plan` | product-analyst | Writes the retention plan | Cohorts, the cliff by week, the interventions, the bar |
+| `launch-checklist` | growth-engineer | Writes and runs the launch checklist | Every item owned and checked; the sign-off is recorded |
+| `competitor-watch` | product-analyst | Watches the competitors buyers compare you with | Changes sourced; what it means here is written |
+| `activation-metric` | product-analyst | Defines the one activation metric by cohort split | The action, the window, and the bar — one number, not three |
+
+| Skill | Agent | What it does | Done means |
+| --- | --- | --- | --- |
+| `payment-integrate` | backend-developer | Integrates one payment provider | Idempotent charges, verified webhooks, refunds — proved in test mode |
+| `maps-integrate` | frontend-developer | Integrates one maps provider | Key server-side; calls debounced, cached, counted |
+| `storage-integrate` | backend-developer | Integrates one storage provider | Validated uploads, private bucket, signed short-lived downloads |
+| `oauth-integrate` | auth-engineer | Integrates one OAuth provider | Code flow with PKCE, minimal scopes, tokens server-side |
+| `webhook-consume` | backend-developer | Consumes one provider's webhooks | Signature verified, handled once, in order, fast answers |
+| `api-client-gen` | backend-developer | Generates the client from the contract | Typed, pinned, regenerated by a command, thin layer in one place |
+| `email-integrate` | backend-developer | Integrates one email provider | Verified domain, templates proved, bounces handled |
+| `search-integrate` | backend-developer | Integrates one search provider | Indexed fields named, relevance first, empty state that guides |
+
+**Templates — 180 in 13 groups.** Every template carries when-to-use
+and when-not-to-use. The counts are the plan's §12 targets, reached
+exactly: briefs + specs 14, ADRs + contracts 12, modules + endpoints
+24, components + forms 22, data + migrations 14, mobile screens 12,
+AI features 10, tests + evals 16, Docker + CI + nginx 14, docs +
+release 16, security + incidents 10, memory + instincts 6, research +
+reports 10. The full index is in [DOCS.md](DOCS.md). The validator
+refuses a template in two groups, an ungrouped template, and a total
+under 180; the evals run a template-coverage global, and CI checks
+the count on every run.
+
+**Commands wired:** `/readme` (technical-writer + readme +
+doc-review), `/docs` (technical-writer + doc-structure + doc-sync +
+doc-review), `/api-docs` (api-documenter + api-docs + doc-review),
+`/handover` (producer + handover-doc), `/adr` (technical-director +
+adr-writer), `/onboarding` (technical-writer + contribution-guide +
+onboarding-flow), `/faq` (technical-writer + support-docs). No new
+commands in this phase.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
@@ -450,8 +530,16 @@ templates, `scripts/peak_security.py` (review, review-all,
 pentest, sign, verify, self-test), the 12 worked examples in
 `examples/`, the C1–C10 compliance checklist, and the
 `/pentest-prep` `/compliance` `/shield` `/deps`
-`/security-review` commands chained to the depth. Next comes
-Phase 12 — Docs, growth, integrations — and the rest of the
+`/security-review` commands chained to the depth. Phase 12 then made
+the studio document itself and connect: the Docs and handover (16),
+Growth and product (12), and Integrations (8) families, the Docs +
+process roster completed (technical-writer, api-documenter,
+scaffolder, prototyper, estimator), the template library finished to
+180 starting points in 13 groups, and the `/readme` `/docs`
+`/api-docs` `/handover` `/adr` `/onboarding` `/faq` commands wired to
+the new crew — proven by a stranger test: a feature shipped following
+only the public docs, with every gap the test found fixed in the
+repo. Next comes Phase 13 — Evals at scale — and the rest of the
 Grand Plan v6. Each new skill follows
 the same shape — see
 `CONTRIBUTING.md` for the rules on adding one, and the "Adding a command"

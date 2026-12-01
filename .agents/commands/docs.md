@@ -17,8 +17,10 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:technical-director | Owns the docs: structure, accuracy, examples that run. |
-| 2 | skill:spec-writer | Keeps the docs tied to the spec they describe. |
+| 1 | agent:technical-writer | Owns the docs: structure, accuracy, examples that run. |
+| 2 | skill:doc-structure | Designs the structure: what docs exist, where each lives, what each answers. |
+| 3 | skill:doc-sync | Fixes every doc the change made stale, in the same step as the code. |
+| 4 | skill:doc-review | Reviews the docs: every claim checked, blocking findings stop the ship. |
 
 ## Inputs
 

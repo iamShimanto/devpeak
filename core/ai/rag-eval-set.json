@@ -1,1 +1,56 @@
-{"description":"The default eval set for the DevPeak docs themselves: ten questions, each with the doc file the answer must come from. Written by the eval-set skill; run by scripts/peak_rag.py eval. A question passes when its expected source is in the top 5 retrieved chunks.","name":"rag-docs-eval","questions":[{"expected":"docs/SHIP.md","question":"How do I deploy a service and roll back a bad deploy?","top":5},{"expected":"docs/SHIELD.md","question":"What does PeakShield scan for and what blocks a release?","top":5},{"expected":"docs/RESEARCH.md","question":"How does the research-first gate work and what counts as a citation?","top":5},{"expected":"docs/CONTEXT-ENGINE.md","question":"What is a context pack and what is its token budget?","top":5},{"expected":"docs/EVALS.md","question":"How are evals run and what do they check for every skill?","top":5},{"expected":"docs/INSTALL-CODEX.md","question":"How do I install DevPeak for Codex?","top":5},{"expected":"docs/MEMORY.md","question":"How does Peak Memory work — sessions, facts, and instincts?","top":5},{"expected":"docs/getting-started.md","question":"What is the five-minute quickstart for a new project?","top":5},{"expected":"docs/HARNESS-MAP.md","question":"Which harnesses does DevPeak support, and where do their skills and agents live?","top":5},{"expected":"docs/COMMANDS.md","question":"What commands exist and how are they grouped?","top":5}]}
+{
+  "description": "The default eval set for the DevPeak docs themselves: ten questions, each with the doc file the answer must come from. Written by the eval-set skill; run by scripts/peak_rag.py eval. A question passes when its expected source is in the top 5 retrieved chunks.",
+  "name": "rag-docs-eval",
+  "questions": [
+    {
+      "expected": "docs/SHIP.md",
+      "question": "How do I deploy a service and roll back a bad deploy?",
+      "top": 5
+    },
+    {
+      "expected": "docs/SHIELD.md",
+      "question": "What does PeakShield scan for and what blocks a release?",
+      "top": 5
+    },
+    {
+      "expected": "docs/RESEARCH.md",
+      "question": "How does the research-first gate work and what counts as a citation?",
+      "top": 5
+    },
+    {
+      "expected": "docs/CONTEXT-ENGINE.md",
+      "question": "What is a context pack and what is its token budget?",
+      "top": 5
+    },
+    {
+      "expected": "docs/EVALS.md",
+      "question": "How are evals run and what do they check for every skill?",
+      "top": 5
+    },
+    {
+      "expected": "docs/INSTALL-CODEX.md",
+      "question": "How do I install DevPeak for Codex?",
+      "top": 5
+    },
+    {
+      "expected": "docs/MEMORY.md",
+      "question": "How does Peak Memory work \u2014 sessions, facts, and instincts?",
+      "top": 5
+    },
+    {
+      "expected": "docs/getting-started.md",
+      "question": "What is the five-minute quickstart for a new project?",
+      "top": 5
+    },
+    {
+      "expected": "docs/HARNESS-MAP.md",
+      "question": "Which harnesses does DevPeak support, and which folders do their generated views live in?",
+      "top": 5
+    },
+    {
+      "expected": "docs/COMMANDS.md",
+      "question": "What commands exist and how are they grouped?",
+      "top": 5
+    }
+  ]
+}

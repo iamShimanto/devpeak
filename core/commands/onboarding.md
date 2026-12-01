@@ -16,8 +16,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:producer | Writes the guide: setup, first run, first task, who to ask. |
-| 2 | skill:project-brief | Keeps the guide tied to the brief it serves. |
+| 1 | agent:technical-writer | Owns the guide: setup, first run, first task, who to ask. |
+| 2 | skill:contribution-guide | Writes the guide and proves it with a stranger's first change. |
+| 3 | skill:onboarding-flow | Designs the flow to the first success, so the new contributor succeeds before they stall. |
 
 ## Inputs
 
