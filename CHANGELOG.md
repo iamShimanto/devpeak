@@ -5,6 +5,15 @@ Keep a Changelog, and the project follows Semantic Versioning.
 
 ## [Unreleased]
 
+### Added — Phase 3 remainder: all 10 stacks complete
+
+- **28 agents (64 total):** 24 stack specialists — lead, framework, testing, and deploy for each of React/Vue, WordPress, PHP/Laravel, React Native, Flutter, and Rust — plus the 4 missing deploy specialists for Next.js, Node, Python, and Go. React/Vue is one stack group in the Grand Plan v6 §7b, not two separate stacks.
+- **9 skills (47 total — Stack deep-dives family now complete at 16):** react-patterns, vue-patterns, wordpress-setup, laravel-setup, laravel-queues, react-native-setup, flutter-setup, rust-services, and go-cli (go-cli-specialist finally has its dedicated skill).
+- **2 rules (34 total):** php-standards and rust-standards, held back in Phase 4 until those stacks existed. This takes the rule count two over the Grand Plan v6 target of 32, which Phase 4 had already reached without them.
+- **6 stack docs:** `core/stacks/react-vue.md`, `wordpress.md`, `php-laravel.md`, `react-native.md`, `flutter.md`, `rust.md`.
+- **studio-help roster fixed:** it now lists the full current roster (47 skills, 64 agents, 34 rules).
+- Proof run: one feature per new stack group in a fresh temp repo, as far as the local toolchains allow — **17/17 tests pass**: React (4) and Vue (5) rendered server-side and tested for real (React 19.3.1, Vue 3.5.46 via npm); React Native logic-only (4, no RN runtime here); Node deploy health + graceful shutdown (3); Python deploy stdlib health endpoint (1, no FastAPI here). PHP, WordPress, Flutter, Rust, Go, and Next.js deploy written only (no toolchains here).
+
 ### Added — Phase 4: quality system
 
 - **11 agents (36 total):** quality-director, qa-lead, security-lead, test-engineer, e2e-engineer, qa-tester, refactor-engineer, performance-engineer, debugger, build-fixer, eval-engineer.

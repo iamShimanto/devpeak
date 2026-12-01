@@ -142,6 +142,10 @@ Phase 3 added the stacks: 4 stack leads, 8 stack specialists, 8
 per-stack skills, 4 stack docs, and the 3 language rules. Phase 4
 added the quality system: 11 quality agents, 12 quality skills, all
 32 rules, the hook engine to 24 checks, PeakShield, and the eval
-harness. Next comes commands, then Peak Memory, and the rest of the
-Grand Plan v6. Each new skill follows the same shape — see
+harness. The Phase 3 remainder then finished all 10 stacks: 28 more
+agents (the 6 remaining stacks at 4 roles each, plus the 4 missing
+deploy specialists), 9 more skills, the php-standards and
+rust-standards rules (34 rules total, two over the plan's 32), and 6
+more stack docs. Next comes commands, then Peak Memory, and the rest
+of the Grand Plan v6. Each new skill follows the same shape — see
 `CONTRIBUTING.md` for the rules on adding one.

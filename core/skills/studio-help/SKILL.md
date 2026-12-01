@@ -61,6 +61,15 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - django-orm — build one Django feature with the ORM: models, migration, fast queries, admin.
 - go-services — build one Go HTTP service the standard-library-first way: handlers, middleware, shutdown.
 - go-concurrency — add concurrency to one Go feature the safe way: owners, bounds, cancellation, race detector.
+- react-patterns — build one React feature: components, hooks, state, and data fetching.
+- vue-patterns — build one Vue feature: single-file components, Composition API, composables, and state.
+- wordpress-setup — set up one WordPress feature: content model, templates, hooks, theme versus plugin.
+- laravel-setup — set up one Laravel feature: routes, controller, service, models, and migration.
+- laravel-queues — add one Laravel queue job: retry policy, idempotency, visible failures.
+- react-native-setup — build one React Native screen: navigation, state, data fetching, offline.
+- flutter-setup — build one Flutter screen: widgets, state, navigation, and data fetching.
+- rust-services — build one Rust service: modules, handlers, error shape, graceful shutdown.
+- go-cli — build one Go command-line tool: commands, flags, exit codes, and output.
 
 **Quality**
 
@@ -101,6 +110,12 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - node-specialist — stack lead for Node: service architecture, runtime choices, module layout.
 - python-specialist — stack lead for Python: framework choice, service architecture, layout.
 - go-specialist — stack lead for Go: service architecture, module layout, standard-library-first choices.
+- react-vue-specialist — stack lead for React and Vue: framework choice per feature, component structure, state shape.
+- wordpress-specialist — stack lead for WordPress: content model, theme versus plugin, hooks and filters.
+- php-laravel-specialist — stack lead for PHP and Laravel: framework choice, service structure, data layer.
+- react-native-specialist — stack lead for React Native: navigation, screens, native modules, offline.
+- flutter-specialist — stack lead for Flutter: widget structure, state management, platform channels.
+- rust-specialist — stack lead for Rust: service and binary structure, ownership and concurrency.
 
 **Specialists**
 
@@ -128,6 +143,28 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - python-django-specialist — builds Django apps, models, migrations, views, and the admin.
 - go-services-specialist — builds Go HTTP layers: handlers, middleware, shutdown, logging.
 - go-cli-specialist — builds Go command-line tools: commands, flags, exit codes.
+- react-vue-framework-specialist — decides the React or Vue pattern for one feature: hooks or Composition API, props, reactivity.
+- react-vue-testing-specialist — tests React and Vue screens: components, interactions, state.
+- react-vue-deploy-specialist — ships React and Vue apps: production build, hosting, cache headers, live check.
+- wordpress-theme-specialist — builds WordPress themes and plugins: templates, post types, blocks, hooks.
+- wordpress-testing-specialist — tests WordPress sites: templates, plugin hooks, content model, realistic content.
+- wordpress-deploy-specialist — ships WordPress sites: staging, updates, backups, live check.
+- laravel-framework-specialist — builds Laravel features: routes, Eloquent, services, queue jobs.
+- php-laravel-testing-specialist — tests PHP and Laravel services: services, routes, queue jobs, query counts.
+- php-laravel-deploy-specialist — ships PHP and Laravel services: migrations, workers, caches, live check.
+- react-native-framework-specialist — builds React Native screens: navigation, lists, forms, offline, native modules.
+- react-native-testing-specialist — tests React Native apps: screens, navigation, offline, interactions.
+- react-native-deploy-specialist — ships React Native apps: store builds, staged rollouts, device check.
+- flutter-framework-specialist — builds Flutter screens: widgets, state, navigation, platform channels.
+- flutter-testing-specialist — tests Flutter apps: widget tests, integration tests, golden tests.
+- flutter-deploy-specialist — ships Flutter apps: store builds, signing, staged rollouts, device check.
+- rust-systems-specialist — builds Rust features: modules, async, channels, error shape.
+- rust-testing-specialist — tests Rust services: unit, integration, property, and concurrency tests.
+- rust-deploy-specialist — ships Rust services: release build, binary, service unit, live check.
+- nextjs-deploy-specialist — ships Next.js apps: production build, hosting, caching and revalidation, live check.
+- node-deploy-specialist — ships Node services: production install, process management, health, workers.
+- python-deploy-specialist — ships Python services: pinned install, migrations, workers, health, live check.
+- go-deploy-specialist — ships Go services: release build, binary, service unit, live check.
 
 ### Rules — always on
 
@@ -141,6 +178,8 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 - typescript-standards — strict mode, erasable TypeScript under type stripping, no unreasoned `any`.
 - python-standards — type hints, isolated environments, pinned dependencies, no bare except.
 - go-standards — gofmt, standard library first, errors as values, race detector in tests.
+- php-standards — strict types, formatter and linter, Composer discipline, thin controllers, validated boundaries.
+- rust-standards — formatter and linter, ownership decided, errors with context, no unwrap in production, fenced unsafe.
 - cache-code — what may be cached, named TTLs, invalidation on change, never per-user data in a shared cache.
 - queue-code — idempotent jobs, named retry and backoff, dead-letter queue, no logic hidden in queue config.
 - e2e-standards — end-to-end tests cover user journeys only, seeded data, flaky tests quarantined the same day.
@@ -184,13 +223,13 @@ Answer the question "what can this studio do for me?" with the real roster, not 
 ## Golden run
 
 - **Input:** a first-time user asks, "What can this studio do?"
-- **Expected output:** the 38 skills, 36 agents, and 32 rules grouped by job exactly as listed, plus one next step: run start.
+- **Expected output:** the 47 skills, 64 agents, and 34 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
 
 ## Done means
 
-- [ ] The user has seen all 38 skills, grouped by job, with no missing or invented entries.
-- [ ] The user has seen all 36 agents and all 32 rules by name.
+- [ ] The user has seen all 47 skills, grouped by job, with no missing or invented entries.
+- [ ] The user has seen all 64 agents and all 34 rules by name.
 - [ ] The recommended next step names one skill and matches the user's current stage.
 - [ ] Anything the studio does not cover was named as missing, not glossed over.

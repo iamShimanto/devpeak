@@ -186,8 +186,20 @@ harness that proves every skill's golden run is present.
   planted secret, missing test, forbidden pattern, oversized file —
   caught by the hook and the review skills, then fixed to a clean pass.
 
+
+## Phase 3 remainder — all 10 stacks complete
+
+After Phase 4, the remaining Phase 3 stacks were built: React/Vue, WordPress, PHP/Laravel, React Native, Flutter, and Rust, plus the four deploy specialists the first four stacks were missing.
+
+- **28 more agents (64 total):** 24 stack specialists — 4 roles each (lead, framework, testing, deploy) for React/Vue, WordPress, PHP/Laravel, React Native, Flutter, and Rust — plus nextjs-deploy-specialist, node-deploy-specialist, python-deploy-specialist, and go-deploy-specialist.
+- **9 more skills (47 total):** react-patterns, vue-patterns, wordpress-setup, laravel-setup, laravel-queues, react-native-setup, flutter-setup, rust-services, and go-cli (the go-cli-specialist finally has its own skill).
+- **2 more rules (34 total):** php-standards and rust-standards, held back in Phase 4 until those stacks existed. Note: the Grand Plan v6 named 32 rules, and Phase 4 already reached 32 without them — adding the two stack rules takes the count to 34, two over the plan target.
+- **6 stack docs:** `core/stacks/react-vue.md`, `wordpress.md`, `php-laravel.md`, `react-native.md`, `flutter.md`, `rust.md`.
+- **studio-help roster fixed:** it now lists the full current roster (47 skills, 64 agents, 34 rules).
+- Proof run: one feature per new stack group in a fresh temp repo, as far as the local toolchains allow — React and Vue rendered server-side and tested for real (Node + npm), the Node and Python deploy checklists exercised against live health endpoints; PHP, WordPress, Flutter, Rust, Go, and Next.js deploy were written only, because those toolchains are not installed here.
+
 The full studio grows from here — 120 agents, 320 skills, 110 commands,
-32 rules in the Grand Plan v6 — by adding more files of the same shape,
+and 34 rules (the Grand Plan v6 named 32; php-standards and rust-standards were added with their stacks) — by adding more files of the same shape,
 never by changing the shape. See
 [docs/FUTURE-STUDIOS.md](docs/FUTURE-STUDIOS.md).
 

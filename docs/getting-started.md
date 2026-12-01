@@ -39,14 +39,14 @@ every time.
 ## 3. Learn the workflow
 
 [WORKFLOWS.md](WORKFLOWS.md) explains each skill in the loop, what it
-needs and what "done" means. The full skill catalogue is 38 skills after
-Phase 4 and grows to 320 in the Grand Plan v6; the shape never changes.
+needs and what "done" means. The full skill catalogue is 47 skills after
+the Phase 3 remainder and grows to 320 in the Grand Plan v6; the shape never changes.
 
 ## 4. Know the rules
 
-Thirty-two rules are always on after Phase 4: coding-standards,
+Thirty-four rules are always on after the Phase 3 remainder: coding-standards,
 test-standards, security-baseline, git-workflow, frontend-code, api-code,
-database-code, typescript-standards, python-standards, go-standards,
+database-code, typescript-standards, python-standards, go-standards, php-standards, rust-standards,
 cache-code, queue-code, e2e-standards, eval-standards, prototype-code,
 secrets-handling, privacy-baseline, module-structure, naming,
 pr-standards, release-standards, env-and-secrets, error-handling,

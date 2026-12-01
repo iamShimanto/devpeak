@@ -64,31 +64,59 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **debugger** — Use when something is broken and the cause is unknown: reproduce it first, narrow the cause with evidence, fix the cause not the symptom.
 - **e2e-engineer** — Use when a user journey needs an end-to-end test: seeded data, stable selectors, the real app running, and flaky-test triage.
 - **eval-engineer** — Use when a skill or behaviour needs a golden run or an eval: write it, run it, record the cost, and rewrite or delete the skill when it loses twice.
+- **flutter-deploy-specialist** — Use when a Flutter app needs to ship — the store build, versioning, signing, and the live check that proves the release worked.
+- **flutter-framework-specialist** — Use when a Flutter screen needs its framework pattern decided — widgets, state, navigation, or the platform channel for one feature.
+- **flutter-specialist** — Use when Flutter work needs an owner — widget structure, state management, platform channels, or the quality of Flutter work across the project.
+- **flutter-testing-specialist** — Use when Flutter work needs its tests written or fixed — widget tests, integration tests, golden tests, or deciding what "tested" means for an app.
 - **form-engineer** — Use when a task needs a form built or fixed — fields, validation, error messages, submit states, or accessible inputs in Next.js.
 - **frontend-developer** — Use when an approved spec needs user-facing work: pages, components, forms, state, or accessible UI in Next.js.
 - **frontend-lead** — Use when frontend work needs an owner — architecture decisions, the component system, UI quality across pages, or a frontend task list split across specialists.
 - **go-cli-specialist** — Use when a Go command-line tool needs building or fixing — commands, flags, stdin and stdout conventions, exit codes, or a testable command structure.
+- **go-deploy-specialist** — Use when a Go service or binary needs to ship — the release build, the binary, the service unit, and the live check that proves the deploy worked.
 - **go-services-specialist** — Use when a Go service needs its HTTP layer built — standard-library handlers, middleware, routing, graceful shutdown, environment config, or structured logging.
 - **go-specialist** — Use when Go work needs an owner — service architecture, module layout, standard-library-first choices, or the quality of Go work across a service.
+- **laravel-framework-specialist** — Use when a Laravel feature needs its framework pattern decided — routing, Eloquent models and queries, jobs and queues, or the service layer for one feature.
+- **nextjs-deploy-specialist** — Use when a Next.js app needs to ship — the production build, hosting, cache and revalidation, environment values, and the live check that proves the deploy worked.
 - **nextjs-rsc-specialist** — Use when a Next.js page or component needs its rendering split decided — Server Components first, client components only where interactivity genuinely needs them, with data fetching, streaming, and suspense boundaries done right.
 - **nextjs-specialist** — Use when Next.js work needs an owner — App Router structure, rendering and caching decisions, or the quality of Next.js work across the project.
 - **nextjs-testing-specialist** — Use when a Next.js page or route handler needs tests — component tests, route-handler tests, loading and error states, and accessibility checks in tests.
+- **node-deploy-specialist** — Use when a Node service needs to ship — the production install, process management, health checks, and the live check that proves the deploy worked.
 - **node-express-specialist** — Use when a Node service needs Express or Nest work — routers, middleware, request validation, error handling, or queue wiring with BullMQ.
 - **node-specialist** — Use when Node work needs an owner — service architecture, runtime and version choices, module layout, dependency policy, or the quality of Node work across a service.
 - **node-testing-specialist** — Use when a Node service needs its tests written or fixed — unit tests for services, route tests, repository mocks, test data, or deciding what "tested" means for a queue job.
 - **performance-engineer** — Use when a page, API, or query is slow or needs a budget: profiling, concrete fixes, and load checks that prove the improvement.
+- **php-laravel-deploy-specialist** — Use when a PHP or Laravel service needs to ship — the deploy, migrations, queue workers, cache warming, and the live check that proves the deploy worked.
+- **php-laravel-specialist** — Use when PHP or Laravel work needs an owner — framework choice, service structure, routing and the data layer, or the quality of PHP work across the project.
+- **php-laravel-testing-specialist** — Use when PHP or Laravel work needs its tests written or fixed — unit tests for services, feature tests for routes, queue-job tests, or deciding what "tested" means for a service.
 - **producer** — Use when a user has a goal in plain language and needs it turned into a brief, milestones, and a task list before any code is written.
+- **python-deploy-specialist** — Use when a Python service needs to ship — the pinned install, workers, migrations, health checks, and the live check that proves the deploy worked.
 - **python-django-specialist** — Use when an approved spec needs Django work: apps, models and the ORM, migrations, views and serializers, the admin, or Django tests.
 - **python-fastapi-specialist** — Use when an approved spec needs FastAPI work: routers, Pydantic models, dependencies, async endpoints, or tests with the test client.
 - **python-specialist** — Use when Python work needs an owner — framework choice, service architecture, project layout, dependency policy, or the quality of Python work across a project.
 - **qa-lead** — Use when a feature needs a test strategy, a coverage gate, or an owner for the QA crew's work.
 - **qa-tester** — Use when a feature needs manual or exploratory testing, a bug reproduced with clear steps, or an acceptance check against the spec.
 - **quality-director** — Use when a change needs a final quality call: tests, reviews, evals, and golden runs weighed into a shippable-or-not verdict.
+- **react-native-deploy-specialist** — Use when a React Native app needs to ship — the store build, versioning, over-the-air updates, and the live check that proves the release worked.
+- **react-native-framework-specialist** — Use when a React Native screen needs its framework pattern decided — navigation, lists, forms, offline state, or the native module for one feature.
+- **react-native-specialist** — Use when React Native work needs an owner — navigation, screens, native modules, or the quality of mobile work across the project.
+- **react-native-testing-specialist** — Use when React Native work needs its tests written or fixed — screen tests, navigation tests, offline tests, or deciding what "tested" means for an app.
+- **react-vue-deploy-specialist** — Use when a React or Vue app needs to ship — the production build, static hosting or server, cache headers, environment values, and the live check that proves the deploy worked.
+- **react-vue-framework-specialist** — Use when a React or Vue component needs its framework pattern decided — hooks or Composition API, props and events, reactivity, or the component model for one feature.
+- **react-vue-specialist** — Use when React or Vue work needs an owner — which framework fits, the component structure, state shape, and the quality of React or Vue work across the project.
+- **react-vue-testing-specialist** — Use when React or Vue work needs its tests written or fixed — component tests, interaction tests, state tests, or deciding what "tested" means for a screen.
 - **refactor-engineer** — Use when a module needs restructuring without changing behaviour: small behaviour-preserving moves, tests green throughout, cleaner structure at the end.
+- **rust-deploy-specialist** — Use when a Rust service or binary needs to ship — the release build, the binary, the service unit, and the live check that proves the deploy worked.
+- **rust-specialist** — Use when Rust work needs an owner — service or binary structure, ownership and concurrency, or the quality of Rust work across the project.
+- **rust-systems-specialist** — Use when a Rust service or binary needs its systems pattern decided — modules, async runtimes, channels, or the error shape for one feature.
+- **rust-testing-specialist** — Use when Rust work needs its tests written or fixed — unit tests, integration tests, property tests, or deciding what "tested" means for a service.
 - **security-lead** — Use when a change touches auth, secrets, user data, or dependencies, or when a project needs its PeakShield policy set and enforced.
 - **technical-director** — Use when a brief needs to become a technical spec, a data model, and an API contract, or when a technical risk or trade-off needs a decision.
 - **test-engineer** — Use when a module needs unit or integration tests written test-first: a failing test before the code, minimal code to green, tests that can fail.
 - **ui-engineer** — Use when a task needs a reusable component or a design-system piece built, fixed, or extended in React and Next.js.
+- **wordpress-deploy-specialist** — Use when a WordPress site needs to ship — updates, staging, the production deploy, backups, and the live check that proves the site worked after the change.
+- **wordpress-specialist** — Use when WordPress work needs an owner — theme or plugin structure, the content model, hooks and filters, or the quality of WordPress work across the project.
+- **wordpress-testing-specialist** — Use when WordPress work needs its tests written or fixed — theme output, plugin behaviour, content rendering, or deciding what "tested" means for a site.
+- **wordpress-theme-specialist** — Use when a WordPress theme or plugin needs its structure decided — templates, the loop, custom post types, blocks, or hooks and filters for one feature.
 
 ## Skills
 
@@ -106,9 +134,13 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **e2e-test** — Write an end-to-end test for one user journey — seeded data, stable selectors, the real app running, no flaky waits; use it when a journey must be proven from the user's side.
 - **fastapi-setup** — Set up one FastAPI service the standard way — project layout, routers, Pydantic schemas, dependencies, error shape, health endpoint, and a test with the test client; use it when the spec calls for a new FastAPI service or a new feature in one.
 - **file-upload** — Add one file upload — size and type limits, validation, safe storage, and a test with a bad file on Next.js + Node with PostgreSQL; use it when the spec calls for users uploading a file.
+- **flutter-setup** — Build one Flutter screen the standard way — widgets, state, navigation, and data fetching — with a test; use it when the spec calls for a screen in Flutter.
+- **go-cli** — Build one Go command-line tool the standard way — commands, flags, exit codes, and output — with a test; use it when the spec calls for a CLI tool in Go.
 - **go-concurrency** — Add concurrency to one Go feature the safe way — goroutines, channels, context cancellation, errgroup, worker pools, and the race detector; use it when a feature must do work in parallel or handle many things at once.
 - **go-services** — Build one Go HTTP service the standard-library-first way — module layout, handler, middleware, config, graceful shutdown, health endpoint, and test; use it when the spec calls for a new Go service or a new feature inside one.
 - **integration-test** — Test across module boundaries — service plus repository plus route against a real test database; use it when layers must be proven to work together, not just alone.
+- **laravel-queues** — Add one Laravel queue job the standard way — job, retry policy, idempotency, and visible failures — with a test; use it when the spec calls for background work in Laravel.
+- **laravel-setup** — Set up one Laravel feature the standard way — routes, controller, service, models, and migration — with a test; use it when the spec calls for a feature in Laravel.
 - **migration** — Write one safe database migration — forward-only, re-runnable where possible, with a rollback note and a test on a copy first on PostgreSQL; use it when an approved design needs to change the schema.
 - **nextjs-app-router** — Build one App Router route or page group the right way — route, layout, loading and error states, Server Component data fetching, metadata, and the caching and revalidation choice, with a test; use it when the spec calls for a new route or a group of related pages in Next.js.
 - **nextjs-testing** — Add tests for one Next.js page or route handler — what to test, test setup, mocking data fetching instead of the framework, loading, error, and empty states, and accessibility assertions; use it when a page or route handler needs tests.
@@ -117,10 +149,13 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **performance-review** — Review a change against the performance budget — page, API, and query timings, profiling, and concrete fixes; use it when a change could make something slow.
 - **project-brief** — Turn a goal into a one-page project brief — ask one round of questions first, then write design/project-brief.md; use it after start or whenever a goal needs pinning down before any spec work.
 - **queue-setup** — Add one background job via a queue — job definition, retry policy, failure visibility, and an idempotency note on Node with PostgreSQL; use it when the spec calls for work that runs after the request finishes.
+- **react-native-setup** — Build one React Native screen the standard way — screen, navigation, state, and data fetching — with a test; use it when the spec calls for a screen in React Native.
+- **react-patterns** — Build one React feature the standard way — components, hooks, state, and data fetching — with a test; use it when the spec calls for a feature in React.
 - **refactor** — Refactor one module safely — tests green before, small behaviour-preserving moves, tests green after; use it when a module is hard to read, test, or extend.
 - **release** — Prepare a release — run the release checklist, write the changelog entry and PR description, bump the version, and note rollout and rollback; use it when a reviewed, tested change is ready to ship.
 - **responsive-fix** — Find and fix a responsive or layout break — reproduce it at the failing width, fix the layout rather than adding a per-device hack, and verify at mobile, tablet, and desktop widths; use it when a page or component breaks at some screen size.
 - **root-cause** — Find the root cause of a recurring failure — evidence, five-whys, the fix at the cause, and a guard so it cannot return silently; use it when a failure keeps coming back.
+- **rust-services** — Build one Rust service the standard way — modules, handlers, error shape, and graceful shutdown — with a test; use it when the spec calls for a service in Rust.
 - **schema-design** — Design the data model for one feature — entities, fields, relations, indexes, and what not to store on PostgreSQL; use it when a spec needs a data model before any table is created.
 - **security-review** — Review one change for security — auth, input validation, secrets, dependencies, error leakage, with blocking findings; use it on every change touching auth, secrets, or user data.
 - **smoke-check** — Check a change or a deploy still works at the surface — health endpoint, main pages load, login works, no console errors; use it after every change and every deploy.
@@ -130,6 +165,8 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **studio-help** — Show what DevPeak can do — list every skill, agent, and rule grouped by job, and say what to do next; use it when someone asks what the studio offers or where to start.
 - **tdd** — Build one behaviour test-first — a failing test before any code, the minimal code to green, then refactor; use it for a new behaviour or a bug fixed with a test.
 - **unit-test** — Write unit tests for one module — behaviour not implementation, edges and error cases, tests that can fail; use it when a module needs tests or its tests are too weak.
+- **vue-patterns** — Build one Vue feature the standard way — single-file components, Composition API, composables, and state — with a test; use it when the spec calls for a feature in Vue.
+- **wordpress-setup** — Set up one WordPress feature the standard way — content model, templates, hooks, and the theme-versus-plugin line — with a test; use it when the spec calls for a feature on a WordPress site.
 
 ## Rules
 
@@ -154,12 +191,14 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **naming** — Naming
 - **observability** — Observability
 - **performance-budget** — Performance budget
+- **php-standards** — PHP standards
 - **pr-standards** — Pull request standards
 - **privacy-baseline** — Privacy baseline
 - **prototype-code** — Prototype code
 - **python-standards** — Python standards
 - **queue-code** — Queue code
 - **release-standards** — Release standards
+- **rust-standards** — Rust standards
 - **secrets-handling** — Secrets handling
 - **security-baseline** — Security baseline
 - **seo-baseline** — SEO baseline
