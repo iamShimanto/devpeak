@@ -63,6 +63,9 @@ HARNESSES = (
         "counts": [(".claude/skills", "SKILL.md"),
                    (".claude/agents", ".md"),
                    (".claude/commands", ".md")],
+        # The hook runs from the studio repo: settings.json wires it
+        # to PreToolUse for Write and Edit.
+        "hook_mode": "settings",
         "hook_wiring": ".claude/settings.json",
     },
     {
@@ -72,6 +75,10 @@ HARNESSES = (
         "counts": [(".agents/skills", "SKILL.md"),
                    (".agents/agents", ".md"),
                    (".agents/commands", ".md")],
+        # Codex has no native hook event: the hook is installed as a
+        # git pre-commit check, and the manifest must list the whole
+        # roster. Both are checked below, not just the manifest.
+        "hook_mode": "precommit",
         "hook_wiring": ".codex-plugin/plugin.json",
     },
     {
@@ -80,6 +87,8 @@ HARNESSES = (
         "counts": [(".agents/skills", "SKILL.md"),
                    (".agents/agents", ".md"),
                    (".agents/rules", ".md")],
+        # hooks.json wires the hook to PreToolUse, as in Claude Code.
+        "hook_mode": "settings",
         "hook_wiring": ".agents/hooks.json",
     },
     {
@@ -87,6 +96,12 @@ HARNESSES = (
         "copies": [(".agents", ".agents"), ("AGENTS.md", "AGENTS.md")],
         "counts": [(".agents/skills", "SKILL.md"),
                    (".agents/agents", ".md")],
+        # No plugin manifest and no hook wiring file in v1: these
+        # harnesses read AGENTS.md directly, and the hook runs by
+        # hand from the studio repo. The constitution must carry the
+        # never-commit-secrets rule; the hook run below proves the
+        # script itself works.
+        "hook_mode": "constitution",
         "hook_wiring": "AGENTS.md",
     },
 )
@@ -113,15 +128,17 @@ GATE_STEPS = (
 )
 
 
-def run(cmd, cwd, env_extra=None):
+def run(cmd, cwd, env_extra=None, stdin_devnull=False):
     """Run cmd in cwd; return (exit code, seconds, last 20 output lines)."""
     started = time.time()
     env = None
     if env_extra:
         env = dict(os.environ)
         env.update(env_extra)
+    stdin = subprocess.DEVNULL if stdin_devnull else None
     proc = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT, text=True, env=env)
+                          stderr=subprocess.STDOUT, text=True, env=env,
+                          stdin=stdin)
     seconds = time.time() - started
     tail = "\n".join(proc.stdout.splitlines()[-20:])
     return proc.returncode, seconds, tail
@@ -155,8 +172,9 @@ def core_counts(clone):
     """Skill/agent/rule/command counts straight from core/ in the clone."""
     skills = len([d for d in os.listdir(os.path.join(clone, "core", "skills"))
                   if os.path.isdir(os.path.join(clone, "core", "skills", d))])
+    # INDEX.md files are generated indexes, not agents/commands.
     agents = len([f for f in os.listdir(os.path.join(clone, "core", "agents"))
-                  if f.endswith(".md")])
+                  if f.endswith(".md") and f != "INDEX.md"])
     rules = len([f for f in os.listdir(os.path.join(clone, "core", "rules"))
                  if f.endswith(".md")])
     commands = len([f for f in
@@ -192,28 +210,81 @@ def check_harness(clone, project, harness, core):
         want = expected[rel]
         if got != want:
             failures.append("%s: %d files, core/ has %d" % (rel, got, want))
-    # The hook wiring file must exist and name the hook script.
+    # The hook wiring, per harness — each harness wires the hook
+    # differently, and the check proves the wiring that harness
+    # actually uses (a settings file naming a hook it never runs
+    # would be a passing lie).
     wiring = os.path.join(project, harness["hook_wiring"])
     if not os.path.isfile(wiring):
         failures.append("hook wiring %s missing" % harness["hook_wiring"])
-    else:
+    elif harness["hook_mode"] == "settings":
         with open(wiring, encoding="utf-8") as handle:
             wiring_text = handle.read()
         checks["hook_wiring"] = harness["hook_wiring"]
-        if harness["name"] != "Cursor / OpenCode":
-            if "core/hooks/studio-check.py" not in wiring_text:
-                failures.append("hook wiring %s does not name "
-                                "core/hooks/studio-check.py"
-                                % harness["hook_wiring"])
-        else:
-            # Cursor/OpenCode read AGENTS.md directly; the hook runs
-            # from the studio repo, and the constitution names it.
-            if "studio-check.py" not in wiring_text:
-                failures.append("AGENTS.md does not name studio-check.py")
+        if "core/hooks/studio-check.py" not in wiring_text:
+            failures.append("hook wiring %s does not name "
+                            "core/hooks/studio-check.py"
+                            % harness["hook_wiring"])
+    elif harness["hook_mode"] == "constitution":
+        with open(wiring, encoding="utf-8") as handle:
+            wiring_text = handle.read()
+        checks["hook_wiring"] = harness["hook_wiring"]
+        if "Never commit secrets" not in wiring_text:
+            failures.append("AGENTS.md does not carry the "
+                            "never-commit-secrets rule")
+    elif harness["hook_mode"] == "precommit":
+        # The manifest must list the whole roster...
+        try:
+            with open(wiring, encoding="utf-8") as handle:
+                manifest = json.load(handle)
+        except ValueError as exc:
+            failures.append("plugin manifest is not valid JSON: %s" % exc)
+            manifest = None
+        if manifest is not None:
+            checks["hook_wiring"] = harness["hook_wiring"]
+            for key, want in (("skills", core["skills"]),
+                              ("agents", core["agents"]),
+                              ("commands", core["commands"])):
+                if manifest.get(key) != want:
+                    failures.append("plugin manifest lists %s %s, core/ "
+                                    "has %s" % (key, manifest.get(key),
+                                                want))
+            if manifest.get("name") != "devpeak":
+                failures.append("plugin manifest name is %r, not "
+                                "'devpeak'" % (manifest.get("name"),))
+        # ...and the pre-commit install must actually block a staged
+        # secret. The hook is run directly with no arguments and
+        # stdin from /dev/null — exactly how git runs a pre-commit
+        # hook — in a fresh git repo with the secret staged. No repo
+        # hook is installed or executed here (git add runs no hook);
+        # the run proves the no-args staged-files fallback the
+        # installed hook relies on.
+        import secrets
+        hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        run(["git", "init", "-q", project], project)
+        planted = os.path.join(project, "planted-secret.py")
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write("api_key = \"sk-live-%s\"\n"
+                         % secrets.token_hex(24))
+        clean = os.path.join(project, "clean.py")
+        with open(clean, "w", encoding="utf-8") as handle:
+            handle.write("print(\"hello devpeak\")\n")
+        run(["git", "add", "planted-secret.py", "clean.py"], project)
+        code, _secs, tail = run(["python3", hook], project,
+                                stdin_devnull=True)
+        checks["hook_precommit_blocked_secret"] = code != 0
+        if code == 0:
+            failures.append("pre-commit hook passed the staged secret")
+        run(["git", "reset", "-q"], project)
+        run(["git", "add", "clean.py"], project)
+        code, _secs, tail = run(["python3", hook], project,
+                                stdin_devnull=True)
+        checks["hook_precommit_passed_clean"] = code == 0
+        if code != 0:
+            failures.append("pre-commit hook blocked a clean staged file")
     # The hook itself, run from the clone (the studio repo): a planted
     # secret must be blocked, a clean file must pass. The fixture value
     # is generated at runtime, so no secret-like string is stored here.
-    import secrets
     fixture = os.path.join(project, "planted-secret.py")
     with open(fixture, "w", encoding="utf-8") as handle:
         handle.write("api_key = \"sk-live-%s\"\n" % secrets.token_hex(24))

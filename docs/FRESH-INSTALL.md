@@ -2,29 +2,77 @@
 
 # Fresh-install test
 
-Generated: 2026-12-01T11:01:26Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
+Generated: 2026-12-01T11:03:12Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
 
-What this is: a clone of DevPeak at commit `22165609850c21f753beff41fe5c13a7410407fb` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
+What this is: a clone of DevPeak at commit `0c98b25a3cd74ae9f9d01826f5a2368053507c6b` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
 
 What this is NOT: a live harness run. No live harness exists on the machine that ran this (Codex CLI is not logged in; Claude Code and Antigravity CLIs are absent), so the harness rows test the generated VIEWS — the files a harness reads — not a run through a harness. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
 
-## Gate inside the fresh clone — FAIL
+## Gate inside the fresh clone — PASS
 
 | Step | Seconds | Exit |
 | --- | --- | --- |
-| validate_core | 0.5 | 0 |
+| validate_core | 0.6 | 0 |
 | sync_harnesses | 0.2 | 0 |
 | sync_drift | 0.1 | 0 |
-| studio_tests | 13.3 | 0 |
-| run_evals | 27.6 | 1 |
-| **Total** | **41.7** | — |
+| studio_tests | 13.6 | 0 |
+| run_evals | 27.9 | 0 |
+| eval_report_check | 0.1 | 0 |
+| peak_shield | 1.1 | 0 |
+| coverage_check | 0.1 | 0 |
+| **Total** | **43.7** | — |
 
 ## Harness installs — budget 5 minutes each
 
 | Harness | Install (s) | Within budget | Result |
 | --- | --- | --- | --- |
+| Claude Code | 0.3 | yes | FAIL |
+| Codex | 0.4 | yes | FAIL |
+| Google Antigravity | 0.3 | yes | FAIL |
+| Cursor / OpenCode | 0.3 | yes | FAIL |
+
+### Claude Code
+
+- .claude/agents: 95
+- .claude/commands: 110
+- .claude/skills: 191
+- hook_blocked_secret: True
+- hook_passed_clean: True
+- hook_wiring: .claude/settings.json
+- FAILED: .claude/agents: 95 files, core/ has 96
+
+### Codex
+
+- .agents/agents: 95
+- .agents/commands: 110
+- .agents/skills: 191
+- hook_blocked_secret: True
+- hook_passed_clean: True
+- hook_wiring: .codex-plugin/plugin.json
+- FAILED: .agents/agents: 95 files, core/ has 96
+- FAILED: hook wiring .codex-plugin/plugin.json does not name core/hooks/studio-check.py
+
+### Google Antigravity
+
+- .agents/agents: 95
+- .agents/rules: 35
+- .agents/skills: 191
+- hook_blocked_secret: True
+- hook_passed_clean: True
+- hook_wiring: .agents/hooks.json
+- FAILED: .agents/agents: 95 files, core/ has 96
+
+### Cursor / OpenCode
+
+- .agents/agents: 95
+- .agents/skills: 191
+- hook_blocked_secret: True
+- hook_passed_clean: True
+- hook_wiring: AGENTS.md
+- FAILED: .agents/agents: 95 files, core/ has 96
+- FAILED: AGENTS.md does not name studio-check.py
 
 ## Verdict
 
-**FAIL** — clone 0.8 s, gate 41.7 s, slowest harness install 0.0 s (budget 300 s).
+**FAIL** — clone 2.4 s, gate 43.7 s, slowest harness install 0.4 s (budget 300 s).
 

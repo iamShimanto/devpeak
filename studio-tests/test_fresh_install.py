@@ -101,18 +101,26 @@ class TestFreshInstallRecord(unittest.TestCase):
         try:
             if had_record:
                 os.remove(results_path)
+            # Both cases also pass --skip-report-check: the report
+            # check is a separate check, held constant here so this
+            # test isolates the fresh-install flag (the report may be
+            # stale whenever the studio-tests run rewrites
+            # last-run.json — see TestReportCheckFlag).
             cases = (
-                ([sys.executable, validator,
+                ([sys.executable, validator, "--skip-report-check",
                   "--skip-fresh-install-check"], 0),
-                ([sys.executable, validator], 1),
+                ([sys.executable, validator, "--skip-report-check"], 1),
             )
             for argv, expected in cases:
-                with self.subTest(flag=argv[-1]):
+                label = ("skip-fresh-install-check"
+                         if "--skip-fresh-install-check" in argv
+                         else "no-skip")
+                with self.subTest(flag=label):
                     code, out, _err = run_cli(argv)
                     self.assertEqual(
                         code, expected,
                         "validate_core %s exited %d, expected %d:\n%s"
-                        % (argv[-1], code, expected, out))
+                        % (" ".join(argv[2:]), code, expected, out))
         finally:
             if had_record:
                 with open(results_path, "w", encoding="utf-8") as handle:

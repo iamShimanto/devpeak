@@ -155,7 +155,28 @@ progress, not a padded count.
 **Files:** `core/skills/<new-skill>/SKILL.md`,
 `scripts/validate_data.py` (family roster).
 
-## 10. Verify the Cursor install end to end
+## 10. Decide the installed-hook layout for Claude Code / Antigravity
+
+**The gap:** `.claude/settings.json` and `.agents/hooks.json` wire the
+hook as `python3 core/hooks/studio-check.py`, which resolves only when
+the studio repo is the project root (or `core/` was copied with the
+views). A user who copies only `.claude/` + `AGENTS.md` + `CLAUDE.md`
+into another project gets a hook command that points at nothing — and
+the failure is silent. The fresh-install test checks the wiring names
+the hook, not that the path resolves in an installed project.
+
+**Done means:** a decided, documented layout — either the hook script
+is copied into the installed view by sync (and the wiring points at
+the copy), or the install docs state plainly that the hook runs from
+the studio repo and the user must copy `core/hooks/studio-check.py`
+into their project and point the command at it. Either outcome is
+fine; a silently dead hook is not.
+
+**Files:** `scripts/sync_harnesses.py`, `adapters/claude/`,
+`adapters/antigravity/`, `docs/INSTALL-CLAUDE-CODE.md`,
+`docs/INSTALL-ANTIGRAVITY.md`.
+
+## 11. Verify the Cursor install end to end
 
 **The gap:** the Cursor / OpenCode install shares the `.agents/`
 view with Antigravity and is documented in one short section of the

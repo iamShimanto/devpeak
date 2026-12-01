@@ -52,7 +52,11 @@ Codex shares the `.agents/` view with Antigravity and reads the shared
    ```
 
    The check is simple on purpose: exit non-zero blocks the commit, exit
-   0 passes it.
+   0 passes it. With no arguments the hook checks the files staged for
+   commit, so the installed hook blocks a commit that stages a secret —
+   and passes a clean one. (Before v1.0.0 the hook read its files from
+   its arguments or stdin only, so the installed hook checked nothing
+   and passed every commit; the staged-files fallback fixed that.)
 
 ## Model names
 

@@ -3,11 +3,16 @@
 
 Reads the files given on the command line, or one file path per line
 from stdin when no files are given, and blocks when a finding is
-severe enough to stop a write.
+severe enough to stop a write. With no files and nothing on stdin,
+it checks the files staged for commit instead — so the same script
+works as a git pre-commit hook as installed (git runs hooks with
+stdin from /dev/null, which would otherwise check nothing and pass
+every commit).
 
 Usage:
     python3 core/hooks/studio-check.py [--check] <file...>
     find . -name '*.py' | python3 core/hooks/studio-check.py
+    cp core/hooks/studio-check.py .git/hooks/pre-commit  # checks staged files
 
 BLOCK findings print a BLOCKED line and exit 1. The secret value
 itself is never printed. WARN findings print a WARN line and do not
@@ -94,6 +99,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 
 # Directory names that are never scanned, wherever they appear.
@@ -756,6 +762,36 @@ def collect_paths(args):
     return paths
 
 
+def staged_paths():
+    """Files staged for commit, as absolute paths, or [].
+
+    Only used when the hook runs with no file arguments and nothing
+    arrives on stdin — the pre-commit case (git runs hooks with
+    stdin from /dev/null). Both commands are fixed lists: no shell,
+    no user input in them. Any failure (no git, not a repo, no
+    staged files) means no staged files, never an exception — the
+    caller then reports 0 files checked, as before.
+    """
+    try:
+        root = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            text=True, timeout=10)
+        if root.returncode != 0:
+            return []
+        toplevel = root.stdout.strip()
+        diff = subprocess.run(
+            ["git", "diff", "--cached", "--name-only"],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            text=True, timeout=10)
+        if diff.returncode != 0:
+            return []
+    except (OSError, subprocess.SubprocessError):
+        return []
+    return [os.path.join(toplevel, line.strip())
+            for line in diff.stdout.splitlines() if line.strip()]
+
+
 def main(argv):
     args = [a for a in argv if a not in ("--check",)]
     if args and args[0] == "--":
@@ -768,6 +804,12 @@ def main(argv):
                   "(or pipe file paths on stdin)", file=sys.stderr)
             return 2
         paths = [line.strip() for line in sys.stdin if line.strip()]
+        if not paths:
+            # No files on stdin: git runs pre-commit hooks with
+            # stdin from /dev/null, so a bare hook installed as
+            # .git/hooks/pre-commit would otherwise check nothing
+            # and pass every commit. Fall back to the staged files.
+            paths = staged_paths()
 
     checked = 0
     blocked = False

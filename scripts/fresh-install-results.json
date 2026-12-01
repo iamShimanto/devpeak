@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-01T11:01:26Z",
-  "commit": "22165609850c21f753beff41fe5c13a7410407fb",
+  "generated_at": "2026-12-01T11:03:12Z",
+  "commit": "0c98b25a3cd74ae9f9d01826f5a2368053507c6b",
   "dirty": false,
-  "clone_seconds": 0.8,
+  "clone_seconds": 2.4,
   "gate": [
     {
       "step": "validate_core",
-      "seconds": 0.5,
+      "seconds": 0.6,
       "exit": 0
     },
     {
@@ -21,18 +21,99 @@
     },
     {
       "step": "studio_tests",
-      "seconds": 13.3,
+      "seconds": 13.6,
       "exit": 0
     },
     {
       "step": "run_evals",
-      "seconds": 27.6,
-      "exit": 1
+      "seconds": 27.9,
+      "exit": 0
+    },
+    {
+      "step": "eval_report_check",
+      "seconds": 0.1,
+      "exit": 0
+    },
+    {
+      "step": "peak_shield",
+      "seconds": 1.1,
+      "exit": 0
+    },
+    {
+      "step": "coverage_check",
+      "seconds": 0.1,
+      "exit": 0
     }
   ],
-  "gate_seconds": 41.7,
-  "harnesses": [],
-  "install_seconds_max": 0.0,
+  "gate_seconds": 43.7,
+  "harnesses": [
+    {
+      "harness": "Claude Code",
+      "install_seconds": 0.3,
+      "within_budget": true,
+      "checks": {
+        ".claude/skills": 191,
+        ".claude/agents": 95,
+        ".claude/commands": 110,
+        "hook_wiring": ".claude/settings.json",
+        "hook_blocked_secret": true,
+        "hook_passed_clean": true
+      },
+      "failures": [
+        ".claude/agents: 95 files, core/ has 96"
+      ]
+    },
+    {
+      "harness": "Codex",
+      "install_seconds": 0.4,
+      "within_budget": true,
+      "checks": {
+        ".agents/skills": 191,
+        ".agents/agents": 95,
+        ".agents/commands": 110,
+        "hook_wiring": ".codex-plugin/plugin.json",
+        "hook_blocked_secret": true,
+        "hook_passed_clean": true
+      },
+      "failures": [
+        ".agents/agents: 95 files, core/ has 96",
+        "hook wiring .codex-plugin/plugin.json does not name core/hooks/studio-check.py"
+      ]
+    },
+    {
+      "harness": "Google Antigravity",
+      "install_seconds": 0.3,
+      "within_budget": true,
+      "checks": {
+        ".agents/skills": 191,
+        ".agents/agents": 95,
+        ".agents/rules": 35,
+        "hook_wiring": ".agents/hooks.json",
+        "hook_blocked_secret": true,
+        "hook_passed_clean": true
+      },
+      "failures": [
+        ".agents/agents: 95 files, core/ has 96"
+      ]
+    },
+    {
+      "harness": "Cursor / OpenCode",
+      "install_seconds": 0.3,
+      "within_budget": true,
+      "checks": {
+        ".agents/skills": 191,
+        ".agents/agents": 95,
+        "hook_wiring": "AGENTS.md",
+        "hook_blocked_secret": true,
+        "hook_passed_clean": true
+      },
+      "failures": [
+        ".agents/agents: 95 files, core/ has 96",
+        "AGENTS.md does not name studio-check.py"
+      ]
+    }
+  ],
+  "install_seconds_max": 0.4,
   "install_budget_s": 300,
   "pass": false
 }

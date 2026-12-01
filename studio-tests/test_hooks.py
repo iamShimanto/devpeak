@@ -3,7 +3,10 @@
 One check per hook check (25 checks, checks 1-25 in
 core/hooks/studio-check.py): a planted file that must trip the
 check, and a clean file that must not. Planted and clean are one
-subTest each.
+subTest each. Plus the staged-files fallback (3 checks): with no
+file arguments and nothing on stdin, the hook checks the files
+staged for commit — a staged secret blocks, a staged clean file
+passes, nothing staged passes with 0 files checked.
 
 The planted triggers are built from fragments, the same way the
 hook builds its own patterns from parts: no planted trigger
@@ -12,6 +15,8 @@ itself. A planted secret value is a random-looking test string,
 never a real credential.
 """
 import os
+import secrets
+import subprocess
 import tempfile
 import unittest
 
@@ -315,6 +320,64 @@ class TestHookChecks(unittest.TestCase):
                             code, 0,
                             "%s: clean file exited %d, expected 0\n%s"
                             % (case["name"], code, out))
+
+
+class TestStagedFallback(unittest.TestCase):
+    """No files + nothing on stdin -> the staged files (Phase 14).
+
+    Git runs pre-commit hooks with stdin from /dev/null, so a bare
+    hook installed as .git/hooks/pre-commit used to check nothing
+    and pass every commit. The hook now falls back to `git diff
+    --cached --name-only`. These tests stage files with `git add`
+    (which runs no hook) and invoke the hook directly with
+    stdin=DEVNULL — no repo hook is ever installed or executed.
+    The planted secret is built from fragments at runtime, so no
+    trigger appears literally in this file.
+    """
+
+    def _run_hook_no_args(self, tmp):
+        proc = subprocess.run(
+            [python(), HOOK], cwd=tmp, stdin=subprocess.DEVNULL,
+            capture_output=True, text=True, timeout=60)
+        return proc.returncode, proc.stdout
+
+    def test_staged_fallback(self):
+        planted = ("api_" + "key" + " = \"sk-live-"
+                   + secrets.token_hex(24) + "\"\n")
+        cases = (
+            ("staged-secret-blocks",
+             {"planted.py": planted, "clean.py": "print(\"hello\")\n"},
+             1, "BLOCKED:"),
+            ("staged-clean-passes",
+             {"clean.py": "print(\"hello\")\n"},
+             0, "OK: 1 file(s) checked"),
+            ("nothing-staged-passes",
+             {},
+             0, "OK: 0 file(s) checked"),
+        )
+        for name, files, expected_code, expected_line in cases:
+            with self.subTest(case=name):
+                with tempfile.TemporaryDirectory(
+                        prefix="devpeak-hook-staged-") as tmp:
+                    code, _out, _err = run_cli(["git", "init", "-q", tmp],
+                                               cwd=tmp)
+                    self.assertEqual(code, 0, "git init failed")
+                    for rel, content in files.items():
+                        with open(os.path.join(tmp, rel), "w",
+                                  encoding="utf-8") as handle:
+                            handle.write(content)
+                    if files:
+                        code, _out, _err = run_cli(
+                            ["git", "add"] + sorted(files), cwd=tmp)
+                        self.assertEqual(code, 0, "git add failed")
+                    code, out = self._run_hook_no_args(tmp)
+                    self.assertEqual(
+                        code, expected_code,
+                        "staged case %s exited %d, expected %d:\n%s"
+                        % (name, code, expected_code, out))
+                    self.assertIn(expected_line, out,
+                                  "staged case %s did not print %r:\n%s"
+                                  % (name, expected_line, out))
 
 
 if __name__ == "__main__":
