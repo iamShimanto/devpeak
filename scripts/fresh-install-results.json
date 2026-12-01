@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-01T18:33:42Z",
-  "commit": "7b32cb5d77d3b196978f4c131378b2aca92e7494",
+  "generated_at": "2026-12-01T18:46:57Z",
+  "commit": "6aad6fd45bc5eaff4145683a896f6a9a2f42c537",
   "dirty": false,
-  "clone_seconds": 4.2,
+  "clone_seconds": 3.1,
   "gate": [
     {
       "step": "validate_core",
-      "seconds": 0.5,
+      "seconds": 0.7,
       "exit": 0
     },
     {
       "step": "sync_harnesses",
-      "seconds": 0.2,
+      "seconds": 1.0,
       "exit": 0
     },
     {
       "step": "sync_drift",
-      "seconds": 0.0,
+      "seconds": 0.1,
       "exit": 0
     },
     {
       "step": "studio_tests",
-      "seconds": 19.8,
+      "seconds": 25.6,
       "exit": 0
     },
     {
       "step": "run_evals",
-      "seconds": 28.6,
+      "seconds": 37.3,
       "exit": 0
     },
     {
@@ -36,24 +36,24 @@
     },
     {
       "step": "peak_shield",
-      "seconds": 1.3,
+      "seconds": 2.8,
       "exit": 0
     },
     {
       "step": "coverage_check",
-      "seconds": 0.1,
+      "seconds": 0.3,
       "exit": 0
     }
   ],
-  "gate_seconds": 50.6,
+  "gate_seconds": 67.9,
   "harnesses": [
     {
       "harness": "Claude Code",
-      "install_seconds": 0.7,
+      "install_seconds": 0.5,
       "within_budget": true,
       "checks": {
         ".claude/skills": 316,
-        ".claude/agents": 110,
+        ".claude/agents": 123,
         ".claude/commands": 110,
         "hook_wiring": ".claude/settings.json",
         "hook_blocked_secret": true,
@@ -63,11 +63,11 @@
     },
     {
       "harness": "Codex",
-      "install_seconds": 0.9,
+      "install_seconds": 1.5,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
-        ".agents/agents": 110,
+        ".agents/agents": 123,
         ".agents/commands": 110,
         "hook_wiring": ".codex-plugin/plugin.json",
         "hook_precommit_blocked_secret": true,
@@ -79,11 +79,11 @@
     },
     {
       "harness": "Google Antigravity",
-      "install_seconds": 0.2,
+      "install_seconds": 0.7,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
-        ".agents/agents": 110,
+        ".agents/agents": 123,
         ".agents/rules": 35,
         "hook_wiring": ".agents/hooks.json",
         "hook_blocked_secret": true,
@@ -93,11 +93,11 @@
     },
     {
       "harness": "Cursor / OpenCode",
-      "install_seconds": 0.2,
+      "install_seconds": 0.8,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
-        ".agents/agents": 110,
+        ".agents/agents": 123,
         "hook_wiring": "AGENTS.md",
         "hook_blocked_secret": true,
         "hook_passed_clean": true
@@ -106,12 +106,12 @@
     },
     {
       "harness": "Gemini CLI",
-      "install_seconds": 0.7,
+      "install_seconds": 2.0,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
         ".gemini/skills": 316,
-        ".gemini/agents": 110,
+        ".gemini/agents": 123,
         ".gemini/commands": 110,
         "hook_wiring": ".gemini/settings.json",
         "hook_gemini_secret": "deny",
@@ -123,11 +123,11 @@
     },
     {
       "harness": "Qoder CLI",
-      "install_seconds": 0.8,
+      "install_seconds": 1.3,
       "within_budget": true,
       "checks": {
         ".qoder/skills": 316,
-        ".qoder/agents": 110,
+        ".qoder/agents": 123,
         ".qoder/commands": 110,
         ".qoder/rules": 35,
         "hook_wiring": ".qoder/settings.json",
@@ -141,11 +141,11 @@
     },
     {
       "harness": "Kimi Code CLI",
-      "install_seconds": 0.8,
+      "install_seconds": 1.9,
       "within_budget": true,
       "checks": {
         ".kimi-code/skills": 316,
-        ".kimi-code/agents": 110,
+        ".kimi-code/agents": 123,
         ".kimi-code/rules": 35,
         "hook_wiring": "hooks-config.toml.tmpl",
         "hook_kimi_secret": 2,
@@ -157,7 +157,7 @@
       "failures": []
     }
   ],
-  "install_seconds_max": 0.9,
+  "install_seconds_max": 2.0,
   "install_budget_s": 300,
   "pass": true
 }
