@@ -1,0 +1,26 @@
+# Qwen Code CLI model mapping: model_tier (core) -> Qwen Code model.
+# Checked 2026-12-01 from Qwen's own source (QwenLM/qwen-code, HEAD
+# 0155cf6e, cloned to ~/workspace/tmp-qwen-code-src) and the official
+# docs (qwenlm.github.io/qwen-code-docs, 1.x):
+# - packages/core/src/models/model-catalog.ts:262: 'qwen3-coder-plus':
+#   1_000_000 context. packages/core/src/providers/presets/
+#   alibaba-coding-plan.ts:75-76: qwen3-coder-plus 1000000,
+#   qwen3-coder-next 262144. packages/core/src/core/tokenLimits.ts:
+#   281-282: qwen3-coder-plus and qwen3-coder-flash both 1M.
+# - README: after OAuth login "you can come back to the CLI and start
+#   asking questions to the qwen3-coder-plus model" — plus is the
+#   CLI's default, so it serves both the strong and default tiers.
+# - settingsSchema.ts:1756: 'A smaller/faster model (e.g.
+#   qwen3-coder-flash) reduces latency and cost.'
+# The CLI is installed on the build machine (0.29.1, 2026-12-02,
+# Sir's go) but the free OAuth tier was discontinued 2026-04-15, so
+# the names below are the source's + docs', not the CLI picker's
+# output — re-check them against `qwen --list-models` (or /models in
+# the TUI) once the CLI is authenticated. Change a model name here,
+# never in core/. Core files name only the tier.
+# qwen3-coder-next (262K) is a newer model in the catalog — recorded
+# here as an alternative, not a tier. Alias `coder-model` auto-routes
+# to plus on the portal backend.
+strong: qwen3-coder-plus
+default: qwen3-coder-plus
+fast: qwen3-coder-flash

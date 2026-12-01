@@ -804,5 +804,97 @@ class TestVscodeTranslator(unittest.TestCase):
                                  % out)
 
 
+class TestQwenHookMode(unittest.TestCase):
+    """--qoder-hook, fed Qwen Code CLI PreToolUse events (Wave 2 Qwen).
+
+    Qwen Code's PreToolUse JSON shape (hook_event_name, session_id,
+    transcript_path, cwd, tool_name, tool_input) and its exit-2-blocks
+    / exit-0-allows protocol match Qoder's exactly — but its tools
+    are named write_file / edit / replace (the legacy edit name),
+    not Write / Edit (official tools reference, packages/core/src/
+    tools/tool-names.ts, 2026-12-01). The hook's --qoder-hook mode
+    maps them onto Write/Edit before the dispatch — without the
+    alias these events would fall through to the allow branch and
+    the hook would silently never fire for Qwen. The planted secret
+    is built from fragments at runtime, so no trigger appears
+    literally in this file. The 8 cases below are the durable form
+    of the 8/8 hand probe in
+    workspace/devpeak-live-tests-proof/wave2-qwen/hook-qwen-runs.log.
+    """
+
+    def _run_qwen_hook(self, event_text, tmp):
+        proc = subprocess.run(
+            [python(), HOOK, "--qoder-hook"], cwd=tmp,
+            input=event_text, capture_output=True, text=True,
+            timeout=60)
+        return proc.returncode, proc.stdout, proc.stderr
+
+    @staticmethod
+    def _event(tool_name, tool_input):
+        # Qwen's event shape: transcript_path present, and the
+        # target field is `file_path` (like Qoder, unlike Kimi).
+        return {
+            "session_id": "studio-test",
+            "transcript_path": "/tmp/t.json",
+            "cwd": "/tmp",
+            "hook_event_name": "PreToolUse",
+            "tool_name": tool_name,
+            "tool_input": tool_input,
+        }
+
+    def test_qwen_hook_mode(self):
+        planted = ("api_" + "key" + " = \"sk-live-"
+                   + secrets.token_hex(24) + "\"\n")
+        with tempfile.TemporaryDirectory(
+                prefix="devpeak-hook-qwen-") as tmp:
+            target = os.path.join(tmp, "config.py")
+            with open(target, "w", encoding="utf-8") as handle:
+                handle.write("x = 1\n")
+            cases = (
+                ("write_file-secret-blocks", "write_file",
+                 {"file_path": os.path.join(tmp, "new.py"),
+                  "content": planted}, 2),
+                ("write_file-clean-allows", "write_file",
+                 {"file_path": os.path.join(tmp, "new.py"),
+                  "content": "print(\"hello devpeak\")\n"}, 0),
+                ("edit-secret-blocks", "edit",
+                 {"file_path": target, "old_string": "x = 1\n",
+                  "new_string": planted}, 2),
+                ("replace-secret-blocks", "replace",
+                 {"file_path": target, "old_string": "x = 1\n",
+                  "new_string": planted}, 2),
+                ("Write-regression", "Write",
+                 {"file_path": os.path.join(tmp, "new.py"),
+                  "content": planted}, 2),
+                ("Edit-regression", "Edit",
+                 {"file_path": target, "old_string": "x = 1\n",
+                  "new_string": planted}, 2),
+                ("write_file-non-string-content-allows", "write_file",
+                 {"file_path": os.path.join(tmp, "new.py"),
+                  "content": 42}, 0),
+                ("unknown-tool-allows", "read_file",
+                 {"file_path": os.path.join(tmp, "new.py")}, 0),
+            )
+            for name, tool, tool_input, want in cases:
+                with self.subTest(case=name):
+                    code, out, err = self._run_qwen_hook(
+                        json.dumps(self._event(tool, tool_input)), tmp)
+                    self.assertEqual(code, want,
+                                     "%s exited %d, expected %d:\n%s"
+                                     % (name, code, want, err))
+                    self.assertEqual(out, "",
+                                     "%s printed on stdout:\n%s"
+                                     % (name, out))
+                    if want == 2:
+                        self.assertIn("generic-secret-assignment", err,
+                                      "%s blocked but stderr did not name "
+                                      "the check:\n%s" % (name, err))
+            with self.subTest(case="malformed-json-allows"):
+                code, out, _err = self._run_qwen_hook("not json {", tmp)
+                self.assertEqual(code, 0,
+                                 "malformed event exited %d, expected 0:\n%s"
+                                 % (code, _err))
+
+
 if __name__ == "__main__":
     unittest.main()

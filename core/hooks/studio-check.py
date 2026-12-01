@@ -955,18 +955,27 @@ def _json_hook_main():
 def _qoder_hook_main():
     """PreToolUse JSON hook mode (--qoder-hook).
 
-    Reads one Qoder CLI / Kimi Code CLI PreToolUse JSON event on
-    stdin, checks the PROPOSED content, and answers by exit code —
-    their shared blocking protocol: exit 2 with the reason on
-    stderr blocks the tool, exit 0 allows it, stdout stays silent.
-    Write carries the new content, Edit carries old_string and
-    new_string (applied in memory first, like the JSON mode's
-    replace).
+    Reads one Qoder CLI / Kimi Code CLI / Qwen Code CLI PreToolUse
+    JSON event on stdin, checks the PROPOSED content, and answers
+    by exit code — their shared blocking protocol: exit 2 with the
+    reason on stderr blocks the tool, exit 0 allows it, stdout
+    stays silent. Write carries the new content, Edit carries
+    old_string and new_string (applied in memory first, like the
+    JSON mode's replace). Qwen Code sends the same event with its
+    own tool names (write_file / edit / replace) — they are mapped
+    onto Write/Edit below before the dispatch.
     """
     parsed = _read_hook_event("--qoder-hook")
     if parsed is None:
         return 0
     tool_name, tool_input, path = parsed
+    # Qwen Code CLI tool names (packages/core/src/tools/
+    # tool-names.ts): write_file carries the new content, edit /
+    # replace carry old_string and new_string.
+    if tool_name == "write_file":
+        tool_name = "Write"
+    elif tool_name in ("edit", "replace"):
+        tool_name = "Edit"
     content = None
     if tool_name == "Write":
         content = tool_input.get("content")

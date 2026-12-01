@@ -36,6 +36,8 @@ Reads:
   adapters/vscode/hooks.json.tmpl
                               template for the generated
                               .github/hooks/devpeak.json
+  adapters/qwen/hooks-settings.json.tmpl
+                              template for the generated .qwen/settings.json
 
 Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   .claude/skills/<name>/SKILL.md
@@ -123,33 +125,31 @@ Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
                               hook runs as a git pre-commit check.
   (no .zed/agents/, .zed/commands/ or .zed/rules/ — Zed has none of
   those mechanisms; skills ARE the slash commands, and Zed reads
-  AGENTS.md natively, so there is no ZED.md)
-  .github/skills/<name>/SKILL.md
+  .qwen/skills/<name>/SKILL.md
                               same marker rule as .gemini/, .qoder/ and
-                              .kimi-code/: VS Code's frontmatter parsing
-                              against a leading HTML comment is
-                              unverified (no CLI on this machine), so
-                              the copies carry the marker as a YAML
-                              comment inside the frontmatter.
-  .github/agents/<name>.agent.md
-                              same marker rule, frontmatter model_tier
-                              replaced by the resolved Copilot model
-                              from adapters/vscode/models.yaml
-  .github/prompts/<name>.prompt.md
-                              one prompt file per command (frontmatter
-                              agent + description); the body points at
-                              the canonical .agents/commands/<name>.md
-                              — the words stay in core/
-  .github/instructions/<name>.instructions.md
-                              one targeted instruction per rule, with
-                              frontmatter applyTo '**'; the rule text
-                              is unchanged below the frontmatter
-  .github/hooks/devpeak.json   hooks wired to the translator
-                              scripts/vscode_hook_translate.py on
-                              PreToolUse Write/Edit (flat entries:
-                              type + matcher + command on one object)
-  AGENTS.md                    shared constitution; also the Qoder and
-                              Kimi main file (both read it natively)
+                              .kimi-code/: Qwen Code parses frontmatter
+                              with a regex anchored at the start of the
+                              file (proved from its own source, HEAD
+                              0155cf6e), so the shared .agents/ copy
+                              (leading HTML comment) would be silently
+                              undiscovered there.
+  .qwen/agents/<name>.md      same marker rule, frontmatter model_tier
+                              replaced by the resolved Qwen model from
+                              adapters/qwen/models.yaml (Qwen BINDS a
+                              model from the agent's `model:` field,
+                              unlike Kimi — see adapters/qwen/adapter.yaml)
+  .qwen/commands/<name>.md    core command file with the marker as a
+                              YAML comment inside the frontmatter —
+                              Markdown, not TOML (TOML deprecated)
+  .qwen/rules/*.md            copied unchanged from core/rules/
+  .qwen/settings.json         hooks wired to core/hooks/studio-check.py
+                              --qoder-hook on PreToolUse
+                              write_file|edit|replace; context
+                              ["QWEN.md", "AGENTS.md"]; model from
+                              adapters/qwen/models.yaml (default tier)
+  AGENTS.md                    shared constitution; also the Qoder,
+                              Kimi, Zed, VS Code / Copilot and Qwen
+                              main file (all five read it natively)
   core/commands/INDEX.md       grouped index of all commands, from core/
   docs/COMMANDS.md             one-page quick reference: all commands, one line each
   AGENTS.md                    shared constitution, rosters from core
@@ -496,7 +496,7 @@ AGENTS_TEMPLATE = """# DevPeak — shared constitution
 DevPeak is an open-source AI development studio. One shared core of agents,
 skills, rules and templates is written once in `core/` and shipped, through
 thin adapters, to Claude Code, Codex, Google Antigravity, Gemini CLI, Qoder, Kimi Code, Zed,
-VS Code / Copilot, Cursor and OpenCode. This file is the constitution every harness reads. It is generated
+VS Code / Copilot, Qwen Code, Cursor and OpenCode. This file is the constitution every harness reads. It is generated
 from `core/` by `scripts/sync_harnesses.py` — never edit it by hand; change
 `core/` and re-run sync.
 
@@ -605,7 +605,7 @@ GEMINI_FALLBACK = """# GEMINI.md — Gemini CLI view
 
 DevPeak is an open-source AI development studio: one shared core of agents,
 skills, rules and templates, shipped to Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Cursor and OpenCode through thin adapters.
+Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Qwen Code, Cursor and OpenCode through thin adapters.
 
 ## Source of truth
 
@@ -749,7 +749,7 @@ CLAUDE_FALLBACK = """# CLAUDE.md — Claude Code view
 
 DevPeak is an open-source AI development studio: one shared core of agents,
 skills, rules and templates, shipped to Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Cursor and OpenCode through thin adapters.
+Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Qwen Code, Cursor and OpenCode through thin adapters.
 
 ## Source of truth
 
@@ -1298,6 +1298,90 @@ def main():
     write_json(os.path.join(ROOT, ".github", "hooks", "devpeak.json"),
                with_generated_key(vscode_hooks))
 
+    # --- skills + agents + commands + rules: Qwen Code CLI view (.qwen/) ---
+    # Same marker rule as .gemini/, .qoder/ and .kimi-code/ (see
+    # with_yaml_comment_marker): Qwen Code parses frontmatter with a
+    # regex anchored at the start of the file — proved from its own
+    # source (packages/core/src/skills/skill-load.ts,
+    # parseSkillContent), so the shared .agents/skills/ copy
+    # (leading HTML comment) would throw "Invalid format: missing
+    # YAML frontmatter" and be silently undiscovered. Skills and
+    # agents get the YAML-comment marker; commands too (core
+    # command files start with frontmatter, and Qwen commands are
+    # Markdown); rules are plain Markdown with no frontmatter, so
+    # they carry the HTML header like the shared view. Qwen reads
+    # AGENTS.md natively, so there is no QWEN.md — the shared
+    # constitution is the view.
+    for skill in skills:
+        path = os.path.join(ROOT, ".qwen", "skills", skill["name"],
+                            "SKILL.md")
+        write_text(path, with_yaml_comment_marker(skill["text"]))
+    prune_dir(os.path.join(ROOT, ".qwen", "skills"),
+              {s["name"] for s in skills})
+    qwen_models = load_simple_yaml(
+        os.path.join(ADAPTERS, "qwen", "models.yaml"))
+    if agents and not qwen_models:
+        print("sync: WARNING — adapters/qwen/models.yaml missing or empty; "
+              "no .qwen/agents files written.")
+    for agent in agents:
+        model = qwen_models.get(agent["tier"])
+        if not model:
+            print("sync: WARNING — no Qwen model for tier %r (agent %s); "
+                  "skipped .qwen/agents/%s"
+                  % (agent["tier"], agent["name"], agent["file"]))
+            continue
+        path = os.path.join(ROOT, ".qwen", "agents", agent["file"])
+        write_text(path, with_yaml_comment_marker(
+            replace_model_tier(agent["text"], model)))
+    prune_dir(os.path.join(ROOT, ".qwen", "agents"),
+              {a["file"] for a in agents if a["tier"] in qwen_models})
+    for command in commands:
+        path = os.path.join(ROOT, ".qwen", "commands", command["file"])
+        write_text(path, with_yaml_comment_marker(command["text"]))
+    prune_dir(os.path.join(ROOT, ".qwen", "commands"),
+              {c["file"] for c in commands})
+    for rule in rules:
+        path = os.path.join(ROOT, ".qwen", "rules", rule["file"])
+        write_text(path, GENERATED_MD + "\n" + rule["text"])
+    prune_dir(os.path.join(ROOT, ".qwen", "rules"),
+              {r["file"] for r in rules})
+
+    # --- Qwen settings.json from its adapter template ---
+    # Shape follows the Qwen Code CLI settings file: context.fileName
+    # so the CLI reads QWEN.md and AGENTS.md, hooks.PreToolUse with
+    # a matcher over the write_file/edit/replace tools, and
+    # model.name. The hook timeout is in SECONDS here (a value of
+    # 1000 or more is read as legacy milliseconds); 30 matches
+    # Claude Code and Qoder. The default model comes from
+    # adapters/qwen/models.yaml, not from the template, so the two
+    # cannot drift apart.
+    qwen_settings_default = {
+        "context": {"fileName": ["QWEN.md", "AGENTS.md"]},
+        "hooks": {
+            "PreToolUse": [
+                {
+                    "matcher": "write_file|edit|replace",
+                    "hooks": [
+                        {
+                            "type": "command",
+                            "command": HOOK_COMMAND + " --qoder-hook",
+                            "timeout": 30,
+                        }
+                    ],
+                }
+            ]
+        },
+        "model": {"name": "qwen3-coder-plus"},
+    }
+    qwen_settings = load_json_template(
+        os.path.join(ADAPTERS, "qwen", "hooks-settings.json.tmpl"),
+        qwen_settings_default)
+    if qwen_models:
+        qwen_settings.setdefault("model", {})["name"] = (
+            qwen_models.get("default", "qwen3-coder-plus"))
+    write_json(os.path.join(ROOT, ".qwen", "settings.json"),
+               with_generated_key(qwen_settings))
+
     # --- shared constitution + Claude view (skipped while core is empty) ---
     if core_empty:
         print("sync: core/ is empty — AGENTS.md, CLAUDE.md and GEMINI.md "
@@ -1312,7 +1396,7 @@ def main():
 
     print("sync: done — %d agents, %d skills, %d rules, %d commands "
           "from core/ into .claude/, .agents/, .codex-plugin/, .gemini/, "
-          ".qoder/, .kimi-code/, .zed/ and .github/"
+          ".qoder/, .kimi-code/, .zed/, .github/ and .qwen/"
           % (len(agents), len(skills), len(rules), len(commands)))
     return 0
 

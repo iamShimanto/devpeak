@@ -11,7 +11,7 @@ tests, reviews and ships real development work.
 You describe a goal in plain language. The studio breaks it into a plan,
 writes the code, tests it, reviews it and prepares the release — following
 your rules at every step. It works in Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Zed, VS Code / GitHub Copilot, Cursor and OpenCode, from one shared core: agents and skills
+Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Zed, VS Code / GitHub Copilot, Qwen Code CLI, Cursor and OpenCode, from one shared core: agents and skills
 are written once in `core/` and adapted per harness, never rewritten per harness.
 
 Coding and development first. Worldwide target, English only in v1.
@@ -86,6 +86,12 @@ No live Zed run has happened on the studio's own machine yet — the editor is i
 Copy `.github/` and `AGENTS.md` into your project root, then open the project in VS Code (or run `copilot` in the project root — VS Code, the Copilot app and Copilot CLI share one harness and one hook format). Skills live in `.github/skills/`, agents as `.agent.md` in `.github/agents/`, commands as prompt files in `.github/prompts/`, rules as targeted instructions in `.github/instructions/` (`applyTo: '**'`), and the secret-scan hook is already wired in `.github/hooks/devpeak.json` (one flat PreToolUse entry on `Write|Edit`, via `scripts/vscode_hook_translate.py` — Copilot answers `permissionDecision` deny/allow, so the translator maps the hook's exit 2 to a deny with the reason and exit 0 to `{}`). Copilot reads `AGENTS.md` natively, so there is no separate main file. Prompt files are deprecated — they run only in Local harness sessions, and the Local harness is removed by February 2027 — so the durable path is the skills, which are slash commands themselves.
 Full steps, install, auth (GitHub login with a Copilot subscription) and the model tiers (GPT-5.3-Codex / GPT-6.1 Terra / GPT-5.6 Luna): [docs/INSTALL-VS-CODE.md](docs/INSTALL-VS-CODE.md).
 **Golden run BLOCKED, honestly recorded** — neither VS Code nor the Copilot CLI is installed on the build machine, and the run also needs a GitHub login with a Copilot subscription; proof of what was provable without them (translator probe 7/7, frontmatter check 571/571, hook wiring) in `workspace/devpeak-live-tests-proof/wave2-vscode/`.
+
+### Qwen Code CLI
+
+Copy `.qwen/` and `AGENTS.md` into your project root, then open the project in Qwen Code CLI. Skills live in `.qwen/skills/`, agents in `.qwen/agents/`, commands as Markdown in `.qwen/commands/`, rules in `.qwen/rules/`, and the secret-scan hook is already wired in `.qwen/settings.json` (PreToolUse on `write_file|edit|replace`, exit 2 blocks). Qwen reads `AGENTS.md` natively, so there is no separate main file. Unlike Kimi, Qwen binds a model from an agent's `model:` frontmatter field, so the `model:` line sync writes is a real binding here.
+Full steps, install, auth (Coding Plan or `--auth-type openai` — the free OAuth tier was discontinued 2026-04-15) and the model tiers (qwen3-coder-plus / qwen3-coder-plus / qwen3-coder-flash): [docs/INSTALL-QWEN-CODE.md](docs/INSTALL-QWEN-CODE.md).
+**Golden run COMPLETE 2026-12-02, release NOT green** (full loop, loans feature, 82/82 tests) — through LLMSwitch + Step-5-Preview, so it proves harness mechanics, not the Qwen model; review NEEDS CHANGES (1 blocking B1 + 3 major), fix loop owed; proof in `workspace/devpeak-live-tests-proof/wave2-qwen/`.
 
 ### Cursor / OpenCode
 

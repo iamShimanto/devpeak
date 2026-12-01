@@ -55,8 +55,8 @@ class TestFreshInstallRecord(unittest.TestCase):
                         "the fresh-install record says the run failed")
         self.assertTrue(results.get("commit"),
                         "the fresh-install record names no commit")
-        self.assertEqual(len(results.get("harnesses", [])), 9,
-                         "the record must cover all 9 harness installs")
+        self.assertEqual(len(results.get("harnesses", [])), 10,
+                         "the record must cover all 10 harness installs")
 
     def test_gate_steps_all_passed(self):
         results = self._load()

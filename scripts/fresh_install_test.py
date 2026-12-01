@@ -230,6 +230,24 @@ HARNESSES = (
         "hook_mode": "vscode-hooks",
         "hook_wiring": ".github/hooks/devpeak.json",
     },
+    {
+        "name": "Qwen Code CLI",
+        "copies": [(".qwen", ".qwen"), ("AGENTS.md", "AGENTS.md")],
+        "counts": [(".qwen/skills", "SKILL.md"),
+                   (".qwen/agents", ".md"),
+                   (".qwen/commands", ".md"),
+                   (".qwen/rules", ".md")],
+        # .qwen/settings.json wires the hook to PreToolUse in
+        # --qoder-hook mode: the hook reads a PreToolUse JSON event
+        # and exits 2 with the reason on stderr to block, 0 to
+        # allow. The exit-code test below proves the wiring this
+        # harness actually uses, with Qwen-shaped events
+        # (tool_name write_file/edit/replace, tool_input.file_path).
+        # Qwen reads AGENTS.md natively, so there is no QWEN.md to
+        # copy. Commands are Markdown (TOML deprecated).
+        "hook_mode": "qwen-settings",
+        "hook_wiring": ".qwen/settings.json",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -245,7 +263,7 @@ GATE_STEPS = (
     ("sync_harnesses", ["python3", "scripts/sync_harnesses.py"]),
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
-                    ".kimi-code", ".zed", ".github",
+                    ".kimi-code", ".zed", ".github", ".qwen",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
@@ -332,22 +350,26 @@ def check_harness(clone, project, harness, core):
                 ".qoder/skills": core["skills"],
                 ".kimi-code/skills": core["skills"],
                 ".zed/skills": core["skills"],
+                ".qwen/skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
                 ".gemini/agents": core["agents"],
                 ".qoder/agents": core["agents"],
                 ".kimi-code/agents": core["agents"],
+                ".qwen/agents": core["agents"],
                 ".claude/commands": core["commands"],
                 ".agents/commands": core["commands"],
                 ".gemini/commands": core["commands"],
                 ".qoder/commands": core["commands"],
+                ".qwen/commands": core["commands"],
                 ".agents/rules": core["rules"],
                 ".qoder/rules": core["rules"],
                 ".kimi-code/rules": core["rules"],
                 ".github/skills": core["skills"],
                 ".github/agents": core["agents"],
                 ".github/prompts": core["commands"],
-                ".github/instructions": core["rules"]}
+                ".github/instructions": core["rules"],
+                ".qwen/rules": core["rules"]}
     for rel, suffix in harness["counts"]:
         got = count_files(os.path.join(project, rel), suffix)
         checks[rel] = got
@@ -687,6 +709,109 @@ def check_harness(clone, project, harness, core):
         if code != 0:
             failures.append("pre-commit hook blocked a clean staged file")
 
+    elif harness["hook_mode"] == "qwen-settings":
+        # .qwen/settings.json wires the hook to PreToolUse in
+        # --qoder-hook mode, with Qwen's own tool names
+        # (write_file/edit/replace). The settings must parse as
+        # JSON and carry context ["QWEN.md", "AGENTS.md"], model
+        # qwen3-coder-plus (the default tier from
+        # adapters/qwen/models.yaml), matcher
+        # write_file|edit|replace, timeout 30 s, and the
+        # --qoder-hook command. The hook test below feeds
+        # Qwen-shaped events (tool_input.file_path) — a write_file
+        # carrying a planted secret must exit 2, a clean write_file
+        # exit 0, and an edit / replace carrying the secret in
+        # new_string exit 2. This also proves the alias the hook
+        # added for Qwen: without it the events would fall through
+        # to the allow branch and the hook would never fire.
+        try:
+            with open(wiring, encoding="utf-8") as handle:
+                settings = json.load(handle)
+        except ValueError as exc:
+            failures.append("Qwen settings %s is not valid JSON: %s"
+                            % (harness["hook_wiring"], exc))
+            settings = None
+        if settings is not None:
+            checks["hook_wiring"] = harness["hook_wiring"]
+            if settings.get("context", {}).get("fileName") != \
+                    ["QWEN.md", "AGENTS.md"]:
+                failures.append(".qwen/settings.json context.fileName "
+                                "is %r, not ['QWEN.md', 'AGENTS.md']"
+                                % (settings.get("context", {}).get(
+                                    "fileName"),))
+            if settings.get("model", {}).get("name") != \
+                    "qwen3-coder-plus":
+                failures.append(".qwen/settings.json model.name is %r, "
+                                "not 'qwen3-coder-plus'"
+                                % (settings.get("model", {}).get("name"),))
+            pre = settings.get("hooks", {}).get("PreToolUse", [])
+            if not pre:
+                failures.append(".qwen/settings.json has no PreToolUse "
+                                "hooks")
+            else:
+                if pre[0].get("matcher") != "write_file|edit|replace":
+                    failures.append(".qwen/settings.json PreToolUse "
+                                    "matcher is %r, not "
+                                    "'write_file|edit|replace'"
+                                    % pre[0].get("matcher"))
+                hook_entry = pre[0].get("hooks", [{}])[0]
+                if "studio-check.py --qoder-hook" not in \
+                        hook_entry.get("command", ""):
+                    failures.append(".qwen/settings.json does not wire "
+                                    "--qoder-hook")
+                if hook_entry.get("timeout") != 30:
+                    failures.append(".qwen/settings.json hook timeout "
+                                    "is %r, not 30"
+                                    % hook_entry.get("timeout"))
+        hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        planted = os.path.join(project, "planted-secret.py")
+        # The Edit / replace events apply old_string -> new_string
+        # to the on-disk file in memory, so the file must exist with
+        # the old content for those cases to reach the check.
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write('print("hello devpeak")\n')
+        for tool_name, tool_input, want_code, label in (
+                ("write_file",
+                 {"file_path": planted,
+                  "content": 'api_key = "sk-live-%s"\n'
+                             % secrets.token_hex(24)},
+                 2, "secret"),
+                ("write_file",
+                 {"file_path": planted,
+                  "content": 'print("hello devpeak")\n'},
+                 0, "clean"),
+                ("edit",
+                 {"file_path": planted,
+                  "old_string": 'print("hello devpeak")\n',
+                  "new_string": 'api_key = "sk-live-%s"\n'
+                                % secrets.token_hex(24)},
+                 2, "edit-secret"),
+                ("replace",
+                 {"file_path": planted,
+                  "old_string": 'print("hello devpeak")\n',
+                  "new_string": 'api_key = "sk-live-%s"\n'
+                                % secrets.token_hex(24)},
+                 2, "replace-secret")):
+            event = {
+                "session_id": "fresh-install-test",
+                "transcript_path": os.path.join(project, "t.json"),
+                "cwd": project,
+                "hook_event_name": "PreToolUse",
+                "tool_name": tool_name,
+                "tool_input": tool_input,
+            }
+            code, _secs, tail = run(
+                ["python3", hook, "--qoder-hook"], project,
+                stdin_text=json.dumps(event))
+            checks["hook_qwen_%s" % label] = code
+            if code != want_code:
+                failures.append("Qwen hook exited %d for the %s %s "
+                                "event, want %d"
+                                % (code, label, tool_name, want_code))
+            if want_code == 2 and "generic-secret-assignment" not in tail:
+                failures.append("Qwen hook blocked the %s event but "
+                                "its stderr did not name the check"
+                                % label)
     elif harness["hook_mode"] == "vscode-hooks":
         # The VS Code hook wiring is .github/hooks/devpeak.json: one
         # flat PreToolUse entry (type + matcher + command on ONE
@@ -818,6 +943,91 @@ def check_harness(clone, project, harness, core):
                 failures.append("VS Code translator denied the %s "
                                 "event but its reason did not name "
                                 "the check" % label)
+
+            failures.append("Qwen settings %s is not valid JSON: %s"
+                            % (harness["hook_wiring"], exc))
+            settings = None
+        if settings is not None:
+            checks["hook_wiring"] = harness["hook_wiring"]
+            if settings.get("context", {}).get("fileName") != \
+                    ["QWEN.md", "AGENTS.md"]:
+                failures.append(".qwen/settings.json context.fileName "
+                                "is %r, not ['QWEN.md', 'AGENTS.md']"
+                                % (settings.get("context", {}).get(
+                                    "fileName"),))
+            if settings.get("model", {}).get("name") != \
+                    "qwen3-coder-plus":
+                failures.append(".qwen/settings.json model.name is %r, "
+                                "not 'qwen3-coder-plus'"
+                                % (settings.get("model", {}).get("name"),))
+            pre = settings.get("hooks", {}).get("PreToolUse", [])
+            if not pre:
+                failures.append(".qwen/settings.json has no PreToolUse "
+                                "hooks")
+            else:
+                if pre[0].get("matcher") != "write_file|edit|replace":
+                    failures.append(".qwen/settings.json PreToolUse "
+                                    "matcher is %r, not "
+                                    "'write_file|edit|replace'"
+                                    % pre[0].get("matcher"))
+                hook_entry = pre[0].get("hooks", [{}])[0]
+                if "studio-check.py --qoder-hook" not in \
+                        hook_entry.get("command", ""):
+                    failures.append(".qwen/settings.json does not wire "
+                                    "--qoder-hook")
+                if hook_entry.get("timeout") != 30:
+                    failures.append(".qwen/settings.json hook timeout "
+                                    "is %r, not 30"
+                                    % hook_entry.get("timeout"))
+        hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        planted = os.path.join(project, "planted-secret.py")
+        # The Edit / replace events apply old_string -> new_string
+        # to the on-disk file in memory, so the file must exist with
+        # the old content for those cases to reach the check.
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write('print("hello devpeak")\n')
+        for tool_name, tool_input, want_code, label in (
+                ("write_file",
+                 {"file_path": planted,
+                  "content": 'api_key = "sk-live-%s"\n'
+                             % secrets.token_hex(24)},
+                 2, "secret"),
+                ("write_file",
+                 {"file_path": planted,
+                  "content": 'print("hello devpeak")\n'},
+                 0, "clean"),
+                ("edit",
+                 {"file_path": planted,
+                  "old_string": 'print("hello devpeak")\n',
+                  "new_string": 'api_key = "sk-live-%s"\n'
+                                % secrets.token_hex(24)},
+                 2, "edit-secret"),
+                ("replace",
+                 {"file_path": planted,
+                  "old_string": 'print("hello devpeak")\n',
+                  "new_string": 'api_key = "sk-live-%s"\n'
+                                % secrets.token_hex(24)},
+                 2, "replace-secret")):
+            event = {
+                "session_id": "fresh-install-test",
+                "transcript_path": os.path.join(project, "t.json"),
+                "cwd": project,
+                "hook_event_name": "PreToolUse",
+                "tool_name": tool_name,
+                "tool_input": tool_input,
+            }
+            code, _secs, tail = run(
+                ["python3", hook, "--qoder-hook"], project,
+                stdin_text=json.dumps(event))
+            checks["hook_qwen_%s" % label] = code
+            if code != want_code:
+                failures.append("Qwen hook exited %d for the %s %s "
+                                "event, want %d"
+                                % (code, label, tool_name, want_code))
+            if want_code == 2 and "generic-secret-assignment" not in tail:
+                failures.append("Qwen hook blocked the %s event but "
+                                "its stderr did not name the check"
+                                % label)
     elif harness["hook_mode"] == "precommit":
         # The manifest must list the whole roster — the name sets,
         # not just the counts (a manifest with the right count but
@@ -927,7 +1137,9 @@ def render_doc(results):
         "and the Kimi Code CLI golden run PASSED 2026-12-01 via "
         "LLMSwitch + Step-5-Preview (harness mechanics, not the "
         "Kimi model). Qoder CLI 1.1.103 is installed but not logged "
-        "in; Codex CLI is not logged in; Claude Code and "
+        "in; Codex CLI is logged in (ChatGPT, 2026-12-01) and its "
+        "golden run ran 2026-12-02 (loop complete, release BLOCKED on "
+        "a real validation bug, fix loop PASS 16/16); Claude Code and "
         "Antigravity CLIs are absent. For Gemini "
         "CLI the install test proves the generated view + the "
         "hook's BeforeTool JSON protocol, not a live Gemini run. "
@@ -952,6 +1164,18 @@ def render_doc(results):
             "run — Zed 1.30.2 runs headless under Xvfb but no model "
             "is configured, so the golden run is blocked on a Zed "
             "plan or an Anthropic key. ")
+    if any(row.get("harness") == "Qwen Code CLI"
+           for row in results.get("harnesses", [])):
+        not_para += (
+            "For Qwen Code the install test proves the generated "
+            "view + the hook's PreToolUse exit-code protocol, fed "
+            "Qwen-shaped events (its tools are named "
+            "write_file/edit/replace), not a live Qwen-model run — "
+            "Qwen Code CLI 0.29.1 is installed; its free OAuth tier "
+            "was discontinued 2026-04-15, so the LLMSwitch path is "
+            "the only headless one, and the golden run via LLMSwitch "
+            "ran 2026-12-02 (loop complete, release NOT green — "
+            "review NEEDS CHANGES, fix loop owed). ")
     not_para += (
         "The first win (a shipped feature in 10 minutes) is proved "
         "separately by the Phase 12 stranger test, which shipped "

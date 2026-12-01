@@ -21,6 +21,8 @@ generated views live in — one row per harness, one folder per view.
 | Kimi Code CLI (Wave 1, third) | `.kimi-code/skills/` | `.kimi-code/agents/` | `AGENTS.md` (read natively) | kimi-code/k3 / kimi-code/kimi-for-coding / kimi-code/kimi-for-coding-highspeed | `~/.kimi-code/config.toml`, PreToolUse Write/Edit |
 | Zed (Wave 1, fourth) | `.zed/skills/` | — (no agents dir) | `AGENTS.md` (read natively) | claude-opus-5.5 / claude-sonnet-4-5 / claude-haiku-5.5 | git pre-commit check (no hook mechanism) |
 | VS Code / GitHub Copilot (Wave 2, first) | `.github/skills/` | `.github/agents/` | `AGENTS.md` (read natively) | GPT-5.3-Codex / GPT-6.1 Terra / GPT-5.6 Luna | `.github/hooks/devpeak.json`, PreToolUse Write/Edit |
+
+| Qwen Code CLI (Wave 2, second) | `.qwen/skills/` | `.qwen/agents/` | `AGENTS.md` (read natively) | qwen3-coder-plus / qwen3-coder-plus / qwen3-coder-flash | `.qwen/settings.json`, PreToolUse write_file/edit/replace |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -48,6 +50,8 @@ generated views live in — one row per harness, one folder per view.
 | `adapters/kimi/` | `.kimi-code/` mapping, Kimi Code model names, `hooks-config.toml.tmpl` for the user's config (no main-file template, no commands — Kimi reads `AGENTS.md` natively and has no custom slash-command directory) |
 | `adapters/zed/` | `.zed/` mapping (skills only), Zed model names, `settings.json` template (no agents/commands/rules dirs, no hook file — Zed has none of those mechanisms; skills are the slash commands, the hook runs as a git pre-commit check) |
 | `adapters/vscode/` | `.github/` mapping, VS Code / Copilot model names, `hooks.json.tmpl` (flat PreToolUse entry), prompt-file + targeted-instruction generation (no main-file template — Copilot reads `AGENTS.md` natively) |
+
+| `adapters/qwen/` | `.qwen/` mapping, Qwen Code model names, `settings.json` template (commands are Markdown; no main-file template — Qwen reads `AGENTS.md` natively) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -334,11 +338,53 @@ machine, and the run also needs a GitHub login with a Copilot
 subscription. Proof of what was provable without them in
 `workspace/devpeak-live-tests-proof/wave2-vscode/`.
 
+### Qwen Code — why it gets its own copies
+
+Qwen Code CLI gets its own skill and agent copies on the same
+treatment Gemini CLI, Qoder CLI and Kimi Code CLI need: the
+shared `.agents/` copies start with the HTML generated header,
+and Qwen Code parses frontmatter with a regex anchored at the
+start of the file (proved from its own source,
+`packages/core/src/skills/skill-load.ts`, parseSkillContent) —
+a leading HTML comment throws "Invalid format: missing YAML
+frontmatter" and the skill is silently undiscovered. The copies
+were proved live by the golden run (2026-12-02): real Qwen Code
+CLI 0.29.1 discovered `.qwen/skills/` and followed the loop.
+Whether the shared `.agents/` copies (leading HTML header)
+would also be discovered is still untested — the run used the
+`.qwen/` copies — so the copies keep the safe treatment: the
+core files with the generated marker as a YAML comment inside
+the frontmatter, exactly like the Gemini, Qoder and Kimi
+copies. **Golden run COMPLETE 2026-12-02, release NOT green** (full loop, loans
+feature, 82/82 tests) — through LLMSwitch + Step-5-Preview, so it proves
+harness mechanics, not the Qwen model; review NEEDS CHANGES (1 blocking B1 + 3 major), fix loop owed; proof in
+`workspace/devpeak-live-tests-proof/wave2-qwen/`. Commands are
+Markdown in `.qwen/commands/` (TOML deprecated). Qwen reads
+`AGENTS.md` natively from the project root, so there is no
+`QWEN.md`. Its models are fixed names from Qwen's own source:
+strong and default map to `qwen3-coder-plus` (1M context), fast
+to `qwen3-coder-flash` (1M context) — re-check against
+`qwen --list-models` once the CLI is authenticated. Unlike
+Kimi, Qwen **binds** a model from an agent's `model:`
+frontmatter field, so the `model:` line sync writes is a real
+binding here. The hook is wired in the project's
+`.qwen/settings.json`: PreToolUse, matcher
+`write_file|edit|replace`, timeout 30 s, reusing the hook's
+`--qoder-hook` mode verbatim — Qwen's PreToolUse JSON shape and
+its exit-2-blocks protocol match Qoder's exactly; the only
+difference is the tool names, which the hook maps onto
+Write/Edit. The free OAuth tier was discontinued 2026-04-15,
+so the headless auth path is `--auth-type openai` against an
+OpenAI-compatible endpoint (LLMSwitch, or DashScope) — see
+`docs/INSTALL-QWEN-CODE.md`.
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
 `.kimi-code/`, `.zed/`, `.github/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+
+`.kimi-code/`, `.qwen/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 

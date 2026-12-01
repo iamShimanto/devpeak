@@ -1257,6 +1257,77 @@ lands after it, the matrix becomes 316 skills × 8 harnesses =
 2,528 simulated parity cells and the fresh-install test covers
 9 harness installs.
 
+## Wave 2 — VS Code/Copilot, Qwen, Trae, Kiro
+
+Wave 2 adds four more harnesses, one at a time, in the order
+VS Code/Copilot, Qwen, Trae, Kiro. Qwen Code CLI is the second.
+
+Qwen Code CLI is the second Wave 2 harness. The adapter
+(`adapters/qwen/`) maps the three tiers to fixed model names
+from Qwen's own source — strong and default to
+`qwen3-coder-plus` (1M context), fast to `qwen3-coder-flash`
+(1M context) — checked 2026-12-01 from QwenLM/qwen-code at
+HEAD `0155cf6e`, with `qwen3-coder-next` (262K) recorded as an
+alternative. Sync generates a `.qwen/` view: 316 skills, 110
+agents, 110 commands as Markdown, 35 rules, and
+`.qwen/settings.json`. Qwen reads `AGENTS.md` natively from the
+project root, so there is no `QWEN.md`.
+
+Qwen Code CLI gets its own copies on the same treatment Gemini
+CLI, Qoder CLI and Kimi Code CLI need — but proved, not
+assumed: its frontmatter parser is a regex anchored at the
+start of the file (`packages/core/src/skills/skill-load.ts`),
+so a leading HTML comment throws "Invalid format: missing YAML
+frontmatter". The copies carry the generated marker as a YAML
+comment inside the frontmatter (the file still starts with
+`---`), exactly like the other three. Commands are Markdown
+(TOML deprecated). The eval matrix grows with it: 316 skills ×
+7 harnesses, 2,212 simulated parity cells, and
+`eval_matrix.py` checks the Qwen copy against exactly what
+sync writes, with a studio test asserting the two agree — the
+test uses Qwen's own regex, not Gemini's.
+
+The hook is wired in the project's `.qwen/settings.json`:
+PreToolUse on `write_file|edit|replace` to
+`core/hooks/studio-check.py --qoder-hook`, reused verbatim:
+Qwen's PreToolUse JSON shape and its exit-2-blocks protocol
+match Qoder's exactly. The one difference is the tool names —
+Qwen's tools are `write_file` / `edit` / `replace`, and the
+hook maps them onto Write/Edit before the dispatch (a 2-line
+alias plus doc lines: the hook grows 1,047 → 1,056 lines, the
+split decision still open). The fresh-install test proves the
+wiring the harness actually uses: the settings parse as JSON
+with context `["QWEN.md", "AGENTS.md"]`, model
+`qwen3-coder-plus`, matcher `write_file|edit|replace`, timeout
+30 s, and Qwen-shaped events are blocked or allowed exactly
+like Qoder's — planted-secret write_file exits 2, clean
+write_file exits 0, edit / replace carrying the secret in
+`new_string` exit 2 — plus the Qoder Write/Edit regression.
+The same step fixed two real things in the fresh-install test:
+the sync-drift list never covered `.zed/` (it now covers
+`.zed` and `.qwen`), and the clean-checkout failure message
+was checked and already prints both stdout and stderr
+(verified, not changed). Discovery is proved live by the golden
+run: real Qwen Code CLI 0.29.1 discovered the `.qwen/` skills
+and followed the loop; the hook's live block was NOT proved the
+same run (split — the model refused the secret write before the
+tool call, so the hook never saw a live PreToolUse event; the
+script-level proof stands).
+
+The golden run ran 2026-12-02 through LLMSwitch +
+Step-5-Preview — loop complete, 82/82 tests, but the release is
+NOT green (review NEEDS CHANGES, 1 blocking B1 + 3 major; fix
+loop owed); harness mechanics proved, NOT the Qwen model.
+(Sir chose the LLMSwitch path; the free OAuth tier was
+discontinued 2026-04-15, so `--auth-type openai` against an
+OpenAI-compatible endpoint is the only headless path.) The
+run's evidence lives in
+`workspace/devpeak-live-tests-proof/wave2-qwen/` (PROOF-LOG.md
+GOLDEN RUN section + `golden-run/` prompts, transcripts, relay
+log, run tooling, loans repo). A run on a real Qwen model
+still needs a Coding Plan subscription or a Qwen/DashScope API
+key, which Sir has not ordered.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +

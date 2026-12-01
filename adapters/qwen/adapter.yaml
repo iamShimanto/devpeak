@@ -1,0 +1,96 @@
+# DevPeak adapter for Qwen Code CLI.
+# Thin translation only: folder mapping, model names, hook wiring.
+# The words inside every agent and skill live in core/ and never change here.
+harness: qwen-code
+display_name: Qwen Code CLI
+version: "0.1.0"
+skills_dir: .qwen/skills
+agents_dir: .qwen/agents
+commands_dir: .qwen/commands
+rules_dir: .qwen/rules
+settings_file: .qwen/settings.json
+main_file: AGENTS.md
+shared_constitution: AGENTS.md
+models_file: models.yaml
+hooks_template: hooks-settings.json.tmpl
+notes:
+  - Qwen Code reads AGENTS.md natively from the project root, so
+    there is no QWEN.md: the shared constitution IS the Qwen main
+    file. Rules live in `.qwen/rules/` alongside it. The settings
+    template states the default context explicitly
+    (context.fileName: ["QWEN.md", "AGENTS.md"]) so a user's own
+    QWEN.md keeps loading too (packages/core/src/utils/
+    memory-constants.ts: the default is [QWEN.md, AGENTS.md]).
+  - Skills are COPIED into .qwen/skills/ — the shared
+    .agents/skills/ view cannot be assumed to serve Qwen Code,
+    because every file there starts with the HTML generated header
+    and Qwen Code parses frontmatter with a regex anchored at the
+    start of the file (packages/core/src/skills/skill-load.ts,
+    parseSkillContent: /^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$/ —
+    a leading HTML comment throws "Invalid format: missing YAML
+    frontmatter"). The same failure class as Gemini CLI, proved
+    from Qwen's own source at HEAD 0155cf6e (2026-12-01); the
+    installed CLI 0.29.1 has since read the copies live (golden
+    run, 2026-12-02 — see docs/INSTALL-QWEN-CODE.md). The copies
+    carry the generated marker as a YAML comment inside the
+    frontmatter — the file still starts with `---`, the marker
+    stays inside the first five lines for the hook's
+    generated-file check, and the YAML parser ignores comments.
+    Sync owns both copies; the parity eval checks the Qwen copy
+    against core/ with that one comment line accounted for.
+    Agents get the same treatment; rules are plain Markdown with
+    no frontmatter, so they carry the HTML header like the shared
+    view.
+  - Commands are Markdown files in `.qwen/commands/` (one per
+    command, optional YAML frontmatter with description /
+    argument-hint; the body is the prompt, `$ARGUMENTS` inserts
+    arguments). TOML commands are deprecated but still supported
+    (official docs, 1.x) — the studio ships Markdown only. The
+    command files carry the same YAML-comment marker.
+  - Agents live in .qwen/agents/<name>.md with frontmatter
+    (name, description, whenToUse, tools, subagents), resolved
+    from the core model_tier by models.yaml, with the same
+    YAML-comment marker inside the frontmatter. Unlike Kimi Code
+    (which ignores unknown frontmatter fields), Qwen Code BINDS
+    a model from the agent's `model:` field — the docs say
+    "Model selection; `inherit` follows the parent model when
+    the agent starts"; also `fast`, a model ID, or
+    `authType:modelId` — so the `model:` line sync writes is a
+    real binding here, not just parity. Subagents are native:
+    the main agent dispatches them by name.
+  - Rules live in `.qwen/rules/` as Markdown files; a rule with
+    a `paths:` list of globs in its frontmatter stays out of the
+    prompt until the agent reads or edits a matching file.
+  - The secret-scan hook (core/hooks/studio-check.py) is wired
+    in the project's `.qwen/settings.json`: hooks.PreToolUse,
+    matcher `write_file|edit|replace`, timeout 30 s, reusing the
+    hook's `--qoder-hook` mode — Qwen's PreToolUse JSON shape
+    (session_id, transcript_path, cwd, hook_event_name,
+    tool_name, tool_input) and its exit-code protocol (exit 2
+    blocks, stderr is the reason; exit 0 allows; other nonzero
+    is a non-blocking error) match Qoder's exactly. One
+    difference the hook had to absorb: Qwen's tools are named
+    `write_file` / `edit` (and `replace`, the legacy edit name)
+    — the hook's --qoder-hook mode maps them onto Write/Edit
+    (packages/core/src/tools/tool-names.ts, checked 2026-12-01).
+    Qwen's write_file takes `file_path` + `content`; edit takes
+    `file_path`, `old_string`, `new_string` (+ `replace_all`).
+    The matcher splits on unescaped `|` (hook-matcher.ts), so
+    `write_file|edit|replace` matches exactly the three tool
+    names. The hook timeout is in SECONDS (settingsSchema.ts;
+    a value of 1000 or more is read as legacy milliseconds).
+  - Qwen Code CLI 0.29.1 IS installed on the build machine
+    (2026-12-02, Sir's go, `npm install -g @qwen-code/qwen-code`,
+    Node 24.22.1). Auth: the free OAuth tier was discontinued
+    2026-04-15 (the CLI says so itself) — the golden run used
+    Sir's LLMSwitch gateway (OpenAI-compatible) with
+    `--auth-type openai` + `OPENAI_API_KEY` / `OPENAI_BASE_URL`
+    / `OPENAI_MODEL` through a local recording relay; that run
+    proves harness mechanics, NOT the Qwen model. A run on a
+    real Qwen model needs a Coding Plan subscription or a
+    Qwen/DashScope API key, which Sir has not ordered. See
+    docs/INSTALL-QWEN-CODE.md. Do not fake the run.
+  - MCP lives at .qwen/mcp.json in a project (or
+    ~/.qwen/mcp.json); the studio ships no MCP servers, so the
+    view carries none. Telemetry defaults to on; the studio
+    does not set it.
