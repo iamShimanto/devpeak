@@ -17,8 +17,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:security-lead | Owns the compliance verdict. |
-| 2 | skill:security-review | Runs the security-review flow against the baselines. |
+| 1 | agent:compliance-engineer | Owns the compliance verdict. |
+| 2 | skill:compliance-check | Checks each applicable rule with evidence; gaps get a fix and an owner. |
+| 3 | skill:privacy-audit | Traces personal data end to end where the feature touches it. |
 
 ## Inputs
 

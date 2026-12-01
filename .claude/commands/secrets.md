@@ -17,8 +17,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:security-lead | Owns the secrets verdict: what counts as a secret and what happens next. |
-| 2 | skill:security-review | Runs the security-review flow on what the sweep finds. |
+| 1 | agent:secrets-engineer | Owns the sweep and every rotation plan. |
+| 2 | skill:secrets-audit | Sweeps code, logs, tests, config, and history; each find gets a rotation plan, never a value. |
+| 3 | skill:security-review | Reviews the sweep for gaps before the verdict. |
 
 ## Inputs
 

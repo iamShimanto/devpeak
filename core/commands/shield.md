@@ -16,12 +16,14 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:security-lead | Owns the PeakShield policy and the verdict. |
-| 2 | skill:security-review | Runs the security-review flow on what Shield flags. |
+| 1 | agent:shield-engineer | Runs the scanner: `python3 scripts/peak_shield.py`, or `--project <path>` for a user project. |
+| 2 | skill:shield-scan | Triages every finding: fix, or a written, dated, owned exception. |
+| 3 | agent:security-director | Owns the verdict: PASS, or BLOCKED with the findings. |
 
 ## Inputs
 
 - The change, or the studio repo itself.
+- A user project path, scanned with `--project <path>` — the same checks as the studio scan.
 - The PeakShield scan in scripts/peak_shield.py.
 
 ## Done output
@@ -37,3 +39,4 @@ Done: Shield printed — 0 BLOCK, 0 WARN, or every finding listed with its fix.
 - [ ] The scan ran over the full file set, not a sample.
 - [ ] A red Shield result blocks the release; no tag ships on red.
 - [ ] Every finding names its file and its fix.
+- [ ] The fixture suite passes, so the scanner itself still catches what it must.

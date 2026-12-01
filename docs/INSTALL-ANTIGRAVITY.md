@@ -19,9 +19,21 @@ Antigravity shares the `.agents/` view with Codex and reads the shared
    cp AGENTS.md <your-project>/
    ```
 
-3. Open your project in Antigravity.
+3. Check the provenance record before installing: every skill lists its
+   author, licence, golden run, static eval, and harness limits in
+   `core/shield/PROVENANCE.md`, and the record must match the skills on
+   disk:
 
-4. Check the wiring:
+   ```bash
+   python3 scripts/peak_shield.py --check-provenance
+   ```
+
+   If the check fails, do not install — the record and the skills have
+   drifted, and something in the copy is not what it claims to be.
+
+4. Open your project in Antigravity.
+
+5. Check the wiring:
    - `.agents/skills/` holds the skills, copied unchanged from `core/`.
    - `.agents/agents/` holds the agents. The `strong` tier maps to
      `model: pro`; every other tier maps to `model: inherit`, so the

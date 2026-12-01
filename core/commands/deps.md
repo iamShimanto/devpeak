@@ -16,8 +16,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:security-lead | Owns the dependency verdict: what must change and by when. |
-| 2 | skill:security-review | Turns the audit into reviewable findings. |
+| 1 | agent:dependency-auditor | Owns the dependency verdict: what must change and by when. |
+| 2 | skill:dependency-audit | Audits vulnerable, unpinned, and unused packages, each with a fix and a date. |
+| 3 | skill:supply-chain-audit | Checks the lockfile and the package sources behind the list. |
 
 ## Inputs
 

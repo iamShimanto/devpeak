@@ -16,8 +16,9 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:security-lead | Owns the threat model: assets, actors, mitigations. |
-| 2 | skill:security-review | Turns the model into reviewable findings. |
+| 1 | agent:security-auditor | Owns the threat model: assets, actors, mitigations. |
+| 2 | skill:threat-model | Builds the model: assets, actors, entry points, mitigations, accepted risks. |
+| 3 | skill:security-review | Turns the model into reviewable findings. |
 
 ## Inputs
 

@@ -28,7 +28,9 @@ It also runs, as subprocesses, scripts/validate_core.py,
 scripts/sync_harnesses.py twice (comparing md5 hashes of the
 generated views .claude/, .agents/ and .codex-plugin/ to prove
 zero drift), core/hooks/studio-check.py over the repo, and
-scripts/peak_shield.py (without --write-provenance).
+scripts/peak_shield.py (without --write-provenance), plus the Shield
+fixture suite (--test-fixtures), the provenance check
+(--check-provenance), and a per-skill provenance coverage check.
 
 This is a STATIC eval, stated honestly: it proves structure,
 references and drift, not that a skill performs well when a real
@@ -389,6 +391,49 @@ def main():
     if ok:
         print("EVAL global: PASS (peak_memory.py self-test)")
     global_ok = global_ok and ok
+
+    ok, _out = run_step("peak_shield.py --test-fixtures",
+                        [sys.executable, PEAK_SHIELD, "--test-fixtures"])
+    if ok:
+        print("EVAL global: PASS (peak_shield.py --test-fixtures)")
+    global_ok = global_ok and ok
+
+    ok, _out = run_step("peak_shield.py --check-provenance",
+                        [sys.executable, PEAK_SHIELD, "--check-provenance"])
+    if ok:
+        print("EVAL global: PASS (peak_shield.py --check-provenance)")
+    global_ok = global_ok and ok
+
+    # Provenance coverage: every skill on disk has a complete row
+    # (author, licence, golden run, static eval, harness limits).
+    provenance_path = os.path.join(ROOT, "core", "shield", "PROVENANCE.md")
+    if not os.path.isfile(provenance_path):
+        print("EVAL global: FAIL (core/shield/PROVENANCE.md is missing)")
+        global_ok = False
+    else:
+        rows = {}
+        for line in read_text(provenance_path).splitlines():
+            if not line.startswith("| "):
+                continue
+            cells = [c.strip() for c in line.split("|")[1:-1]]
+            if len(cells) == 6 and cells[0] not in ("Skill", "---"):
+                rows[cells[0]] = cells
+        on_disk = {d for d in os.listdir(CORE_SKILLS)
+                   if os.path.isdir(os.path.join(CORE_SKILLS, d))}
+        missing = sorted(on_disk - set(rows))
+        empty = sorted(n for n, c in rows.items()
+                       if any(not cell for cell in c))
+        if missing:
+            print("EVAL global: FAIL (provenance has no row for: %s)"
+                  % ", ".join(missing))
+            global_ok = False
+        elif empty:
+            print("EVAL global: FAIL (provenance rows with an empty "
+                  "column: %s)" % ", ".join(empty))
+            global_ok = False
+        else:
+            print("EVAL global: PASS (provenance covers all %d skills)"
+                  % len(on_disk))
 
     print("EVALS: %d/%d skills passed" % (passed, total))
     if failures:

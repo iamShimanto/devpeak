@@ -17,6 +17,12 @@ Checks:
     inputs / done-output sections and a done-checklist; every agent: /
     skill: named in its Chain section exists in core/; and
     core/commands/INDEX.md lists exactly the command files on disk
+  - PeakShield is complete: the 18 Security-family skills and the 7
+    security agents exist, core/shield/PROVENANCE.md lists every
+    skill on disk with all six provenance columns filled, and the
+    release gate is wired (the /release command chains shield-scan,
+    and the release-standards rule states that a red Shield result
+    blocks the tag)
   - Peak Memory is well formed: core/memory/FORMAT.md and
     core/memory/instinct-schema.md exist with the sections and fields the
     format promises, the 6 memory templates exist with when-to-use notes,
@@ -56,6 +62,19 @@ MEMORY_TEMPLATES = ("session-summary.md", "project-memory.md",
 INSTINCT_SCHEMA_FIELDS = ("id", "rule", "evidence", "status",
                           "proposed-by", "decided-by", "applies-to",
                           "supersedes")
+
+SECURITY_SKILLS = (
+    "threat-model", "auth-audit", "secrets-audit", "dependency-audit",
+    "shield-scan", "pentest-prep", "compliance-check", "incident-plan",
+    "permission-audit", "mcp-audit", "prompt-injection-review",
+    "supply-chain-audit", "licence-audit", "privacy-audit",
+    "input-validation-audit", "session-audit", "encryption-audit",
+    "incident-response")
+SECURITY_AGENTS = (
+    "security-director", "security-auditor", "pentest-engineer",
+    "secrets-engineer", "dependency-auditor", "compliance-engineer",
+    "shield-engineer")
+PROVENANCE_PATH = os.path.join(CORE, "shield", "PROVENANCE.md")
 
 VALID_GROUPS = {"start-plan", "build", "quality", "security", "ship",
                 "memory-docs", "team"}
@@ -307,6 +326,66 @@ class Checker:
         nxt = re.search(r"(?m)^#{1,6}\s+\S", rest)
         return rest[:nxt.start()] if nxt else rest
 
+    # ------------------------------------------------------------ shield
+    def check_shield(self):
+        """PeakShield completeness: Security family, security agents,
+        provenance record, and the release gate."""
+        for name in SECURITY_SKILLS:
+            skill_path = os.path.join(CORE_SKILLS, name, "SKILL.md")
+            if not os.path.isfile(skill_path):
+                self.fail("Security family is missing skill %r" % name)
+        for name in SECURITY_AGENTS:
+            agent_path = os.path.join(CORE_AGENTS, name + ".md")
+            if not os.path.isfile(agent_path):
+                self.fail("Security roster is missing agent %r" % name)
+        if not os.path.isfile(PROVENANCE_PATH):
+            self.fail("core/shield/PROVENANCE.md is missing — run "
+                      "scripts/peak_shield.py --write-provenance")
+            return
+        rows = {}
+        for line in read_text(PROVENANCE_PATH).splitlines():
+            if not line.startswith("| "):
+                continue
+            cells = [cell.strip() for cell in line.split("|")[1:-1]]
+            if len(cells) != 6 or cells[0] in ("Skill", "---"):
+                continue
+            rows[cells[0]] = cells
+        on_disk = {d for d in os.listdir(CORE_SKILLS)
+                   if os.path.isdir(os.path.join(CORE_SKILLS, d))}
+        for name in sorted(on_disk - set(rows)):
+            self.fail("core/shield/PROVENANCE.md has no row for skill "
+                      "%r" % name)
+        for name in sorted(set(rows) - on_disk):
+            self.fail("core/shield/PROVENANCE.md lists skill %r, which "
+                      "does not exist on disk" % name)
+        for name, cells in sorted(rows.items()):
+            if any(not cell for cell in cells):
+                self.fail("core/shield/PROVENANCE.md row for skill %r "
+                          "has an empty column" % name)
+            if cells[4] not in ("PASS", "FAIL", "not run"):
+                self.fail("core/shield/PROVENANCE.md row for skill %r: "
+                          "static eval %r is not PASS/FAIL/not run"
+                          % (name, cells[4]))
+            if cells[3] not in ("yes", "no"):
+                self.fail("core/shield/PROVENANCE.md row for skill %r: "
+                          "golden run %r is not yes/no" % (name, cells[3]))
+        release_path = os.path.join(CORE_COMMANDS, "release.md")
+        if os.path.isfile(release_path):
+            _fm, body = parse_frontmatter(read_text(release_path))
+            chain = self.chain_section(body)
+            if "skill:shield-scan" not in chain:
+                self.fail("core/commands/release.md: the release gate "
+                          "is missing — its Chain must name "
+                          "skill:shield-scan")
+        rule_path = os.path.join(CORE_RULES, "release-standards.md")
+        if os.path.isfile(rule_path):
+            rule_text = read_text(rule_path)
+            if "Release gate" not in rule_text \
+                    or "blocks the tag" not in rule_text:
+                self.fail("core/rules/release-standards.md: the release "
+                          "gate is not stated — it must say a red Shield "
+                          "result blocks the tag")
+
     # ----------------------------------------------------------- memory
     def check_memory(self):
         """Peak Memory format, instinct schema, templates, examples."""
@@ -454,6 +533,7 @@ class Checker:
         self.check_skills()
         self.check_rules()
         self.check_commands()
+        self.check_shield()
         self.check_memory()
         self.check_no_model_names()
         self.check_names()

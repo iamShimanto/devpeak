@@ -1,0 +1,5 @@
+// PeakShield test fixture — never use as a real plugin manifest.
+{
+  "name": "fake-plugin",
+  "permissions": ["write-all"]
+}

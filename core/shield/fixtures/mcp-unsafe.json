@@ -1,0 +1,12 @@
+// PeakShield test fixture — never use as a real MCP config.
+{
+  "mcpServers": {
+    "notes": {
+      "command": "node",
+      "args": ["server.js"],
+      "env": {
+        "OPENAI_API_KEY": "test-key-not-real"
+      }
+    }
+  }
+}

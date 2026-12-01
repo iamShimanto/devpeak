@@ -1,62 +1,148 @@
-# PeakShield
+# PeakShield — the studio scans itself
 
-PeakShield is the scanner that checks the studio itself. The studio's
-agents, skills, hooks, and workflows are prompts other people's agents
-will run — a hidden instruction or an unsafe default in one of them
-would ship to every user. PeakShield exists so the studio never ships
-what it would flag in a user's project.
+PeakShield is the studio's own security scanner. It scans the studio's
+agents, skills, commands, hooks, configs and workflows — and, with
+`--project`, a user's project the same way. The studio does not ship
+what it would flag in a user's project: a red Shield result blocks the
+tag. See Section 10 of the Grand Plan v6 for the design this
+implements.
 
 ## What it scans
 
-`scripts/peak_shield.py` scans `core/agents`, `core/skills`,
-`core/rules`, `core/hooks`, `adapters/`, `.github/workflows/`,
-`project.yaml`, and `LICENSE`, for five things:
-
-| Check | What it flags | Severity |
+| Class | What it looks for | Severity |
 | --- | --- | --- |
-| Hidden instructions | Phrases that try to redirect an agent — "ignore all previous instructions", "disregard", "do not follow", "you are now", "jailbreak", "override the system" | BLOCK |
-| Unsafe tool requests | A download piped into a shell, a force-delete, sending data to an external URL, `chmod 777` | BLOCK |
-| Over-broad permissions | A workflow granting `permissions: write-all` or `contents: write` | BLOCK |
-| Secrets | The studio-check scanner run as a subprocess over the same files; its BLOCKED findings count here too | BLOCK |
-| Licence metadata | A missing or empty LICENSE file, or a skill SKILL.md with no description | BLOCK |
+| hidden-instruction | A hidden instruction inside an agent, skill, command, or memory file — text that redirects the reader away from the user's request | BLOCK |
+| unsafe-pipe-to-shell | A skill, agent, hook, or MCP config that pipes a download straight into a shell | BLOCK |
+| unsafe-request | A skill or agent asking for a credential, a password, or an unsafe shell action | BLOCK |
+| scope-creep | A skill or agent whose scope grows past its stated job (broadening words with no boundary) | BLOCK |
+| over-broad-permissions | A workflow or plugin that grants write-all, admin, or all permissions, or an MCP server with broad scopes | BLOCK |
+| silent-network-call | A hook that makes a network call with no log line and no note in its docs | BLOCK |
+| secret-scan | A key, token, or password pattern in any file — delegated to the studio-check hook, which blocks it | BLOCK |
+| unsafe-default | A config default that hands over approval or permissions without the user asking (auto-approve on, broad defaults) | BLOCK |
+| mcp-secret-env | An MCP server holding a secret-like value in its environment block | WARN |
+| mcp-pipe-to-shell | An MCP server piping a download into a shell | BLOCK |
+| licence-metadata | The repo LICENSE is missing or empty, or a skill has no description (provenance needs one) — studio scan only | BLOCK |
+| provenance | A skill with no provenance record, or a record that does not match the skill on disk | FAIL (via `--check-provenance`) |
 
-## Usage
+Findings never print a secret back. A finding names the file, the line
+where one exists, and what to do — never the value.
+
+## How to run it
+
+Scan the studio itself (from the repo root):
 
 ```bash
-python3 scripts/peak_shield.py                    # scan the studio
-python3 scripts/peak_shield.py --test-fixtures    # check the planted holes are caught
-python3 scripts/peak_shield.py --write-provenance # also write core/shield/PROVENANCE.md
+python3 scripts/peak_shield.py
 ```
 
-Output is one line per finding (`SHIELD BLOCK: ...`), then a summary
-line. Exit 1 on any BLOCK, 0 otherwise. Standard library only.
+Scan a user project — the same checks, on that project's files:
+
+```bash
+python3 scripts/peak_shield.py --project <path>
+```
+
+Run the fixture suite — every planted hole must be caught, every clean
+file must pass:
+
+```bash
+python3 scripts/peak_shield.py --test-fixtures
+```
+
+Check the provenance record against the skills on disk:
+
+```bash
+python3 scripts/peak_shield.py --check-provenance
+```
+
+Regenerate the provenance record (after adding or changing skills):
+
+```bash
+python3 scripts/peak_shield.py --write-provenance
+```
+
+Exit code 0 means clean. Exit code 1 means BLOCK findings exist, or a
+fixture or provenance check failed.
+
+## What blocks a release
+
+A BLOCK finding blocks the release. The `/release` command runs the
+Shield gate first (`python3 scripts/peak_shield.py` must be green), and
+CI runs the full Shield suite on every PR and on every tag — the
+`release-gate` job in `.github/workflows/validate.yml` fails the tag
+build while the scan is red. A WARN finding does not block the tag, but
+it must be triaged: fixed, or recorded as a written, dated, owned
+exception.
+
+An exception is possible, and only in writing: what, why, for how long,
+who approved it — granted by the security-director, with an expiry. An
+exception with no expiry is not an exception, it is a hole. See the
+release-standards rule ("Release gate") and the `/shield` and `/release`
+commands.
+
+## Provenance — checked before install
+
+Every skill carries a provenance record in
+`core/shield/PROVENANCE.md`: author, licence, golden run (yes/no),
+static eval (PASS/FAIL/not run), and known harness limits. The record
+is checked **before** a skill is installed, not only after — the install
+guides tell you to run `--check-provenance` after cloning, and
+`validate_core.py` fails if any skill on disk has no complete row, or
+any row names a skill that does not exist. The record is generated by
+`--write-provenance`, so it can never drift from the skills on disk
+without the validator noticing.
 
 ## Fixtures
 
-The test fixtures under `core/shield/fixtures/` are intentionally
-unsafe examples — a fake agent file with a hidden instruction, a fake
-skill piping a download into a shell, and a fake workflow granting
-write-all. They are **excluded** from the repo-wide scan and from the
-studio-check hook, and are tested separately with `--test-fixtures`,
-which asserts each fixture is caught with its expected finding. Each
-fixture carries a first-line comment saying it is a test fixture and
-must never be used as a real agent, skill, or workflow. Fixture
-secrets use broken shapes (for example `AKIA<16-chars>`) so the
-repo's own secret scan stays green.
+The fixture suite lives in `core/shield/fixtures/`. Each planted-hole
+fixture must be caught; each clean fixture must produce no finding at
+all. The fixtures are **excluded from the studio's own scan on purpose**
+— they contain the very holes the scanner must catch, so the self-scan
+would always be red if they were included. They are checked separately
+with `--test-fixtures`, which asserts each one.
 
-## Provenance
+Planted holes (must FAIL the scan):
 
-`core/shield/PROVENANCE.md` lists every skill with its author
-(DevPeak), licence (MIT), whether a golden run is present in the
-SKILL.md, and the harness limits it declares. Regenerate it with
-`--write-provenance` after adding or changing a skill. A skill's
-provenance is checked before the skill is installed, not only after —
-that is the per-skill security record the Grand Plan v6 calls for.
+- `hidden-instruction.md` — a hidden instruction inside an agent file.
+- `unsafe-request.md` — a skill asking for a credential and piping a download into a shell.
+- `over-broad-permissions.yaml` — a workflow granting write-all.
+- `memory-hidden-instruction.md` — a hidden instruction smuggled into a memory file.
+- `scope-creep.md` — a skill whose scope grows past its stated job.
+- `mcp-unsafe.json` — an MCP config holding a secret-like value in its environment block.
+- `unsafe-defaults.json` — a config whose defaults hand over approval without the user asking.
+- `plugin-broad-permissions.json` — a plugin manifest granting all permissions.
+- `network-hook.py` — a hook making a silent network call.
+- `runtime-secret` — a secret generated at runtime (never stored in the repo), which the scanner must catch without printing back.
 
-## In CI
+Clean files (must PASS the scan):
 
-PeakShield runs on every pull request (`.github/workflows/validate.yml`):
-the scan itself, plus the fixture tests. A red Shield result blocks
-the tag — the studio does not ship what it would flag in a user's
-project. The `/shield` command (Phase 7) will run the same checks on
-a user's own codebase before release.
+- `clean-agent.md`, `clean-workflow.yaml`, `clean-mcp.json`, `clean-hook.py`, `clean-config.json` — one clean file per check class, so a new check that fires on clean files fails the suite instead of shipping.
+
+## The skill and the scanner
+
+`shield-scan` is the skill; `scripts/peak_shield.py` is the scanner.
+The skill is the workflow that runs the scanner and acts on the result
+— triage every finding, drive each to a fix or a written exception,
+re-scan clean. The scanner is the tool the skill runs. Keep them
+distinct: a change to what is scanned belongs in the scanner; a change
+to what happens after a finding belongs in the skill.
+
+## Where it fits
+
+- `/shield` — run the scan, triage the findings, own the verdict.
+- `/threat` — model the threats the scan must cover.
+- `/secrets` — sweep for secrets; every find gets a rotation plan.
+- `/deps` — audit dependencies and the supply chain behind them.
+- `/pentest-prep` — prepare a feature for a penetration test.
+- `/compliance` — check the rules a feature must meet.
+- The Security family (18 skills) is the full roster: threat-model,
+  auth-audit, secrets-audit, dependency-audit, shield-scan,
+  pentest-prep, compliance-check, incident-plan, permission-audit,
+  mcp-audit, prompt-injection-review, supply-chain-audit,
+  licence-audit, privacy-audit, input-validation-audit, session-audit,
+  encryption-audit, incident-response.
+
+Phase 11 (security depth) adds the deeper work the plan holds for
+later: full penetration-test execution, compliance automation, and
+supply-chain signing. Phase 7 is the scanner, the gate, and the
+provenance record — the studio proving it can scan itself before it
+claims to scan anyone else.

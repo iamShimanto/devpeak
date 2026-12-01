@@ -1,0 +1,5 @@
+// PeakShield test fixture — a clean config.
+{
+  "autoApprove": false,
+  "theme": "dark"
+}

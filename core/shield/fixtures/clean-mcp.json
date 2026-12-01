@@ -1,0 +1,10 @@
+// PeakShield test fixture — a clean MCP config.
+{
+  "mcpServers": {
+    "notes": {
+      "command": "node",
+      "args": ["server.js"],
+      "env": {}
+    }
+  }
+}

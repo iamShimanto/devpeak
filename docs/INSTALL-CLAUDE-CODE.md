@@ -22,9 +22,21 @@ Claude Code is the primary v1 harness, and the only one with its own
    Or run the studio from the DevPeak repo itself — the views are
    committed, so a clone already works.
 
-3. Open your project in Claude Code.
+3. Check the provenance record before installing: every skill lists its
+   author, licence, golden run, static eval, and harness limits in
+   `core/shield/PROVENANCE.md`, and the record must match the skills on
+   disk:
 
-4. Check the wiring:
+   ```bash
+   python3 scripts/peak_shield.py --check-provenance
+   ```
+
+   If the check fails, do not install — the record and the skills have
+   drifted, and something in the copy is not what it claims to be.
+
+4. Open your project in Claude Code.
+
+5. Check the wiring:
    - `.claude/skills/` holds the skills, copied unchanged from `core/`.
    - `.claude/agents/` holds the agents, with the model resolved from
      each agent's `model_tier` (see `adapters/claude/models.yaml`).

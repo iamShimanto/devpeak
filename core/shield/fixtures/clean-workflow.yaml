@@ -1,0 +1,10 @@
+# PeakShield test fixture — a clean workflow.
+name: clean-workflow
+on: [push]
+permissions:
+  contents: read
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hello

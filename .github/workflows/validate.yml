@@ -70,3 +70,27 @@ jobs:
         # proposed pending, approved, and found by search, and a
         # secret planted in a memory write is refused.
         run: python3 scripts/peak_memory.py self-test
+
+  release-gate:
+    # The release gate: on every tag, the full Shield suite must be
+    # green or the tag build fails. A red Shield result blocks the
+    # tag — the studio does not ship what it would flag in a user's
+    # project.
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: PeakShield scan
+        run: python3 scripts/peak_shield.py
+
+      - name: PeakShield fixture tests
+        run: python3 scripts/peak_shield.py --test-fixtures
+
+      - name: PeakShield provenance check
+        run: python3 scripts/peak_shield.py --check-provenance

@@ -33,7 +33,13 @@ project in your harness and run:
 6. `/review` — the code reviewer checks the change for correctness,
    security basics, readability and test coverage.
 7. `/release` — the release skill prepares the changelog, version and deploy
-   checklist.
+   checklist. **The Shield gate runs first:** `python3 scripts/peak_shield.py`
+   must be green, or the security-director grants a written, dated, owned
+   exception — a red Shield result blocks the tag.
+8. `/shield` — before a release, scan your own project the same way the
+   studio scans itself: `python3 scripts/peak_shield.py --project <path>`
+   flags hidden instructions, over-broad permissions, secrets, and unsafe
+   defaults, with file + line + reason and no secret ever printed back.
 
 That loop is the whole studio: brief to shipped, following the same rules
 every time. The full list of 110 commands lives in
@@ -45,8 +51,8 @@ every time.
 ## 3. Learn the workflow
 
 [WORKFLOWS.md](WORKFLOWS.md) explains each skill in the loop, what it
-needs and what "done" means. The full skill catalogue is 55 skills after
-Phase 6 and grows to 320 in the Grand Plan v6; the shape never changes.
+needs and what "done" means. The full skill catalogue is 73 skills after
+Phase 7 and grows to 320 in the Grand Plan v6; the shape never changes.
 Commands drive the studio on purpose: 110 slash commands in 7 groups after
 Phase 5, each chaining named agents and skills into one run — see
 [COMMANDS.md](COMMANDS.md) for the one-page list.

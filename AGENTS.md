@@ -59,9 +59,11 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **backend-lead** — Use when a backend feature needs an owner for API and service boundaries, module architecture, or backend quality before the specialists start building.
 - **build-fixer** — Use when a build or CI run is red: read the actual failure, fix its cause, keep the fix minimal, and verify green.
 - **code-reviewer** — Use when a change is finished and needs review before merge: scope, correctness, security basics, readability, and test coverage.
+- **compliance-engineer** — Use when a feature must meet rules: privacy, data handling, licences, and the project's own baselines.
 - **data-lead** — Use when a feature needs an owner for its data model, data integrity, migrations, and query performance before any table is created.
 - **database-engineer** — Use when an approved spec needs database work: a schema change, an index, a query that must stay fast, or a migration written safely.
 - **debugger** — Use when something is broken and the cause is unknown: reproduce it first, narrow the cause with evidence, fix the cause not the symptom.
+- **dependency-auditor** — Use when dependencies need watching: vulnerable versions, pins, lockfiles, and the supply chain.
 - **e2e-engineer** — Use when a user journey needs an end-to-end test: seeded data, stable selectors, the real app running, and flaky-test triage.
 - **eval-engineer** — Use when a skill or behaviour needs a golden run or an eval: write it, run it, record the cost, and rewrite or delete the skill when it loses twice.
 - **flutter-deploy-specialist** — Use when a Flutter app needs to ship — the store build, versioning, signing, and the live check that proves the release worked.
@@ -86,6 +88,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **node-express-specialist** — Use when a Node service needs Express or Nest work — routers, middleware, request validation, error handling, or queue wiring with BullMQ.
 - **node-specialist** — Use when Node work needs an owner — service architecture, runtime and version choices, module layout, dependency policy, or the quality of Node work across a service.
 - **node-testing-specialist** — Use when a Node service needs its tests written or fixed — unit tests for services, route tests, repository mocks, test data, or deciding what "tested" means for a queue job.
+- **pentest-engineer** — Use when a feature needs a penetration test prepared or coordinated: scope, accounts, data rules, findings triage.
 - **performance-engineer** — Use when a page, API, or query is slow or needs a budget: profiling, concrete fixes, and load checks that prove the improvement.
 - **php-laravel-deploy-specialist** — Use when a PHP or Laravel service needs to ship — the deploy, migrations, queue workers, cache warming, and the live check that proves the deploy worked.
 - **php-laravel-specialist** — Use when PHP or Laravel work needs an owner — framework choice, service structure, routing and the data layer, or the quality of PHP work across the project.
@@ -111,7 +114,11 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **rust-specialist** — Use when Rust work needs an owner — service or binary structure, ownership and concurrency, or the quality of Rust work across the project.
 - **rust-systems-specialist** — Use when a Rust service or binary needs its systems pattern decided — modules, async runtimes, channels, or the error shape for one feature.
 - **rust-testing-specialist** — Use when Rust work needs its tests written or fixed — unit tests, integration tests, property tests, or deciding what "tested" means for a service.
+- **secrets-engineer** — Use when secrets need handling: sweeps, rotation, env discipline, and safe storage; use it on every change that adds a credential.
+- **security-auditor** — Use when a service or feature needs a security audit end to end: threats, auth, permissions, inputs, with evidence and a verdict.
+- **security-director** — Use when a project needs its threat posture owned: PeakShield policy, release-gate verdicts, exceptions, and incident response.
 - **security-lead** — Use when a change touches auth, secrets, user data, or dependencies, or when a project needs its PeakShield policy set and enforced.
+- **shield-engineer** — Use when PeakShield itself needs work: the scanner, its fixtures, the CI gate, or a scan of a user project.
 - **technical-director** — Use when a brief needs to become a technical spec, a data model, and an API contract, or when a technical risk or trade-off needs a decision.
 - **test-engineer** — Use when a module needs unit or integration tests written test-first: a failing test before the code, minimal code to green, tests that can fail.
 - **ui-engineer** — Use when a task needs a reusable component or a design-system piece built, fixed, or extended in React and Next.js.
@@ -122,6 +129,7 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 
 ## Skills
 
+- **auth-audit** — Audit authentication and authorisation across one service: every route's check, sessions, roles, and failures; use it when a service gains a route, a role, or a login flow.
 - **auth-setup** — Add session-cookie authentication to a project — login, logout, password hashing, protected routes, and session expiry, with tests on Next.js + Node with PostgreSQL; use it when the spec calls for users signing in.
 - **bug-fix** — Fix one bug — reproduce it first, find the root cause, make the minimal fix, add a regression test, verify the original report is resolved; use it on every bug report.
 - **build-api** — Build one contract-first API endpoint that is not plain CRUD — contract, validation, service, route, error shape, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a search, a calculation, an action, or a webhook endpoint.
@@ -130,31 +138,43 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **build-form** — Build one accessible form — labels, field errors, client and server validation, submit states, and no lost input; use it when the spec calls for a form on a page.
 - **build-page** — Build one Next.js page from the spec — App Router, Server Components first, accessible forms, loading and error states; use it when the spec calls for a new page or screen.
 - **code-review** — Review a change before merge — scope, correctness, security basics, readability, and test coverage, with findings by severity and an APPROVED / NEEDS CHANGES verdict; use it on every change before it merges.
+- **compliance-check** — Check a feature against the rules it must meet: privacy, data handling and the project's own baselines; use it when a feature touches personal data or a regulated flow.
 - **contract-test** — Test an API against its written contract — request and response shapes, status codes, breaking-change detection; use it when an endpoint is added or changed.
 - **crud-module** — Build one CRUD module module-wise — route, service, repository, schema, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a create/read/update/delete feature.
+- **dependency-audit** — Audit one project's dependencies: known vulnerable versions, unpinned versions, unused packages; use it when dependencies change and before every release.
 - **django-orm** — Build one Django feature with the ORM — app, models, migration, queries that stay fast with select_related and prefetch_related where they matter and no N+1, and tests, with admin registration where it helps; use it when the spec calls for a Django feature that reads or writes the database.
 - **e2e-test** — Write an end-to-end test for one user journey — seeded data, stable selectors, the real app running, no flaky waits; use it when a journey must be proven from the user's side.
+- **encryption-audit** — Audit encryption: in transit, at rest, key management, and algorithms; use it when sensitive data is stored or sent.
 - **fastapi-setup** — Set up one FastAPI service the standard way — project layout, routers, Pydantic schemas, dependencies, error shape, health endpoint, and a test with the test client; use it when the spec calls for a new FastAPI service or a new feature in one.
 - **file-upload** — Add one file upload — size and type limits, validation, safe storage, and a test with a bad file on Next.js + Node with PostgreSQL; use it when the spec calls for users uploading a file.
 - **flutter-setup** — Build one Flutter screen the standard way — widgets, state, navigation, and data fetching — with a test; use it when the spec calls for a screen in Flutter.
 - **go-cli** — Build one Go command-line tool the standard way — commands, flags, exit codes, and output — with a test; use it when the spec calls for a CLI tool in Go.
 - **go-concurrency** — Add concurrency to one Go feature the safe way — goroutines, channels, context cancellation, errgroup, worker pools, and the race detector; use it when a feature must do work in parallel or handle many things at once.
 - **go-services** — Build one Go HTTP service the standard-library-first way — module layout, handler, middleware, config, graceful shutdown, health endpoint, and test; use it when the spec calls for a new Go service or a new feature inside one.
+- **incident-plan** — Write the incident response plan before an incident: severities, detection, containment, recovery, review; use it before a feature ships and after every incident review.
+- **incident-response** — Run the incident response when an incident happens: detect, contain, eradicate, recover, learn; use it the moment an incident is declared.
+- **input-validation-audit** — Audit input validation at every boundary: injection, traversal, oversized input, wrong types; use it on every change that adds an input.
 - **instinct-create** — Propose one small behaviour rule learned from a correction — an instinct — as a pending file for the user to approve, edit or delete; use it when the same correction has happened more than once.
 - **instinct-prune** — Review the approved instincts on a schedule — remove the stale, the duplicated, and the superseded — with the user approving each removal; use it when the project changes, or once a month.
 - **instinct-review** — Review the studio's proposed instincts — check the evidence, the scope and the guardrails — and record the user's approve, edit or reject decision; use it whenever pending instincts are waiting, or before a release.
 - **integration-test** — Test across module boundaries — service plus repository plus route against a real test database; use it when layers must be proven to work together, not just alone.
 - **laravel-queues** — Add one Laravel queue job the standard way — job, retry policy, idempotency, and visible failures — with a test; use it when the spec calls for background work in Laravel.
 - **laravel-setup** — Set up one Laravel feature the standard way — routes, controller, service, models, and migration — with a test; use it when the spec calls for a feature in Laravel.
+- **licence-audit** — Audit licences: dependency licences, the project's own licence, and content licences; use it when dependencies change and before every release.
+- **mcp-audit** — Audit MCP server configs: what each server can do, what it can reach, and what secrets it holds; use it when an MCP server is added or changed and before every release.
 - **memory-search** — Search Peak Memory before planning — sessions, project facts, and approved instincts, ranked — so the same mistake is not made twice; use it at the start of any plan or build, and whenever a decision is about to be re-made.
 - **migration** — Write one safe database migration — forward-only, re-runnable where possible, with a rollback note and a test on a copy first on PostgreSQL; use it when an approved design needs to change the schema.
 - **nextjs-app-router** — Build one App Router route or page group the right way — route, layout, loading and error states, Server Component data fetching, metadata, and the caching and revalidation choice, with a test; use it when the spec calls for a new route or a group of related pages in Next.js.
 - **nextjs-testing** — Add tests for one Next.js page or route handler — what to test, test setup, mocking data fetching instead of the framework, loading, error, and empty states, and accessibility assertions; use it when a page or route handler needs tests.
 - **node-api-patterns** — Set up the recurring patterns for one Node API service — project layout, router and middleware shape, shared error shape, request validation, and a health endpoint; use it when a new Node service starts or an existing one needs its patterns made consistent.
 - **node-queues** — Add one BullMQ background job to a Node service — job definition, queue, retry and backoff policy, idempotency, and failure visibility; use it when a request must hand slow work to a worker instead of doing it inline.
+- **pentest-prep** — Prepare a feature for a penetration test: scope, accounts, data rules and the findings process; use it before an external test is booked.
 - **performance-review** — Review a change against the performance budget — page, API, and query timings, profiling, and concrete fixes; use it when a change could make something slow.
+- **permission-audit** — Audit permissions end to end: workflow permissions, plugin permissions, MCP server scopes, file modes, service accounts; use it when permissions change and before every release.
+- **privacy-audit** — Audit personal data handling: collection, flow, storage, retention, and deletion; use it when a feature touches personal data.
 - **project-brief** — Turn a goal into a one-page project brief — ask one round of questions first, then write design/project-brief.md; use it after start or whenever a goal needs pinning down before any spec work.
 - **project-memory** — Keep the project's durable memory true — add, correct, or remove facts in facts.md with their reasons and dates; use it when a decision changes, a convention is set, or a fact is found wrong.
+- **prompt-injection-review** — Review agent, skill, and command files for prompt-injection surface: hidden instructions, untrusted content treated as instruction, scope creep; use it on every new agent, skill, or prompt.
 - **queue-setup** — Add one background job via a queue — job definition, retry policy, failure visibility, and an idempotency note on Node with PostgreSQL; use it when the spec calls for work that runs after the request finishes.
 - **react-native-setup** — Build one React Native screen the standard way — screen, navigation, state, and data fetching — with a test; use it when the spec calls for a screen in React Native.
 - **react-patterns** — Build one React feature the standard way — components, hooks, state, and data fetching — with a test; use it when the spec calls for a feature in React.
@@ -165,15 +185,20 @@ Core files name only the tier. The adapter for each harness owns the actual mode
 - **root-cause** — Find the root cause of a recurring failure — evidence, five-whys, the fix at the cause, and a guard so it cannot return silently; use it when a failure keeps coming back.
 - **rust-services** — Build one Rust service the standard way — modules, handlers, error shape, and graceful shutdown — with a test; use it when the spec calls for a service in Rust.
 - **schema-design** — Design the data model for one feature — entities, fields, relations, indexes, and what not to store on PostgreSQL; use it when a spec needs a data model before any table is created.
+- **secrets-audit** — Sweep one repo or change for secrets: keys, tokens and passwords in code, logs, tests, config and history; use it on every change and before every release.
 - **security-review** — Review one change for security — auth, input validation, secrets, dependencies, error leakage, with blocking findings; use it on every change touching auth, secrets, or user data.
+- **session-audit** — Audit sessions, cookies, and tokens: expiry, rotation, fixation, storage, and logout; use it when a login or session flow changes.
 - **session-handover** — Write the handover for the next session — goal, state, next steps, open risks — so work picks up in one read instead of starting over; use it when a session ends with work unfinished, or before a long pause.
 - **session-summary** — Write the end-of-session summary — goal, decisions, files changed, tests, open risks — into Peak Memory so the next session starts from the record, not from scratch; use it at the end of every session.
+- **shield-scan** — Run PeakShield over the studio or a user project, triage every finding, and drive each to a fix or a written exception; use it before every release and whenever a change touches trust.
 - **smoke-check** — Check a change or a deploy still works at the surface — health endpoint, main pages load, login works, no console errors; use it after every change and every deploy.
 - **spec-writer** — Turn an approved brief into a buildable spec — data model, API contract, tasks, risks, and a done-checklist; use it after the brief is approved and before any building starts.
 - **start** — Guided onboarding for a new project — ask the goal, stack, and constraints, then create the project brief; use it when starting anything new or when someone says "make me a project".
 - **state-setup** — Set up state for one feature — server state versus client state, caching, and no duplicated server data in local state; use it when a feature needs data fetched, cached, or shared across components.
 - **studio-help** — Show what DevPeak can do — list every skill, agent, and rule grouped by job, and say what to do next; use it when someone asks what the studio offers or where to start.
+- **supply-chain-audit** — Audit the supply chain: lockfiles, package sources, provenance, and build integrity; use it when the build changes and before every release.
 - **tdd** — Build one behaviour test-first — a failing test before any code, the minimal code to green, then refactor; use it for a new behaviour or a bug fixed with a test.
+- **threat-model** — Model the threats for one feature: assets, actors, entry points, mitigations, and accepted residual risk; use it before building a feature that touches auth, money, secrets or user data.
 - **unit-test** — Write unit tests for one module — behaviour not implementation, edges and error cases, tests that can fail; use it when a module needs tests or its tests are too weak.
 - **vue-patterns** — Build one Vue feature the standard way — single-file components, Composition API, composables, and state — with a test; use it when the spec calls for a feature in Vue.
 - **wordpress-setup** — Set up one WordPress feature the standard way — content model, templates, hooks, and the theme-versus-plugin line — with a test; use it when the spec calls for a feature on a WordPress site.

@@ -20,3 +20,10 @@ A release is a promise to users: this version works, and here is what changed. R
 - Why: a release that cannot be undone is a gamble. The rollback plan is decided calmly beforehand, not invented during an outage.
 - No release goes out with a red shield scan. If the security or quality scan is red, the release waits until it is green — or the risk is written down, named, and accepted by a human.
 - Why: a red scan ignored once becomes a red scan ignored always. The release gate only works if it sometimes says no.
+
+## Release gate
+
+- The release gate is `python3 scripts/peak_shield.py`, run by the `/release` command and by CI on every tag. A red Shield result blocks the tag: no version ships while the scan is red.
+- Why: the studio does not ship what it would flag in a user's project. A gate that can be skipped quietly is not a gate.
+- An exception is possible, and only in writing: what, why, for how long, who approved it — granted by the security-director, with an expiry. An exception with no expiry is not an exception, it is a hole.
+- Why: exceptions are how a gate stays honest about the real world without becoming a rubber stamp.

@@ -17,12 +17,15 @@ Run this command when the user names it. Follow the chain in order; each step ha
 
 | Step | Who | Does what |
 | --- | --- | --- |
-| 1 | agent:producer | Owns the release: checklist, changelog, version, rollout and rollback. |
-| 2 | skill:release | Runs the release flow from the changelog template. |
+| 1 | agent:shield-engineer | Runs the Shield gate: `python3 scripts/peak_shield.py` must be green before the release proceeds. |
+| 2 | skill:shield-scan | Triages the gate result; a BLOCK finding stops the release unless the security-director grants a written, dated, owned exception. |
+| 3 | agent:producer | Owns the release: checklist, changelog, version, rollout and rollback. |
+| 4 | skill:release | Runs the release flow from the changelog template. |
 
 ## Inputs
 
 - The reviewed, tested change.
+- The Shield gate result: green, or a written exception from the security-director.
 - The changelog template from core/templates/changelog.md.
 
 ## Done output
@@ -30,11 +33,12 @@ Run this command when the user names it. Follow the chain in order; each step ha
 When the run finishes, print exactly this shape — no silent runs:
 
 ```text
-Done: release prepared — checklist green, changelog entry written, version bumped, rollback noted.
+Done: release prepared — checklist green, Shield gate green, changelog entry written, version bumped, rollback noted.
 ```
 
 ## Done means
 
 - [ ] The checklist is green with evidence for each item.
+- [ ] The Shield gate is green, or a written, dated, owned exception covers the red result.
 - [ ] The changelog entry says what changed and why.
 - [ ] Rollout and rollback are written down before the release ships.
