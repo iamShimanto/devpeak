@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-01T19:01:01Z",
-  "commit": "d4a89f18b01ceedeac86e183a0ffb3ae2b2cdd16",
+  "generated_at": "2026-12-01T19:13:03Z",
+  "commit": "78228738775c5b17d30d9b670a255c67f913f7bb",
   "dirty": false,
-  "clone_seconds": 5.2,
+  "clone_seconds": 3.0,
   "gate": [
     {
       "step": "validate_core",
@@ -21,22 +21,22 @@
     },
     {
       "step": "studio_tests",
-      "seconds": 35.8,
+      "seconds": 15.9,
       "exit": 0
     },
     {
       "step": "run_evals",
-      "seconds": 38.4,
+      "seconds": 29.1,
       "exit": 0
     },
     {
       "step": "eval_report_check",
-      "seconds": 0.1,
+      "seconds": 0.0,
       "exit": 0
     },
     {
       "step": "peak_shield",
-      "seconds": 1.4,
+      "seconds": 1.2,
       "exit": 0
     },
     {
@@ -45,11 +45,11 @@
       "exit": 0
     }
   ],
-  "gate_seconds": 76.6,
+  "gate_seconds": 47.1,
   "harnesses": [
     {
       "harness": "Claude Code",
-      "install_seconds": 0.5,
+      "install_seconds": 0.2,
       "within_budget": true,
       "checks": {
         ".claude/skills": 316,
@@ -63,7 +63,7 @@
     },
     {
       "harness": "Codex",
-      "install_seconds": 0.8,
+      "install_seconds": 0.5,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -93,7 +93,7 @@
     },
     {
       "harness": "Cursor / OpenCode",
-      "install_seconds": 0.3,
+      "install_seconds": 0.2,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -106,7 +106,7 @@
     },
     {
       "harness": "Gemini CLI",
-      "install_seconds": 0.9,
+      "install_seconds": 0.5,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -123,7 +123,7 @@
     },
     {
       "harness": "Qoder CLI",
-      "install_seconds": 0.8,
+      "install_seconds": 0.4,
       "within_budget": true,
       "checks": {
         ".qoder/skills": 316,
@@ -141,7 +141,7 @@
     },
     {
       "harness": "Kimi Code CLI",
-      "install_seconds": 0.6,
+      "install_seconds": 0.4,
       "within_budget": true,
       "checks": {
         ".kimi-code/skills": 316,
@@ -171,9 +171,29 @@
         "hook_passed_clean": true
       },
       "failures": []
+    },
+    {
+      "harness": "VS Code / Copilot",
+      "install_seconds": 0.6,
+      "within_budget": true,
+      "checks": {
+        ".github/skills": 316,
+        ".github/agents": 123,
+        ".github/prompts": 110,
+        ".github/instructions": 35,
+        "hook_wiring": ".github/hooks/devpeak.json",
+        "hook_vscode_secret": "deny",
+        "hook_vscode_clean": null,
+        "hook_vscode_edit-secret": "deny",
+        "hook_vscode_camelcase-create-secret": "deny",
+        "hook_vscode_bash": null,
+        "hook_blocked_secret": true,
+        "hook_passed_clean": true
+      },
+      "failures": []
     }
   ],
-  "install_seconds_max": 0.9,
+  "install_seconds_max": 0.6,
   "install_budget_s": 300,
   "pass": true
 }

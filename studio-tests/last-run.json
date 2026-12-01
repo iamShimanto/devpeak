@@ -24,8 +24,8 @@
     },
     "test_fresh_install": {
       "failed": 0,
-      "passed": 20,
-      "total": 20
+      "passed": 21,
+      "total": 21
     },
     "test_golden": {
       "failed": 0,
@@ -53,9 +53,9 @@
       "total": 111
     }
   },
-  "generated_at": "2026-12-01T19:11:43.394138Z",
+  "generated_at": "2026-12-01T19:13:53.956244Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "291632f",
-  "passed": 1394,
-  "total": 1394
+  "git_head": "7822873",
+  "passed": 1395,
+  "total": 1395
 }
