@@ -1,0 +1,73 @@
+# GEMINI.md — Gemini CLI view
+
+DevPeak is an open-source AI development studio: one shared core of agents,
+skills, rules and templates, shipped to Claude Code, Codex, Google
+Antigravity, Gemini CLI, Cursor and OpenCode through thin adapters.
+
+## Source of truth
+
+`AGENTS.md` in the repo root is the shared constitution for every harness.
+It is generated from `core/` by `scripts/sync_harnesses.py`. Read it first
+and treat it as the source of truth; this file is only the Gemini CLI view
+of the same studio. `.gemini/settings.json` also sets
+`context.fileName` to `["GEMINI.md", "AGENTS.md"]`, so this CLI reads
+both files on every prompt.
+
+Gemini-specific notes:
+
+- Skills live in `.gemini/skills/`. Gemini CLI does read workspace
+  skills from the `.agents/skills/` alias, but it parses SKILL.md
+  frontmatter with a regex anchored at the start of the file, and
+  the shared `.agents/skills/` files start with the generated
+  header comment — so the CLI would silently discover none of
+  them. The `.gemini/skills/` copies are the same words (one YAML
+  comment line inside the frontmatter carries the generated
+  marker), generated from `core/` by the same sync. Activate a
+  skill with the `activate_skill` tool when its description matches
+  the task; only the name and description are in context until then.
+- Agents live in `.gemini/agents/` as subagents (`.gemini/agents/` is
+  the only project path the CLI reads for them — there is no
+  `.agents/agents/` alias). Invoke one with `@agent-name`, or let the
+  main agent delegate to it. Agent frontmatter uses `model:` with the
+  Gemini model resolved from the core `model_tier` by
+  `adapters/gemini/models.yaml` (strong: gemini-2.5-pro, default:
+  gemini-3.5-flash, fast: gemini-3.1-flash-lite).
+- Commands live in `.gemini/commands/*.toml`. Each TOML file points at
+  its canonical command definition in `.agents/commands/<name>.md` —
+  read that file and run it step by step; the TOML is only the trigger,
+  never the definition.
+- The secret-scan hook (`core/hooks/studio-check.py`) is wired in
+  `.gemini/settings.json` on BeforeTool for `write_file` and `replace`,
+  in the hook's `--json-hook` mode: it checks the proposed content
+  before the write lands and answers `{"decision": "deny"}` when a
+  BLOCK finding fires. A denied write is a blocked write, not a
+  suggestion — tell the user what was blocked and why, and never
+  print the secret value back.
+- Gemini CLI has no native equivalent of Claude Code's PreToolUse
+  hook event; BeforeTool is the closest match, and it is the only
+  hook event DevPeak wires here. The rest of the hook's checks run
+  the same way in every harness — same script, same findings.
+
+## Agents
+
+{{AGENTS_LIST}}
+
+## Skills
+
+{{SKILLS_LIST}}
+
+## Rules
+
+{{RULES_LIST}}
+
+## Commands
+
+{{COMMANDS_LIST}}
+
+## Collaboration protocol
+
+Ask before writing, show drafts, no commits without instruction, one job per
+agent, follow the rules in `core/rules/`, and never commit secrets. The full
+protocol lives in `AGENTS.md`. Commands live in `.gemini/commands/`; each
+one chains named agents and skills into one run and prints what "done"
+looks like at the end.

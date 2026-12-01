@@ -10,7 +10,10 @@ context budget, and a published report that states the true
 numbers. The live-harness eval — actually running each golden run
 through Claude Code, Codex, and Antigravity and judging the output
 — still needs a real harness run. Until then, the matrix rows are
-labelled simulated, never presented as live harness runs.
+labelled simulated, never presented as live harness runs. Wave 1
+adds a fourth harness, Gemini CLI: the matrix is now 316 skills ×
+4 harnesses (1,264 simulated parity cells), and the Gemini copy is
+checked against exactly what sync writes.
 
 The honest scope: the repo has 316 skills, and the plan's 320 are
 all built. The Phase 2 remainder is complete, finished after Phase

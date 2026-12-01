@@ -12,8 +12,12 @@ hook itself blocks a planted secret and passes a clean file.
 
 This is a fresh-install test of the harness VIEWS, not a live harness
 run: no live harness exists on this machine (Codex CLI is not logged
-in; Claude Code and Antigravity CLIs are absent). The report says so
-plainly, and nothing here is presented as a run through a harness.
+in; Claude Code and Antigravity CLIs are absent; Gemini CLI 0.71.1
+is installed but not authenticated — no API key or Google sign-in
+here). The report says so plainly, and nothing here is presented
+as a run through a harness. For Gemini CLI the install test proves
+the generated view + the hook's BeforeTool JSON protocol, not a
+live Gemini run.
 
 Usage:
     python3 scripts/fresh_install_test.py [--keep] [--allow-dirty]
@@ -105,6 +109,23 @@ HARNESSES = (
         "hook_mode": "constitution",
         "hook_wiring": "AGENTS.md",
     },
+    {
+        "name": "Gemini CLI",
+        "copies": [(".agents", ".agents"), ("AGENTS.md", "AGENTS.md"),
+                   ("GEMINI.md", "GEMINI.md"), (".gemini", ".gemini")],
+        "counts": [(".agents/skills", "SKILL.md"),
+                   (".gemini/skills", "SKILL.md"),
+                   (".gemini/agents", ".md"),
+                   (".gemini/commands", ".toml")],
+        # .gemini/settings.json wires the hook to BeforeTool in
+        # --json-hook mode: the hook reads a BeforeTool JSON event
+        # and answers {"decision": ...}. The JSON-mode test below
+        # proves the wiring this harness actually uses, and the
+        # .agents copy carries the canonical command files the TOML
+        # prompts point at.
+        "hook_mode": "gemini-settings",
+        "hook_wiring": ".gemini/settings.json",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -119,7 +140,8 @@ GATE_STEPS = (
                        "--skip-report-check", "--skip-fresh-install-check"]),
     ("sync_harnesses", ["python3", "scripts/sync_harnesses.py"]),
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
-                    ".agents", ".codex-plugin", "AGENTS.md", "CLAUDE.md",
+                    ".agents", ".codex-plugin", ".gemini", "AGENTS.md",
+                    "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
     ("studio_tests", ["python3", "studio-tests/run_tests.py"]),
     ("run_evals", ["python3", "scripts/run_evals.py"]),
@@ -129,7 +151,7 @@ GATE_STEPS = (
 )
 
 
-def run(cmd, cwd, env_extra=None, stdin_devnull=False):
+def run(cmd, cwd, env_extra=None, stdin_devnull=False, stdin_text=None):
     """Run cmd in cwd; return (exit code, seconds, last 20 output lines)."""
     started = time.time()
     env = None
@@ -139,7 +161,7 @@ def run(cmd, cwd, env_extra=None, stdin_devnull=False):
     stdin = subprocess.DEVNULL if stdin_devnull else None
     proc = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, text=True, env=env,
-                          stdin=stdin)
+                          stdin=stdin, input=stdin_text)
     seconds = time.time() - started
     tail = "\n".join(proc.stdout.splitlines()[-20:])
     return proc.returncode, seconds, tail
@@ -162,9 +184,9 @@ def count_files(base, suffix):
     total = 0
     for dirpath, _dirnames, filenames in os.walk(base):
         for name in filenames:
-            if suffix == ".md" and name.endswith(".md"):
+            if suffix == "SKILL.md" and name == "SKILL.md":
                 total += 1
-            elif suffix == "SKILL.md" and name == "SKILL.md":
+            elif suffix.startswith(".") and name.endswith(suffix):
                 total += 1
     return total
 
@@ -200,10 +222,13 @@ def check_harness(clone, project, harness, core):
     # The view must carry the whole roster.
     expected = {".claude/skills": core["skills"],
                 ".agents/skills": core["skills"],
+                ".gemini/skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
+                ".gemini/agents": core["agents"],
                 ".claude/commands": core["commands"],
                 ".agents/commands": core["commands"],
+                ".gemini/commands": core["commands"],
                 ".agents/rules": core["rules"]}
     for rel, suffix in harness["counts"]:
         got = count_files(os.path.join(project, rel), suffix)
@@ -233,6 +258,49 @@ def check_harness(clone, project, harness, core):
         if "Never commit secrets" not in wiring_text:
             failures.append("AGENTS.md does not carry the "
                             "never-commit-secrets rule")
+    elif harness["hook_mode"] == "gemini-settings":
+        with open(wiring, encoding="utf-8") as handle:
+            wiring_text = handle.read()
+        checks["hook_wiring"] = harness["hook_wiring"]
+        if "core/hooks/studio-check.py --json-hook" not in wiring_text:
+            failures.append("hook wiring %s does not name "
+                            "core/hooks/studio-check.py --json-hook"
+                            % harness["hook_wiring"])
+        # The Gemini hook speaks JSON: feed it a BeforeTool event
+        # for a write_file carrying a planted secret in the PROPOSED
+        # content (the file does not exist on disk yet) and one
+        # carrying clean content. It must answer
+        # {"decision": "deny"} for the secret and
+        # {"decision": "allow"} for the clean file, exit 0 both
+        # times — exactly the protocol .gemini/settings.json wires.
+        hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        planted = os.path.join(project, "planted-secret.py")
+        for content, want, label in (
+                ('api_key = "sk-live-%s"\n' % secrets.token_hex(24),
+                 "deny", "secret"),
+                ('print("hello devpeak")\n', "allow", "clean")):
+            event = {
+                "session_id": "fresh-install-test",
+                "transcript_path": os.path.join(project, "t.json"),
+                "cwd": project,
+                "hook_event_name": "BeforeTool",
+                "timestamp": "2026-12-01T00:00:00Z",
+                "tool_name": "write_file",
+                "tool_input": {"file_path": planted, "content": content},
+            }
+            code, _secs, tail = run(
+                ["python3", hook, "--json-hook"], project,
+                stdin_text=json.dumps(event))
+            try:
+                decision = json.loads(
+                    tail.strip().splitlines()[-1]).get("decision")
+            except (ValueError, IndexError):
+                decision = None
+            checks["hook_gemini_%s" % label] = decision
+            if code != 0 or decision != want:
+                failures.append("Gemini hook answered %r (exit %d) for "
+                                "the %s write_file event, want %r"
+                                % (decision, code, label, want))
     elif harness["hook_mode"] == "precommit":
         # The manifest must list the whole roster — the name sets,
         # not just the counts (a manifest with the right count but
@@ -341,10 +409,13 @@ def render_doc(results):
              "",
              "What this is NOT: a live harness run. No live harness "
              "exists on the machine that ran this (Codex CLI is not "
-             "logged in; Claude Code and Antigravity CLIs are absent), "
+             "logged in; Claude Code and Antigravity CLIs are absent; "
+             "Gemini CLI 0.71.1 is installed but not authenticated), "
              "so the harness rows test the generated VIEWS — the files "
-             "a harness reads — not a run through a harness. The first "
-             "win (a shipped feature in 10 minutes) is proved "
+             "a harness reads — not a run through a harness. For Gemini "
+             "CLI the install test proves the generated view + the "
+             "hook's BeforeTool JSON protocol, not a live Gemini run. "
+             "The first win (a shipped feature in 10 minutes) is proved "
              "separately by the Phase 12 stranger test, which shipped "
              "a feature using only the public docs.",
              ""]

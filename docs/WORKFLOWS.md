@@ -926,6 +926,58 @@ npx-spawned server). The proof needed three runs to go green.
 Proof log + project:
 `workspace/devpeak-live-tests-proof/phase2-slice8-ship/`.
 
+## Wave 1 — Gemini CLI, the first harness wave
+
+Wave 1 adds harnesses one at a time, each with a golden run in that
+harness, not just a folder. Gemini CLI is first. The adapter
+(`adapters/gemini/`) maps the three tiers to gemini-2.5-pro /
+gemini-3.5-flash / gemini-3.1-flash-lite — model names checked
+2026-12-01 from the installed CLI 0.71.1 (`gemini --list-models`,
+no auth needed) — and sync generates a full `.gemini/` view: 316
+skills, 110 agents, 110 commands as TOML, `GEMINI.md`, and
+`.gemini/settings.json`.
+
+Gemini CLI needs its own copies, not the shared `.agents/` view:
+it parses SKILL.md and agent frontmatter with a regex anchored at
+the start of the file, and the shared copies start with the HTML
+generated header — so it would silently discover none of them. The
+`.gemini/` copies are the core files with the generated marker as a
+YAML comment inside the frontmatter (the file still starts with
+`---`); commands are TOML because Gemini CLI reads commands only
+from `.gemini/commands/*.toml`, and each TOML prompt points at the
+canonical `.agents/commands/<name>.md` — the words stay in `core/`.
+The eval matrix grows with it: 316 skills × 4 harnesses, 1,264
+simulated parity cells, and `run_evals.py` checks the Gemini copy
+against exactly what sync writes (the marker line), with a studio
+test asserting the two agree.
+
+The hook speaks Gemini CLI's BeforeTool JSON protocol: the CLI
+sends one JSON event on stdin, the hook checks the PROPOSED content
+(`write_file`'s `content`, `replace`'s `new_string` applied in
+memory) and answers exactly one JSON object — `{"decision":
+"deny"}` on a BLOCK finding, `{"decision": "allow"}` otherwise —
+exit 0 either way. The mode flag is `--json-hook`, not
+`--gemini-hook`: the hook lives in `core/`, where harness model
+names are forbidden, and the flag is the studio's own invention —
+the CLI only runs the command it is given, so the name is ours to
+choose. The fresh-install test proves the wiring the harness
+actually uses: a BeforeTool event carrying a planted secret is
+denied, a clean one allowed.
+
+The golden run is blocked on auth, honestly recorded: Gemini CLI
+0.71.1 is installed on the build machine but not authenticated —
+no API key or Google sign-in there — and the registered Gemini API
+key is not wired in without the owner's go. The adapter verification
+that was possible without auth is proved in
+`workspace/devpeak-live-tests-proof/wave1-gemini-cli/` (installed
+version, `--list-models` output, the hook's JSON-mode runs, the
+`gemini skills list` refusal as the auth-block evidence). A Google
+sign-in may also fail with "no Code Assist tier": since 18 June
+2026 Google has moved free and Pro/Ultra accounts to Antigravity
+CLI, and Gemini CLI now serves Gemini Code Assist licences — the
+API-key path is the reliable headless one. What remains in Wave 1:
+Qoder, Kimi Code, Zed, one at a time.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +

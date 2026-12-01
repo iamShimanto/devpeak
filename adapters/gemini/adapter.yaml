@@ -1,0 +1,70 @@
+# DevPeak adapter for Gemini CLI.
+# Thin translation only: folder mapping, model names, hook wiring.
+# The words inside every agent and skill live in core/ and never change here.
+harness: gemini-cli
+display_name: Gemini CLI
+version: "0.1.0"
+skills_dir: .gemini/skills
+agents_dir: .gemini/agents
+commands_dir: .gemini/commands
+rules_dir: .agents/rules
+settings_file: .gemini/settings.json
+main_file: GEMINI.md
+shared_constitution: AGENTS.md
+models_file: models.yaml
+hooks_template: hooks-settings.json.tmpl
+gemini_view_template: GEMINI.md.tmpl
+notes:
+  - Skills are COPIED into .gemini/skills/ — the shared
+    .agents/skills/ view cannot serve Gemini CLI, because every
+    file there starts with the HTML generated header and Gemini
+    CLI 0.71.1 parses SKILL.md frontmatter with a regex anchored
+    at the start of the file (only a BOM may precede `---`), so a
+    leading HTML comment makes the skill silently undiscovered
+    (verified in the installed bundle's loadSkillFromFile, and in
+    the docs: workspace skills live in .gemini/skills/ or the
+    .agents/skills/ alias). The Gemini copies are the core file
+    verbatim except for one YAML comment line inside the
+    frontmatter carrying the generated marker — the file still
+    starts with `---`, the marker stays inside the first five
+    lines for the hook's generated-file check, and the YAML
+    parser ignores comments. Sync owns both copies; the parity
+    eval checks the Gemini copy against core/ with that one
+    comment line accounted for.
+  - Agents have no .agents/ alias: custom subagents live only in
+    .gemini/agents/*.md, so sync generates them there, frontmatter
+    model resolved from the core model_tier by models.yaml, with
+    the same YAML-comment marker inside the frontmatter (the
+    agent parser uses the same anchored regex — a leading HTML
+    comment would fail with "Missing mandatory YAML frontmatter").
+  - Commands are TOML only (.gemini/commands/<name>.toml, prompt +
+    description); sync generates one TOML per command that tells
+    the model to read the canonical command file in
+    .agents/commands/<name>.md and run it — the words stay in
+    core/, never duplicated into TOML.
+  - The secret-scan hook (core/hooks/studio-check.py) is wired in
+    .gemini/settings.json on BeforeTool for write_file and replace,
+    in the hook's --json-hook mode: it checks the PROPOSED
+    content (write_file's content, replace's new_string applied in
+    memory) and answers {"decision": "deny"} / {"decision":
+    "allow"} as JSON on stdout, exit 0 — the CLI's preferred hook
+    protocol. Hook timeouts in Gemini settings are milliseconds.
+  - settings.json also sets context.fileName to ["GEMINI.md",
+    "AGENTS.md"], so the CLI reads the Gemini view and the shared
+    constitution, and model.name to the default-tier model.
+  - Gemini CLI 0.71.1 installed 2026-12-01 (npm, no auth needed to
+    install). Model names verified from `gemini --list-models` on
+    that version the same day.
+  - Auth is the open item: the CLI refuses to run with no auth
+    method (GEMINI_API_KEY, GOOGLE_GENAI_USE_VERTEXAI or
+    GOOGLE_GENAI_USE_GCA), and there is no key on this machine.
+    The golden run is blocked until Sir supplies one — see
+    docs/INSTALL-GEMINI-CLI.md. Do not fake the run.
+  - Since 18 June 2026 Google moved free accounts and Google AI
+    Pro / Ultra subscribers from Gemini CLI to Antigravity CLI
+    (agy); Gemini CLI now serves Gemini Code Assist licences, and
+    Google stopped selling those licences on 9 October 2026. A
+    Google sign-in may therefore fail with "no Code Assist tier"
+    even though the CLI still offers it — the API-key path
+    (Gemini Developer API, GEMINI_API_KEY) is the reliable
+    headless path. Recorded 2026-12-01; re-check before launch.

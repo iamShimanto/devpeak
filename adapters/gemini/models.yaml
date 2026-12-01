@@ -1,0 +1,12 @@
+# Gemini CLI model mapping: model_tier (core) -> Gemini model.
+# Verified 2026-12-01 from `gemini --list-models` on the installed
+# Gemini CLI 0.71.1 (no auth needed to list models):
+#   auto (Auto) — "Let Gemini CLI decide the best model for the task:
+#     gemini-2.5-pro, gemini-3.5-flash"
+#   gemini-2.5-pro, gemini-3.5-flash, gemini-3.1-flash-lite.
+# Change a model name here, never in core/. Core files name only the tier.
+# "auto" is the CLI's own router between the strong and default models;
+# the tiers below pin one model each so a golden run is reproducible.
+strong: gemini-2.5-pro
+default: gemini-3.5-flash
+fast: gemini-3.1-flash-lite

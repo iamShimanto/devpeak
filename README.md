@@ -11,9 +11,8 @@ tests, reviews and ships real development work.
 You describe a goal in plain language. The studio breaks it into a plan,
 writes the code, tests it, reviews it and prepares the release — following
 your rules at every step. It works in Claude Code, Codex, Google
-Antigravity, Cursor and OpenCode, from one shared core: agents and skills
-are written once in `core/` and adapted per harness, never rewritten three
-times.
+Antigravity, Gemini CLI, Cursor and OpenCode, from one shared core: agents and skills
+are written once in `core/` and adapted per harness, never rewritten per harness.
 
 Coding and development first. Worldwide target, English only in v1.
 
@@ -42,6 +41,20 @@ pre-commit check, because Codex has no native hook event for it.
 Copy `.agents/` and `AGENTS.md` into your project root. Skills live in
 `.agents/skills/`, agents in `.agents/agents/`, rules in `.agents/rules/`,
 and the secret-scan hook is wired in `.agents/hooks.json`.
+
+### Gemini CLI
+
+Copy `.gemini/`, `.agents/` and `GEMINI.md` + `AGENTS.md` into your
+project root, then open the project in Gemini CLI. Skills live in
+`.gemini/skills/`, agents in `.gemini/agents/`, commands as TOML in
+`.gemini/commands/`, and the secret-scan hook is already wired in
+`.gemini/settings.json` (BeforeTool on `write_file`/`replace`). The
+`.agents/` copy carries the canonical command files the TOML prompts
+point at. Full steps, auth (API key or Google sign-in) and the
+transition caveat: [docs/INSTALL-GEMINI-CLI.md](docs/INSTALL-GEMINI-CLI.md).
+No live Gemini run has happened on the studio's own machine yet —
+the CLI is installed (0.71.1) but not authenticated there, so the
+Gemini rows are adapter-verified, not live-run.
 
 ### Cursor / OpenCode
 
@@ -255,7 +268,7 @@ and `/research` are wired since Phase 8 (see below); `/docker` and
 verify by hand until they do.
 
 Sync ships commands into every harness view (`.claude/commands/`,
-`.agents/commands/`, the Codex plugin manifest), generates
+`.agents/commands/`, `.gemini/commands/` as TOML, the Codex plugin manifest), generates
 `core/commands/INDEX.md` and the one-page quick reference
 [docs/COMMANDS.md](docs/COMMANDS.md), and lists the commands in `AGENTS.md`
 and `CLAUDE.md`. The validator checks every command's frontmatter, chain

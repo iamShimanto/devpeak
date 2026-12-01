@@ -1,0 +1,27 @@
+{
+  "context": {
+    "fileName": [
+      "GEMINI.md",
+      "AGENTS.md"
+    ]
+  },
+  "hooks": {
+    "BeforeTool": [
+      {
+        "hooks": [
+          {
+            "command": "python3 core/hooks/studio-check.py --json-hook",
+            "description": "DevPeak secret scan: checks the proposed content before a write lands and denies the tool when a BLOCK finding fires.",
+            "name": "devpeak-studio-check",
+            "timeout": 30000,
+            "type": "command"
+          }
+        ],
+        "matcher": "write_file|replace"
+      }
+    ]
+  },
+  "model": {
+    "name": "gemini-3.5-flash"
+  }
+}

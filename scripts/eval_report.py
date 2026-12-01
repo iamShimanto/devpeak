@@ -232,13 +232,18 @@ def render():
     lines.append("")
     lines.append("## Golden-run matrix (simulated)")
     lines.append("")
-    lines.append("Every skill × Claude Code, Codex and Antigravity. A "
+    lines.append("Every skill × Claude Code, Codex, Antigravity and "
+                 "Gemini CLI. A "
                  "cell passes when the skill reaches that harness's "
                  "generated view intact (the view file is the core file "
-                 "with the generated header prepended). This is a parity "
+                 "with the generated header prepended — for Gemini CLI "
+                 "the marker is a YAML comment inside the frontmatter, "
+                 "see scripts/run_evals.py). This is a parity "
                  "check, not a live harness run: no live harness exists "
                  "on this machine — Codex CLI is not logged in, Claude "
-                 "Code and Antigravity CLIs are absent. A simulated run "
+                 "Code and Antigravity CLIs are absent, and Gemini CLI "
+                 "0.71.1 is installed but not authenticated (no API key "
+                 "or Google sign-in on this machine). A simulated run "
                  "is labelled simulated everywhere, never presented as "
                  "a live harness run.")
     lines.append("")
@@ -339,7 +344,7 @@ def render():
     lines.append("")
     lines.append("| # | Row | Target | Status |")
     lines.append("| --- | --- | --- | --- |")
-    lines.append("| 1 | Harness parity | 100%% in all 3 harnesses | "
+    lines.append("| 1 | Harness parity | 100%% in all 4 harnesses | "
                  "SIMULATED — %d/%d cells pass as parity checks; no live "
                  "harness run yet |"
                  % (summary["harness_pass"], summary["harness_cells"]))
@@ -364,8 +369,8 @@ def render():
     lines.append("## Honest limits")
     lines.append("")
     lines.append("- No live harness run anywhere yet. The matrix is a "
-                 "parity check, not a run through Claude Code, Codex or "
-                 "Antigravity.")
+                 "parity check, not a run through Claude Code, Codex, "
+                 "Antigravity or Gemini CLI.")
     lines.append("- The fresh-install clone is from the local repo path, "
                  "not over the network — a stranger cloning over the "
                  "network waits on their connection, not on the clone "

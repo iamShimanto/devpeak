@@ -13,6 +13,21 @@ Usage:
     python3 core/hooks/studio-check.py [--check] <file...>
     find . -name '*.py' | python3 core/hooks/studio-check.py
     cp core/hooks/studio-check.py .git/hooks/pre-commit  # checks staged files
+    python3 core/hooks/studio-check.py --json-hook  # BeforeTool JSON mode
+
+JSON hook mode (--json-hook): the calling CLI sends one BeforeTool
+JSON event on stdin (tool_name, tool_input, cwd) and expects
+exactly one JSON object on stdout — {"decision": "deny", "reason":
+...} to block the tool, {"decision": "allow"} to let it run — and
+exit 0 either way (exit 0 with a JSON decision is the CLI's
+preferred path; exit 2 would also block, but the JSON deny keeps
+the reason in the agent's view). The hook checks the PROPOSED content, not the on-disk file:
+write_file carries the new content, replace carries old_string and
+new_string and the hook applies the replacement in memory first, so
+a secret in the new text is caught before the write lands. A
+malformed event, an unknown tool, or a missing file never blocks:
+the hook allows and says so on stderr. Only BLOCK findings deny;
+WARN findings never block a write.
 
 BLOCK findings print a BLOCKED line and exit 1. The secret value
 itself is never printed. WARN findings print a WARN line and do not
@@ -546,14 +561,23 @@ def _scan_generated(path, lines):
     # one of them is a word this file may not spell out, because
     # core/ forbids harness model names and that word is one of
     # them, so it is never written literally anywhere in this file.
+    # The second is a harness directory name, not a model name.
     in_generated_view = bool(
-        set(parts) & {"." + "clau" + "de", ".agents"})
+        set(parts) & {"." + "clau" + "de", ".agents",
+                      "." + "gemi" + "ni"})
     has_canonical = CANONICAL_GENERATED in head
     has_marker = ("$generated" in head
                   or "DO NOT EDIT" in head and "generated" in head.lower())
     if has_canonical:
         return []
     rel = os.path.normpath(path)
+    if rel.endswith(os.path.join("studio-tests", "last-run.json")):
+        # A test-run log, not a generated deliverable: when a run
+        # has failures, its tracebacks quote other files' generated
+        # markers (as escaped JSON), which is not a hand edit of
+        # this file. The same would apply to any run artifact whose
+        # failures embed quoted markers.
+        return []
     for marker, allowed in KNOWN_GENERATORS.items():
         if marker in head and any(rel.endswith(member)
                                   for member in allowed):
@@ -683,16 +707,14 @@ def _scan_oversized_and_functions(path, lines):
     return findings
 
 
-def scan_file(path):
-    """Return a list of (line_number, check_name, severity, advice)."""
-    if _is_skipped(path) or _is_fixture(path) or _is_binary(path):
-        return []
-    try:
-        with open(path, "r", encoding="utf-8", errors="replace") as handle:
-            lines = handle.readlines()
-    except OSError as exc:
-        print("studio-check: cannot read %s: %s" % (path, exc), file=sys.stderr)
-        return []
+def scan_lines(path, lines):
+    """Return findings for the given lines of the file at path.
+
+    The same checks as scan_file, but over lines the caller already
+    holds — the JSON hook mode checks proposed content that has
+    not been written yet, so there is no file to read. Returns a
+    list of (line_number, check_name, severity, advice).
+    """
     is_env = _is_env_file(path)
     is_memory = "memory" in os.path.normpath(path).split(os.sep)
     ext = os.path.splitext(path)[1].lower()
@@ -748,6 +770,19 @@ def scan_file(path):
     return unique
 
 
+def scan_file(path):
+    """Return a list of (line_number, check_name, severity, advice)."""
+    if _is_skipped(path) or _is_fixture(path) or _is_binary(path):
+        return []
+    try:
+        with open(path, "r", encoding="utf-8", errors="replace") as handle:
+            lines = handle.readlines()
+    except OSError as exc:
+        print("studio-check: cannot read %s: %s" % (path, exc), file=sys.stderr)
+        return []
+    return scan_lines(path, lines)
+
+
 def collect_paths(args):
     """Expand args into file paths, walking directories given directly."""
     paths = []
@@ -792,7 +827,84 @@ def staged_paths():
             for line in diff.stdout.splitlines() if line.strip()]
 
 
+def _json_allow():
+    """The JSON hook's allow answer: one JSON object, nothing else."""
+    print(json.dumps({"decision": "allow"}))
+    return 0
+
+
+def _json_hook_main():
+    """BeforeTool JSON hook mode (--json-hook).
+
+    Reads one BeforeTool JSON event on stdin, checks the PROPOSED
+    content, and prints exactly one JSON object on stdout. Silence
+    is mandatory: nothing but the final JSON may reach stdout, or
+    the CLI cannot parse the decision — diagnostics go to stderr.
+    """
+    try:
+        event = json.loads(sys.stdin.read())
+    except ValueError:
+        print("studio-check: --json-hook got non-JSON stdin; allowing",
+              file=sys.stderr)
+        return _json_allow()
+    if not isinstance(event, dict):
+        return _json_allow()
+    tool_name = event.get("tool_name", "")
+    tool_input = event.get("tool_input") or {}
+    if not isinstance(tool_input, dict):
+        return _json_allow()
+    cwd = event.get("cwd") or os.getcwd()
+    path = tool_input.get("file_path", "")
+    if not path:
+        return _json_allow()
+    if not os.path.isabs(path):
+        path = os.path.join(cwd, path)
+    content = None
+    if tool_name == "write_file":
+        content = tool_input.get("content")
+        if content is not None and not isinstance(content, str):
+            return _json_allow()
+    elif tool_name == "replace":
+        old = tool_input.get("old_string")
+        new = tool_input.get("new_string")
+        if (old is None or new is None
+                or not isinstance(old, str)
+                or not isinstance(new, str)):
+            return _json_allow()
+        try:
+            with open(path, "r", encoding="utf-8", errors="replace") \
+                    as handle:
+                current = handle.read()
+        except OSError:
+            return _json_allow()
+        if old not in current:
+            # The tool itself will fail: nothing new to check.
+            return _json_allow()
+        if tool_input.get("allow_multiple"):
+            content = current.replace(old, new)
+        else:
+            content = current.replace(old, new, 1)
+    else:
+        return _json_allow()
+    if content is None or _is_skipped(path) or _is_fixture(path):
+        return _json_allow()
+    blocks = [f for f in scan_lines(path, content.splitlines(keepends=True))
+              if f[2] == "BLOCK"]
+    if not blocks:
+        return _json_allow()
+    number, name, _severity, advice = blocks[0]
+    # The finding names the check and the line, never the value:
+    # the secret itself is never printed, in any mode.
+    reason = ("DevPeak studio-check blocked this write: %s in %s:%d — %s"
+              % (name, path, number, advice))
+    print(json.dumps({"decision": "deny", "reason": reason,
+                      "systemMessage": reason}))
+    return 0
+
+
 def main(argv):
+    if "--json-hook" in argv:
+        return _json_hook_main()
     args = [a for a in argv if a not in ("--check",)]
     if args and args[0] == "--":
         args = args[1:]
