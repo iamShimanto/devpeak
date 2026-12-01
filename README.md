@@ -1,5 +1,9 @@
 # DevPeak
 
+[![Validate](https://github.com/iamShimanto/devpeak/actions/workflows/validate.yml/badge.svg)](https://github.com/iamShimanto/devpeak/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-blue.svg)](CHANGELOG.md)
+
 DevPeak is an open-source AI development studio: one install turns the
 harness you already use into a small software team that plans, builds,
 tests, reviews and ships real development work.
@@ -829,6 +833,76 @@ Current: 95 agents, 191 skills, 35 rules, 110 commands, 180 templates.
   coverage.py writes; anywhere else it is still a generated file
   in the wrong place. The eval-report generator's marker is
   registered the same way.
+
+## Phase 14 — Polish + Grand v1.0 release
+
+Phase 14 is the release phase: fresh-install proof, cleaned examples,
+community files, and the v1.0.0 tag — with the scope stated plainly
+instead of rounded up. See [docs/FRESH-INSTALL.md](docs/FRESH-INSTALL.md)
+for the install proof, [docs/HEAD-TO-HEAD.md](docs/HEAD-TO-HEAD.md) for
+the rival comparison, [docs/GOOD-FIRST-ISSUES.md](docs/GOOD-FIRST-ISSUES.md)
+for the first-contributor list, and [docs/ANNOUNCEMENT.md](docs/ANNOUNCEMENT.md)
+for the release announcement (draft — not published anywhere yet).
+
+- **Fresh-install test (new):** `scripts/fresh_install_test.py`
+  clones the repo into a fresh temp dir, runs the full gate inside
+  the clone (validate, sync drift, 990 studio tests, eval harness,
+  report check, Shield, coverage audit), then installs each harness
+  view into a fresh empty project the way this README says to.
+  Measured on 1 Dec 2026: clone 3.2 s, gate 47.2 s, all four
+  installs PASS (Claude Code 0.3 s, Codex 0.8 s, Antigravity 0.2 s,
+  Cursor/OpenCode 0.2 s) against the 5-minute budget. The results
+  are committed (`scripts/fresh-install-results.json`,
+  `docs/FRESH-INSTALL.md`); `validate_core.py` checks the record
+  exists, passed, and matches a fresh render. What it is not: a
+  live harness run — the harness rows test the generated views, not
+  a run through a harness. The clone is local, not over the network.
+- **A real bug the test caught (fixed):** the Codex pre-commit
+  install was a silent no-op. Git runs hooks with stdin from
+  /dev/null, and the hook with no files and nothing on stdin
+  checked 0 files and exited 0 — so the documented install
+  (`cp core/hooks/studio-check.py .git/hooks/pre-commit`) passed
+  every commit. The hook now falls back to the staged files
+  (`git diff --cached --name-only`) in that case: a staged secret
+  blocks, a staged clean file passes, nothing staged passes with 0
+  files checked. Three new hook tests cover it (test_hooks 52 →
+  55). The installed-hook layout for Claude Code / Antigravity —
+  the hook command assumes the studio repo — is still open, and is
+  recorded as good-first-issue 10 instead of being left silent.
+- **Examples cleaned:** all 12 re-run fresh (84 tests, 0 fail;
+  `review-all` 12/12 PASS). Every server README now names its
+  `GET /health` check (`{"ok":true,"version":"0.1.0"}`); root `/`
+  has no route and answers 404 by design, except blog-cms (blog
+  home page) and dashboard (dashboard page). The two static pages
+  name their `python3 -m http.server` command (both verified HTTP
+  200). New [examples/README.md](examples/README.md) index.
+- **Community files (new):** `.github/ISSUE_TEMPLATE/` (bug report,
+  feature request, skill proposal — each asks for the proof, not
+  just the wish), `.github/PULL_REQUEST_TEMPLATE.md`,
+  `CODE_OF_CONDUCT.md`, `docs/GOOD-FIRST-ISSUES.md` (11 real gaps,
+  each with its files and its definition of done), and a
+  Discussions pointer in `CONTRIBUTING.md` for questions and ideas.
+- **Head-to-head published (new):** `docs/HEAD-TO-HEAD.md` —
+  DevPeak vs ECC and the Game Studios lineage on development depth,
+  parity, install time and proof per skill. Star counts checked
+  live on 1 Dec 2026 (ECC 314,005; Game Studios 41,645; the
+  Antigravity port 27; DevPeak 0). DevPeak loses the adoption row
+  outright and says so.
+- **Scoreboard now:** parity SIMULATED (573/573 cells), test suite
+  GREEN (990 checks, 0 fail), install MEASURED, coverage RED
+  (91/120 agents, 196/320 skills, 110/110 commands, 35/32 rules),
+  head-to-head PUBLISHED, adoption NOT YET MEASURED, cost honesty
+  GREEN. See `docs/EVAL-REPORT.md`.
+- **The scope, stated plainly:** v1.0.0 ships 95 agents and 191
+  skills (196 of the planned 320, counting Team views as
+  commands). The systems are complete — Memory, Shield, Context
+  Engine, Research, Ship, evals at scale, 180 templates — but the
+  roster is partial: the missing ~124 skills are Phase 2 remainder
+  work (Prototype is 0/12) plus unbuilt families, scheduled after
+  this release. The v1.0.0 tag is created locally; whether v1.0.0
+  ships as-is or waits for the remainder is a decision for the
+  maintainer, recorded in the announcement and the changelog, not
+  assumed here.
 
 ## Contributing
 

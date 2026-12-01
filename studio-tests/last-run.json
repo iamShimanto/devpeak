@@ -1,31 +1,6 @@
 {
-  "failed": 6,
-  "failures": [
-    {
-      "error": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/devpeak/studio-tests/test_fresh_install.py\", line 76, in test_installs_within_budget\n    self.assertEqual(row[\"failures\"], [],\nAssertionError: Lists differ: ['.claude/agents: 95 files, core/ has 96'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'.claude/agents: 95 files, core/ has 96'\n\n- ['.claude/agents: 95 files, core/ has 96']\n+ [] : harness Claude Code failed: ['.claude/agents: 95 files, core/ has 96']\n",
-      "test": "test_fresh_install.TestFreshInstallRecord.test_installs_within_budget [test_installs_within_budget (test_fresh_install.TestFreshInstallRecord.test_installs_within_budget) (harness='Claude Code')]"
-    },
-    {
-      "error": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/devpeak/studio-tests/test_fresh_install.py\", line 76, in test_installs_within_budget\n    self.assertEqual(row[\"failures\"], [],\nAssertionError: Lists differ: ['.agents/agents: 95 files, core/ has 96',[77 chars].py'] != []\n\nFirst list contains 2 additional elements.\nFirst extra element 0:\n'.agents/agents: 95 files, core/ has 96'\n\n+ []\n- ['.agents/agents: 95 files, core/ has 96',\n-  'hook wiring .codex-plugin/plugin.json does not name '\n-  'core/hooks/studio-check.py'] : harness Codex failed: ['.agents/agents: 95 files, core/ has 96', 'hook wiring .codex-plugin/plugin.json does not name core/hooks/studio-check.py']\n",
-      "test": "test_fresh_install.TestFreshInstallRecord.test_installs_within_budget [test_installs_within_budget (test_fresh_install.TestFreshInstallRecord.test_installs_within_budget) (harness='Codex')]"
-    },
-    {
-      "error": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/devpeak/studio-tests/test_fresh_install.py\", line 76, in test_installs_within_budget\n    self.assertEqual(row[\"failures\"], [],\nAssertionError: Lists differ: ['.agents/agents: 95 files, core/ has 96'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'.agents/agents: 95 files, core/ has 96'\n\n- ['.agents/agents: 95 files, core/ has 96']\n+ [] : harness Google Antigravity failed: ['.agents/agents: 95 files, core/ has 96']\n",
-      "test": "test_fresh_install.TestFreshInstallRecord.test_installs_within_budget [test_installs_within_budget (test_fresh_install.TestFreshInstallRecord.test_installs_within_budget) (harness='Google Antigravity')]"
-    },
-    {
-      "error": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/devpeak/studio-tests/test_fresh_install.py\", line 76, in test_installs_within_budget\n    self.assertEqual(row[\"failures\"], [],\nAssertionError: Lists differ: ['.agents/agents: 95 files, core/ has 96',[38 chars].py'] != []\n\nFirst list contains 2 additional elements.\nFirst extra element 0:\n'.agents/agents: 95 files, core/ has 96'\n\n+ []\n- ['.agents/agents: 95 files, core/ has 96',\n-  'AGENTS.md does not name studio-check.py'] : harness Cursor / OpenCode failed: ['.agents/agents: 95 files, core/ has 96', 'AGENTS.md does not name studio-check.py']\n",
-      "test": "test_fresh_install.TestFreshInstallRecord.test_installs_within_budget [test_installs_within_budget (test_fresh_install.TestFreshInstallRecord.test_installs_within_budget) (harness='Cursor / OpenCode')]"
-    },
-    {
-      "error": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/devpeak/studio-tests/test_fresh_install.py\", line 54, in test_record_exists_and_passed\n    self.assertTrue(results.get(\"pass\"),\nAssertionError: False is not true : the fresh-install record says the run failed\n",
-      "test": "test_fresh_install.TestFreshInstallRecord.test_record_exists_and_passed"
-    },
-    {
-      "error": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/devpeak/studio-tests/test_fresh_install.py\", line 112, in test_skip_flag\n    self.assertEqual(\nAssertionError: 1 != 0 : validate_core --skip-fresh-install-check exited 1, expected 0:\nvalidate_core: checking core/ ...\nFAIL: docs/EVAL-REPORT.md cannot be rendered: eval_report: REFUSED \u2014 the matrix is from commit 2216560 but the studio-tests run is from commit 0f15ac7. Run both on the same commit before rendering the report.\nvalidate_core: FAILED \u2014 1 error(s) (95 agents, 191 skills, 35 rules, 110 commands checked)\n\n",
-      "test": "test_fresh_install.TestFreshInstallRecord.test_skip_flag [test_skip_flag (test_fresh_install.TestFreshInstallRecord.test_skip_flag) (flag='--skip-fresh-install-check')]"
-    }
-  ],
+  "failed": 0,
+  "failures": [],
   "files": {
     "test_commands": {
       "failed": 0,
@@ -48,8 +23,8 @@
       "total": 240
     },
     "test_fresh_install": {
-      "failed": 6,
-      "passed": 10,
+      "failed": 0,
+      "passed": 16,
       "total": 16
     },
     "test_golden": {
@@ -78,9 +53,9 @@
       "total": 43
     }
   },
-  "generated_at": "2026-12-01T11:06:03.311174Z",
+  "generated_at": "2026-12-01T11:14:17.577087Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "0c98b25",
-  "passed": 984,
+  "git_head": "e7713ec",
+  "passed": 990,
   "total": 990
 }

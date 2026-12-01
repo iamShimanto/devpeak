@@ -147,7 +147,7 @@ simulated cell as a live run.
 
 ## Studio tests
 
-`studio-tests/` is the suite that counts: 971 checks, 0 fail, run by
+`studio-tests/` is the suite that counts: 990 checks, 0 fail, run by
 `python3 studio-tests/run_tests.py` (also in CI, before the eval
 harness). One check per item, each assertion in exactly one test
 file:
@@ -158,7 +158,8 @@ file:
 | `test_golden.py` | 191 | Every skill's golden run carries all five markers |
 | `test_consistency.py` | 105 | AGENTS.md lists every agent; no phase/step names in file names; no harness model names in core/; README and COVERAGE.md state the true counts; the generated indexes list everything |
 | `test_sync.py` | 43 | Sync idempotent, views match core/, adapters resolve every tier, plugin lists match disk, clean-checkout simulation |
-| `test_hooks.py` | 52 | Every hook check (1–25): a planted file trips it, a clean file does not — triggers built from fragments so the test file itself never matches |
+| `test_hooks.py` | 55 | Every hook check (1–25): a planted file trips it, a clean file does not — triggers built from fragments so the test file itself never matches — plus the staged fallback: no files and nothing on stdin checks the staged files |
+| `test_fresh_install.py` | 16 | The fresh-install record exists and passed, the gate steps all exit 0, the four harness installs are within budget, the doc matches the render |
 | `test_shield.py` | 20 | Every Shield fixture flagged with its expected finding (mcp-unsafe.json is a WARN), clean fixtures pass, runtime secret blocked, self-scan clean |
 | `test_memory.py` | 11 | Peak Memory flows in a fresh temp dir (pending instincts are never searchable) |
 | `test_context.py` | 198 | The budget gate per skill (191) + pack/prune/retrieve/record/report flows |

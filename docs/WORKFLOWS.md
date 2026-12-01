@@ -504,6 +504,42 @@ measured, adoption not yet measured, cost honesty green. See
 [EVALS.md](EVALS.md) for how evals work, how to run them, and how
 to read the report. No new commands in this phase.
 
+## Phase 14 — Polish + Grand v1.0 release, the install you can prove
+
+Phase 14 adds no new skills and no new agents. It proves the studio
+installs clean, cleans the examples, writes the community files, and
+ships v1.0.0 with the scope stated plainly. The fresh-install test
+(`scripts/fresh_install_test.py`) clones the repo into a fresh temp
+dir, runs the full gate inside the clone, then installs each harness
+view into a fresh empty project the way the README says to — timed,
+against the 5-minute budget. Measured 1 Dec 2026: clone 3.2 s, gate
+47.2 s, all four installs PASS (Claude Code 0.3 s, Codex 0.8 s,
+Antigravity 0.2 s, Cursor/OpenCode 0.2 s). The results are committed
+(`scripts/fresh-install-results.json`, `docs/FRESH-INSTALL.md`,
+generated from the run) and checked by `validate_core.py`; the
+harness rows test the generated views, not a live harness run, and
+the clone is local, not over the network — both stated in the doc.
+The test caught a real bug on its first runs: the Codex pre-commit
+install was a silent no-op (git runs hooks with stdin from
+/dev/null, and the hook with no files and nothing on stdin checked
+0 files and exited 0), so the hook now falls back to the staged
+files. All 12 examples were re-run fresh from their own READMEs
+(84 tests, 0 fail; `review-all` 12/12 PASS) and an
+`examples/README.md` index added. The community files landed:
+`.github/ISSUE_TEMPLATE/` (bug report, feature request, skill
+proposal), `.github/PULL_REQUEST_TEMPLATE.md`,
+`CODE_OF_CONDUCT.md`, `docs/GOOD-FIRST-ISSUES.md` (11 real gaps),
+and a Discussions pointer in `CONTRIBUTING.md`. The head-to-head
+(`docs/HEAD-TO-HEAD.md`) is published — DevPeak vs ECC and the
+Game Studios lineage, star counts checked live on 1 Dec 2026.
+The scoreboard now reads: parity SIMULATED, test suite GREEN (990
+checks), install MEASURED, coverage RED (196/320), head-to-head
+PUBLISHED, adoption NOT YET MEASURED. The v1.0.0 tag is created
+locally; the release notes and announcement state the true coverage
+(95 agents, 191 skills — the systems complete, the roster partial)
+instead of claiming the planned 120/320. No new commands in this
+phase.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
@@ -575,9 +611,20 @@ only the public docs, with every gap the test found fixed in the
 repo. Phase 13 then made evals at scale: the coverage audit (196 of
 320, 124 missing), the golden-run matrix (191 skills × 3 harnesses,
 573 simulated cells), the context budget as a gate (only exception:
-studio-help), the 969-check studio-tests suite, the removal log, and
-the published eval report with the scoreboard. Next comes Phase 14
-— Polish + v1.0 — and the rest of the Grand Plan v6. Each new skill follows
+studio-help), the 990-check studio-tests suite, the removal log, and
+the published eval report with the scoreboard. Phase 14 then made
+the release: the fresh-install test (clone 3.2 s, gate 47.2 s, all
+four harness installs PASS, slowest 0.8 s against the 5-minute
+budget), the Codex pre-commit no-op fixed, all 12 examples cleaned
+and re-run (84 tests, 0 fail), the community files, the head-to-head
+published (star counts checked live on 1 Dec 2026), the changelog
+and announcement with the true coverage, and the v1.0.0 tag created
+locally. Next comes the Phase 2 remainder — the ~66 build-family
+skills still missing (the Prototype family first, 0/12) — then the
+harness waves (Gemini CLI, Qoder, Kimi Code, Zed, then VS
+Code/Copilot, Qwen, Trae, Kiro, then CodeBuddy, Grok, OpenClaw, Pi,
+Adal, Hermes), each with a golden run in that harness, not just a
+folder. Each new skill follows
 the same shape — see
 `CONTRIBUTING.md` for the rules on adding one, and the "Adding a command"
 section there for commands.

@@ -280,7 +280,7 @@ A skill that fails its golden run twice is deleted or rewritten,
 not patched a third time — the two-loss rule, recorded in
 [core/shield/REMOVAL-LOG.md](../core/shield/REMOVAL-LOG.md). The
 full eval system — the golden-run matrix across all three harnesses,
-the 969-check studio-tests suite, the enforced context budget, and
+the 990-check studio-tests suite, the enforced context budget, and
 the published report with the true counts — is in
 [EVALS.md](EVALS.md).
 
