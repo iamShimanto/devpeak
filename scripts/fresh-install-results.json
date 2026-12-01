@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-01T11:21:59Z",
-  "commit": "471e61cb019dfd0643974a619354e203691cf2e0",
+  "generated_at": "2026-12-01T15:09:01Z",
+  "commit": "8f914965b6c94bc2f3aa8af424a27eb32b97f239",
   "dirty": false,
-  "clone_seconds": 3.2,
+  "clone_seconds": 4.6,
   "gate": [
     {
       "step": "validate_core",
-      "seconds": 0.5,
+      "seconds": 0.8,
       "exit": 0
     },
     {
       "step": "sync_harnesses",
-      "seconds": 0.2,
+      "seconds": 0.3,
       "exit": 0
     },
     {
@@ -21,12 +21,12 @@
     },
     {
       "step": "studio_tests",
-      "seconds": 15.4,
+      "seconds": 18.9,
       "exit": 0
     },
     {
       "step": "run_evals",
-      "seconds": 28.1,
+      "seconds": 31.9,
       "exit": 0
     },
     {
@@ -36,7 +36,7 @@
     },
     {
       "step": "peak_shield",
-      "seconds": 1.2,
+      "seconds": 1.7,
       "exit": 0
     },
     {
@@ -45,15 +45,15 @@
       "exit": 0
     }
   ],
-  "gate_seconds": 45.7,
+  "gate_seconds": 53.9,
   "harnesses": [
     {
       "harness": "Claude Code",
       "install_seconds": 0.3,
       "within_budget": true,
       "checks": {
-        ".claude/skills": 191,
-        ".claude/agents": 95,
+        ".claude/skills": 316,
+        ".claude/agents": 110,
         ".claude/commands": 110,
         "hook_wiring": ".claude/settings.json",
         "hook_blocked_secret": true,
@@ -63,11 +63,11 @@
     },
     {
       "harness": "Codex",
-      "install_seconds": 0.8,
+      "install_seconds": 1.1,
       "within_budget": true,
       "checks": {
-        ".agents/skills": 191,
-        ".agents/agents": 95,
+        ".agents/skills": 316,
+        ".agents/agents": 110,
         ".agents/commands": 110,
         "hook_wiring": ".codex-plugin/plugin.json",
         "hook_precommit_blocked_secret": true,
@@ -82,8 +82,8 @@
       "install_seconds": 0.3,
       "within_budget": true,
       "checks": {
-        ".agents/skills": 191,
-        ".agents/agents": 95,
+        ".agents/skills": 316,
+        ".agents/agents": 110,
         ".agents/rules": 35,
         "hook_wiring": ".agents/hooks.json",
         "hook_blocked_secret": true,
@@ -93,19 +93,36 @@
     },
     {
       "harness": "Cursor / OpenCode",
-      "install_seconds": 0.3,
+      "install_seconds": 0.6,
       "within_budget": true,
       "checks": {
-        ".agents/skills": 191,
-        ".agents/agents": 95,
+        ".agents/skills": 316,
+        ".agents/agents": 110,
         "hook_wiring": "AGENTS.md",
+        "hook_blocked_secret": true,
+        "hook_passed_clean": true
+      },
+      "failures": []
+    },
+    {
+      "harness": "Gemini CLI",
+      "install_seconds": 1.0,
+      "within_budget": true,
+      "checks": {
+        ".agents/skills": 316,
+        ".gemini/skills": 316,
+        ".gemini/agents": 110,
+        ".gemini/commands": 110,
+        "hook_wiring": ".gemini/settings.json",
+        "hook_gemini_secret": "deny",
+        "hook_gemini_clean": "allow",
         "hook_blocked_secret": true,
         "hook_passed_clean": true
       },
       "failures": []
     }
   ],
-  "install_seconds_max": 0.8,
+  "install_seconds_max": 1.1,
   "install_budget_s": 300,
   "pass": true
 }

@@ -2,49 +2,50 @@
 
 # Fresh-install test
 
-Generated: 2026-12-01T11:21:59Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
+Generated: 2026-12-01T15:09:01Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
 
-What this is: a clone of DevPeak at commit `471e61cb019dfd0643974a619354e203691cf2e0` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
+What this is: a clone of DevPeak at commit `8f914965b6c94bc2f3aa8af424a27eb32b97f239` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
 
-What this is NOT: a live harness run. No live harness exists on the machine that ran this (Codex CLI is not logged in; Claude Code and Antigravity CLIs are absent), so the harness rows test the generated VIEWS — the files a harness reads — not a run through a harness. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
+What this is NOT: a live harness run. No live harness exists on the machine that ran this (Codex CLI is not logged in; Claude Code and Antigravity CLIs are absent; Gemini CLI 0.71.1 is installed but not authenticated), so the harness rows test the generated VIEWS — the files a harness reads — not a run through a harness. For Gemini CLI the install test proves the generated view + the hook's BeforeTool JSON protocol, not a live Gemini run. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
 
 ## Gate inside the fresh clone — PASS
 
 | Step | Seconds | Exit |
 | --- | --- | --- |
-| validate_core | 0.5 | 0 |
-| sync_harnesses | 0.2 | 0 |
+| validate_core | 0.8 | 0 |
+| sync_harnesses | 0.3 | 0 |
 | sync_drift | 0.1 | 0 |
-| studio_tests | 15.4 | 0 |
-| run_evals | 28.1 | 0 |
+| studio_tests | 18.9 | 0 |
+| run_evals | 31.9 | 0 |
 | eval_report_check | 0.1 | 0 |
-| peak_shield | 1.2 | 0 |
+| peak_shield | 1.7 | 0 |
 | coverage_check | 0.1 | 0 |
-| **Total** | **45.7** | — |
+| **Total** | **53.9** | — |
 
 ## Harness installs — budget 5 minutes each
 
 | Harness | Install (s) | Within budget | Result |
 | --- | --- | --- | --- |
 | Claude Code | 0.3 | yes | PASS |
-| Codex | 0.8 | yes | PASS |
+| Codex | 1.1 | yes | PASS |
 | Google Antigravity | 0.3 | yes | PASS |
-| Cursor / OpenCode | 0.3 | yes | PASS |
+| Cursor / OpenCode | 0.6 | yes | PASS |
+| Gemini CLI | 1.0 | yes | PASS |
 
 ### Claude Code
 
-- .claude/agents: 95
+- .claude/agents: 110
 - .claude/commands: 110
-- .claude/skills: 191
+- .claude/skills: 316
 - hook_blocked_secret: True
 - hook_passed_clean: True
 - hook_wiring: .claude/settings.json
 
 ### Codex
 
-- .agents/agents: 95
+- .agents/agents: 110
 - .agents/commands: 110
-- .agents/skills: 191
+- .agents/skills: 316
 - hook_blocked_secret: True
 - hook_passed_clean: True
 - hook_precommit_blocked_secret: True
@@ -53,22 +54,34 @@ What this is NOT: a live harness run. No live harness exists on the machine that
 
 ### Google Antigravity
 
-- .agents/agents: 95
+- .agents/agents: 110
 - .agents/rules: 35
-- .agents/skills: 191
+- .agents/skills: 316
 - hook_blocked_secret: True
 - hook_passed_clean: True
 - hook_wiring: .agents/hooks.json
 
 ### Cursor / OpenCode
 
-- .agents/agents: 95
-- .agents/skills: 191
+- .agents/agents: 110
+- .agents/skills: 316
 - hook_blocked_secret: True
 - hook_passed_clean: True
 - hook_wiring: AGENTS.md
 
+### Gemini CLI
+
+- .agents/skills: 316
+- .gemini/agents: 110
+- .gemini/commands: 110
+- .gemini/skills: 316
+- hook_blocked_secret: True
+- hook_gemini_clean: allow
+- hook_gemini_secret: deny
+- hook_passed_clean: True
+- hook_wiring: .gemini/settings.json
+
 ## Verdict
 
-**PASS** — clone 3.2 s, gate 45.7 s, slowest harness install 0.8 s (budget 300 s).
+**PASS** — clone 4.6 s, gate 53.9 s, slowest harness install 1.1 s (budget 300 s).
 
