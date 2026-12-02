@@ -25,6 +25,7 @@ generated views live in — one row per harness, one folder per view.
 | Qwen Code CLI (Wave 2, second) | `.qwen/skills/` | `.qwen/agents/` | `AGENTS.md` (read natively) | qwen3-coder-plus / qwen3-coder-plus / qwen3-coder-flash | `.qwen/settings.json`, PreToolUse write_file/edit/replace |
 | Trae (Wave 2, third) | `.trae/skills/` | `.trae/agents/` | `AGENTS.md` (read natively) | gpt-5.4 / Dola-Seed-2.0-Code / gemini-3-flash-solo | git pre-commit check (no hook mechanism) |
 | Kiro (Wave 2, fourth) | `.kiro/skills/` | `.kiro/agents/` | `AGENTS.md` (read natively) | claude-opus-5.5 / claude-sonnet-5.5 / claude-haiku-5.5 | `.kiro/hooks/devpeak.json`, PreToolUse write |
+| CodeBuddy (Wave 3, first) | `.codebuddy/skills/` | `.codebuddy/agents/` | `AGENTS.md` (read natively) | claude-opus-5.5 / claude-sonnet-5.5 / deepseek-v4.1-flash | `.codebuddy/settings.json`, PreToolUse Write\|Edit |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -56,6 +57,7 @@ generated views live in — one row per harness, one folder per view.
 | `adapters/qwen/` | `.qwen/` mapping, Qwen Code model names, `settings.json` template (commands are Markdown; no main-file template — Qwen reads `AGENTS.md` natively) |
 | `adapters/trae/` | `.trae/` mapping, Trae model names, rule generation with `alwaysApply: true` (no commands dir, no settings file, no main-file template — Trae reads `AGENTS.md` natively; the hook runs as a git pre-commit check) |
 | `adapters/kiro/` | `.kiro/` mapping, Kiro model names, steering generation with `inclusion: always`, agent `resources:` injection, `hooks.json.tmpl` (PreToolUse write → `scripts/kiro_hook_translate.py`, exit 2 blocks) (no commands dir, no settings file, no main-file template — Kiro reads `AGENTS.md` natively; skills ARE the slash commands) |
+| `adapters/codebuddy/` | `.codebuddy/` mapping, CodeBuddy model names, rule generation with `alwaysApply: true`, command generation (CodeBuddy HAS a project-file command mechanism), `hooks-settings.json.tmpl` (PreToolUse Write\|Edit → `scripts/codebuddy_hook_translate.py`, exit 2 blocks; model as a plain string) (no main-file template — CodeBuddy reads `AGENTS.md` natively when no CODEBUDDY.md exists) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -475,11 +477,68 @@ fs_append / str_replace onto the studio-check `--qoder-hook`
 event and passes the exit code through (exit 2 blocks).
 Proof in `workspace/devpeak-live-tests-proof/wave2-kiro/`.
 
+### CodeBuddy — why it gets its own copies
+
+CodeBuddy gets its own skill, subagent, rule and command copies
+on the same treatment Gemini CLI, Qoder CLI, Kimi Code CLI, Qwen
+Code CLI, Trae and Kiro need: the shared `.agents/` copies start
+with the HTML generated header, and CodeBuddy's skills doc shows
+SKILL.md starting with `---` frontmatter carrying `name:` +
+`description:`, so the shared copy would fail the frontmatter
+parse and be silently undiscovered. The copies carry the
+generated marker as a YAML comment inside the frontmatter (the
+file still starts with `---`), exactly like the Gemini, Qoder,
+Kimi, Qwen, Trae and Kiro copies. **Golden run BLOCKED,
+honestly recorded** — the CodeBuddy CLI is not installed on the
+build machine and needs Sir's go naming the exact file to
+install, plus a `/login` sign-in, and no third-party-model path
+has been proved on this machine (the settings doc lists an
+`apiKeyHelper`; third-party guides use
+`~/.codebuddy/models.json` + `CODEBUDDY_BASE_URL` /
+`CODEBUDDY_API_KEY` — unverified here), so no loop has run;
+what is proved is the view (sync drift zero, 3,792/3,792
+simulated cells), every skill, subagent, rule and command file
+parsing under CodeBuddy's frontmatter shape, every subagent
+carrying its `model:` binding, every rule carrying
+`alwaysApply: true`, the settings file wiring the hook and
+naming the default model, and the hook translator proof
+(planted secret blocked on Write / Edit under all five
+spellings and on NotebookWrite / NotebookEdit, clean writes
+and reads allowed). CodeBuddy reads `AGENTS.md` natively when
+no `CODEBUDDY.md` exists, so there is no `CODEBUDDY.md`. Its
+models are dynamic per account (read from the vendor
+`/v3/config` when signed in — no single official model-list
+page): strong `claude-opus-5.5`, default `claude-sonnet-5.5`,
+fast `deepseek-v4.1-flash` — re-pick from `/model` at build
+time, the China build and the international build list
+different models. Unlike Kiro and Trae, CodeBuddy **binds** a
+model from a subagent's `model:` frontmatter field, so the
+`model:` line sync writes is a real binding here — and unlike
+Kiro and Trae, CodeBuddy HAS a project-file command mechanism,
+so there IS a `.codebuddy/commands/` dir (110 commands) and
+the loop runs by invoking the skill or the command of the same
+name. Sync does NOT inject a `skills:` list into the generated
+subagents (a 316-name list is unproven against the CLI's
+parsing limits and no glob form is documented — the main
+session auto-invokes skills by description anyway). The hook
+is a REAL mechanism here, unlike Trae:
+`.codebuddy/settings.json` wires one PreToolUse hook, matcher
+`Write|Edit` (a regex over tool names, so NotebookWrite /
+NotebookEdit are caught too), to
+`scripts/codebuddy_hook_translate.py`, which maps CodeBuddy's
+Write / Edit onto the studio-check `--qoder-hook` event and
+passes the exit code through (exit 2 blocks). Edit's input
+field names are NOT documented by CodeBuddy (the hooks
+reference shows only Write's `{file_path, content}`), so the
+translator accepts all five spellings and the live shape is
+unprobed — recorded as an open item in
+`adapters/codebuddy/adapter.yaml`.
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
-`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 

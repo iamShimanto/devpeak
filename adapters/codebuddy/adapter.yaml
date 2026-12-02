@@ -1,0 +1,191 @@
+# CodeBuddy adapter (Wave 3, first harness).
+#
+# CodeBuddy is Tencent Cloud's AI coding assistant: a CLI
+# (`codebuddy`, alias `cbc`, npm package
+# @tencent-ai/codebuddy-code, latest 2.188.1 checked 2026-12-02)
+# and a VS Code-build IDE, both running one shared agent
+# harness. It is Claude-shaped throughout: skills in
+# .codebuddy/skills/, subagents in .codebuddy/agents/, rules in
+# .codebuddy/rules/, slash commands in .codebuddy/commands/,
+# memory in CODEBUDDY.md (or AGENTS.md when there is none),
+# settings + hooks in .codebuddy/settings.json.
+# Sources: codebuddy.cn/docs/cli/skills,
+# workbuddy.ai/docs/cli/{hooks,hooks-guide,settings,
+# codebuddy-dir,memory,installation,cli-reference},
+# tencentcloud.com/document/product/1316/{84444 (subagent),
+# 84469 (plugin API)} (all checked 2026-12-02).
+harness: codebuddy
+display_name: CodeBuddy
+home_page: https://www.codebuddy.ai/
+docs:
+  skills: https://www.codebuddy.cn/docs/cli/skills
+  subagents: https://www.tencentcloud.com/document/product/1316/84444
+  memory: https://www.workbuddy.ai/docs/cli/memory
+  hooks: https://www.workbuddy.ai/docs/cli/hooks
+  hooks-guide: https://www.workbuddy.ai/docs/cli/hooks-guide
+  settings: https://www.workbuddy.ai/docs/cli/settings
+  codebuddy-dir: https://www.workbuddy.ai/docs/cli/codebuddy-dir
+  install: https://www.workbuddy.ai/docs/cli/installation
+  cli-reference: https://www.workbuddy.ai/docs/cli/cli-reference
+  plugin-api: https://www.tencentcloud.com/document/product/1316/84469
+dirs:
+  # Skills: .codebuddy/skills/<name>/SKILL.md, frontmatter name: +
+  # description: (codebuddy.cn/docs/cli/skills/ — the open Agent
+  # Skills standard; name defaults to the directory name,
+  # description is the trigger text; optional allowed-tools:,
+  # disable-model-invocation:, user-invocable:, context: fork,
+  # agent:, model: (fork only), hooks: (fork only)). The workbuddy
+  # docs call name: + description: REQUIRED, the codebuddy.cn docs
+  # call them optional — the core files always carry both, so the
+  # disagreement does not matter here. Skills activate
+  # automatically on description match or as slash commands
+  # (/skill-name); $ARGUMENTS substitution and `!`command``
+  # inline shell execution are supported. The shared .agents/
+  # copies carry the HTML generated header, so CodeBuddy needs
+  # its own copies with the marker as a YAML comment inside the
+  # frontmatter — exactly the Gemini/Qoder/Kimi/Zed/Qwen/Trae/
+  # Kiro shape. The file must start with `---`: the skills doc's
+  # own example does, and the hook reference's matcher note
+  # ("Write matches any tool name containing Write") shows the
+  # CLI is Claude-shaped in its tool names.
+  skills: .codebuddy/skills
+  # Custom agents (subagents): .codebuddy/agents/<name>.md,
+  # frontmatter name: + description: + tools: + model: +
+  # permissionMode: + skills: + mcpServers: + disallowedTools: +
+  # effort: + maxTurns: + background: + memory:
+  # (tencentcloud.com/document/product/1316/84444 — Markdown
+  # form: frontmatter holds the config, the body is the system
+  # prompt). model: BINDS the model — a model ID, name or alias,
+  # a scenario variant `lite` / `reasoning`, or `inherit` /
+  # `default`; omitted or inherit/default enforces nothing and
+  # resolution continues through the normal chain — so the tier
+  # resolution sync writes is a real binding here, like Qwen,
+  # Trae and Kiro. skills: names skills to auto-load when the
+  # subagent starts (comma-separated) — sync does NOT populate
+  # it: a 316-name list in every one of the 123 agent files is
+  # unproven against the CLI's parsing limits, and no glob form
+  # is documented; the main session auto-invokes skills by
+  # description anyway, and a user can add `skills:` per agent
+  # by hand. Rules are loaded as project memory into the main
+  # session (.codebuddy/rules/ + CODEBUDDY.md/AGENTS.md); whether
+  # a subagent inherits them is NOT documented — recorded here
+  # as unverified, to re-check with the real CLI.
+  agents: .codebuddy/agents
+  # Rules: .codebuddy/rules/<name>.md, frontmatter alwaysApply:
+  # + paths: (workbuddy.ai/docs/cli/codebuddy-dir — all .md
+  # files under .codebuddy/rules/ are loaded automatically,
+  # subdirectories supported; the frontmatter example shows
+  # alwaysApply: false + paths: src/**/*.ts). The studio's rules
+  # are always on, so alwaysApply: true on every rule, with the
+  # marker on line 2 and the rule text unchanged. NOTE: this is
+  # the CLI's rule shape. The CodeBuddy IDE (VS Code build) is a
+  # different surface — one third-party editor guide reports its
+  # rules as one folder per rule with a RULE.mdc file — the
+  # adapter targets the CLI, not the IDE; do not mix the shapes.
+  rules: .codebuddy/rules
+  # Commands: .codebuddy/commands/<name>.md, frontmatter
+  # description: + argument-hint: + allowed-tools:, body with
+  # $ARGUMENTS (workbuddy.ai/docs/cli/codebuddy-dir — invoked as
+  # /command-name, nested directories as /group:command). Unlike
+  # Kimi/Trae/Kiro, CodeBuddy HAS a project-file command
+  # mechanism, so the view carries all 110 commands as Markdown
+  # with the YAML-comment marker, like Qwen's. The core command
+  # files' extra frontmatter (name:, cost:, model_tier:,
+  # group:) is carried over verbatim — CodeBuddy's docs do not
+  # say unknown frontmatter fields fail, and Kimi ignores
+  # unknown fields the same way; if the real CLI rejects them,
+  # the view must be rebuilt with description-only frontmatter.
+  commands: .codebuddy/commands
+  # Settings: .codebuddy/settings.json (project scope, shared
+  # with the team — workbuddy.ai/docs/cli/settings + /codebuddy-
+  # dir). It carries the default model (a plain string, NOT a
+  # {"name": ...} object like Qwen's) AND the hooks block — the
+  # hook is a real mechanism here (unlike Trae/Zed): hooks are
+  # grouped by event, each entry carrying a regex matcher over
+  # tool names and a hooks[] array of command/prompt/agent/http
+  # entries. settings.local.json (never committed) holds
+  # local-only overrides.
+  settings: .codebuddy/settings.json
+# Hooks: .codebuddy/settings.json, hooks.PreToolUse, matcher
+# "Write|Edit" (regex over tool names, case-sensitive — "Write"
+# matches Write and NotebookWrite, "Edit" matches Edit and
+# NotebookEdit), action a shell command running
+# scripts/codebuddy_hook_translate.py, timeout 30 s (the hooks
+# reference default is 60 s; 30 matches Claude Code, Qoder,
+# Qwen and Kiro). Input is one JSON event on stdin
+# (workbuddy.ai/docs/cli/hooks — "Hook Input": session_id,
+# transcript_path, cwd, permission_mode, hook_event_name,
+# tool_name, tool_input; the PreToolUse example shows Write's
+# tool_input as {file_path, content}). A command action that
+# exits 2 BLOCKS the tool call (PreToolUse row of the exit-code
+# table — message from stdout JSON reason/stopReason or plain
+# text, stderr only as fallback); exit 0 allows; any other exit
+# is a non-blocking error. The translator maps CodeBuddy's Write
+# / Edit (+ NotebookWrite / NotebookEdit when they carry
+# checkable content) onto the studio-check --qoder-hook event
+# and passes the exit code straight through, exactly like the
+# Kiro translator. $CODEBUDDY_PROJECT_DIR is available to the
+# hook command (the hooks guide's own project-script example
+# quotes it), so the command names the translator through it.
+hook_mode: codebuddy-settings
+hook_wiring: .codebuddy/settings.json
+# CodeBuddy reads AGENTS.md natively (workbuddy.ai/docs/cli/
+# memory — "What is the difference between AGENTS.md and
+# CODEBUDDY.md?": if a CODEBUDDY.md exists the project memory
+# uses it, otherwise it uses AGENTS.md; the memory loading
+# order lists CODEBUDDY.md / AGENTS.md together). No
+# CODEBUDDY.md is generated — the repo's AGENTS.md IS the
+# memory file, and generating a second copy would make the two
+# drift and would SHADOW AGENTS.md (a CODEBUDDY.md present
+# means AGENTS.md is never loaded).
+main_file: AGENTS.md
+models_file: adapters/codebuddy/models.yaml
+install_doc: docs/INSTALL-CODEBUDDY.md
+# Notes / open items (recorded, not solved here):
+# - CodeBuddy CLI is NOT installed on the build machine
+#   (checked 2026-12-02: no `codebuddy`/`cbc` on PATH, no
+#   @tencent-ai/codebuddy-code in the global npm list) and
+#   installing it needs Sir's go naming the exact file — npm
+#   global install, Homebrew tap, or the native-installer shell
+#   script (Beta). Sign-in is `/login` in the CLI (Tencent
+#   account). Golden run BLOCKED on Sir's install + sign-in;
+#   see docs/INSTALL-CODEBUDDY.md "Golden run".
+# - A third-party model endpoint MIGHT serve the CLI: the
+#   official settings doc lists `apiKeyHelper` (a script whose
+#   output is sent as X-Api-Key / Authorization: Bearer on model
+#   requests) and third-party guides configure
+#   ~/.codebuddy/models.json + CODEBUDDY_BASE_URL /
+#   CODEBUDDY_API_KEY for OpenAI-compatible endpoints — but
+#   that path is UNVERIFIED on this machine (no CLI to test it
+#   against), so LLMSwitch serving CodeBuddy is a candidate,
+#   NOT a claim. Do not record it as proved until a real CLI
+#   run answers through it.
+# - The generated .codebuddy/settings.json carries the usual
+#   $generated first key (like .qwen/settings.json). CodeBuddy's
+#   docs do not say whether unknown top-level keys fail
+#   validation — VERIFY AT BUILD TIME with the real CLI; if it
+#   rejects the file, drop the key for this one file and
+#   record it.
+# - Edit's tool_input field names are NOT documented by
+#   CodeBuddy (the hooks reference's PreToolUse example shows
+#   only Write's {file_path, content}; the tools doc names Edit
+#   but not its arguments). The translator accepts all five
+#   spellings (old_string/new_string, old_str/new_str,
+#   old_text/new_text, oldStr/newStr, oldText/newText) and
+#   normalises the first pair found, the Kiro precedent — the
+#   live shape is unprobed; re-probe with the real CLI.
+#   NotebookWrite / NotebookEdit input shapes are likewise
+#   undocumented — the translator checks them only when they
+#   carry a string content / old+new pair, and allows them
+#   otherwise (recorded, not hidden).
+# - The skills doc's progressive-disclosure note says a skill
+#   body loads at "<5k words" when triggered; the studio-help
+#   skill is far over that (14,781 tokens) and is excepted
+#   elsewhere — whether CodeBuddy truncates it is unverified
+#   here; no CodeBuddy-side trim is made.
+# - The model list is dynamic per account (see models.yaml):
+#   the strong/default Claude IDs are the China build's, and a
+#   workbuddy.ai (international) account may not see them at
+#   all — re-pick from `/model` and change models.yaml.
+# - No documented catalog-size cap for skills and no per-file
+#   limit stated; nothing is trimmed for CodeBuddy.

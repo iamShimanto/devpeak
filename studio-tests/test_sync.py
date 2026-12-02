@@ -3,9 +3,9 @@ Wave 2 VS Code / Copilot).
 
 The generated views agree with core/:
 - sync is idempotent: two runs hash identically (1 check);
-- every skill reaches all ten skill views (10 checks);
-- every agent reaches all nine agent views (9 checks);
-- every command reaches all four markdown command views (4 checks);
+- every skill reaches all eleven skill views (11 checks);
+- every agent reaches all ten agent views (10 checks);
+- every command reaches all five markdown command views (5 checks);
 - every rule reaches the shared rules views (5 checks);
 - the adapters exist and resolve every tier (11 checks);
 - .codex-plugin/plugin.json lists exactly the skills, agents and
@@ -14,16 +14,17 @@ The generated views agree with core/:
 - the template groups on disk match the plan targets (14 checks:
   total + one per group);
 - a clean-checkout simulation: core/ + scripts/ copied to a temp
-  dir, sync run there, views identical to the repo's (29 checks:
+  dir, sync run there, views identical to the repo's (33 checks:
   one per view × subdir — .kimi-code has no commands dir, .zed
   has skills only, .trae has skills + agents + rules (no commands
   dir), .kiro has skills + agents + steering + hooks (no commands
-  dir), .github has prompts + instructions instead of
+  dir), .codebuddy has skills + agents + commands + rules (no
+  hooks dir — the hook lives in settings.json), .github has prompts + instructions instead of
   commands + rules);
 - the hook wiring files exist in every view that needs them
-  (9 checks: .claude settings, .agents hooks, Antigravity hooks,
+  (10 checks: .claude settings, .agents hooks, Antigravity hooks,
   Gemini settings, Qoder settings, Kimi hooks template, VS Code
-  hooks file, Qwen settings, Kiro hooks file);
+  hooks file, Qwen settings, Kiro hooks file, CodeBuddy settings);
 - sync refuses nothing and warns about nothing on a clean tree
   (1 check: no WARNING on stdout);
 - the view counts match disk (4 checks: one per subdir — skills,
@@ -75,8 +76,15 @@ The generated views agree with core/:
   every steering file carries inclusion: always, the hook file
   wires the translator, and the view carries no commands dir,
   no settings file and no KIRO.md (8 checks).
+- the CodeBuddy marker in eval_matrix.py matches sync's
+  with_yaml_comment_marker and every .codebuddy/ file parses,
+  carries the marker, binds a model from
+  adapters/codebuddy/models.yaml, every rule file carries
+  alwaysApply: true, every command file parses, the settings
+  file wires the hook and names the default model, and the view
+  carries no CODEBUDDY.md (8 checks).
 
-  Total: 154 checks.
+  Total: 170 checks.
 """
 import hashlib
 import json
@@ -140,12 +148,28 @@ TRAE_FRONTMATTER = re.compile(
 KIRO_FRONTMATTER = re.compile(
     r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
 
+# CodeBuddy parses SKILL.md / subagent / command / rule
+# frontmatter the same way: the skills doc
+# (codebuddy.cn/docs/cli/skills/) shows SKILL.md starting with
+# `---` frontmatter carrying name: + description:, the subagent
+# doc shows .codebuddy/agents/<name>.md with frontmatter name: +
+# description: + tools: + model: + permissionMode: + skills:,
+# and the codebuddy-dir doc shows .codebuddy/commands/<name>.md
+# with frontmatter description: + argument-hint: +
+# allowed-tools: and .codebuddy/rules/*.md with frontmatter
+# alwaysApply: + paths:. No BOM or CRLF handling is documented,
+# so the pattern is Qwen's own (anchored at the start of the
+# file, no BOM allowance) — a leading HTML comment would fail
+# the parse the same way.
+CODEBUDDY_FRONTMATTER = re.compile(
+    r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
+
 
 def hash_views(base):
     digest = hashlib.sha256()
     for view in (".claude", ".agents", ".codex-plugin", ".gemini",
                  ".qoder", ".kimi-code", ".zed", ".github", ".qwen",
-                 ".trae", ".kiro"):
+                 ".trae", ".kiro", ".codebuddy"):
         for dirpath, _dirnames, filenames in os.walk(
                 os.path.join(base, view)):
             for filename in sorted(filenames):
@@ -178,7 +202,8 @@ class TestSync(unittest.TestCase):
     def test_skills_in_both_views(self):
         skills = set(list_skill_names())
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code", ".zed",
-                              ".github", ".qwen", ".trae", ".kiro"):
+                              ".github", ".qwen", ".trae", ".kiro",
+                              ".codebuddy"):
             with self.subTest(view=view):
                 on_disk = {d for d in os.listdir(
                     os.path.join(ROOT, view, "skills"))}
@@ -189,7 +214,8 @@ class TestSync(unittest.TestCase):
     def test_agents_in_both_views(self):
         agents = set(list_agent_names())
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
-                              ".github", ".qwen", ".trae", ".kiro"):
+                              ".github", ".qwen", ".trae", ".kiro",
+                              ".codebuddy"):
             with self.subTest(view=view):
                 # .github agents are <name>.agent.md (the current
                 # custom-agent format — .chatmode.md is legacy).
@@ -204,12 +230,13 @@ class TestSync(unittest.TestCase):
     def test_commands_in_both_views(self):
         commands = set(list_command_names())
         # .gemini/commands is TOML, not markdown — its count is
-        # checked by test_gemini_command_toml_files. .qoder/commands
-        # and .qwen/commands are markdown, so they belong here.
+        # checked by test_gemini_command_toml_files. .qoder/commands,
+        # .qwen/commands and .codebuddy/commands are markdown, so
+        # they belong here.
         # .kimi-code has no commands directory at all (Kimi Code has
         # no custom slash-command mechanism) — test_kimi_marker_matches_evals
         # asserts its absence.
-        for view in VIEWS + (".qoder", ".qwen"):
+        for view in VIEWS + (".qoder", ".qwen", ".codebuddy"):
             with self.subTest(view=view):
                 on_disk = {f[:-3] for f in os.listdir(
                     os.path.join(ROOT, view, "commands"))
@@ -231,7 +258,7 @@ class TestSync(unittest.TestCase):
     def test_adapters_resolve_every_tier(self):
         for harness in ("claude", "codex", "antigravity", "gemini",
                           "qoder", "kimi", "zed", "vscode", "qwen",
-                          "trae", "kiro"):
+                          "trae", "kiro", "codebuddy"):
             with self.subTest(harness=harness):
                 path = os.path.join(ROOT, "adapters", harness,
                                     "models.yaml")
@@ -298,7 +325,7 @@ class TestSync(unittest.TestCase):
                              "%s" % out)
             for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
                                   ".zed", ".github", ".qwen", ".trae",
-                                  ".kiro"):
+                                  ".kiro", ".codebuddy"):
                 # .kimi-code has no commands directory (Kimi Code
                 # has no custom slash-command mechanism).
                 # .zed has skills only (Zed has no agents, commands
@@ -311,6 +338,10 @@ class TestSync(unittest.TestCase):
                 # (Kiro has no commands directory — skills ARE the
                 # slash commands — and no settings file; steering
                 # is the rules dir under its own name).
+                # .codebuddy has skills + agents + commands + rules
+                # (CodeBuddy HAS a project-file command mechanism,
+                # and its hook lives in settings.json, so there is
+                # no hooks dir to compare).
                 # .github has prompts + instructions instead of commands +
                 # rules (prompt files and targeted instructions are
                 # the VS Code shapes).
@@ -325,6 +356,8 @@ class TestSync(unittest.TestCase):
                     subdirs = ("skills", "agents", "rules")
                 elif view == ".kiro":
                     subdirs = ("skills", "agents", "steering", "hooks")
+                elif view == ".codebuddy":
+                    subdirs = ("skills", "agents", "commands", "rules")
                 else:
                     subdirs = ("skills", "agents", "commands")
                 for subdir in subdirs:
@@ -345,15 +378,19 @@ class TestSync(unittest.TestCase):
         # Qoder settings (PreToolUse, --qoder-hook mode), the
         # Kimi hooks template (a [[hooks]] snippet for the user's
         # ~/.kimi-code/config.toml — Kimi has no project hook file,
-          # and the template reuses --qoder-hook), the Qwen
-          # settings (PreToolUse write_file|edit|replace, --qoder-hook
-          # mode, timeout 30), the VS Code
+        # and the template reuses --qoder-hook), the Qwen
+        # settings (PreToolUse write_file|edit|replace, --qoder-hook
+        # mode, timeout 30), the VS Code
           # hooks file (a flat PreToolUse entry wiring the
           # translator — see test_vscode_marker_matches_evals for
-          # the flat-shape assertions), and the Kiro hooks file
+          # the flat-shape assertions), the Kiro hooks file
           # (.kiro/hooks/devpeak.json, schema v1, one PreToolUse
           # entry wiring the translator — see
           # test_kiro_marker_matches_evals for the shape
+          # assertions), and the CodeBuddy settings
+          # (.codebuddy/settings.json, model + one PreToolUse
+          # entry wiring the translator — see
+          # test_codebuddy_marker_matches_evals for the shape
           # assertions).
         for path, label in (
                 (os.path.join(ROOT, ".claude", "settings.json"),
@@ -375,7 +412,9 @@ class TestSync(unittest.TestCase):
                   (os.path.join(ROOT, ".qwen", "settings.json"),
                    "Qwen settings"),
                   (os.path.join(ROOT, ".kiro", "hooks", "devpeak.json"),
-                   "Kiro hooks file")):
+                   "Kiro hooks file"),
+                  (os.path.join(ROOT, ".codebuddy", "settings.json"),
+                   "CodeBuddy settings")):
             with self.subTest(wiring=label):
                 self.assertTrue(os.path.isfile(path),
                                 "%s is missing (%s)" % (label, path))
@@ -398,23 +437,24 @@ class TestSync(unittest.TestCase):
                 # rules) — it counts in the skills check only.
                 # .github has no commands directory either: its
                 # commands are prompt files, counted below.
-                # .qoder/commands and .qwen/commands are markdown,
-                # so they count here. .kimi-code has no commands
-                # directory at all. .trae has no commands directory
-                # either (commands are IDE-managed), but it counts
-                # in the skills and agents checks. .kiro has no
-                # commands directory either (skills ARE the slash
-                # commands), but it counts in the skills and
-                # agents checks.
+                # .qoder/commands, .qwen/commands and
+                # .codebuddy/commands are markdown, so they count
+                # here. .kimi-code has no commands directory at
+                # all. .trae has no commands directory either
+                # (commands are IDE-managed), but it counts in the
+                # skills and agents checks. .kiro has no commands
+                # directory either (skills ARE the slash commands),
+                # but it counts in the skills and agents checks.
                 if subdir == "skills":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
                                      ".zed", ".github", ".qwen", ".trae",
-                                     ".kiro")
+                                     ".kiro", ".codebuddy")
                 elif subdir == "agents":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
-                                     ".github", ".qwen", ".trae", ".kiro")
+                                     ".github", ".qwen", ".trae", ".kiro",
+                                     ".codebuddy")
                 else:
-                    views = VIEWS + (".qoder", ".qwen")
+                    views = VIEWS + (".qoder", ".qwen", ".codebuddy")
                 for view in views:
                     count = len(os.listdir(
                         os.path.join(ROOT, view, subdir)))
@@ -517,7 +557,7 @@ class TestSync(unittest.TestCase):
         # agents are <name>.agent.md, its commands are prompt
         # files and its rules are targeted instructions.
         bad = []
-        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro"):
+        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro", ".codebuddy"):
             if view == ".github":
                 shapes = (("skills", list_skill_names(), "SKILL.md"),
                           ("agents", list_agent_names(), ".agent.md"),
@@ -1139,6 +1179,210 @@ class TestSync(unittest.TestCase):
                 os.path.exists(os.path.join(ROOT, ".qwen", "QWEN.md")),
                 ".qwen/QWEN.md exists but Qwen Code reads AGENTS.md "
                 "natively — no QWEN.md is generated")
+
+    def test_codebuddy_marker_matches_evals(self):
+        # CodeBuddy carries the same marker as the other views
+        # (with_yaml_comment_marker). The marker is the only thing
+        # that distinguishes a generated CodeBuddy file from a
+        # hand-written one, and evals compares the same expected
+        # string: if they drift, a generated file looks hand-edited
+        # (or vice versa) and the parity table lies. The marker
+        # string is defined ONCE in scripts/sync_markers.py; the
+        # evals module keeps its own expected value, and this test
+        # pins them together — and then checks the view carries it.
+        # CodeBuddy's own docs describe the shapes the test pins:
+        # SKILL.md starts with --- frontmatter carrying name: +
+        # description: (codebuddy.cn/docs/cli/skills), a subagent
+        # file .codebuddy/agents/<name>.md carries name: +
+        # description: + tools: + model: + permissionMode: +
+        # skills: (the subagents doc) — and model: BINDS the model
+        # the agent runs as, so the test checks each agent's model
+        # is one of the three tiers in adapters/codebuddy/models.yaml
+        # and that all three tiers are used; a command file carries
+        # description: + argument-hint: + allowed-tools: and its
+        # body has $ARGUMENTS; a rule file carries alwaysApply: +
+        # paths:. The rules test below pins alwaysApply: true
+        # (the default shape the builder writes — a targeted rule
+        # would need a paths: list, and the core rules are
+        # all-scoped). The settings file wires the hook: model
+        # must be the default tier from models.yaml (a plain
+        # string, not Qwen's {"name": ...} object), hooks.PreToolUse
+        # must carry exactly one entry with matcher "Write|Edit"
+        # (a regex over tool names — "Write" matches Write and
+        # NotebookWrite, "Edit" matches Edit and NotebookEdit),
+        # one command hook naming
+        # scripts/codebuddy_hook_translate.py through
+        # $CODEBUDDY_PROJECT_DIR, timeout 30. The view must carry
+        # no CODEBUDDY.md: CodeBuddy reads AGENTS.md natively when
+        # no CODEBUDDY.md exists (the memory doc), so generating
+        # one would shadow the constitution with a duplicate.
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import eval_matrix
+        import sync_harnesses
+        core_text = read_text(os.path.join(
+            ROOT, "core", "skills", "start", "SKILL.md"))
+        with self.subTest(check="marker_matches_evals"):
+            self.assertEqual(
+                eval_matrix.yaml_marker_expected(core_text),
+                sync_harnesses.with_yaml_comment_marker(core_text),
+                "eval_matrix.yaml_marker_expected disagrees with "
+                "sync_harnesses.with_yaml_comment_marker for "
+                "CodeBuddy")
+        for name in list_skill_names():
+            with self.subTest(kind="skill", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".codebuddy", "skills", name, "SKILL.md"))
+                match = CODEBUDDY_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".codebuddy/skills/%s/SKILL.md does not "
+                    "parse as a CodeBuddy skill" % name)
+                front = match.group(1)
+                self.assertIn("name: %s" % name, front,
+                              ".codebuddy skill %s is missing name:" % name)
+                self.assertIn("description:", front,
+                              ".codebuddy skill %s is missing "
+                              "description:" % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    ".codebuddy skill %s does not carry the marker "
+                    "on line 2" % name)
+        for name in list_agent_names():
+            with self.subTest(kind="agent", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".codebuddy", "agents", name + ".md"))
+                match = CODEBUDDY_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".codebuddy/agents/%s.md does not parse "
+                    "as a CodeBuddy subagent" % name)
+                front = match.group(1)
+                self.assertIn("name: %s" % name, front,
+                              ".codebuddy agent %s is missing name:"
+                              % name)
+                self.assertIn("description:", front,
+                              ".codebuddy agent %s is missing "
+                              "description:" % name)
+                self.assertIn("model:", front,
+                              ".codebuddy agent %s is missing model:"
+                              % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    ".codebuddy agent %s does not carry the marker "
+                    "on line 2" % name)
+        with self.subTest(check="agent_models"):
+            models = {}
+            for line in read_text(os.path.join(
+                    ROOT, "adapters", "codebuddy", "models.yaml")).split(
+                    "\n"):
+                line = line.strip()
+                if not line or line.startswith("#") or ":" not in line:
+                    continue
+                key, value = line.split(":", 1)
+                models[key.strip()] = value.strip().strip('"').strip("'")
+            by_tier = {k: v for k, v in models.items()
+                       if k in ("strong", "default", "fast")}
+            self.assertEqual(len(by_tier), 3,
+                             "adapters/codebuddy/models.yaml must map 3 "
+                             "tiers to 3 models, got %r" % by_tier)
+            seen = set()
+            for name in list_agent_names():
+                text = read_text(os.path.join(
+                    ROOT, ".codebuddy", "agents", name + ".md"))
+                match = CODEBUDDY_FRONTMATTER.match(text)
+                model = None
+                for line in match.group(1).split("\n"):
+                    if line.startswith("model:"):
+                        model = line.split(":", 1)[1].strip()
+                self.assertIn(
+                    model, set(by_tier.values()),
+                    ".codebuddy agent %s binds model %r, which is "
+                    "not one of the tiers in adapters/codebuddy/"
+                    "models.yaml" % (name, model))
+                seen.add(model)
+            self.assertEqual(
+                seen, set(by_tier.values()),
+                ".codebuddy agents use %s, not all three tiers of "
+                "adapters/codebuddy/models.yaml" % sorted(seen))
+        for name in list_rule_names():
+            with self.subTest(kind="rule", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".codebuddy", "rules", name + ".md"))
+                match = CODEBUDDY_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".codebuddy/rules/%s.md does not parse "
+                    "as a CodeBuddy rule" % name)
+                front = match.group(1)
+                self.assertIn("alwaysApply: true", front,
+                              ".codebuddy rule %s is missing "
+                              "alwaysApply: true" % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    ".codebuddy rule %s does not carry the marker "
+                    "on line 2" % name)
+                # The rule body is the core rule text unchanged.
+                core = read_text(os.path.join(
+                    ROOT, "core", "rules", name + ".md"))
+                self.assertEqual(
+                    match.group(2), core,
+                    ".codebuddy rule %s body differs from "
+                    "core/rules/%s.md" % (name, name))
+        for name in list_command_names():
+            with self.subTest(kind="command", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".codebuddy", "commands", name + ".md"))
+                match = CODEBUDDY_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".codebuddy/commands/%s.md does not "
+                    "parse as a CodeBuddy command" % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    ".codebuddy command %s does not carry the "
+                    "marker on line 2" % name)
+        with self.subTest(check="settings"):
+            default = None
+            for line in read_text(os.path.join(
+                    ROOT, "adapters", "codebuddy", "models.yaml")).split(
+                    "\n"):
+                line = line.strip()
+                if line.startswith("default:"):
+                    default = line.split(":", 1)[1].strip().strip(
+                        '"').strip("'")
+            self.assertIsNotNone(
+                default,
+                "adapters/codebuddy/models.yaml has no default: tier")
+            settings = json.loads(read_text(os.path.join(
+                ROOT, ".codebuddy", "settings.json")))
+            self.assertEqual(
+                settings.get("model"), default,
+                ".codebuddy/settings.json model is %r, not the "
+                "default tier from adapters/codebuddy/models.yaml"
+                % (settings.get("model"),))
+            pre = settings.get("hooks", {}).get("PreToolUse", [])
+            self.assertEqual(len(pre), 1,
+                             ".codebuddy/settings.json must carry "
+                             "exactly one PreToolUse entry, got %d"
+                             % len(pre))
+            self.assertEqual(pre[0].get("matcher"), "Write|Edit",
+                             ".codebuddy/settings.json PreToolUse "
+                             "matcher is %r, not 'Write|Edit'"
+                             % pre[0].get("matcher"))
+            hook_entry = pre[0].get("hooks", [{}])[0]
+            self.assertIn("scripts/codebuddy_hook_translate.py",
+                          hook_entry.get("command", ""),
+                          ".codebuddy/settings.json does not name "
+                          "scripts/codebuddy_hook_translate.py")
+            self.assertIn("$CODEBUDDY_PROJECT_DIR",
+                          hook_entry.get("command", ""),
+                          ".codebuddy/settings.json hook command does "
+                          "not use $CODEBUDDY_PROJECT_DIR")
+            self.assertEqual(hook_entry.get("timeout"), 30,
+                             ".codebuddy/settings.json hook timeout "
+                             "is %r, not 30" % hook_entry.get("timeout"))
+        with self.subTest(check="no_codebuddy_md"):
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, "CODEBUDDY.md")),
+                "CODEBUDDY.md exists but CodeBuddy reads AGENTS.md "
+                "natively when none exists — generating one would "
+                "shadow the constitution")
 
     def test_trae_marker_matches_evals(self):
         # eval_matrix.py: yaml_marker_expected must produce exactly

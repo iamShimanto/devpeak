@@ -1035,5 +1035,152 @@ class TestKiroTranslator(unittest.TestCase):
                                  % out)
 
 
+class TestCodeBuddyTranslator(unittest.TestCase):
+    """scripts/codebuddy_hook_translate.py: CodeBuddy PreToolUse
+    -> --qoder-hook.
+
+    CodeBuddy calls the hook with one JSON event on stdin
+    (hook_event_name, cwd, session_id, tool_name, tool_input —
+    workbuddy.ai/docs/cli/hooks) and blocks on the exit code:
+    exit 2 blocks the triggering event, exit 0 allows. The
+    translator maps CodeBuddy's Write / Edit (and the notebook
+    variants NotebookWrite / NotebookEdit, which the "Write|Edit"
+    matcher also catches — the matcher is a regex over tool names)
+    onto the hook's Write / Edit and passes the hook engine's exit
+    code straight through, with the reason on stderr and nothing
+    on stdout. Write content is read from `content` (the hooks
+    reference's own PreToolUse example shows Write's tool_input
+    as {file_path, content}) with `text` as a fallback. Edit's
+    input fields are NOT documented — the hooks reference shows
+    only Write's shape — so the translator accepts
+    old_string/new_string, old_str/new_str, old_text/new_text
+    and the camelCase spellings oldStr/newStr and oldText/newText
+    and normalises the first pair found; all five spellings are
+    probed here. Only write tools reach the hook; Read and Bash
+    allow without invoking it. The translator is fail-open by
+    design: malformed input, a missing hook file, a timeout or a
+    crash exits 0. The planted secret is built from fragments at
+    runtime, so no trigger appears literally in this file.
+    """
+
+    TRANSLATOR = os.path.join(ROOT, "scripts",
+                              "codebuddy_hook_translate.py")
+
+    def _run_translator(self, event_text, tmp):
+        proc = subprocess.run(
+            [python(), self.TRANSLATOR], cwd=tmp,
+            input=event_text, capture_output=True, text=True,
+            timeout=60)
+        return proc.returncode, proc.stdout, proc.stderr
+
+    @staticmethod
+    def _event(tool_name, tool_input, tmp):
+        return {
+            "hook_event_name": "PreToolUse",
+            "cwd": tmp,
+            "session_id": "studio-test",
+            "tool_name": tool_name,
+            "tool_input": tool_input,
+        }
+
+    def test_codebuddy_translator(self):
+        planted = ("api_" + "key" + " = \"sk-live-"
+                   + secrets.token_hex(24) + "\"\n")
+        with tempfile.TemporaryDirectory(
+                prefix="devpeak-hook-codebuddy-") as tmp:
+            target = os.path.join(tmp, "config.py")
+            with open(target, "w", encoding="utf-8") as handle:
+                handle.write("x = 1\n")
+            new_file = os.path.join(tmp, "new.py")
+            cases = (
+                ("write-content-secret-blocks", "Write",
+                 {"file_path": new_file, "content": planted}, 2),
+                ("write-content-clean-allows", "Write",
+                 {"file_path": new_file,
+                  "content": "print(\"hello devpeak\")\n"}, 0),
+                # The hooks reference's PreToolUse example shows
+                # Write's tool_input as {file_path, content} — the
+                # `text` spelling is the translator's fallback,
+                # probed the same way.
+                ("write-text-secret-blocks", "Write",
+                 {"file_path": new_file, "text": planted}, 2),
+                ("write-text-clean-allows", "Write",
+                 {"file_path": new_file,
+                  "text": "print(\"hello devpeak\")\n"}, 0),
+                # Edit's input fields are NOT documented (the
+                # hooks reference shows only Write's shape), so
+                # all five spellings the translator accepts are
+                # probed — a secret in any of them must block.
+                ("edit-old-string-secret-blocks", "Edit",
+                 {"file_path": target, "old_string": "x = 1\n",
+                  "new_string": planted}, 2),
+                ("edit-old-str-secret-blocks", "Edit",
+                 {"file_path": target, "old_str": "x = 1\n",
+                  "new_str": planted}, 2),
+                ("edit-old-text-secret-blocks", "Edit",
+                 {"file_path": target, "old_text": "x = 1\n",
+                  "new_text": planted}, 2),
+                ("edit-oldStr-secret-blocks", "Edit",
+                 {"file_path": target, "oldStr": "x = 1\n",
+                  "newStr": planted}, 2),
+                ("edit-oldText-secret-blocks", "Edit",
+                 {"file_path": target, "oldText": "x = 1\n",
+                  "newText": planted}, 2),
+                # The "Write|Edit" matcher is a regex over tool
+                # names, so NotebookWrite / NotebookEdit are
+                # caught too — and must block when they carry
+                # checkable content.
+                ("notebook-write-secret-blocks", "NotebookWrite",
+                 {"file_path": new_file, "content": planted}, 2),
+                ("notebook-edit-secret-blocks", "NotebookEdit",
+                 {"file_path": target, "old_string": "x = 1\n",
+                  "new_string": planted}, 2),
+                ("read-allows", "Read",
+                 {"file_path": target}, 0),
+                ("bash-allows", "Bash",
+                 {"command": "ls"}, 0),
+            )
+            for name, tool, tool_input, want in cases:
+                with self.subTest(case=name):
+                    code, out, err = self._run_translator(
+                        json.dumps(self._event(tool, tool_input, tmp)),
+                        tmp)
+                    self.assertEqual(code, want,
+                                     "%s exited %d, expected %d:\n%s"
+                                     % (name, code, want, err))
+                    self.assertEqual(out, "",
+                                     "%s printed on stdout:\n%s"
+                                     % (name, out))
+                    if want == 2:
+                        self.assertIn("generic-secret-assignment", err,
+                                      "%s blocked but stderr did not name "
+                                      "the check:\n%s" % (name, err))
+                    if want == 0:
+                        self.assertEqual(err, "",
+                                         "%s allowed but printed on "
+                                         "stderr:\n%s" % (name, err))
+            with self.subTest(case="malformed-json-allows"):
+                code, out, _err = self._run_translator("not json {", tmp)
+                self.assertEqual(code, 0,
+                                 "malformed event exited %d, expected 0"
+                                 % code)
+                self.assertEqual(out, "",
+                                 "malformed event printed on stdout:\\n%s"
+                                 % out)
+            with self.subTest(case="non-string-content-allows"):
+                # A Write event whose content is not a string
+                # must not crash the translator — allow, exit 0.
+                event = self._event(
+                    "Write", {"file_path": new_file, "content": 42}, tmp)
+                code, out, _err = self._run_translator(
+                    json.dumps(event), tmp)
+                self.assertEqual(code, 0,
+                                 "non-string content exited %d, expected 0"
+                                 % code)
+                self.assertEqual(out, "",
+                                 "non-string content printed on stdout:\\n%s"
+                                 % out)
+
+
 if __name__ == "__main__":
     unittest.main()

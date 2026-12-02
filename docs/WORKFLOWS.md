@@ -1332,6 +1332,117 @@ run, not a GUI drive. Wave 2 is complete with Kiro: four
 harnesses, one at a time, in the order VS Code/Copilot, Qwen,
 Trae, Kiro.
 
+## Wave 3 — CodeBuddy, Grok, OpenClaw, Pi, Adal, Hermes
+
+Wave 3 lands six harnesses, one at a time, in the order
+CodeBuddy, Grok, OpenClaw, Pi, Adal, Hermes — adapter +
+generated view + docs + tests + golden run each, gate green
+per harness before the next. The split precedent holds: each
+wave's view functions live in their own module
+(`scripts/sync_views_wave3.py` for Wave 3, plain sibling
+imports, stdlib only), wired into `scripts/sync_harnesses.py`
+in landing order.
+
+### CodeBuddy (Wave 3, first)
+
+CodeBuddy is Tencent Cloud's AI coding assistant (CLI
+`codebuddy`, alias `cbc`, npm `@tencent-ai/codebuddy-code`
+2.188.1, Node 18.20+; also Homebrew
+`Tencent-CodeBuddy/tap/codebuddy-code` and a Beta native
+installer). The adapter (`adapters/codebuddy/`) maps the three
+tiers to the China build's answered models — strong to
+`claude-opus-5.5`, default to `claude-sonnet-5.5`, fast to
+`deepseek-v4.1-flash` — checked 2026-12-02; the model list is
+DYNAMIC per account (read from the vendor `/v3/config` when
+signed in, no single official model-list page), so re-pick
+from `/model` at build time — the China build and the
+international build (workbuddy.ai) list different models, and
+the international build's list has NO Claude. Sync generates
+a `.codebuddy/` view: 316 skills, 123 subagents, 35 rules, 110
+commands, and `.codebuddy/settings.json` — and unlike Kiro and
+Trae, CodeBuddy HAS a project-file command mechanism
+(`.codebuddy/commands/<name>.md`, invoked `/<name>`, nested
+dirs as `/group:command`). CodeBuddy reads `AGENTS.md`
+natively when no `CODEBUDDY.md` exists, so there is no
+`CODEBUDDY.md`.
+
+CodeBuddy gets its own copies on the same treatment Gemini
+CLI, Qoder CLI, Kimi Code CLI, Qwen Code CLI, Trae and Kiro
+need: the skills doc shows SKILL.md starting with `---`
+frontmatter carrying `name:` + `description:`, so the shared
+`.agents/` copies (leading HTML comment) would fail the
+frontmatter parse. The copies carry the generated marker as a
+YAML comment inside the frontmatter (the file still starts
+with `---`). Rules get `alwaysApply: true` frontmatter (built
+by `build_codebuddy_rule` in sync) with the marker on line 2
+and the rule text unchanged. Like Qwen, Trae and Kiro,
+CodeBuddy **binds** a model from a subagent's `model:`
+frontmatter field. Sync does NOT inject a `skills:` list into
+the generated subagents — a 316-name comma-separated list per
+agent is unproven against the CLI's parsing limits and no glob
+form is documented for that field, and the main session
+auto-invokes skills by description match anyway. The eval
+matrix grows with it: 316 skills × 12 harnesses, 3,792
+simulated parity cells, and `eval_matrix.py` checks the
+CodeBuddy copy against exactly what sync writes, with a studio
+test asserting the two agree — the test also proves every
+subagent's model is one of the three mapped values, every rule
+carries `alwaysApply: true`, the settings file wires the hook
+and names the default model, and the view carries no
+`CODEBUDDY.md`.
+
+The hook is a REAL mechanism here, unlike Trae: CodeBuddy's
+`.codebuddy/settings.json` wires one PreToolUse hook, matcher
+`Write|Edit` (a regex over tool names — `Write` matches Write
+and NotebookWrite, `Edit` matches Edit and NotebookEdit), to
+a translator (`scripts/codebuddy_hook_translate.py`) that maps
+CodeBuddy's Write / Edit onto the studio-check
+`--qoder-hook` event and passes the exit code straight
+through (exit 2 blocks, 0 allows). The model in settings.json
+is a plain string (the default tier), not Qwen's
+`{"name": ...}` object, and the hook command names the
+translator through `$CODEBUDDY_PROJECT_DIR` (the hooks guide's
+own project-script form). No hook-engine growth: the
+translator is a new script, the engine gains zero lines for
+CodeBuddy. The fresh-install test proves the wiring the
+harness actually uses: the settings file parses as JSON with
+model `claude-sonnet-5.5`, exactly one PreToolUse entry,
+matcher `Write|Edit`, naming the translator, timeout 30 s,
+and CodeBuddy-shaped events are blocked or allowed exactly
+like Qoder's — planted-secret Write exits 2 (content and
+`text` spellings), clean Write exits 0, Edit secret exits 2
+under all five spellings the translator accepts
+(`old_string`/`new_string`, `old_str`/`new_str`,
+`old_text`/`new_text`, `oldStr`/`newStr`, `oldText`/`newText`
+— Edit's input fields are NOT documented by CodeBuddy, the
+hooks reference shows only Write's `{file_path, content}`, so
+the live shape is unprobed and every spelling is covered),
+NotebookWrite / NotebookEdit secret exit 2, Read and Bash
+exit 0 without invoking the hook — plus the assertion that
+the view carries no `CODEBUDDY.md`.
+
+The golden run is BLOCKED 2026-12-02: the CodeBuddy CLI is
+not installed on the build machine (`which codebuddy` empty,
+`~/.local/bin` has no codebuddy, `npm ls -g` empty) and
+sign-in via `/login` does not exist; installing needs Sir's
+explicit go naming the exact file, and no third-party-model
+path has been proved on this machine (the settings doc lists
+an `apiKeyHelper`; third-party guides use
+`~/.codebuddy/models.json` + `CODEBUDDY_BASE_URL` /
+`CODEBUDDY_API_KEY` — unverified here), so a run through
+LLMSwitch would prove harness mechanics, NOT the CodeBuddy
+model. The headless path itself is documented and real —
+`codebuddy -p "prompt"` with `--output-format stream-json`,
+`--model`, `--agent` — so once the install + auth exist, the
+run is a normal headless run, not a GUI drive. What was
+provable without a run IS proved in
+`workspace/devpeak-live-tests-proof/wave3-codebuddy/`
+(PROOF-LOG.md): the view generates from core/ (sync drift
+zero), every skill, subagent, rule and command file parses
+under CodeBuddy's frontmatter shape, every subagent carries
+its `model:` binding, and the hook translator blocks a planted
+secret and passes clean writes and reads.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +

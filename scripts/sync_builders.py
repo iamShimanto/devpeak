@@ -22,7 +22,7 @@ AGENTS_TEMPLATE = """# DevPeak — shared constitution
 DevPeak is an open-source AI development studio. One shared core of agents,
 skills, rules and templates is written once in `core/` and shipped, through
 thin adapters, to Claude Code, Codex, Google Antigravity, Gemini CLI, Qoder, Kimi Code, Zed,
-VS Code / Copilot, Qwen Code, Trae, Kiro, Cursor and OpenCode. This file is the constitution every harness reads. It is generated
+VS Code / Copilot, Qwen Code, Trae, Kiro, CodeBuddy, Cursor and OpenCode. This file is the constitution every harness reads. It is generated
 from `core/` by `scripts/sync_harnesses.py` — never edit it by hand; change
 `core/` and re-run sync.
 
@@ -122,7 +122,7 @@ GEMINI_FALLBACK = """# GEMINI.md — Gemini CLI view
 
 DevPeak is an open-source AI development studio: one shared core of agents,
 skills, rules and templates, shipped to Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Qwen Code, Trae, Kiro, Cursor and OpenCode through thin adapters.
+Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Qwen Code, Trae, Kiro, CodeBuddy, Cursor and OpenCode through thin adapters.
 
 ## Source of truth
 
@@ -278,6 +278,26 @@ def build_trae_rule(rule):
     return with_yaml_comment_marker(text)
 
 
+def build_codebuddy_rule(rule):
+    """One .codebuddy/rules/<name>.md for a core rule.
+
+    CodeBuddy rules carry frontmatter with alwaysApply (the
+    codebuddy-dir doc: frontmatter alwaysApply / paths; all .md
+    files under .codebuddy/rules/ load automatically — the
+    studio's rules are always on, so alwaysApply: true on every
+    rule). Rules are plain Markdown with no frontmatter of their
+    own, so the frontmatter is built here and the generated
+    marker inserted on line 2 by with_yaml_comment_marker, like
+    the skill and agent copies. The rule text itself is
+    unchanged below the frontmatter. The shape is Trae's
+    (build_trae_rule) with the same alwaysApply: true — the two
+    harnesses document the same field, so the two builders agree
+    by construction, not by copy.
+    """
+    text = "---\nalwaysApply: true\n---\n" + rule["text"]
+    return with_yaml_comment_marker(text)
+
+
 def build_kiro_rule(rule):
     """One .kiro/steering/<name>.md for a core rule.
 
@@ -303,7 +323,7 @@ CLAUDE_FALLBACK = """# CLAUDE.md — Claude Code view
 
 DevPeak is an open-source AI development studio: one shared core of agents,
 skills, rules and templates, shipped to Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Qwen Code, Trae, Kiro, Cursor and OpenCode through thin adapters.
+Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Qwen Code, Trae, Kiro, CodeBuddy, Cursor and OpenCode through thin adapters.
 
 ## Source of truth
 

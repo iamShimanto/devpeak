@@ -312,6 +312,39 @@ HARNESSES = (
         "hook_mode": "kiro-hooks",
         "hook_wiring": ".kiro/hooks/devpeak.json",
     },
+    {
+        "name": "CodeBuddy",
+        "copies": [(".codebuddy", ".codebuddy"), ("AGENTS.md", "AGENTS.md")],
+        "counts": [(".codebuddy/skills", "SKILL.md"),
+                   (".codebuddy/agents", ".md"),
+                   (".codebuddy/commands", ".md"),
+                   (".codebuddy/rules", ".md")],
+        # .codebuddy/settings.json wires the hook to PreToolUse,
+        # matcher "Write|Edit", in the translator
+        # (scripts/codebuddy_hook_translate.py): CodeBuddy's
+        # PreToolUse JSON shape and its exit-2-blocks protocol
+        # match Qoder's exactly, so the translator maps Write /
+        # Edit (and the notebook variants when they carry
+        # checkable content) onto the hook's --qoder-hook event
+        # and passes the exit code straight through (2 blocks
+        # with the reason on stderr, 0 allows). The translator
+        # test below proves the wiring this harness actually
+        # uses, fed with CodeBuddy-shaped events (Write with
+        # content, Edit with new_string under all five spellings
+        # the translator accepts, plus Read and Bash, which must
+        # allow without invoking the hook). CodeBuddy reads
+        # AGENTS.md natively when no CODEBUDDY.md exists, so
+        # there is no CODEBUDDY.md to copy. Unlike Kiro/Trae,
+        # CodeBuddy HAS a project-file command mechanism, so the
+        # view carries a commands count. The model is a plain
+        # string in settings.json (default tier from
+        # adapters/codebuddy/models.yaml), not Qwen's
+        # {"name": ...} object. The hook command names the
+        # translator through $CODEBUDDY_PROJECT_DIR (the hooks
+        # guide's own project-script form).
+        "hook_mode": "codebuddy-settings",
+        "hook_wiring": ".codebuddy/settings.json",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -328,7 +361,7 @@ GATE_STEPS = (
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
                     ".kimi-code", ".zed", ".github", ".qwen", ".trae",
-                    ".kiro",
+                    ".kiro", ".codebuddy",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
@@ -1367,6 +1400,186 @@ def check_harness(clone, project, harness, core):
                 # (a reason belongs on stderr, only when blocking);
                 # anything on the merged output is a stray print.
                 failures.append("Kiro translator printed output for "
+                                "the allowed %s event" % label)
+
+    elif harness["hook_mode"] == "codebuddy-settings":
+        # The CodeBuddy hook wiring is .codebuddy/settings.json:
+        # a plain-string model (the default tier from
+        # adapters/codebuddy/models.yaml) and hooks.PreToolUse
+        # with exactly one entry, matcher "Write|Edit" (a regex
+        # over tool names — "Write" matches Write and
+        # NotebookWrite, "Edit" matches Edit and NotebookEdit),
+        # one command hook naming
+        # scripts/codebuddy_hook_translate.py through
+        # $CODEBUDDY_PROJECT_DIR, timeout 30 s. The translator
+        # test below feeds it CodeBuddy-shaped events and checks
+        # the exit codes: a Write carrying a planted secret must
+        # exit 2 with the hook's reason on stderr, a clean Write
+        # must exit 0, an Edit carrying the secret in new_string
+        # must exit 2 under all five spellings the translator
+        # accepts (old_string/new_string, old_str/new_str,
+        # old_text/new_text, oldStr/newStr, oldText/newText —
+        # Edit's input fields are NOT documented by CodeBuddy,
+        # the hooks reference shows only Write's {file_path,
+        # content}, so the live shape is unprobed and every
+        # spelling is covered), NotebookWrite / NotebookEdit
+        # carrying the secret must exit 2 when they carry
+        # checkable content, and Read / Bash must exit 0
+        # without invoking the hook. The translator is run from
+        # the clone (it resolves the hook relative to its own
+        # location) and prints nothing on stdout — CodeBuddy
+        # blocks on the exit code, exactly like Qoder. Two
+        # things are also proved here: the view must not carry a
+        # CODEBUDDY.md (CodeBuddy reads AGENTS.md natively when
+        # none exists — generating one would shadow it) — either
+        # would be a passing lie.
+        try:
+            with open(wiring, encoding="utf-8") as handle:
+                settings = json.load(handle)
+        except ValueError as exc:
+            failures.append("CodeBuddy settings %s is not valid JSON: %s"
+                            % (harness["hook_wiring"], exc))
+            settings = None
+        if settings is not None:
+            checks["hook_wiring"] = harness["hook_wiring"]
+            if settings.get("model") != "claude-sonnet-5.5":
+                failures.append(".codebuddy/settings.json model is %r, "
+                                "not 'claude-sonnet-5.5'"
+                                % (settings.get("model"),))
+            pre = settings.get("hooks", {}).get("PreToolUse", [])
+            if not pre:
+                failures.append(".codebuddy/settings.json has no "
+                                "PreToolUse hooks")
+            elif len(pre) != 1:
+                failures.append(".codebuddy/settings.json must carry "
+                                "exactly one PreToolUse entry, got %d"
+                                % len(pre))
+            else:
+                if pre[0].get("matcher") != "Write|Edit":
+                    failures.append(".codebuddy/settings.json PreToolUse "
+                                    "matcher is %r, not 'Write|Edit'"
+                                    % pre[0].get("matcher"))
+                hook_entry = pre[0].get("hooks", [{}])[0]
+                if "scripts/codebuddy_hook_translate.py" not in \
+                        hook_entry.get("command", ""):
+                    failures.append(".codebuddy/settings.json does not "
+                                    "name scripts/codebuddy_hook_translate.py")
+                if hook_entry.get("timeout") != 30:
+                    failures.append(".codebuddy/settings.json hook "
+                                    "timeout is %r, not 30"
+                                    % hook_entry.get("timeout"))
+        if os.path.exists(os.path.join(project, "CODEBUDDY.md")):
+            failures.append("CODEBUDDY.md exists but CodeBuddy reads "
+                            "AGENTS.md natively when none exists — "
+                            "generating one would shadow it")
+        translator = os.path.join(clone, "scripts",
+                                  "codebuddy_hook_translate.py")
+        planted = os.path.join(project, "planted-secret.py")
+        # The Edit events apply old -> new to the on-disk file in
+        # memory, so the file must exist with the old content for
+        # the Edit cases to reach the check.
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write('print("hello devpeak")\n')
+        secret = ('api_key = "sk-live-%s"\n' % secrets.token_hex(24))
+        old = 'print("hello devpeak")\n'
+        cases = (
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "Write",
+              "tool_input": {"file_path": planted, "content": secret}},
+             2, "write-secret"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "Write",
+              "tool_input": {"file_path": planted,
+                             "content": 'print("hello devpeak")\n'}},
+             0, "write-clean"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "Write",
+              "tool_input": {"file_path": planted, "text": secret}},
+             2, "write-text-secret"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "Edit",
+              "tool_input": {"file_path": planted, "old_string": old,
+                             "new_string": secret}},
+             2, "edit-old-string"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "Edit",
+              "tool_input": {"file_path": planted, "old_str": old,
+                             "new_str": secret}},
+             2, "edit-old-str"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "Edit",
+              "tool_input": {"file_path": planted, "old_text": old,
+                             "new_text": secret}},
+             2, "edit-old-text"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "Edit",
+              "tool_input": {"file_path": planted, "oldStr": old,
+                             "newStr": secret}},
+             2, "edit-oldStr"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "Edit",
+              "tool_input": {"file_path": planted, "oldText": old,
+                             "newText": secret}},
+             2, "edit-oldText"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "NotebookWrite",
+              "tool_input": {"file_path": planted, "content": secret}},
+             2, "notebook-write-secret"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "NotebookEdit",
+              "tool_input": {"file_path": planted, "old_string": old,
+                             "new_string": secret}},
+             2, "notebook-edit-secret"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "Read",
+              "tool_input": {"file_path": planted}},
+             0, "read"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "Bash",
+              "tool_input": {"command": "ls"}},
+             0, "bash"),
+        )
+        for event, want, label in cases:
+            code, _secs, tail = run(
+                ["python3", translator], project,
+                stdin_text=json.dumps(event))
+            checks["hook_codebuddy_%s" % label] = code
+            if code != want:
+                failures.append("CodeBuddy translator exited %d for the "
+                                "%s event, want %d"
+                                % (code, label, want))
+            if want == 2 and "generic-secret-assignment" not in tail:
+                failures.append("CodeBuddy translator blocked the %s "
+                                "event but did not name the check" % label)
+            if want == 0 and code == 0 and tail.strip():
+                # The translator prints nothing on stdout on allow
+                # (a reason belongs on stderr, only when blocking);
+                # anything on the merged output is a stray print.
+                failures.append("CodeBuddy translator printed output for "
                                 "the allowed %s event" % label)
 
     elif harness["hook_mode"] == "precommit":

@@ -16,6 +16,9 @@ directory is on sys.path, so plain sibling imports work):
                               Zed views (the blocks of main(), verbatim)
   scripts/sync_views_wave2.py VS Code, Qwen, Trae, Kiro, root-file views
                               (the blocks of main(), verbatim)
+  scripts/sync_views_wave3.py CodeBuddy view + settings (the blocks
+                              of main(), verbatim); later Wave 3
+                              harnesses land here in landing order
 All public helpers are re-exported here, so `import sync_harnesses`
 keeps working exactly as before.
 
@@ -67,6 +70,18 @@ Reads:
   adapters/kiro/hooks.json.tmpl
                               template for the generated
                               .kiro/hooks/devpeak.json
+  adapters/codebuddy/models.yaml
+                              CodeBuddy model names by tier (checked
+                              2026-12-02 from the vendor's measured
+                              model lists — the list is dynamic per
+                              account, see the file)
+  adapters/codebuddy/adapter.yaml
+                              CodeBuddy adapter notes (docs links,
+                              commands dir YES, settings file YES,
+                              hook = .codebuddy/settings.json)
+  adapters/codebuddy/hooks-settings.json.tmpl
+                              template for the generated
+                              .codebuddy/settings.json
 
 Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   .claude/skills/<name>/SKILL.md
@@ -243,10 +258,56 @@ Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   KIRO.md — Kiro reads AGENTS.md natively, so there is none.
   No .kiro/specs/ — Kiro specs are a different thing from the
   DevPeak /spec command)
+  .codebuddy/skills/<name>/SKILL.md
+                              same marker rule as .gemini/, .qoder/,
+                              .kimi-code/, .zed/, .qwen/, .trae/ and
+                              .kiro/: CodeBuddy's skills doc shows
+                              SKILL.md starting with `---`
+                              frontmatter carrying name: +
+                              description:, so the shared .agents/
+                              copy (leading HTML comment) would fail
+                              the frontmatter parse. The .codebuddy
+                              copy carries the same YAML-comment
+                              marker.
+  .codebuddy/agents/<name>.md same marker rule, frontmatter
+                              model_tier replaced by the resolved
+                              CodeBuddy model from
+                              adapters/codebuddy/models.yaml
+                              (CodeBuddy BINDS a model from the
+                              agent's `model:` field, like Qwen,
+                              Trae and Kiro — see
+                              adapters/codebuddy/adapter.yaml). No
+                              skills: injection: the field takes a
+                              comma-separated list with no
+                              documented glob form, and a 316-name
+                              list per agent is unproven against
+                              the CLI's parsing limits.
+  .codebuddy/commands/<name>.md
+                              core command file with the marker as a
+                              YAML comment inside the frontmatter —
+                              Markdown (CodeBuddy HAS a project-file
+                              command mechanism, unlike Kimi/Trae/
+                              Kiro); the core frontmatter fields
+                              ride along verbatim
+  .codebuddy/rules/*.md       frontmatter alwaysApply: true + the
+                              generated marker on line 2; the rule
+                              text itself is unchanged
+  .codebuddy/settings.json    model from adapters/codebuddy/
+                              models.yaml (default tier, plain
+                              string) + hooks PreToolUse on
+                              Write|Edit to
+                              scripts/codebuddy_hook_translate.py
+                              (timeout 30 s) — the translator maps
+                              CodeBuddy's Write / Edit onto the
+                              studio-check --qoder-hook event and
+                              passes the exit code through (exit 2
+                              blocks)
+  (no CODEBUDDY.md — CodeBuddy reads AGENTS.md natively when no
+  CODEBUDDY.md exists; generating one would shadow it)
   AGENTS.md                    shared constitution; also the Qoder,
                               Kimi, Zed, VS Code / Copilot, Qwen Code,
-                              Trae and Kiro main file (all seven read
-                              it natively)
+                              Trae, Kiro and CodeBuddy main file (all
+                              eight read it natively)
   core/commands/INDEX.md       grouped index of all commands, from core/
   docs/COMMANDS.md             one-page quick reference: all commands, one line each
   AGENTS.md                    shared constitution, rosters from core
@@ -320,6 +381,7 @@ from sync_builders import (
     GEMINI_FALLBACK,
     build_agents_md,
     build_claude_md,
+    build_codebuddy_rule,
     build_gemini_command_toml,
     build_gemini_md,
     build_kiro_rule,
@@ -356,6 +418,10 @@ from sync_views_wave2 import (
     view_vscode,
     view_vscode_hooks,
 )
+from sync_views_wave3 import (
+    view_codebuddy,
+    view_codebuddy_settings,
+)
 
 __all__ = [
     "ADAPTERS",
@@ -376,6 +442,7 @@ __all__ = [
     "add_kiro_resources",
     "build_agents_md",
     "build_claude_md",
+    "build_codebuddy_rule",
     "build_commands_index",
     "build_commands_quick_ref",
     "build_gemini_command_toml",
@@ -400,6 +467,8 @@ __all__ = [
     "view_antigravity_hooks",
     "view_claude_agents",
     "view_claude_settings",
+    "view_codebuddy",
+    "view_codebuddy_settings",
     "view_codex_plugin",
     "view_command_indexes",
     "view_gemini",
@@ -467,11 +536,14 @@ def main():
     view_trae(agents, skills, rules)
     view_kiro(agents, skills, rules)
     view_kiro_hooks()
+    codebuddy_models = view_codebuddy(agents, skills, rules, commands)
+    view_codebuddy_settings(codebuddy_models)
     view_root_files(agents, skills, rules, commands, core_empty)
 
     print("sync: done — %d agents, %d skills, %d rules, %d commands "
           "from core/ into .claude/, .agents/, .codex-plugin/, .gemini/, "
-          ".qoder/, .kimi-code/, .zed/, .github/, .qwen/, .trae/ and .kiro/"
+          ".qoder/, .kimi-code/, .zed/, .github/, .qwen/, .trae/, .kiro/ "
+          "and .codebuddy/"
           % (len(agents), len(skills), len(rules), len(commands)))
     return 0
 

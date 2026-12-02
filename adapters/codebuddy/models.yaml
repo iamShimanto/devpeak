@@ -1,0 +1,63 @@
+# CodeBuddy models by tier (Wave 3, first harness).
+#
+# Checked 2026-12-02. CodeBuddy's model list is DYNAMIC, not a
+# published table: the CLI reads it per account from the vendor's
+# /v3/config when signed in, so there is no single official page
+# to cite the way Kiro has kiro.dev/docs/models/. The three picks
+# below are the best-proved IDs from the sources that name them:
+#
+#   strong  -> claude-opus-5.5
+#   default -> claude-sonnet-5.5
+#   fast    -> deepseek-v4.1-flash
+#
+# strong / default: the current Claude generation, served on the
+# China build (codebuddy.cn) through Anthropic's Messages API.
+# PROVED as live model IDs by the magpie WorkBuddy auth plugin's
+# own measured requests (socket.dev, @magpie-community/
+# opencode-workbuddy-auth — its Requests section records that
+# claude-opus-5.5, claude-sonnet-5.5, claude-opus-5 and
+# claude-opus-4.8-1m each ANSWERED on the China build when asked
+# on 2026-10-24, from that build's /v3/config `cli` agent list).
+# The kebab-case IDs match the display names, the same shape the
+# official subagent docs use (`model: gpt-5.1-codex`,
+# `model: gemini-3.0-flash`, tencentcloud.com/document/product/
+# 1316/84444).
+#
+# fast: deepseek-v4.1-flash — the free model on BOTH builds
+# (served at x0.00, with a per-account ~100M-token daily window,
+# measured by the same plugin: a 429 names the reset, and the
+# paid id deepseek-v4.1-flash-sg shares the window). It is the
+# lightweight model in the list, so it serves the fast tier.
+#
+# VERIFY AT BUILD TIME with `/model` in the real CLI (or
+# `codebuddy --model <id> -p ...`): the list changes per account
+# and plan, and the Claude IDs above are the CHINA build's —
+# the international build's (workbuddy.ai) fallback list names
+# no Claude model at all (Default, Fast, Balanced, Primary,
+# Deep; GPT-5.5, GPT-5.4, GPT-5.3-Codex; Gemini-3.1-Pro,
+# Gemini-3.5-Flash; GLM-5.3, GLM-5.2; Hy3; Kimi-K3, Kimi-K2.6;
+# MiniMax-M3 — same plugin page). A workbuddy.ai account must
+# re-pick from its own list and change the mapping here, never
+# in .codebuddy/agents/*.md by hand.
+#
+# Alternatives from the same sources: claude-opus-5,
+# claude-opus-4.8-1m (China), gpt-5.5 / gpt-5.4 / gpt-5.3-codex,
+# gemini-3.1-pro / gemini-3.5-flash, glm-5.3 / glm-5.3-flash,
+# kimi-k3, minimax-m3, deepseek-v4-pro (workbuddy-ai list);
+# gpt-5.6, gpt-5.6-sol / luna / terra, claude-sonnet-5,
+# claude-haiku-4-5, claude-opus-4-6, claude-fable-5,
+# deepseek-v4-flash, deepseek-v4-pro, kimi-k3 (third-party
+# Rainy API model list for WorkBuddy, docs.rainyvo.com —
+# a custom-endpoint list, NOT the vendor's own). Aliases the
+# official docs name: `sonnet` / `opus` (latest of the family),
+# `lite` / `reasoning` (scenario variants mapped by /model or
+# variantModels), `auto`, `inherit` / `default`.
+#
+# No context-window or price table is published for these
+# models in the official docs — no context or price column is
+# claimed here (unlike Zed, whose hosted-models page publishes
+# both). CodeBuddy models are billed in credits through the
+# CodeBuddy plan, not an API key.
+strong: claude-opus-5.5
+default: claude-sonnet-5.5
+fast: deepseek-v4.1-flash
