@@ -34,8 +34,8 @@
     },
     "test_hooks": {
       "failed": 0,
-      "passed": 101,
-      "total": 101
+      "passed": 106,
+      "total": 106
     },
     "test_memory": {
       "failed": 0,
@@ -53,9 +53,9 @@
       "total": 154
     }
   },
-  "generated_at": "2026-12-02T02:43:00.072893Z",
+  "generated_at": "2026-12-02T03:59:35.418720Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "120ac73",
-  "passed": 1467,
-  "total": 1467
+  "git_head": "c328a20",
+  "passed": 1472,
+  "total": 1472
 }

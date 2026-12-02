@@ -158,7 +158,7 @@ simulated cell as a live run.
 
 ## Studio tests
 
-`studio-tests/` is the suite that counts: 1467 checks, 0 fail, run by
+`studio-tests/` is the suite that counts: 1472 checks, 0 fail, run by
 `python3 studio-tests/run_tests.py` (also in CI, before the eval
 harness). One check per item, each assertion in exactly one test
 file:
@@ -169,7 +169,7 @@ file:
 | `test_golden.py` | 316 | Every skill's golden run carries all five markers |
 | `test_consistency.py` | 133 | AGENTS.md lists every agent; no phase/step names in file names; no harness model names in core/; README and COVERAGE.md state the true counts; the generated indexes list everything |
 | `test_sync.py` | 154 | Sync idempotent, views match core/, adapters resolve every tier, plugin lists match disk, clean-checkout simulation, every harness marker matches the eval matrix (incl. Kiro's resources: block and hook file) |
-| `test_hooks.py` | 101 | Every hook check (1–25): a planted file trips it, a clean file does not — triggers built from fragments so the test file itself never matches — plus the staged fallback: no files and nothing on stdin checks the staged files — plus the VS Code and Kiro translators (exit codes, spellings, fail-open) |
+| `test_hooks.py` | 106 | Every hook check (1–25): a planted file trips it, a clean file does not — triggers built from fragments so the test file itself never matches — plus the staged fallback: no files and nothing on stdin checks the staged files — plus the VS Code and Kiro translators (exit codes, spellings, fail-open) |
 | `test_fresh_install.py` | 25 | The fresh-install record exists and passed, the gate steps all exit 0, the twelve harness installs are within budget, the doc matches the render, a missing view dir is a FAIL row not a crash |
 | `test_shield.py` | 25 | Every Shield fixture flagged with its expected finding (mcp-unsafe.json is a WARN), clean fixtures pass (incl. ordinary prose with "disregarded"/"nowadays"), runtime secret blocked, generic-key secret blocked, placeholders pass, three concurrent fixture-suite runs pass, self-scan clean, an empty project exits 0 saying nothing to scan |
 | `test_memory.py` | 11 | Peak Memory flows in a fresh temp dir (pending instincts are never searchable) |

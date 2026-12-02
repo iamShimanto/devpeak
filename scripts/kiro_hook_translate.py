@@ -37,8 +37,9 @@ the CLI sends {"path": ..., "oldStr": ..., "newStr": ...}.
 Write content is likewise read from `text` first (the live
 fs_write shape, probe-hook-a.jsonl) with `content` kept as a
 fallback for the scripted probes. fs_append's live field name
-is still unprobed — it is assumed `text` like fs_write and must
-be re-probed live; if it differs, add the spelling here.
+is `text` too — PROVED live in the 2026-12-02 translator-fix
+re-probe (probe C rawInput), so all three write tools send
+their content in `text`.
 
 Only write tools reach the hook (the hook file's matcher is the
 `write` category); read, shell, web, subagent and MCP tools never
