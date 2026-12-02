@@ -4,11 +4,17 @@ studio-check hook's --qoder-hook shape, and the exit code straight
 back (Wave 2, Kiro adapter).
 
 Kiro calls the hook with one JSON event on stdin
-(kiro.dev/docs/hooks/ + /hooks/types/, checked 2026-12-02):
-{"hook_event_name": "PreToolUse", "cwd": ..., "session_id": ...,
-"tool_name": "fs_write", "tool_input": {"path": ..., "content":
-...}}. A command action that exits 2 BLOCKS the triggering event
-— Kiro's blocking protocol is the exit code, exactly like
+(kiro.dev/docs/hooks/ + /hooks/types/, checked 2026-12-02).
+LIVE shapes (golden run 2026-12-02, parent-verified in the
+transcripts — the tools doc does not document the argument
+names): fs_write / fs_append send
+{"hook_event_name": "PreToolUse", "cwd": ...,
+"session_id": ..., "tool_name": "fs_write", "tool_input":
+{"path": ..., "text": ...}} — the content field is `text`,
+not `content`. str_replace sends {"path": ..., "oldStr": ...,
+"newStr": ..., "replace_all": ...} — camelCase. A command
+action that exits 2 BLOCKS the triggering event — Kiro's
+blocking protocol is the exit code, exactly like
 Qoder/Kimi/Qwen — so this translator passes the hook engine's
 exit code through (2 blocks with the reason on stderr, 0
 allows) and prints nothing on stdout itself.
@@ -22,11 +28,17 @@ new text applied in memory first. The exact str_replace input
 field names are NOT documented by Kiro (the tools doc names the
 tool but not its arguments, and the CLI source is not public —
 github.com/kirodotdev/Kiro holds docs only), so the translator
-accepts old_string/new_string, old_str/new_str and
-old_text/new_text and normalises the first pair found — VERIFY
-AT BUILD TIME with the real CLI; if the live tool uses a fourth
-spelling, the edit check silently allows and the probe below
-must be re-run against it.
+accepts old_string/new_string, old_str/new_str,
+old_text/new_text AND the live camelCase spellings
+oldStr/newStr and oldText/newText, and normalises the first
+pair found. The camelCase spellings were PROVED live in the
+2026-12-02 golden run (transcripts probe-hook-b.jsonl):
+the CLI sends {"path": ..., "oldStr": ..., "newStr": ...}.
+Write content is likewise read from `text` first (the live
+fs_write shape, probe-hook-a.jsonl) with `content` kept as a
+fallback for the scripted probes. fs_append's live field name
+is still unprobed — it is assumed `text` like fs_write and must
+be re-probed live; if it differs, add the spelling here.
 
 Only write tools reach the hook (the hook file's matcher is the
 `write` category); read, shell, web, subagent and MCP tools never
@@ -107,14 +119,19 @@ def _normalise_event(event):
             path = os.path.join(cwd, path)
         normalised_input["file_path"] = path
     if hook_name == "Write":
-        content = tool_input.get("content")
+        # Live shape (golden run 2026-12-02): content rides in
+        # `text`; `content` stays as a fallback for scripted
+        # probes and older callers.
+        content = _pick(tool_input, "text", "content")
         if content is not None:
             normalised_input["content"] = content
     else:
-        old = _pick(tool_input, "old_string", "old_str", "old_text")
+        old = _pick(tool_input, "old_string", "old_str", "old_text",
+                    "oldStr", "oldText")
         if old is not None:
             normalised_input["old_string"] = old
-        new = _pick(tool_input, "new_string", "new_str", "new_text")
+        new = _pick(tool_input, "new_string", "new_str", "new_text",
+                    "newStr", "newText")
         if new is not None:
             normalised_input["new_string"] = new
     return hook_name, normalised_input, cwd

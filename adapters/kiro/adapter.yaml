@@ -117,10 +117,15 @@ install_doc: docs/INSTALL-KIRO-CODE.md
 # - str_replace's input field names are NOT documented by Kiro
 #   (the tools doc names the tool but not its arguments, and the
 #   CLI source is not public — github.com/kirodotdev/Kiro holds
-#   docs only). The translator accepts old_string/new_string,
-#   old_str/new_str and old_text/new_text and normalises the
-#   first pair found; if the live CLI uses a fourth spelling,
-#   the edit check silently allows — VERIFY AT BUILD TIME.
+#   docs only). LIVE shapes, proved in the 2026-12-02 golden
+#   run (transcripts probe-hook-a/b.jsonl): fs_write / fs_append
+#   carry the content in `text`, str_replace in camelCase
+#   `oldStr`/`newStr`. The translator reads `text` first
+#   (`content` kept as fallback) and accepts old_string/
+#   new_string, old_str/new_str, old_text/new_text AND
+#   oldStr/newStr, oldText/newText, normalising the first pair
+#   found. fs_append's live field name is still unprobed —
+#   assumed `text` like fs_write; re-probe live.
 # - The resources 32-file / 100,000-character cap (above) may
 #   truncate the steering glob for custom agents; the default
 #   agent (which auto-includes steering) is unaffected.

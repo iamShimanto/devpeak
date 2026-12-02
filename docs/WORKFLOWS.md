@@ -1284,20 +1284,26 @@ version `v1`, exactly one PreToolUse entry, matcher `write`,
 naming the translator, timeout 30 s, and Kiro-shaped events
 are blocked or allowed exactly like Qoder's — planted-secret
 fs_write exits 2, clean fs_write exits 0, fs_append secret
-exits 2, str_replace secret exits 2 under all three spellings
+exits 2, str_replace secret exits 2 under all five spellings
 the translator accepts (`old_string`/`new_string`,
-`old_str`/`new_str`, `old_text`/`new_text` — Kiro's tools doc
-does not name str_replace's input fields), read_file and
+`old_str`/`new_str`, `old_text`/`new_text`,
+`oldStr`/`newStr`, `oldText`/`newText` — the camelCase pair
+was proved live in the 2026-12-02 golden run, which also
+proved fs_write/fs_append carry the content in `text`, not
+`content`), read_file and
 delete_file exit 0 without invoking the hook — plus the
 assertions that the view carries no commands directory and no
 KIRO.md.
 
-The golden run is BLOCKED, honestly recorded: Kiro CLI is not
-installed on the build machine (install needs Sir's go — a
-download piped into a shell, zip + install script, `.deb`, or Homebrew)
-and needs Sir's Kiro sign-in (Builder ID device flow) or a
-paid-plan API key (`ksk_...`, Pro/Pro+/Pro Max/Power only,
-admin-enabled) before the agent runs — and LLMSwitch cannot
+The golden run COMPLETED 2026-12-02 (loop complete, release
+NOT green): Kiro CLI 3.8.1 installed on Sir's go and Sir
+signed in with Builder ID, the loop ran in the real CLI with
+the real Kiro model claude-sonnet-4.5 — 32/32 tests green,
+live server smoke 5/5, but the review returned NEEDS CHANGES
+(2 blocking) and the CHANGELOG records the gate NOT READY; a
+fix loop is owed, and the hook translator's live field-name
+hole (`text`, `oldStr`/`newStr`) found by the run is fixed
+separately with a live re-probe. LLMSwitch cannot
 serve it: Kiro documents no base-URL, provider or
 third-party-key setting, its auth page lists sign-in only, and
 its model list is locked to Kiro's backend. What was provable
@@ -1308,7 +1314,8 @@ without a run IS proved in
 zero), every skill, agent and steering file parses under
 Kiro's frontmatter shape, every agent carries its `model:`
 binding and its `resources:` block, and the hook translator
-blocks a planted secret and passes clean writes and reads.
+blocks a planted secret and passes clean writes and reads —
+and the run itself is recorded in PROOF-LOG §9 there.
 The headless path itself is documented and real — `kiro-cli
 chat --v3 --no-interactive --trust-all-tools`, prompt as an
 argument or piped stdin, `--output-format stream-json`,

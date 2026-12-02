@@ -1110,11 +1110,13 @@ def check_harness(clone, project, harness, core):
         # planted secret must exit 2 with the hook's reason on
         # stderr, a clean fs_write must exit 0, a fs_append
         # carrying the secret must exit 2, a str_replace carrying
-        # the secret in new_string must exit 2 under all three
+        # the secret in new_string must exit 2 under all five
         # spellings the translator accepts (old_string/new_string,
-        # old_str/new_str, old_text/new_text — Kiro's tools doc
-        # does not name str_replace's input fields, so all three
-        # are probed), and read_file / delete_file must exit 0
+        # old_str/new_str, old_text/new_text, oldStr/newStr,
+        # oldText/newText — the camelCase pair and the `text`
+        # content field were proved live in the 2026-12-02 golden
+        # run, so the live shapes are probed first here), and
+        # read_file / delete_file must exit 0
         # without invoking the hook. The translator is run from
         # the clone (it resolves the hook relative to its own
         # location) and prints nothing on stdout — Kiro blocks on
@@ -1188,6 +1190,12 @@ def check_harness(clone, project, harness, core):
               "cwd": project,
               "session_id": "fresh-install-test",
               "tool_name": "fs_write",
+              "tool_input": {"path": planted, "text": secret}},
+             2, "fs-write-text-secret"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "fs_write",
               "tool_input": {"path": planted, "content": secret}},
              2, "fs-write-secret"),
             ({"hook_event_name": "PreToolUse",
@@ -1203,6 +1211,13 @@ def check_harness(clone, project, harness, core):
               "tool_name": "fs_append",
               "tool_input": {"path": planted, "content": secret}},
              2, "fs-append-secret"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "str_replace",
+              "tool_input": {"path": planted, "oldStr": old,
+                             "newStr": secret}},
+             2, "str-replace-oldStr"),
             ({"hook_event_name": "PreToolUse",
               "cwd": project,
               "session_id": "fresh-install-test",

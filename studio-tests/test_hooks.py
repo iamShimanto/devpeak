@@ -908,9 +908,13 @@ class TestKiroTranslator(unittest.TestCase):
     first) — and passes the hook engine's exit code straight through,
     with the reason on stderr and nothing on stdout. Kiro's tools
     doc names str_replace but not its input fields, so the
-    translator accepts old_string/new_string, old_str/new_str and
-    old_text/new_text and normalises the first pair found — all
-    three spellings are probed here. Only write tools reach the
+    translator accepts old_string/new_string, old_str/new_str,
+    old_text/new_text and the LIVE camelCase spellings
+    oldStr/newStr and oldText/newText (golden run 2026-12-02:
+    the CLI sends oldStr/newStr) and normalises the first pair
+    found — all five spellings are probed here. Write content
+    is read from `text` (the live fs_write/fs_append shape)
+    with `content` as a fallback. Only write tools reach the
     hook; read_file and delete_file allow without invoking it. The
     translator is fail-open by design: malformed input, a missing
     hook file, a timeout or a crash exits 0. The planted secret is
@@ -953,6 +957,24 @@ class TestKiroTranslator(unittest.TestCase):
                 ("fs-write-clean-allows", "fs_write",
                  {"path": new_file,
                   "content": "print(\"hello devpeak\")\n"}, 0),
+                # Live shapes (golden run 2026-12-02, transcripts
+                # probe-hook-a/b.jsonl): fs_write/fs_append carry
+                # the content in `text`, str_replace in camelCase
+                # `oldStr`/`newStr` — a secret in any of them must
+                # block, a clean write in `text` must allow.
+                ("fs-write-text-secret-blocks", "fs_write",
+                 {"path": new_file, "text": planted}, 2),
+                ("fs-write-text-clean-allows", "fs_write",
+                 {"path": new_file,
+                  "text": "print(\"hello devpeak\")\n"}, 0),
+                ("fs-append-text-secret-blocks", "fs_append",
+                 {"path": target, "text": planted}, 2),
+                ("str-replace-oldStr-secret-blocks", "str_replace",
+                 {"path": target, "oldStr": "x = 1\n",
+                  "newStr": planted}, 2),
+                ("str-replace-oldText-secret-blocks", "str_replace",
+                 {"path": target, "oldText": "x = 1\n",
+                  "newText": planted}, 2),
                 ("fs-append-secret-blocks", "fs_append",
                  {"path": target, "content": planted}, 2),
                 ("str-replace-old-string-secret-blocks", "str_replace",

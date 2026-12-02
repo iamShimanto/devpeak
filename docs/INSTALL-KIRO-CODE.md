@@ -73,10 +73,12 @@ auto-includes steering) is unaffected. Do not remove the
    LLMSwitch or any other OpenAI-compatible gateway cannot
    serve it (the auth doc lists sign-in only).
 
-   On the studio's build machine Kiro CLI is **not installed** —
-   installing it needs Sir's go (it is an installer, and the
-   install pipes a download into a shell). The golden run is blocked
-   until this step happens; do not fake it.
+   On the studio's build machine Kiro CLI **is installed**
+   (3.8.1, `~/.local/bin/kiro-cli`, official installer
+   `https://cli.kiro.dev/install`, 2026-12-02 on Sir's go) and
+   signed in with Builder ID — the golden run completed
+   2026-12-02 (loop complete, release NOT green; see
+   "Golden run" below).
 
 2. Get a model. Kiro's models are chosen per agent from the
    `model:` frontmatter sync writes, or from the chat's model
@@ -188,7 +190,7 @@ treated as a stand-in, so `sk-live-EXAMPLE-DO-NOT-USE` passes
 even with no hook installed and proves nothing):
 
 ```bash
-python3 -c "import secrets, json; print(json.dumps({'hook_event_name': 'PreToolUse', 'cwd': '.', 'session_id': 'probe', 'tool_name': 'fs_write', 'tool_input': {'path': 'planted.py', 'content': 'api_key = \"sk-live-' + secrets.token_hex(20) + '\"'}}))" | python3 scripts/kiro_hook_translate.py; echo "exit=$?"
+python3 -c "import secrets, json; print(json.dumps({'hook_event_name': 'PreToolUse', 'cwd': '.', 'session_id': 'probe', 'tool_name': 'fs_write', 'tool_input': {'path': 'planted.py', 'text': 'api_key = \"sk-live-' + secrets.token_hex(20) + '\"'}}))" | python3 scripts/kiro_hook_translate.py; echo "exit=$?"
 ```
 
 That must print the check name (`generic-secret-assignment`, on
@@ -196,20 +198,24 @@ stderr) and `exit=2` — and the secret value is never printed. A
 clean write must pass with `exit=0` and no output:
 
 ```bash
-echo '{"hook_event_name": "PreToolUse", "cwd": ".", "session_id": "probe", "tool_name": "fs_write", "tool_input": {"path": "clean.py", "content": "print(\"hello devpeak\")\n"}}' | python3 scripts/kiro_hook_translate.py; echo "exit=$?"
+echo '{"hook_event_name": "PreToolUse", "cwd": ".", "session_id": "probe", "tool_name": "fs_write", "tool_input": {"path": "clean.py", "text": "print(\"hello devpeak\")\n"}}' | python3 scripts/kiro_hook_translate.py; echo "exit=$?"
 ```
 
 The same probe covers `fs_append` (secret → 2, clean → 0) and
-`str_replace` (secret in `new_string` → 2 under all three
+`str_replace` (secret in `new_string` → 2 under all five
 spellings the translator accepts: `old_string`/`new_string`,
-`old_str`/`new_str`, `old_text`/`new_text` — Kiro's tools doc
-does not name str_replace's input fields, so all three are
-probed; if the live CLI uses a fourth spelling, the edit check
-silently allows and the probe must be re-run against it).
+`old_str`/`new_str`, `old_text`/`new_text`,
+`oldStr`/`newStr`, `oldText`/`newText` — Kiro's tools doc does
+not name str_replace's input fields; the camelCase spellings
+were proved live in the 2026-12-02 golden run, which also
+proved fs_write/fs_append carry the content in `text`, not
+`content`).
 `read_file` and `delete_file` must exit 0 without invoking the
-hook. A real Kiro PreToolUse firing the hook is the final proof
-— this environment has no Kiro CLI, so prove the live path on a
-machine with one.
+hook. The live path is proved: the 2026-12-02 golden run fired
+the hook through real Kiro tool calls (PROOF-LOG §9 in
+`workspace/devpeak-live-tests-proof/wave2-kiro/`, transcripts
+probe-hook-a/b.jsonl) and the translator-fix re-probe after it
+— the hook now blocks both write paths live.
 
 ## Models
 
@@ -237,12 +243,19 @@ by hand.
 
 ## Golden run
 
-**BLOCKED, honestly recorded — no install, no auth, no
-third-party model path.** Kiro CLI is not installed on the build
-machine (install needs Sir's go — it pipes a download into a
-shell, or a zip + install script, a `.deb`, or Homebrew), and it needs
-Sir's Kiro sign-in (Builder ID device flow, or a Kiro API key
-`ksk_...` on a paid plan, admin-enabled) before the agent runs.
+**LOOP COMPLETE 2026-12-02, RELEASE NOT GREEN.** Kiro CLI
+3.8.1 installed (`~/.local/bin/kiro-cli`, official installer
+`https://cli.kiro.dev/install`) and Sir signed in with Builder
+ID (device code, completed within the window); the loop ran in
+the real CLI with the real Kiro model **claude-sonnet-4.5**
+(the adapter's 5.5 IDs are Pro+-only — the free Builder ID
+plan offers sonnet-4.5 and below). All 7 steps done, 32/32
+tests green, live server smoke 5/5 — but the review returned
+NEEDS CHANGES (2 blocking: money-rule double-rounding, spec
+wording) and the CHANGELOG records the gate NOT READY; a fix
+loop is owed (B1 needs exact BigInt math, NOT the review's
+naive snippet — see the proof log). Full record: PROOF-LOG §9
+in `workspace/devpeak-live-tests-proof/wave2-kiro/`.
 LLMSwitch cannot serve Kiro CLI: Kiro documents no base-URL,
 provider or third-party-key setting — its auth page lists
 GitHub, Google, Builder ID, IAM Identity Center and IdP
