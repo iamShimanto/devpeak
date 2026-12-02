@@ -72,8 +72,17 @@ class TestHouseRules(unittest.TestCase):
     def test_no_harness_model_names_in_core(self):
         bad = []
         base = os.path.join(ROOT, "core")
-        for dirpath, _dirnames, filenames in os.walk(base):
+        # Compiled bytecode is a build artifact, not source: importing
+        # the studio_check package writes core/hooks/studio_check/
+        # __pycache__/*.pyc, and CPython constant-folds the hook's
+        # obfuscated "." + "clau" + "de" into ".claude" there — flagging
+        # it would fail every suite run that follows any hook import.
+        # (scripts/validate_core.py prunes __pycache__ the same way.)
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = [d for d in dirnames if d != "__pycache__"]
             for filename in filenames:
+                if filename.endswith(".pyc"):
+                    continue
                 path = os.path.join(dirpath, filename)
                 for lineno, line in enumerate(read_text(path).split("\n"),
                                               start=1):
