@@ -1,6 +1,6 @@
 ---
 name: compare-options
-description: Compare two or more approaches for one decision — stack, library, or shape — on the same criteria, agreed before scoring, and record the decision with its reversal cost; use it when a choice is contested or expensive to reverse.
+description: Compare two or more approaches for one decision — stack, library, shape — on pre-agreed criteria, record decision, reversal cost; when a choice is contested or costly to reverse.
 invoked-by: model
 cost: low
 ---

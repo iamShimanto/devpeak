@@ -1,6 +1,6 @@
 ---
 name: activation-metric
-description: Define and measure the one activation metric — the action that makes a new user a user — so the team optimises for the right number; use it when the team argues about what counts as an active user.
+description: Define and measure the one activation metric — the action that makes a new user a user — so the team optimises for the right number; when the team argues what counts as active.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: guardrails
-description: Design the runtime guardrails for an AI feature — what the input may not contain, what the output may not do, and what happens when a guardrail trips; use it when an AI feature ships to real users.
+description: Design runtime guardrails for an AI feature — forbidden inputs, forbidden outputs, what happens when one trips; when an AI feature ships to real users.
 invoked-by: both
 cost: high
 ---

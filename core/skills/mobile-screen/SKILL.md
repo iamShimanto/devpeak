@@ -1,6 +1,6 @@
 ---
 name: mobile-screen
-description: Build one mobile screen the standard way — layout, state, data fetching, and a test — in the project's mobile stack; use it when the spec calls for a screen in the app.
+description: Build one mobile screen in the mobile stack — layout, state, data fetching, test; when the spec needs a screen in the app.
 invoked-by: both
 cost: medium
 ---

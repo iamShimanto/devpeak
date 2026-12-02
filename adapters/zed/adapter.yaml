@@ -79,18 +79,16 @@ notes:
     `MAX_SKILL_DESCRIPTIONS_SIZE = 50 * 1024` (same source file;
     the docs say skills that do not fit are dropped from the
     catalog with a warning in the UI). DevPeak's 316 descriptions
-    total 61,816 bytes — 10,616 bytes (20.7%) OVER — so in Zed
-    roughly the last fifth of the catalog is dropped from the
-    agent's view. Which skills Zed drops (first-fit? last-in?
-    alphabetical?) is unproved until the real editor runs. Dropped
-    skills stay invocable by hand (`/<name>`, `@skill`). The
-    per-file limits are fine: 0 descriptions over the 1,024-char
-    limit, largest file 59,231 bytes (studio-help, under the
-    100KB per-file limit), longest 717 lines (studio-help, over
-    Zed's 500-line guidance). The description-trim pass that
-    brings the catalog under 50KB is separate best-work, NOT done
-    in this adapter — the adapter is restored as verified, over
-    budget and all.
+    total 49,841 bytes — 1,359 bytes (2.7%) UNDER the cap — so
+    the full catalog fits in Zed's view and no skill is dropped.
+    The catalog was 60,968 bytes (19.1% over; the original proof
+    recorded 61,816) before the 2026-12-02 trim, which rewrote
+    all 316 descriptions (meaning and trigger clauses kept;
+    test asserts the cap is met). The per-file limits are fine:
+    0 descriptions over the 1,024-char limit, largest file
+    60,447 bytes (studio-help, under the 100KB per-file limit),
+    longest 717 lines (studio-help, over Zed's 500-line
+    guidance).
   - Zed 1.30.2 is installed on the build machine (Sir's go
     22:51, 2026-12-01) and runs headless under a persistent
     Xvfb :99 + lavapipe (software Vulkan) — the launch recipe is

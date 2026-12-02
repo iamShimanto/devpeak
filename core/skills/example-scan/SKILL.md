@@ -1,6 +1,6 @@
 ---
 name: example-scan
-description: Find and vet official examples and starter code for one library — check each runs against the cited version and proves what it claims — before a pattern is copied from it; use it whenever a build starts from an example.
+description: Find and vet official examples and starter code for one library — check each runs on the cited version, proves its claims — before a pattern is copied; whenever a build starts from one.
 invoked-by: model
 cost: low
 ---

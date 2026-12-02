@@ -1,6 +1,6 @@
 ---
 name: migration-review
-description: Review one schema migration before it runs — backwards compatibility, data volume, locking, and the rollback — before it reaches production; use it when a migration is written and before it is applied anywhere that matters.
+description: Review a schema migration before it runs — backwards compatibility, data volume, locking, rollback — before production; when a migration is written, before it applies anywhere important.
 invoked-by: both
 cost: medium
 ---

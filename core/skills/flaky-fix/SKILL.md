@@ -1,6 +1,6 @@
 ---
 name: flaky-fix
-description: Triage, quarantine, and fix tests that pass and fail on the same code — classify the cause, prove the fix with repeated runs, and keep the suite trusted; use it when a test flickers or the team stops trusting CI.
+description: Triage, quarantine, and fix flickering tests — classify the cause, prove the fix by rerunning, keep the suite trusted; when a test flickers or the team stops trusting CI.
 invoked-by: both
 cost: medium
 ---

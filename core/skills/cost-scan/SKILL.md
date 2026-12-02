@@ -1,6 +1,6 @@
 ---
 name: cost-scan
-description: Research the cost of one option — tokens, time, money, and maintenance — with the numbers and their conditions, so the decision weighs what the option really costs; use it when a choice has a price the spec must carry.
+description: Research one option's cost — tokens, time, money, maintenance — with numbers, conditions, so the decision weighs the real cost; when a choice has a price the spec must carry.
 invoked-by: model
 cost: low
 ---

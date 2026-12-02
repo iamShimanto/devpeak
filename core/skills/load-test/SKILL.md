@@ -1,6 +1,6 @@
 ---
 name: load-test
-description: Run a load test against one service — the traffic shape, the limits it must hold, and the breaking point; use it before a launch, after a scaling change, and whenever slowness is suspected.
+description: Load-test one service — traffic shape, limits it must hold, breaking point; before a launch, after a scaling change, when slowness is suspected.
 invoked-by: both
 cost: high
 ---

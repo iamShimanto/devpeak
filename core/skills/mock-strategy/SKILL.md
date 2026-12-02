@@ -1,6 +1,6 @@
 ---
 name: mock-strategy
-description: Decide which test double goes where — mock, stub, fake, or spy — and where the boundary sits; use it when a test suite's doubles are unclear, leaky, or hiding real behaviour.
+description: Decide which test double goes where — mock, stub, fake, spy — and where the boundary sits; when doubles are unclear, leaky, or hiding real behaviour.
 invoked-by: both
 cost: low
 ---

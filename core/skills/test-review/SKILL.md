@@ -1,6 +1,6 @@
 ---
 name: test-review
-description: Review test code itself — assertions, mocks, and whether the tests cover the change they guard; use it when a change's tests need judging on their own merit, before merge.
+description: Review test code itself — assertions, mocks, whether the tests cover the change they guard; when a change's tests need judging on merit, before merge.
 invoked-by: both
 cost: medium
 ---

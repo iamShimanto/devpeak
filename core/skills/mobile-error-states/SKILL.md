@@ -1,6 +1,6 @@
 ---
 name: mobile-error-states
-description: Design every way the app can fail on the screen — no connection, server error, empty data, crash — with a retry the user can reach; use it when a screen gains a failure mode.
+description: Design every on-screen failure — no connection, server error, empty data, crash — with a retry the user can reach; when a screen gains a failure mode.
 invoked-by: both
 cost: medium
 ---

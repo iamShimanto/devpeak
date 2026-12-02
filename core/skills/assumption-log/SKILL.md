@@ -1,6 +1,6 @@
 ---
 name: assumption-log
-description: Record what the plan takes as true — each assumption with its owner, how it gets tested, and what breaks if it is wrong; use it whenever a plan relies on something nobody has verified.
+description: Record what the plan takes as true — each assumption, its owner, how it is tested, what breaks if wrong; when a plan relies on something unverified.
 invoked-by: model
 cost: low
 ---

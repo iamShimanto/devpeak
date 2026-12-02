@@ -1,6 +1,6 @@
 ---
 name: env-audit
-description: Audit the environment values a project needs — what is required, what is set, what is missing, and what must never be committed; use it before every deploy and whenever a variable is added or changed.
+description: Audit the environment values a project needs — required, set, missing, and what must never be committed; before every deploy and whenever a variable is added or changed.
 invoked-by: both
 cost: low
 ---

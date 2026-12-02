@@ -1,6 +1,6 @@
 ---
 name: on-call-handover
-description: Hand over on-call duty cleanly — what is running, what is fragile, what is already broken, and who to wake; use it at every rotation change and before any holiday.
+description: Hand over on-call cleanly — what is running, fragile, already broken, who to wake; at every rotation and before any holiday.
 invoked-by: user
 cost: low
 ---

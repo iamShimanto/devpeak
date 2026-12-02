@@ -1,6 +1,6 @@
 ---
 name: dto-design
-description: Design the data objects that cross a boundary — their shape, their validation, and their mapping — so layers never share their internals; use it when data moves between layers or services.
+description: Design data objects crossing a boundary — shape, validation, mapping — so layers never share internals; when data moves between layers or services.
 invoked-by: model
 cost: medium
 ---

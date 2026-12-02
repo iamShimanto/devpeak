@@ -1,6 +1,6 @@
 ---
 name: maps-integrate
-description: Integrate one maps provider — geocoding, places, and map display — with keys kept secret and usage kept inside its limits; use it when a product needs places, addresses, or a map.
+description: Integrate one maps provider — geocoding, places, map display — keys kept secret, usage inside its limits; when a product needs places, addresses, or a map.
 invoked-by: model
 cost: medium
 ---

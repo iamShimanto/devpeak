@@ -1,6 +1,6 @@
 ---
 name: storage-integrate
-description: Integrate one object storage provider — uploads, downloads, and access rules — so files are stored safely and served only to those allowed; use it when a product stores user files.
+description: Integrate one object storage provider — uploads, downloads, access rules — so files stay safe and reach only the allowed; when a product stores user files.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: docker-setup
-description: Write the container definition for one service — image, build, and compose file — and prove the image builds and the service answers health inside it; use it when a service needs to ship as a container.
+description: Write the container definition for one service — image, build, compose file — proving image builds, service answers health in it; when a service must ship as one.
 invoked-by: both
 cost: medium
 ---

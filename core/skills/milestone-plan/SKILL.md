@@ -1,6 +1,6 @@
 ---
 name: milestone-plan
-description: Define one milestone — its date, its exit criteria, what is in and out, and what it depends on; use it when a theme from the roadmap needs turning into a checkpoint the team can aim at.
+description: Define one milestone — date, exit criteria, what is in and out, what it depends on; when a roadmap theme needs a checkpoint the team can aim at.
 invoked-by: model
 cost: medium
 ---

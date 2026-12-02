@@ -1,6 +1,6 @@
 ---
 name: ai-incident
-description: Run the AI failure runbook — a wrong answer, an abusive output, a leak — with the fix, the tell, and the prevention; use it when an AI feature fails in front of a user.
+description: Run the AI failure runbook for a wrong answer, abusive output, or leak — fix, tell, prevention; when an AI feature fails for a user.
 invoked-by: both
 cost: medium
 ---

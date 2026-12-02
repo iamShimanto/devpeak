@@ -1,6 +1,6 @@
 ---
 name: health-check
-description: Define and run the health check for one service — its endpoint, its dependency checks, and what healthy actually means; use it after every deploy and whenever a service feels wrong.
+description: Define and run the health check for one service — endpoint, dependency checks, what healthy means; after every deploy and when a service feels wrong.
 invoked-by: both
 cost: low
 ---

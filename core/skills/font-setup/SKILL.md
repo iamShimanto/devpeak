@@ -1,6 +1,6 @@
 ---
 name: font-setup
-description: Set up webfonts for one project — the font choice, a loading strategy with no invisible text and no flash of unstyled text, matching fallbacks, and subsetting where it matters; use it when a project needs its fonts chosen and loaded properly.
+description: Set up one project's webfonts — font choice, loading strategy, no invisible text or unstyled-text flash, matching fallbacks, subsetting where needed; when a project needs fonts chosen, loaded well.
 invoked-by: model
 cost: low
 ---

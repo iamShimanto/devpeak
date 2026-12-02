@@ -1,6 +1,6 @@
 ---
 name: disaster-recovery
-description: Write and rehearse the disaster recovery plan — what counts as a disaster, how the service comes back, and in what order; use it before the service matters and rehearse it on a schedule.
+description: Write and rehearse a disaster recovery plan — what counts as one, how the service comes back, in what order; before the service matters, then on schedule.
 invoked-by: both
 cost: high
 ---

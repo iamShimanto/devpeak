@@ -1,6 +1,6 @@
 ---
 name: mobile-forms
-description: Build a form the phone way — validation as the user types, the right keyboard, and errors that say how to fix them; use it when a screen collects input.
+description: Build a form the phone way — live validation, right keyboard, errors that explain the fix; when a screen collects input.
 invoked-by: both
 cost: medium
 ---

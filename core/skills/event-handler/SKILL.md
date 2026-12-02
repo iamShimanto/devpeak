@@ -1,6 +1,6 @@
 ---
 name: event-handler
-description: Handle one internal domain event — its trigger, its handler, and its failure — so one change causes the next step without coupling; use it when a change must cause another step inside the system.
+description: Handle one internal domain event — trigger, handler, failure — so one change causes the next step without coupling; when a change must cause another step inside the system.
 invoked-by: model
 cost: medium
 ---

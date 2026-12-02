@@ -1,6 +1,6 @@
 ---
 name: go-concurrency
-description: Add concurrency to one Go feature the safe way — goroutines, channels, context cancellation, errgroup, worker pools, and the race detector; use it when a feature must do work in parallel or handle many things at once.
+description: Add concurrency to one Go feature — goroutines, channels, context cancellation, errgroup, worker pools, race detector; when a feature must work in parallel or handle many at once.
 invoked-by: model
 cost: medium
 ---

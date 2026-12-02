@@ -1,6 +1,6 @@
 ---
 name: error-handling-review
-description: Review the error paths in one change — every failure answered, nothing swallowed, no leak, a message the user can act on — before it ships; use it when a change adds or moves error handling.
+description: Review error paths in one change — every failure answered, nothing swallowed, no leak, an actionable message; when a change adds or moves error handling, before it ships.
 invoked-by: both
 cost: medium
 ---

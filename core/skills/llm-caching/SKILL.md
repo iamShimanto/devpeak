@@ -1,6 +1,6 @@
 ---
 name: llm-caching
-description: Cache what the model already said — exact matches and near matches — so a repeated question costs nothing and answers instantly; use it when the same prompts keep coming back.
+description: Cache what the model already said — exact and near matches — so repeats cost nothing and answer instantly; when the same prompts keep coming back.
 invoked-by: both
 cost: medium
 ---

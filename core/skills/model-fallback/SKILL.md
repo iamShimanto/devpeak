@@ -1,6 +1,6 @@
 ---
 name: model-fallback
-description: Design what happens when the model fails — the fallback chain, the degraded answer, and the moment a human is called; use it when an AI feature must keep working when its model does not.
+description: Design what happens when the model fails — fallback chain, degraded answer, when a human is called; when an AI feature must keep working without its model.
 invoked-by: both
 cost: high
 ---

@@ -1,6 +1,6 @@
 ---
 name: api-test
-description: Test one HTTP API's behaviour at the wire — auth, errors, pagination, idempotency, and the response clients actually get; use it when an endpoint is added or changed and its behaviour must be proven, not just its shape.
+description: Test one HTTP API's wire behaviour — auth, errors, pagination, idempotency, the response clients get; when an endpoint is added or changed, behaviour must be proven, not shape.
 invoked-by: both
 cost: medium
 ---

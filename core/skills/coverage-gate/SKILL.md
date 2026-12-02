@@ -1,6 +1,6 @@
 ---
 name: coverage-gate
-description: Enforce numeric coverage thresholds in CI — lines, branches, and functions, per module and overall, with a red build below the bar; use it when coverage must be a rule the build enforces, not a number the team hopes for.
+description: Enforce coverage thresholds in CI — lines, branches, functions, per module/overall, red build below the bar; when coverage must be a rule, not a hoped-for number.
 invoked-by: model
 cost: low
 ---

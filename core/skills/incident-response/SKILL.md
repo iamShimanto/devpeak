@@ -1,6 +1,6 @@
 ---
 name: incident-response
-description: "Run the incident response when an incident happens: detect, contain, eradicate, recover, learn; use it the moment an incident is declared."
+description: Run incident response — detect, contain, eradicate, recover, learn; the moment an incident is declared.
 invoked-by: user
 cost: high
 ---

@@ -1,6 +1,6 @@
 ---
 name: competitor-watch
-description: Watch the competitors that matter — what they ship, what they charge, and where they are weak — and report what it means for this product; use it on a schedule, not when a rival surprises you.
+description: Watch the competitors that matter — what they ship, charge, where they are weak — and report what it means for this product; on a schedule, not when a rival surprises you.
 invoked-by: model
 cost: medium
 ---

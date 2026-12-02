@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Review one design before it is built — completeness, states, flows, and component coverage — so the build starts from a design with no gaps; use it when a design is ready and before any code is written from it.
+description: Review one design before it is built — completeness, states, flows, component coverage — so the build starts gap-free; when a design is ready, before code is written from it.
 invoked-by: both
 cost: medium
 ---

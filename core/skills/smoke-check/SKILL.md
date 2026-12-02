@@ -1,6 +1,6 @@
 ---
 name: smoke-check
-description: Check a change or a deploy still works at the surface — health endpoint, main pages load, login works, no console errors; use it after every change and every deploy.
+description: Check a change or deploy at the surface — health endpoint, main pages load, login works, no console errors; after every change and deploy.
 invoked-by: both
 cost: low
 ---

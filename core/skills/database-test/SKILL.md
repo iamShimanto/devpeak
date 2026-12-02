@@ -1,6 +1,6 @@
 ---
 name: database-test
-description: Test the data layer itself — migrations on a copy, transactions and rollbacks, repositories against a real database; use it when a change touches the schema, a query, or money moving between rows.
+description: Test the data layer — migrations on a copy, transactions and rollbacks, repositories against a real database; when a change touches schema, query, or money between rows.
 invoked-by: both
 cost: medium
 ---

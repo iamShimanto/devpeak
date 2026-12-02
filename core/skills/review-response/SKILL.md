@@ -1,6 +1,6 @@
 ---
 name: review-response
-description: Answer review findings as the author — fix what is right, push back on what is not with a reason, and re-request review clean; use it when a review comes back NEEDS CHANGES.
+description: Answer review findings as the author — fix what is right, push back with a reason, re-request review clean; when a review comes back NEEDS CHANGES.
 invoked-by: both
 cost: low
 ---

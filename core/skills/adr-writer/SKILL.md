@@ -1,6 +1,6 @@
 ---
 name: adr-writer
-description: Write one architecture decision record — the context, the decision, the alternatives, and the consequences — so a future reader knows why, not just what; use it whenever a technical decision is made.
+description: Write one architecture decision record — context, decision, alternatives, consequences — so a future reader knows why, not just what; whenever a technical decision is made.
 invoked-by: both
 cost: medium
 ---

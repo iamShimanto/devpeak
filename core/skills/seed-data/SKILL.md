@@ -1,6 +1,6 @@
 ---
 name: seed-data
-description: Seed a database with fixed demo and test rows — realistic, repeatable, and idempotent, never real user data; use it when a fresh environment needs data to develop, demo, or test against.
+description: Seed a database with fixed demo/test rows — realistic, repeatable, idempotent, never real user data; when a fresh environment needs dev, demo, or test data.
 invoked-by: both
 cost: low
 ---

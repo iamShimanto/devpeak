@@ -1,6 +1,6 @@
 ---
 name: pagination
-description: Define the pagination contract for list endpoints — page or cursor, page size, and the total — so clients page through results without missing or repeating rows; use it when a list endpoint returns more than one page.
+description: Define list endpoints' pagination contract — page or cursor, page size, total — so clients page results without missing/repeating rows; when a list endpoint returns multiple pages.
 invoked-by: model
 cost: medium
 ---

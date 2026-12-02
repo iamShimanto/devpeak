@@ -1,6 +1,6 @@
 ---
 name: handover-doc
-description: Write the handover document for a project — what it is, where things live, what is fragile, and what is unfinished — so a new maintainer can take over in one read; use it when ownership changes or a project pauses.
+description: Write the handover doc — what it is, where things live, what is fragile, unfinished — so a new maintainer takes over in one read; when ownership changes or a project pauses.
 invoked-by: both
 cost: medium
 ---

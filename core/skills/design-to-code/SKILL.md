@@ -1,6 +1,6 @@
 ---
 name: design-to-code
-description: Translate one approved design into working code — map every screen element to existing components, flag what has no component, match spacing, type, and colour exactly; use it when an approved design is ready to be built.
+description: Translate an approved design into working code — map every element to components, flag missing components, match spacing, type, colour; when an approved design is ready to build.
 invoked-by: model
 cost: medium
 ---

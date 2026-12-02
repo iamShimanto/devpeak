@@ -1,6 +1,6 @@
 ---
 name: oauth-integrate
-description: Integrate one OAuth provider — login, scopes, token storage, and refresh — so users sign in safely and tokens never leak; use it when a product adds sign-in with a third party.
+description: Integrate one OAuth provider — login, scopes, token storage, refresh — so users sign in safely and tokens never leak; when a product adds third-party sign-in.
 invoked-by: model
 cost: high
 ---

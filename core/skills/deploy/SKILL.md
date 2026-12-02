@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: "Run one deploy from the reviewed change: production build, migrations, traffic switch, and the live check that proves it worked; use it when a reviewed change is ready for production."
+description: Run one deploy from the reviewed change — production build, migrations, traffic switch, live check proving it worked; when a reviewed change is ready to ship.
 invoked-by: both
 cost: medium
 ---

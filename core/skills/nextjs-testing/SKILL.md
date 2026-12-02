@@ -1,6 +1,6 @@
 ---
 name: nextjs-testing
-description: Add tests for one Next.js page or route handler — what to test, test setup, mocking data fetching instead of the framework, loading, error, and empty states, and accessibility assertions; use it when a page or route handler needs tests.
+description: Add tests for one Next.js page/route handler — what to test, setup, mock data fetching, not the framework, loading/error/empty states, a11y assertions; when a page or route handler needs tests.
 invoked-by: model
 cost: medium
 ---

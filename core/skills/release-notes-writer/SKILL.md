@@ -1,6 +1,6 @@
 ---
 name: release-notes-writer
-description: Write the release notes for one release — what is new, what is fixed, and what to watch — in the users' language; use it when a release ships.
+description: Write one release's notes in plain language — what is new, fixed, and what to watch; when a release ships.
 invoked-by: model
 cost: low
 ---

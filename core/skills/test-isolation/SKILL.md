@@ -1,6 +1,6 @@
 ---
 name: test-isolation
-description: Keep every test isolated — fresh state per test, no shared rows, no shared files, parallel-safe by construction; use it when tests pass alone but fail together, or the suite cannot run in parallel.
+description: Keep every test isolated — fresh state per test, no shared rows or files, parallel-safe; when tests pass alone but fail together, or cannot run in parallel.
 invoked-by: model
 cost: low
 ---

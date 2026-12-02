@@ -1,6 +1,6 @@
 ---
 name: auth-setup
-description: Add session-cookie authentication to a project — login, logout, password hashing, protected routes, and session expiry, with tests on Next.js + Node with PostgreSQL; use it when the spec calls for users signing in.
+description: Add session-cookie authentication — login, logout, password hashing, protected routes, session expiry, with tests, Next.js + Node, PostgreSQL; when the spec calls for user sign-in.
 invoked-by: both
 cost: medium
 ---

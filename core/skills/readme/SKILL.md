@@ -1,6 +1,6 @@
 ---
 name: readme
-description: Write or refresh a project's README — what it is, how to run it, how to test it — from the truth of the repo, not from memory; use it when a project starts and whenever the README stops being true.
+description: Write or refresh a project's README — what it is, how to run and test it — from repo truth, not memory; when a project starts and whenever it stops being true.
 invoked-by: both
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: upgrade-scan
-description: Research the upgrade path between two versions — breaking changes, codemods, the order of steps, and the rollback — and write the plan the upgrade will follow; use it before any version moves.
+description: Research the upgrade path between two versions — breaking changes, codemods, step order, rollback — and write the plan the upgrade will follow; before any version moves.
 invoked-by: model
 cost: medium
 ---

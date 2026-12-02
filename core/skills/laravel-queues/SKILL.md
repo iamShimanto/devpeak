@@ -1,6 +1,6 @@
 ---
 name: laravel-queues
-description: Add one Laravel queue job the standard way — job, retry policy, idempotency, and visible failures — with a test; use it when the spec calls for background work in Laravel.
+description: Add one Laravel queue job the standard way — job, retry policy, idempotency, visible failures — with a test; when the spec needs background work in Laravel.
 invoked-by: model
 cost: medium
 ---

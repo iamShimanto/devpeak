@@ -1,6 +1,6 @@
 ---
 name: node-queues
-description: Add one BullMQ background job to a Node service — job definition, queue, retry and backoff policy, idempotency, and failure visibility; use it when a request must hand slow work to a worker instead of doing it inline.
+description: Add one BullMQ job to a Node service — job definition, queue, retry/backoff, idempotency, failure visibility; when a request must hand slow work to a worker, not inline.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: rag-setup
-description: Set up retrieval-augmented generation — documents in, grounded answers out — with chunking, an index, and an eval set that proves the answers come from the docs; use it when the model must answer from your documents, not from memory.
+description: Set up retrieval-augmented generation — documents in, grounded answers out — chunking, index, evals proving answers come from docs; when the model must answer from your documents, not memory.
 invoked-by: both
 cost: high
 ---

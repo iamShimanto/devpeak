@@ -1,6 +1,6 @@
 ---
 name: stub-api
-description: Build a fake API and data layer so a prototype runs standalone — static data or an in-memory store behind the real contract — so the prototype can be tested before the real API exists; use it whenever a prototype needs data but the real API is not built yet.
+description: Build a fake API/data layer so a prototype runs standalone on static data or an in-memory store behind the real contract, testable before the real API; whenever a prototype needs data, the real API not yet built.
 invoked-by: model
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: agent-handoff
-description: Hand work from one agent to another, or to a human — with the state, the evidence, and the next step, so nothing is lost in the move; use it when an agent stops, escalates, or finishes a leg.
+description: Hand work to another agent or a human — state, evidence, next step, so nothing is lost in the move; when an agent stops, escalates, or finishes a leg.
 invoked-by: both
 cost: medium
 ---

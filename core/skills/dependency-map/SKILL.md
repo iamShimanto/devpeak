@@ -1,6 +1,6 @@
 ---
 name: dependency-map
-description: Record what blocks what — task on task, task on decision, task on the outside world — so the build order is real and no task waits on a surprise; use it whenever a plan has more than a few tasks, and before any sprint is filled.
+description: Record what blocks what — task on task/decision/outside world — so the build order is real, no task waits on a surprise; whenever a plan has more than a few tasks, before a sprint is filled.
 invoked-by: model
 cost: low
 ---

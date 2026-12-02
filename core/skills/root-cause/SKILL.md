@@ -1,6 +1,6 @@
 ---
 name: root-cause
-description: Find the root cause of a recurring failure — evidence, five-whys, the fix at the cause, and a guard so it cannot return silently; use it when a failure keeps coming back.
+description: Find a recurring failure's root cause — evidence, five-whys, fix at the cause, a guard against silent return; when a failure keeps coming back.
 invoked-by: both
 cost: medium
 ---

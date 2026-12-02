@@ -1,6 +1,6 @@
 ---
 name: launch-checklist
-description: Write and run the launch checklist for one release or launch — the steps in order, the gates, and the sign-off — so nothing ships half-ready; use it before every launch.
+description: Write and run the launch checklist for one release so nothing ships half-ready — steps in order, gates, sign-off; before every launch.
 invoked-by: model
 cost: low
 ---

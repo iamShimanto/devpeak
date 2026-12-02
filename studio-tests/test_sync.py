@@ -48,7 +48,7 @@ The generated views agree with core/:
 - the Zed marker in eval_matrix.py matches sync's
   with_yaml_comment_marker and every .zed/skills file parses and
   carries the marker, the settings file names the default model
-  with no hook entry, the catalog is over Zed's 50KB budget
+  with no hook entry, the catalog is within Zed's 50KB budget
   (asserted, not hidden), and the view carries no agents,
   commands, rules or ZED.md (5 checks).
 - the VS Code prompt files parse, carry agent + description, and
@@ -796,15 +796,16 @@ class TestSync(unittest.TestCase):
                 self.assertNotIn(key, settings,
                                  ".zed/settings.json carries a %r entry "
                                  "but Zed has no hook mechanism" % key)
-        with self.subTest(check="catalog over the 50KB budget"):
+        with self.subTest(check="catalog within the 50KB budget"):
             # Zed drops skills past MAX_SKILL_DESCRIPTIONS_SIZE
             # (50 * 1024) from the agent's view. The total is
             # measured from the frontmatter descriptions in
-            # .zed/skills/ — 60,968 bytes on 2026-12-02, 9,768
-            # (19.1%) over. The original proof recorded 61,816;
-            # the rebuild re-measures 60,968 with the
-            # frontmatter-only method — the over-budget fact is
-            # unchanged, the trim is separate best-work.
+            # .zed/skills/ — 49,841 bytes on 2026-12-02, 1,359
+            # (2.7%) UNDER. The catalog was 60,968 (19.1% over)
+            # before the 2026-12-02 trim, which rewrote all 316
+            # descriptions (meaning and trigger clauses kept) — the
+            # test now asserts the cap is MET, not the over-budget
+            # fact the Zed landing recorded.
             total = 0
             overlong = []
             largest = 0
@@ -825,12 +826,12 @@ class TestSync(unittest.TestCase):
                         total += len(desc)
                         if len(desc) > 1024:
                             overlong.append(name)
-            self.assertGreater(total, 50 * 1024,
-                               "catalog descriptions total %d bytes, "
-                               "under Zed's 50KB budget — the recorded "
-                               "over-budget fact no longer holds; update "
-                               "adapters/zed/adapter.yaml and "
-                               "docs/INSTALL-ZED.md" % total)
+            self.assertLessEqual(total, 50 * 1024,
+                                 "catalog descriptions total %d bytes, "
+                                 "over Zed's 50KB budget — the trim "
+                                 "regressed; re-trim or update "
+                                 "adapters/zed/adapter.yaml and "
+                                 "docs/INSTALL-ZED.md" % total)
             self.assertEqual(overlong, [],
                              "descriptions over Zed's 1,024-char limit: "
                              "%s" % overlong)

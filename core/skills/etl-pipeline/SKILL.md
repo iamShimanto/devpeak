@@ -1,6 +1,6 @@
 ---
 name: etl-pipeline
-description: Build one repeatable extract-transform-load pipeline — source, transform, load, schedule, and failure handling; use it when the same data must move on a schedule, not once.
+description: Build one repeatable extract-transform-load pipeline — source, transform, load, schedule, failure handling; when the same data moves on a schedule, not once.
 invoked-by: both
 cost: low
 ---

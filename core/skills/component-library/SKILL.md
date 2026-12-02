@@ -1,6 +1,6 @@
 ---
 name: component-library
-description: Build and maintain the shared component library — which components live in it, versioning, docs with usage examples, and a deprecation rule — so every page imports from it; use it when a project needs one shared source of components instead of copies per page.
+description: Build/maintain the shared component library — its components, versioning, docs with examples, deprecation rule — so every page imports from it; when a project needs one shared source, not copies per page.
 invoked-by: model
 cost: high
 ---

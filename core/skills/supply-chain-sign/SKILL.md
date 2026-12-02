@@ -1,6 +1,6 @@
 ---
 name: supply-chain-sign
-description: "Sign and verify the shipped content: write the hash manifest over every skill file and every example file, and verify the tree against it before a release; use it when a release is cut and whenever content changes."
+description: Sign and verify the shipped content — write the hash manifest over all skill/example files, verify the tree before a release; when a release is cut or content changes.
 invoked-by: both
 cost: low
 ---

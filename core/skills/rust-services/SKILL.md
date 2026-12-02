@@ -1,6 +1,6 @@
 ---
 name: rust-services
-description: Build one Rust service the standard way — modules, handlers, error shape, and graceful shutdown — with a test; use it when the spec calls for a service in Rust.
+description: Build one Rust service with a test — modules, handlers, error shape, graceful shutdown; when the spec needs a service in Rust.
 invoked-by: model
 cost: medium
 ---

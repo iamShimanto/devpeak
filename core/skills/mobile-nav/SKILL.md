@@ -1,6 +1,6 @@
 ---
 name: mobile-nav
-description: Draw the app's navigation map — every screen, every route, back behaviour, and deep-link entry; use it when the app gains a screen or a flow changes.
+description: Draw the app's navigation map — every screen, route, back behaviour, deep-link entry; when screens or flows change.
 invoked-by: both
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: data-dictionary
-description: Write and keep the data dictionary for one project — every table and field, what it means, who owns it, and what it must never hold; use it when a project gains a table and whenever a field changes meaning.
+description: Write and keep one project's data dictionary — every table and field, meaning, owner, what it must never hold; when a project gains a table or a field changes meaning.
 invoked-by: both
 cost: low
 ---

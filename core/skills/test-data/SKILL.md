@@ -1,6 +1,6 @@
 ---
 name: test-data
-description: Design the data each test needs — fixtures, factories, and per-test rows that are small, named, and independent, so a test fails for its own reason; use it when a test needs data, or when tests start failing for each other's rows.
+description: Design each test's data — fixtures, factories, small named independent rows, so a test fails for its own reason; when a test needs data, or tests fail for each other's rows.
 invoked-by: both
 cost: low
 ---

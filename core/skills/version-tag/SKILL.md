@@ -1,6 +1,6 @@
 ---
 name: version-tag
-description: Tag a release version the semantic way — the number, the reason, and the record that ties the tag to the change; use it with every release and whenever a version is cut.
+description: Tag a release version semantically — number, reason, record tying tag to change; with every release and whenever a version is cut.
 invoked-by: both
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: llm-feature
-description: Design one LLM-powered feature the right way — prompt, evals, and guardrails written before any code; use it when the spec calls for a feature that uses a language model.
+description: Design one LLM-powered feature — prompt, evals, guardrails before any code; when the spec needs a language-model feature.
 invoked-by: both
 cost: high
 ---

@@ -1,6 +1,6 @@
 ---
 name: backup-plan
-description: Write the backup plan for one project's data — what is copied, how often, where it lives, and how long it is kept; use it before the data matters and on a schedule after that.
+description: Write one project's backup plan — what is copied, how often, where it lives, how long it is kept; before the data matters, then on a schedule.
 invoked-by: both
 cost: low
 ---

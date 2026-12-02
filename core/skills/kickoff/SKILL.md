@@ -1,6 +1,6 @@
 ---
 name: kickoff
-description: Align the people before work starts — roles, cadence, comms, and the decisions needed first; use it once a project is approved and before the first task is taken.
+description: Align the people before work starts — roles, cadence, comms, decisions needed first; once approved, before the first task.
 invoked-by: both
 cost: low
 ---

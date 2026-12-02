@@ -1,6 +1,6 @@
 ---
 name: risk-register
-description: Keep the living list of what could go wrong — each risk with its likelihood, impact, owner, mitigation, and trigger; use it from the first plan and on every status update, so a risk is never discovered twice.
+description: Keep the living list of what could go wrong — each risk with likelihood, impact, owner, mitigation, trigger; from the first plan, every status update, never found twice.
 invoked-by: model
 cost: low
 ---

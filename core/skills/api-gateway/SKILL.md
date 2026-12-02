@@ -1,6 +1,6 @@
 ---
 name: api-gateway
-description: Build the API gateway at the edge — routing, authentication, and limits for all services — so clients hit one door and services stay behind it; use it when more than one service serves one API.
+description: Build the edge API gateway — routing, authentication, limits for all services — so clients hit one door, services stay behind it; when several services serve one API.
 invoked-by: model
 cost: medium
 ---

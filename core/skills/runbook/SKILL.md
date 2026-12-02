@@ -1,6 +1,6 @@
 ---
 name: runbook
-description: Write a runbook for one operation — the steps in order, the checks, and what to do when a step fails — so anyone can run it at 3am; use it whenever an operation is repeated or risky.
+description: Write a runbook for one operation — steps in order, checks, what to do when a step fails — so anyone can run it at 3am; when an operation is repeated or risky.
 invoked-by: model
 cost: medium
 ---

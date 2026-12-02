@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Build one behaviour test-first — a failing test before any code, the minimal code to green, then refactor; use it for a new behaviour or a bug fixed with a test.
+description: Build one behaviour test-first — failing test first, minimal code to green, then refactor; for new behaviour or a bug fixed with a test.
 invoked-by: both
 cost: medium
 ---

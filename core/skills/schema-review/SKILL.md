@@ -1,6 +1,6 @@
 ---
 name: schema-review
-description: Review one proposed schema change before it is applied — correctness, backwards compatibility, data migration need, and index impact on PostgreSQL; use it when a schema design or migration is proposed and before it runs.
+description: Review a proposed schema change pre-application — correctness, backwards compatibility, migration need, index impact, PostgreSQL; when a schema design or migration is proposed, before it runs.
 invoked-by: both
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: fastapi-setup
-description: Set up one FastAPI service the standard way — project layout, routers, Pydantic schemas, dependencies, error shape, health endpoint, and a test with the test client; use it when the spec calls for a new FastAPI service or a new feature in one.
+description: Set up one FastAPI service — layout, routers, Pydantic schemas, dependencies, error shape, health endpoint, test-client test; when the spec calls for a new FastAPI service or feature.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: mobile-performance
-description: Make the app fast on a slow phone — startup time, list scrolling, memory, and battery, measured on a real device; use it when the app feels slow or before a release.
+description: Make the app fast on a slow phone — startup, list scrolling, memory, battery, measured on-device; when the app feels slow or before a release.
 invoked-by: both
 cost: medium
 ---

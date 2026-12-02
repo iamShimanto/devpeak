@@ -1,6 +1,6 @@
 ---
 name: audit-log
-description: Add an audit log that records who changed which row, when, and from what to what — and prove it cannot be silently skipped on PostgreSQL; use it when a feature changes data that must be accountable.
+description: Add an audit log — who changed which row, when, from what to what — and prove it cannot be skipped silently on PostgreSQL; when a feature changes accountable data.
 invoked-by: both
 cost: low
 ---

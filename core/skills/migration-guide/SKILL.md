@@ -1,6 +1,6 @@
 ---
 name: migration-guide
-description: Write the guide for moving from an old version or system — the steps in order, the breaking changes, and the rollback — so the upgrade works the first time; use it whenever a release breaks compatibility or a system is replaced.
+description: Write the migration guide — steps in order, breaking changes, rollback — so the upgrade works first try; whenever a release breaks compatibility or a system is replaced.
 invoked-by: model
 cost: medium
 ---

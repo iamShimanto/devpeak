@@ -1,6 +1,6 @@
 ---
 name: vue-patterns
-description: Build one Vue feature the standard way — single-file components, Composition API, composables, and state — with a test; use it when the spec calls for a feature in Vue.
+description: Build one Vue feature with a test — single-file components, Composition API, composables, state; when the spec needs a Vue feature.
 invoked-by: model
 cost: medium
 ---

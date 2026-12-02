@@ -1,6 +1,6 @@
 ---
 name: laravel-setup
-description: Set up one Laravel feature the standard way — routes, controller, service, models, and migration — with a test; use it when the spec calls for a feature in Laravel.
+description: Set up one Laravel feature with a test — routes, controller, service, models, migration; when the spec needs a Laravel feature.
 invoked-by: model
 cost: medium
 ---

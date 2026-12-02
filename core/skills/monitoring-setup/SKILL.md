@@ -1,6 +1,6 @@
 ---
 name: monitoring-setup
-description: Set up monitoring for one service — what is measured, what alerts, and who is woken; use it when a service ships and before it matters.
+description: Set up monitoring for one service — what is measured, what alerts, who wakes; when a service ships, before it matters.
 invoked-by: both
 cost: medium
 ---

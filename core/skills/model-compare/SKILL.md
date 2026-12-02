@@ -1,6 +1,6 @@
 ---
 name: model-compare
-description: Compare models on the same eval set — quality, cost, and latency side by side — so the choice is a number, not a preference; use it when a feature needs a model, or the current one is questioned.
+description: Compare models on one eval set — quality, cost, latency side by side — so the choice is a number, not a preference; when a feature needs a model or questions the current one.
 invoked-by: both
 cost: medium
 ---

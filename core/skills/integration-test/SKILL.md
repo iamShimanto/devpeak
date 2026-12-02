@@ -1,6 +1,6 @@
 ---
 name: integration-test
-description: Test across module boundaries — service plus repository plus route against a real test database; use it when layers must be proven to work together, not just alone.
+description: Test across module boundaries — service, repository, route on a real test database; when layers must work together, not just alone.
 invoked-by: both
 cost: medium
 ---

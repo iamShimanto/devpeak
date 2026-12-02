@@ -1,6 +1,6 @@
 ---
 name: react-native-setup
-description: Build one React Native screen the standard way — screen, navigation, state, and data fetching — with a test; use it when the spec calls for a screen in React Native.
+description: Build one React Native screen with a test — screen, navigation, state, data fetching; when the spec needs a React Native screen.
 invoked-by: model
 cost: medium
 ---

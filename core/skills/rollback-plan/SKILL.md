@@ -1,6 +1,6 @@
 ---
 name: rollback-plan
-description: Write the rollback plan for one deploy — how the last good version comes back, in what order, and how the service is proven working again; use it before every deploy and the moment one fails.
+description: Write one deploy's rollback plan — how the last good version returns, in what order, how the service is proven working; before every deploy and the moment one fails.
 invoked-by: both
 cost: medium
 ---

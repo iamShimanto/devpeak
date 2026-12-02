@@ -1,6 +1,6 @@
 ---
 name: mvp-scope
-description: Define the minimum viable slice — the smallest set that still proves value to a real user; use it when a prototype needs a floor before anything is built.
+description: Define the minimum viable slice — smallest set proving value to a real user; when a prototype needs a floor before building.
 invoked-by: both
 cost: low
 ---

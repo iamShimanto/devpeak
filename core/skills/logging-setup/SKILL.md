@@ -1,6 +1,6 @@
 ---
 name: logging-setup
-description: Set up structured logging for one service — what is logged, at which level, in which shape, and where the logs go; use it when a service starts and whenever debugging means guessing.
+description: Set up structured logging for one service — what is logged, level, shape, destination; when a service starts and whenever debugging means guessing.
 invoked-by: both
 cost: medium
 ---

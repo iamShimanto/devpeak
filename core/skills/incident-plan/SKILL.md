@@ -1,6 +1,6 @@
 ---
 name: incident-plan
-description: "Write the incident response plan before an incident: severities, detection, containment, recovery, review; use it before a feature ships and after every incident review."
+description: Write the incident response plan — severities, detection, containment, recovery, review; before a feature ships, after every incident review.
 invoked-by: user
 cost: medium
 ---

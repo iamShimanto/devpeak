@@ -1,6 +1,6 @@
 ---
 name: cost-audit-ai
-description: Audit what the AI features actually cost — per feature, per call, per user — and find the spend that buys nothing; use it when the AI bill grows or before a feature scales.
+description: Audit what AI features cost — per feature, per call, per user — and find spend that buys nothing; when the AI bill grows or before a feature scales.
 invoked-by: both
 cost: medium
 ---

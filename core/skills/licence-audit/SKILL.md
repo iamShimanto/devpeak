@@ -1,6 +1,6 @@
 ---
 name: licence-audit
-description: "Audit licences: dependency licences, the project's own licence, and content licences; use it when dependencies change and before every release."
+description: Audit licences — dependency, project, content licences; when dependencies change, before every release.
 invoked-by: both
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: cache-layer
-description: Build the in-code caching layer — the keys, the reads and writes, and the invalidation — so the service caches without the cache leaking into every function; use it when a service reads the same data twice.
+description: Build the in-code caching layer — keys, reads/writes, invalidation — so caching never leaks into every function; when a service reads the same data twice.
 invoked-by: model
 cost: medium
 ---

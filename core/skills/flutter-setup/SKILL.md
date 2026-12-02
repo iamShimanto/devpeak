@@ -1,6 +1,6 @@
 ---
 name: flutter-setup
-description: Build one Flutter screen the standard way — widgets, state, navigation, and data fetching — with a test; use it when the spec calls for a screen in Flutter.
+description: Build one Flutter screen with a test — widgets, state, navigation, data fetching; when the spec needs a screen in Flutter.
 invoked-by: model
 cost: medium
 ---

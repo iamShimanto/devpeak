@@ -1,6 +1,6 @@
 ---
 name: funnel-analysis
-description: Analyse one funnel — where users enter, where they leave, and what moves them — from the numbers as they are; use it when a number stalls and nobody knows where it leaks.
+description: Analyse one funnel from the numbers — where users enter, leave, and what moves them; when a number stalls and nobody knows where it leaks.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: landing-optimise
-description: Improve one landing page — what it promises, what it proves, and what it asks — measured by conversion, not opinion; use it when a page gets traffic but few signups.
+description: Improve one landing page, measured by conversion, not opinion — what it promises, proves, asks; when traffic brings few signups.
 invoked-by: model
 cost: medium
 ---

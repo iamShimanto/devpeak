@@ -1,6 +1,6 @@
 ---
 name: keyboard-navigation
-description: Implement keyboard support for one page or feature — tab order, roving tabindex where it fits, shortcuts with visible hints, focus visible and never lost, and escape closing overlays; use it when a page or feature must be fully usable without a mouse.
+description: Implement keyboard support for one page or feature — tab order, roving tabindex where it fits, shortcut hints, focus never lost, escape closes overlays; when a page or feature must work mouseless.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: bug-fix
-description: Fix one bug — reproduce it first, find the root cause, make the minimal fix, add a regression test, verify the original report is resolved; use it on every bug report.
+description: Fix one bug — reproduce first, find the root cause, minimal fix, regression test, verify the report is resolved; on every bug report.
 invoked-by: both
 cost: medium
 ---

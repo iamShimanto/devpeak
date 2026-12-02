@@ -1,6 +1,6 @@
 ---
 name: queue-setup
-description: Add one background job via a queue — job definition, retry policy, failure visibility, and an idempotency note on Node with PostgreSQL; use it when the spec calls for work that runs after the request finishes.
+description: Add one queued background job — definition, retry policy, failure visibility, idempotency note on Node with PostgreSQL; when the spec calls for post-request work.
 invoked-by: model
 cost: medium
 ---

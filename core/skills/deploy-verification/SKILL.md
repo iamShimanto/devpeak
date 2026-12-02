@@ -1,6 +1,6 @@
 ---
 name: deploy-verification
-description: Prove a deploy worked on the live service — health, surface, and the one metric that says the new version is doing its job; use it after every deploy and after every rollback.
+description: Prove a deploy worked on the live service — health, surface, the one metric that says the new version is doing its job; after every deploy and rollback.
 invoked-by: both
 cost: medium
 ---

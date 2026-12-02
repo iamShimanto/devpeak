@@ -1,6 +1,6 @@
 ---
 name: i18n-ready
-description: Make one page or feature translation-ready — strings out of code, locale routing, date, number, and currency formatting, and RTL readiness — with no hard-coded copy left; use it when a page or feature must ship in more than one language.
+description: Make one page or feature translation-ready — strings out of code, locale routing, date/number/currency formats, RTL readiness — no hard-coded copy; when a page or feature must ship multilingual.
 invoked-by: model
 cost: medium
 ---

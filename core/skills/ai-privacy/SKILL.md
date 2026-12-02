@@ -1,6 +1,6 @@
 ---
 name: ai-privacy
-description: Keep personal data out of AI calls — redact what must never leave, set what the model may keep, and prove it; use it when an AI feature touches user data.
+description: Keep personal data out of AI calls — redact what never leaves, cap what the model keeps, prove it; when an AI feature touches user data.
 invoked-by: both
 cost: medium
 ---

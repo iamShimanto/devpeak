@@ -1,6 +1,6 @@
 ---
 name: secrets-rotation
-description: Rotate a secret safely — new value in, old value out, with no downtime and no secret ever written down; use it on a schedule and the moment a secret is exposed.
+description: Rotate a secret safely — new value in, old value out, no downtime, no secret ever written down; on a schedule and the moment one is exposed.
 invoked-by: both
 cost: medium
 ---

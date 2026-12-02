@@ -1,6 +1,6 @@
 ---
 name: canary-deploy
-description: Release a new version to a small share of traffic first and let its own signals decide whether it spreads — the shares, the bake window, and the stop line; use it when a release reaches users and a bad one must hurt few of them before it is stopped.
+description: Release a new version to a small traffic share first, let its own signals decide whether it spreads — the shares, the bake window, the stop line; when a release reaches users, a bad one hurting few.
 invoked-by: both
 cost: medium
 ---

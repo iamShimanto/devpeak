@@ -1,6 +1,6 @@
 ---
 name: animation-pass
-description: Run one motion pass over finished UI — transitions, micro-interactions, reduced-motion support, and animation performance — fixing findings in place; use it when the UI is built and its motion needs checking before it ships.
+description: Run one motion pass over finished UI — transitions, micro-interactions, reduced-motion, performance — fixing findings in place; when the UI is built and its motion needs checking before shipping.
 invoked-by: model
 cost: low
 ---

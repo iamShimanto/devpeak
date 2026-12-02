@@ -1,6 +1,6 @@
 ---
 name: sprint-retro
-description: Look back at the end of a sprint — what worked, what did not, and one or two concrete improvements with owners; use it at the end of every sprint, and never as a status meeting.
+description: Look back at a sprint's end — what worked, what did not, one or two concrete improvements with owners; at the end of every sprint, never a status meeting.
 invoked-by: both
 cost: low
 ---

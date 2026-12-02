@@ -1,6 +1,6 @@
 ---
 name: cost-monitor
-description: Watch what a service costs to run — compute, storage, traffic, and third-party calls — against the budget the project set; use it every month and whenever a bill surprises.
+description: Watch a service's running cost — compute, storage, traffic, third-party calls — against the project budget; every month and whenever a bill surprises.
 invoked-by: both
 cost: medium
 ---

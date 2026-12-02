@@ -1,6 +1,6 @@
 ---
 name: success-criteria
-description: Make the goal measurable — three to five criteria, each with a number, a measurement, and a deadline; use it before the brief is approved, so done is a measurement, not an opinion.
+description: Make the goal measurable — three to five criteria, each with number, measurement, deadline; before the brief is approved, so done is a measurement.
 invoked-by: both
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: logging-review
-description: Review the logs one change adds — what is logged, what must never be logged, levels, and the request id — before it ships; use it when a change adds or changes logging.
+description: Review the logs one change adds before it ships — what is logged, what must never be logged, levels, request id; when a change touches logging.
 invoked-by: both
 cost: medium
 ---

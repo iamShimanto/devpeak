@@ -255,10 +255,10 @@ retires hosted models regularly. Plan caveat: Pro and Business
 include all hosted models; the Student plan does not include
 Claude Fable or Claude Opus, and the Pro trial includes GPT-6
 Luna only. **The 50KB catalog budget, measured not hidden:**
-DevPeak's 316 descriptions total 60,968 bytes — 9,768 (19.1%)
-over Zed's 50KB cap — so roughly the last fifth of the catalog
-is dropped from the agent's view (dropped skills stay invocable
-by hand). The trim is separate best-work. **Golden run BLOCKED
+DevPeak's 316 descriptions total 49,841 bytes — 1,359 (2.7%)
+under Zed's 50KB cap (trimmed 2026-12-02 from 60,968, 19.1%
+over) — so the full catalog fits in the agent's view and no
+skill is dropped. **Golden run BLOCKED
 ON A MODEL:** Zed 1.30.2 is installed on the build machine and
 runs headless under Xvfb + lavapipe, but no model is configured
 — it needs a Zed plan login or an Anthropic key. Proof in

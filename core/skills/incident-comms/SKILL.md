@@ -1,6 +1,6 @@
 ---
 name: incident-comms
-description: Run the communication during an incident — who is told what, when, and through which channel; use it the moment an incident is declared.
+description: Run incident communication — who is told what, when, through which channel; the moment an incident is declared.
 invoked-by: both
 cost: medium
 ---

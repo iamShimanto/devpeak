@@ -1,6 +1,6 @@
 ---
 name: api-explore
-description: Explore one unfamiliar API before the spec uses it — endpoints, auth, errors, limits, and pagination, from the official docs — and write the contract the build may rely on; use it whenever a feature calls a third-party API or a new internal service.
+description: Explore one unfamiliar API before the spec uses it — endpoints, auth, errors, limits, pagination, docs — write the build's contract; whenever a feature calls a third-party API or new service.
 invoked-by: model
 cost: medium
 ---

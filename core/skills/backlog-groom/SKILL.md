@@ -1,6 +1,6 @@
 ---
 name: backlog-groom
-description: Keep the backlog ordered, sized, and ready — refine the top items, order them by value, drop what is stale; use it on a schedule between sprints, so sprint-plan never fills from an unready list.
+description: Keep the backlog ordered, sized, ready — refine top items, order by value, drop the stale; between sprints, so sprint-plan never fills from an unready list.
 invoked-by: model
 cost: low
 ---

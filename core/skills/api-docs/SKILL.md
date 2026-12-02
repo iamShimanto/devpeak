@@ -1,6 +1,6 @@
 ---
 name: api-docs
-description: Write the API documentation for one API — every endpoint, its parameters, its responses, and its errors, true against the contract; use it when an API gains or changes an endpoint.
+description: Write one API's documentation — every endpoint, its parameters, responses, errors, true against the contract; when an API gains or changes an endpoint.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: push-setup
-description: Set up push notifications end to end — permission asked at the right moment, tokens stored and refreshed, topics and deep links wired; use it when the app must reach the user when it is closed.
+description: Set up push notifications — permission at the right moment, tokens stored and refreshed, topics and deep links wired; when the app must reach the user while closed.
 invoked-by: both
 cost: medium
 ---

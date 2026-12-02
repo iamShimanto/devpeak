@@ -1,6 +1,6 @@
 ---
 name: kubernetes-setup
-description: Write the Kubernetes manifests for one service — deployment, service, and config — with resource limits, health probes, and a rollout that can roll back; use it when a service moves to a cluster and whenever its manifests change.
+description: Write one service's Kubernetes manifests — deployment, service, config — resource limits, health probes, rollback-capable rollout; when a service moves to a cluster or manifests change.
 invoked-by: both
 cost: high
 ---

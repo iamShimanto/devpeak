@@ -1,6 +1,6 @@
 ---
 name: supply-chain-audit
-description: "Audit the supply chain: lockfiles, package sources, provenance, and build integrity; use it when the build changes and before every release."
+description: Audit the supply chain — lockfiles, sources, provenance, build integrity; when the build changes, before every release.
 invoked-by: both
 cost: high
 ---

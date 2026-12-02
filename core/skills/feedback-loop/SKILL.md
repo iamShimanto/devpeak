@@ -1,6 +1,6 @@
 ---
 name: feedback-loop
-description: Build the loop that turns user feedback into decisions — collect it, sort it, act on it, and tell the user what happened; use it when feedback piles up unread or decisions ignore it.
+description: Build the loop turning user feedback into decisions — collect, sort, act, report back; when feedback piles up unread or decisions ignore it.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: secrets-audit
-description: "Sweep one repo or change for secrets: keys, tokens and passwords in code, logs, tests, config and history; use it on every change and before every release."
+description: Sweep a repo or change for secrets — keys, tokens, passwords in code, logs, tests, config and history; on every change, before every release.
 invoked-by: both
 cost: medium
 ---

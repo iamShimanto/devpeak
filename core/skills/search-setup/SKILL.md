@@ -1,6 +1,6 @@
 ---
 name: search-setup
-description: Build the project's own search — the index, the query, and the ranking — so users find records by text instead of exact ids; use it when the spec calls for search over the project's own data.
+description: Build the project's own search — index, query, ranking — so users find records by text instead of exact ids; when the spec calls for search over the project's own data.
 invoked-by: model
 cost: medium
 ---

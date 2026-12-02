@@ -1,6 +1,6 @@
 ---
 name: react-patterns
-description: Build one React feature the standard way — components, hooks, state, and data fetching — with a test; use it when the spec calls for a feature in React.
+description: Build one React feature with a test — components, hooks, state, data fetching; when the spec needs a feature in React.
 invoked-by: model
 cost: medium
 ---

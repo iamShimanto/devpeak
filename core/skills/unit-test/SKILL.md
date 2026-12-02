@@ -1,6 +1,6 @@
 ---
 name: unit-test
-description: Write unit tests for one module — behaviour not implementation, edges and error cases, tests that can fail; use it when a module needs tests or its tests are too weak.
+description: Write unit tests for one module — behaviour over implementation, edges, error cases, tests that can fail; when a module needs tests or they are too weak.
 invoked-by: both
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: context-prune
-description: Prune a context pack or a bloated skill — drop the exploration output, keep every pinned item intact, and record the prune with its reason and date; use it on a schedule and before every long run.
+description: Prune a context pack or bloated skill — drop exploration output, keep pinned items intact, record the prune with reason and date; on a schedule and before every long run.
 invoked-by: model
 cost: low
 ---

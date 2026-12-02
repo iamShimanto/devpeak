@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a change before merge — scope, correctness, security basics, readability, and test coverage, with findings by severity and an APPROVED / NEEDS CHANGES verdict; use it on every change before it merges.
+description: Review a change before merge — scope, correctness, security basics, readability, coverage, findings by severity, APPROVED / NEEDS CHANGES verdict; on every change.
 invoked-by: both
 cost: medium
 ---

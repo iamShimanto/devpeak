@@ -1,6 +1,6 @@
 ---
 name: data-table
-description: Build one data table — sortable columns, filters, pagination, row selection, empty state, accessible headers; use it when the spec calls for a list of records the user must sort, filter, and page through.
+description: Build one data table — sortable columns, filters, pagination, row selection, empty state, accessible headers; when the spec calls for a sortable, filterable, pageable list.
 invoked-by: model
 cost: medium
 ---

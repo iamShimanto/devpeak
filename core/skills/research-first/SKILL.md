@@ -1,6 +1,6 @@
 ---
 name: research-first
-description: Research first, code second — decide what the plan must check before the spec cites it, write the research brief, and assemble the citation pack the spec may use; use it whenever the plan touches a library, API, or pattern the studio has not used before.
+description: Research first, code second — decide what the plan must check before the spec cites it, write the brief, assemble the citation pack; whenever the plan touches an unused library, API, pattern.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: rag-chunking
-description: Split documents into chunks a retriever can use — small enough to be relevant, large enough to make sense, with headings kept as context; use it when the RAG index is built or rebuilt.
+description: Split documents into retrievable chunks — small enough for relevance, large enough to make sense, headings as context; when the RAG index is built or rebuilt.
 invoked-by: both
 cost: medium
 ---

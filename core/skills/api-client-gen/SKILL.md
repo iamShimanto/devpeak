@@ -1,6 +1,6 @@
 ---
 name: api-client-gen
-description: Generate the client for one API — typed, versioned, and regenerated from the contract — so callers never hand-write what the contract already says; use it when a service gains a second caller or the contract changes.
+description: Generate one API's client — typed, versioned, regenerated from the contract — so callers never hand-write it; when a service gains a second caller or its contract changes.
 invoked-by: model
 cost: medium
 ---

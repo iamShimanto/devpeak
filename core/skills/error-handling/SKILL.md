@@ -1,6 +1,6 @@
 ---
 name: error-handling
-description: Define one API's error shape — the error codes, the mapping from failures, and the response — so every failure is answered the same way; use it when an endpoint can fail.
+description: Define one API's error shape — error codes, mapping from failures, response — so every failure is answered the same way; when an endpoint can fail.
 invoked-by: model
 cost: medium
 ---

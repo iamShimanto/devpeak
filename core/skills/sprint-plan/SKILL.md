@@ -1,6 +1,6 @@
 ---
 name: sprint-plan
-description: Fill one fixed-length sprint from the groomed backlog within the team's capacity — what is in, what waits, and the done line; use it when the team works in fixed-length sprints and the backlog is groomed.
+description: Fill one fixed-length sprint from the groomed backlog within capacity — in, waiting, the done line; when the team works in fixed-length sprints.
 invoked-by: both
 cost: low
 ---

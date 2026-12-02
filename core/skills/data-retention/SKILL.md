@@ -1,6 +1,6 @@
 ---
 name: data-retention
-description: Set the retention rule for one dataset — how long rows live, when they are archived or deleted, and the proof the deletion ran; use it when a dataset gains a lifetime rule and on review after that.
+description: Set one dataset's retention rule — how long rows live, when archived or deleted, proof the deletion ran; when a dataset gains a lifetime rule, and on review after that.
 invoked-by: both
 cost: low
 ---

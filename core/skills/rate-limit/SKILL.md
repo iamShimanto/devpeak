@@ -1,6 +1,6 @@
 ---
 name: rate-limit
-description: Add rate limiting to one API — the limit, the key, and the response when it is exceeded — so one client cannot crowd out the rest; use it when the spec calls for a limit on calls.
+description: Add rate limiting to one API — the limit, the key, the response when exceeded — so one client cannot crowd out the rest; when the spec needs a limit on calls.
 invoked-by: model
 cost: medium
 ---

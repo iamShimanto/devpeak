@@ -1,6 +1,6 @@
 ---
 name: api-versioning
-description: Version one API — the versioning scheme, the deprecation rule, and the migration path — so old clients keep working while the API moves; use it when the API gains a breaking change.
+description: Version one API — scheme, deprecation rule, migration path — old clients keep working as the API moves; when the API gains a breaking change.
 invoked-by: model
 cost: medium
 ---

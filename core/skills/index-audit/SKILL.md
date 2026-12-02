@@ -1,6 +1,6 @@
 ---
 name: index-audit
-description: Audit the indexes on one database against the real queries — missing, unused, and duplicate; use it when a table grows slow, write costs climb, or before a big release.
+description: Audit one database's indexes against real queries — missing, unused, duplicate; when a table grows slow, write costs climb, or before a release.
 invoked-by: both
 cost: low
 ---

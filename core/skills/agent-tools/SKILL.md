@@ -1,6 +1,6 @@
 ---
 name: agent-tools
-description: Define the tools an agent may call — each one's input, output, failure, and cost — so the agent's hands are known before it moves; use it when an agent gains a tool.
+description: Define an agent's tools so its hands are known before it moves — input, output, failure, cost each; when an agent gains a tool.
 invoked-by: both
 cost: medium
 ---

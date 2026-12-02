@@ -1,6 +1,6 @@
 ---
 name: session-summary
-description: Write the end-of-session summary — goal, decisions, files changed, tests, open risks — into Peak Memory so the next session starts from the record, not from scratch; use it at the end of every session.
+description: Write the end-of-session summary — goal, decisions, files changed, tests, open risks — into Peak Memory so the next session starts from it; at the end of every session.
 invoked-by: model
 cost: low
 ---

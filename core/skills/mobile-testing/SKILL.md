@@ -1,6 +1,6 @@
 ---
 name: mobile-testing
-description: Test the app the way it will be used — unit tests for logic, widget tests for screens, and device checks for the things only a device shows; use it when a mobile feature must be proven.
+description: Test the app as it will be used — unit tests for logic, widget tests for screens, device-only checks; when a mobile feature must be proven.
 invoked-by: both
 cost: medium
 ---

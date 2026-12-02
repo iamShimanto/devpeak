@@ -1,6 +1,6 @@
 ---
 name: build-api
-description: Build one contract-first API endpoint that is not plain CRUD — contract, validation, service, route, error shape, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a search, a calculation, an action, or a webhook endpoint.
+description: Build one contract-first API endpoint beyond plain CRUD — contract, validation, service, route, error shape, test, Next.js + Node with PostgreSQL; when the spec needs search, calculation, action, or webhook.
 invoked-by: model
 cost: medium
 ---

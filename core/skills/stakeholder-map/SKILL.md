@@ -1,6 +1,6 @@
 ---
 name: stakeholder-map
-description: Name every stakeholder — role, interest, influence, what they decide, and how they are kept informed; use it before the first decision is made, and whenever a new voice appears.
+description: Name every stakeholder — role, interest, influence, what they decide, how they are kept informed; before the first decision, and whenever a new voice appears.
 invoked-by: model
 cost: low
 ---

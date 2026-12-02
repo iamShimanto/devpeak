@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Define the project's design system — tokens for colour, type, spacing, and radius, component rules, usage documentation, and versioning — the source of truth every page follows; use it when a project needs one shared visual language before its pages diverge.
+description: Define the design system — colour/type/spacing/radius tokens, component rules, usage docs, versioning — the source of truth every page follows; when a project needs one shared visual language before pages diverge.
 invoked-by: model
 cost: high
 ---

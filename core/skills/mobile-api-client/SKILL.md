@@ -1,6 +1,6 @@
 ---
 name: mobile-api-client
-description: Build the app's API client once — auth, retries, timeouts, and the offline queue — so no screen talks to the network by hand; use it when the app calls an API.
+description: Build the app's API client once so screens never touch the network — auth, retries, timeouts, offline queue; when the app calls an API.
 invoked-by: both
 cost: medium
 ---

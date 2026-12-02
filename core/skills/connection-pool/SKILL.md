@@ -1,6 +1,6 @@
 ---
 name: connection-pool
-description: Set up the database connection pool — its size, its timeouts, and its failure — so the service reuses connections instead of opening one per request; use it when the service talks to the database.
+description: Set up the database connection pool — size, timeouts, failure — so the service reuses connections instead of opening one per request; when the service talks to the database.
 invoked-by: model
 cost: medium
 ---

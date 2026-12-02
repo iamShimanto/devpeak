@@ -1,6 +1,6 @@
 ---
 name: changelog
-description: Write the changelog entry for one release — what changed, what broke, and what to do about it — in the project's own changelog; use it when a release is cut.
+description: Write one release's changelog entry — what changed, what broke, what to do; when a release is cut.
 invoked-by: model
 cost: low
 ---

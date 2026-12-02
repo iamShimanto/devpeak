@@ -1,6 +1,6 @@
 ---
 name: license-check
-description: Compare the licences of candidate libraries before adopting one — what each licence allows, forbids, and requires — against the project's licence policy; use it when choosing between options, before a dependency is added.
+description: Compare candidate licences before adopting — what each allows, forbids, requires — against the project licence policy; when choosing between options, before adding a dependency.
 invoked-by: model
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: poc-to-production
-description: Promote a proof of concept to production safely, or kill it; use it whenever a working PoC is proposed as the real thing.
+description: Promote a proof of concept to production safely, or kill it; whenever a PoC is proposed as the real thing.
 invoked-by: model
 cost: high
 ---

@@ -1,6 +1,6 @@
 ---
 name: data-anonymise
-description: Anonymise or pseudonymise personal data for non-production use — what is replaced, what stays consistent, and the proof no real person remains; use it before any personal data leaves production for testing, demos, or analysis.
+description: Anonymise/pseudonymise personal data for non-production use — what is replaced, what stays consistent, proof no real person remains; before personal data leaves production for testing, demos, analysis.
 invoked-by: both
 cost: low
 ---

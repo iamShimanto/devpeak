@@ -1,6 +1,6 @@
 ---
 name: project-memory
-description: Keep the project's durable memory true — add, correct, or remove facts in facts.md with their reasons and dates; use it when a decision changes, a convention is set, or a fact is found wrong.
+description: Keep the project's durable memory true — add, correct, or remove facts in facts.md with reasons and dates; when a decision changes, a convention is set, or a fact is wrong.
 invoked-by: both
 cost: low
 ---

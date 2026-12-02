@@ -1,6 +1,6 @@
 ---
 name: cut-scope
-description: Shrink an existing scope to fit a fixed box of time or budget without cutting the question the prototype must answer; use it when the box is fixed and the scope no longer fits inside it.
+description: Shrink a scope to fit a fixed time or budget box without cutting the question it must answer; when the box is fixed and the scope no longer fits.
 invoked-by: both
 cost: low
 ---

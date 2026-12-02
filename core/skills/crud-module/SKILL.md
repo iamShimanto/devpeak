@@ -1,6 +1,6 @@
 ---
 name: crud-module
-description: Build one CRUD module module-wise — route, service, repository, schema, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a create/read/update/delete feature.
+description: Build one CRUD module module-wise — route, service, repository, schema, test on Next.js + Node with PostgreSQL; when the spec needs create/read/update/delete.
 invoked-by: model
 cost: medium
 ---

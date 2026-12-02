@@ -1,6 +1,6 @@
 ---
 name: ai-telemetry
-description: Log every AI call — latency, tokens, cost, and outcome, never the user's data — so the feature can be measured, billed, and debugged; use it when an AI feature runs in production.
+description: Log every AI call — latency, tokens, cost, outcome, never user data — for measuring, billing, debugging; when an AI feature runs in production.
 invoked-by: both
 cost: medium
 ---

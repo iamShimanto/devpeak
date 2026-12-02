@@ -1,6 +1,6 @@
 ---
 name: request-validation
-description: Validate one request's input — the shape, the types, and the rejection — so bad input never reaches the service; use it when an endpoint accepts input.
+description: Validate one request's input so bad input never reaches it — shape, types, rejection; when an endpoint accepts input.
 invoked-by: model
 cost: medium
 ---

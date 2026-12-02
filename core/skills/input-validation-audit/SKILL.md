@@ -1,6 +1,6 @@
 ---
 name: input-validation-audit
-description: "Audit input validation at every boundary: injection, traversal, oversized input, wrong types; use it on every change that adds an input."
+description: Audit input validation at every boundary — injection, traversal, oversize, wrong types; on every change adding an input.
 invoked-by: both
 cost: high
 ---

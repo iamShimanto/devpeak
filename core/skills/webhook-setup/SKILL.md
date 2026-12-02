@@ -1,6 +1,6 @@
 ---
 name: webhook-setup
-description: Send webhooks out of a project — signing, delivery, and retries — so other systems learn about events reliably; use it when the spec calls for notifying outside systems.
+description: Send webhooks so other systems learn of events reliably — signing, delivery, retries; when the spec needs outside systems notified.
 invoked-by: model
 cost: medium
 ---

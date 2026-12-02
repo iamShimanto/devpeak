@@ -1,6 +1,6 @@
 ---
 name: realtime-setup
-description: Set up realtime updates for a project — channels, presence, and the scale limits — so clients see changes as they happen; use it when the spec calls for live updates.
+description: Set up realtime updates so clients see changes live — channels, presence, scale limits; when the spec needs live updates.
 invoked-by: model
 cost: medium
 ---

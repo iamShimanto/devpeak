@@ -1,6 +1,6 @@
 ---
 name: prompt-design
-description: Write a prompt that does the job every time — instructions, examples, and the output shape, with the failure cases tested; use it when an LLM feature needs its prompt.
+description: Write a reliable prompt — instructions, examples, output shape, failure cases tested; when an LLM feature needs its prompt.
 invoked-by: both
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Build the smallest working thing that answers one question and can be touched, meant to be thrown away; use it whenever an idea must be felt before the team commits to building it properly.
+description: Build the smallest working thing that answers one question and can be touched, meant to be thrown away; when an idea must be felt before the team commits.
 invoked-by: model
 cost: medium
 ---

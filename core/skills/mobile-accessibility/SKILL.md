@@ -1,6 +1,6 @@
 ---
 name: mobile-accessibility
-description: Make the app usable by everyone — labels a screen reader can read, contrast a low-vision user can see, and text that survives enlargement; use it when a screen ships, not after.
+description: Make the app usable by everyone — screen-reader labels, low-vision contrast, text surviving enlargement; when a screen ships, not after.
 invoked-by: both
 cost: medium
 ---

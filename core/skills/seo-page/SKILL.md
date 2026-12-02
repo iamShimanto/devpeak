@@ -1,6 +1,6 @@
 ---
 name: seo-page
-description: Implement on-page SEO for one page — title, meta description, canonical, Open Graph, structured data, headings, and internal links — verified in a real render; use it when a page is ready to be found and shared.
+description: Implement on-page SEO for one page — title, meta, canonical, Open Graph, structured data, headings, links — verified live; when a page is ready to be found and shared.
 invoked-by: model
 cost: low
 ---

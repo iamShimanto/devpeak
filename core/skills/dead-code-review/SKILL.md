@@ -1,6 +1,6 @@
 ---
 name: dead-code-review
-description: Find code nothing calls and remove it safely — reachability proven, tests green, deletion recorded — before it rots further; use it when a module is suspected of carrying dead code, and on a schedule.
+description: Find code nothing calls and remove it safely — reachability proven, tests green, deletion recorded; when a module is suspected of carrying dead code, and on a schedule.
 invoked-by: both
 cost: medium
 ---

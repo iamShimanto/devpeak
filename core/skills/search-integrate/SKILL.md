@@ -1,6 +1,6 @@
 ---
 name: search-integrate
-description: Integrate one search provider or engine — indexing, querying, and ranking — so users find what exists and never find what does not; use it when a product's search is a database LIKE or returns nothing useful.
+description: Integrate one search provider or engine — indexing, querying, ranking — so users find what exists, not what doesn't; when search is a database LIKE or returns nothing useful.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: release-rollout
-description: Roll a release out to users in stages — the order, the traffic share at each stage, and the signal that lets the next stage start; use it when a release reaches users and whenever the rollout needs to change.
+description: Roll a release out in stages — order, traffic share, the signal starting the next; when a release reaches users and the rollout needs to change.
 invoked-by: both
 cost: medium
 ---

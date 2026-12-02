@@ -1,6 +1,6 @@
 ---
 name: snapshot-test
-description: Catch output-shape drift by snapshotting serialised output — DOM, API responses, and rendered text — and failing when the shape changes without review; use it when a change must be proven not to have silently reshaped an output.
+description: Catch output-shape drift — snapshot serialised output, DOM, API responses, rendered text — failing on unreviewed shape changes; when a change must prove it did not silently reshape output.
 invoked-by: model
 cost: low
 ---

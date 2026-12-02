@@ -1,6 +1,6 @@
 ---
 name: dark-mode
-description: Implement the light/dark switch for one app — theme tokens for both modes, a system default, a persisted user override, and no flash on load; use it when the spec calls for a dark mode.
+description: Implement the light/dark switch for one app — theme tokens for both modes, system default, persisted override, no flash on load; when the spec needs dark mode.
 invoked-by: model
 cost: medium
 ---

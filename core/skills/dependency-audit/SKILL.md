@@ -1,6 +1,6 @@
 ---
 name: dependency-audit
-description: "Audit one project's dependencies: known vulnerable versions, unpinned versions, unused packages; use it when dependencies change and before every release."
+description: Audit a project's dependencies — vulnerable, unpinned versions, unused packages; when dependencies change, before every release.
 invoked-by: both
 cost: medium
 ---

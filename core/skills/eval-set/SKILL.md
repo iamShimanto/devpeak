@@ -1,6 +1,6 @@
 ---
 name: eval-set
-description: Write an eval set that proves a feature — questions or cases with expected answers and a pass bar, before the feature is built; use it when an AI feature, a RAG system, or a prompt must be judged.
+description: Write an eval set proving a feature — questions or cases with expected answers and a pass bar, before it is built; when an AI feature, RAG system, or prompt must be judged.
 invoked-by: both
 cost: medium
 ---

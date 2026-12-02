@@ -1,6 +1,6 @@
 ---
 name: restore-runbook
-description: Restore a project's data from a backup — pick the copy, restore it to a safe place first, prove it, then cut over; use it when data is lost or corrupted and whenever a backup must be proven.
+description: Restore project data from a backup — pick the copy, restore it somewhere safe, prove it, cut over; when data is lost or corrupted, or a backup must be proven.
 invoked-by: both
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: modal-dialog
-description: Build one modal or dialog flow — focus trap, escape to close, return focus on close, backdrop behaviour, confirm vs cancel, accessible labelling; use it when the spec calls for one dialog that does one job.
+description: Build one modal or dialog flow — focus trap, escape to close, return focus, backdrop, confirm vs cancel, accessible labels; when the spec calls for one dialog doing one job.
 invoked-by: model
 cost: low
 ---

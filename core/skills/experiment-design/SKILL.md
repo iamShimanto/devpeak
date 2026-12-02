@@ -1,6 +1,6 @@
 ---
 name: experiment-design
-description: Design one experiment — the hypothesis, the measurement, and the decision — before it runs; use it whenever a change must be judged by its result, not by who proposed it.
+description: Design one experiment before it runs — hypothesis, measurement, decision; when a change is judged by its result, not its proposer.
 invoked-by: model
 cost: medium
 ---

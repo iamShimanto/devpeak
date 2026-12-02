@@ -199,7 +199,7 @@ The only way past the gate is an entry in
 and the measured token count — and the gate fails a stale exception
 too (a skill that is no longer over budget, or whose recorded tokens
 no longer match the measurement). The only exception is
-`studio-help` (14,781 tokens — it lists the whole roster; its
+`studio-help` (14,774 tokens — it lists the whole roster; its
 sections load through `context-retrieve` instead of whole). The
 budget is never raised to fit the bloat; an over-budget skill is
 pruned — split, or its long examples moved into a pack it retrieves

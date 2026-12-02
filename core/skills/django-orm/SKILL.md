@@ -1,6 +1,6 @@
 ---
 name: django-orm
-description: Build one Django feature with the ORM — app, models, migration, queries that stay fast with select_related and prefetch_related where they matter and no N+1, and tests, with admin registration where it helps; use it when the spec calls for a Django feature that reads or writes the database.
+description: Build one Django ORM feature — app, models, migration, fast queries with select_related/prefetch_related, no N+1, tests, admin where it helps; when the spec calls for Django reads or writes.
 invoked-by: model
 cost: medium
 ---

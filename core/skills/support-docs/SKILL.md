@@ -1,6 +1,6 @@
 ---
 name: support-docs
-description: Write the support content for a product — the FAQ and the support page — from the questions users actually ask; use it when support tickets repeat the same questions.
+description: Write the support content for a product from questions users actually ask — FAQ and support page; when tickets repeat the same questions.
 invoked-by: model
 cost: low
 ---

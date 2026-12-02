@@ -1,6 +1,6 @@
 ---
 name: data-partition
-description: Partition one large table — the partition key, the boundary rule, query pruning, and the migration that splits it on PostgreSQL; use it when one table outgrows a single layout and its queries only ever touch part of it.
+description: Partition one large table — partition key, boundary rule, query pruning, the migration splitting it, PostgreSQL; when one table outgrows a single layout, its queries only touch part of it.
 invoked-by: both
 cost: low
 ---

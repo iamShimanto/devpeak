@@ -1,6 +1,6 @@
 ---
 name: refactor
-description: Refactor one module safely — tests green before, small behaviour-preserving moves, tests green after; use it when a module is hard to read, test, or extend.
+description: Refactor one module safely — tests green before and after, small behaviour-preserving moves; when a module is hard to read, test, extend.
 invoked-by: both
 cost: medium
 ---

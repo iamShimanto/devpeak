@@ -1,6 +1,6 @@
 ---
 name: dependency-review
-description: Review dependency changes in one change — new packages, version bumps, and lockfile drift — before they merge; use it when a pull request touches package.json, a lockfile, or a dependency list.
+description: Review dependency changes — new packages, version bumps, lockfile drift — before merge; when a pull request touches package.json, lockfile, or dependencies.
 invoked-by: both
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: data-import
-description: Load real external data into the database once — format, mapping, validation, and counts reconciled; use it when a file or feed from outside must land in the tables.
+description: Load real external data into the database once — format, mapping, validation, counts reconciled; when outside data must land in the tables.
 invoked-by: both
 cost: low
 ---

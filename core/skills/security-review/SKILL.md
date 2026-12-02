@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: Review one change for security — auth, input validation, secrets, dependencies, error leakage, with blocking findings; use it on every change touching auth, secrets, or user data.
+description: Review one change for security — auth, input validation, secrets, dependencies, error leakage, blocking findings; on changes touching auth, secrets, user data.
 invoked-by: both
 cost: high
 ---

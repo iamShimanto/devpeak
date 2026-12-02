@@ -1,6 +1,6 @@
 ---
 name: prototype-review
-description: Review a prototype against the question it was built to answer and give the verdict — KEEP, KILL, or EXTEND — so a prototype never drifts into a product by accident; use it when a prototype is finished and the team must decide what happens to it.
+description: Review a prototype against its build question, give the verdict — KEEP, KILL, or EXTEND — so it never drifts into a product by accident; when a prototype is finished and the team must decide its fate.
 invoked-by: model
 cost: medium
 ---

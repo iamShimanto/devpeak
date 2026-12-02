@@ -1,6 +1,6 @@
 ---
 name: context-pin
-description: Decide what stays pinned in a run — decisions, contracts, and test results — and record the pin list the pack must keep; use it before a pack is built and whenever a run must not lose a fact.
+description: Decide what stays pinned in a run — decisions, contracts, test results — and record the pin list; before a pack is built, whenever a run must not lose one.
 invoked-by: model
 cost: low
 ---

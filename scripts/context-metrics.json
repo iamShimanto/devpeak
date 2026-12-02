@@ -3,1898 +3,1898 @@
   "estimate": "characters divided by 4",
   "skills": [
     {
-      "description_tokens": 61,
-      "full_tokens": 1959,
+      "description_tokens": 51,
+      "full_tokens": 1949,
       "name": "a11y-check",
       "over_budget": false
     },
     {
-      "description_tokens": 50,
-      "full_tokens": 1750,
+      "description_tokens": 40,
+      "full_tokens": 1740,
       "name": "acceptance-test",
       "over_budget": false
     },
     {
-      "description_tokens": 50,
-      "full_tokens": 1696,
+      "description_tokens": 42,
+      "full_tokens": 1688,
       "name": "accessibility-test",
       "over_budget": false
     },
     {
-      "description_tokens": 49,
-      "full_tokens": 879,
+      "description_tokens": 44,
+      "full_tokens": 873,
       "name": "activation-metric",
       "over_budget": false
     },
     {
-      "description_tokens": 49,
-      "full_tokens": 843,
+      "description_tokens": 43,
+      "full_tokens": 836,
       "name": "adr-writer",
       "over_budget": false
     },
     {
-      "description_tokens": 43,
-      "full_tokens": 954,
+      "description_tokens": 36,
+      "full_tokens": 946,
       "name": "agent-build",
       "over_budget": false
     },
     {
-      "description_tokens": 47,
-      "full_tokens": 916,
+      "description_tokens": 37,
+      "full_tokens": 906,
       "name": "agent-handoff",
       "over_budget": false
     },
     {
-      "description_tokens": 41,
-      "full_tokens": 897,
+      "description_tokens": 31,
+      "full_tokens": 887,
       "name": "agent-tools",
       "over_budget": false
     },
     {
-      "description_tokens": 42,
-      "full_tokens": 949,
+      "description_tokens": 33,
+      "full_tokens": 940,
       "name": "ai-incident",
       "over_budget": false
     },
     {
-      "description_tokens": 38,
-      "full_tokens": 964,
+      "description_tokens": 34,
+      "full_tokens": 959,
       "name": "ai-privacy",
       "over_budget": false
     },
     {
-      "description_tokens": 44,
-      "full_tokens": 945,
+      "description_tokens": 35,
+      "full_tokens": 936,
       "name": "ai-telemetry",
       "over_budget": false
     },
     {
-      "description_tokens": 52,
-      "full_tokens": 873,
+      "description_tokens": 38,
+      "full_tokens": 859,
       "name": "analytics-setup",
       "over_budget": false
     },
     {
-      "description_tokens": 56,
-      "full_tokens": 1907,
+      "description_tokens": 48,
+      "full_tokens": 1899,
       "name": "animation-pass",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 891,
-      "name": "api-client-gen",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 907,
-      "name": "api-docs",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 62,
-      "full_tokens": 1115,
-      "name": "api-explore",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 1999,
-      "name": "api-gateway",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 40,
-      "full_tokens": 1596,
-      "name": "api-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 1730,
-      "name": "api-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1700,
-      "name": "api-versioning",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 35,
-      "full_tokens": 993,
-      "name": "app-release",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 1194,
-      "name": "assumption-log",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1714,
-      "name": "audit-log",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 877,
-      "name": "auth-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1759,
-      "name": "auth-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 1969,
-      "name": "background-worker",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 1242,
-      "name": "backlog-groom",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 1105,
-      "name": "backup-plan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1146,
-      "name": "benchmark-scan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1926,
-      "name": "billing-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 51,
-      "full_tokens": 1220,
-      "name": "brainstorm",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 998,
-      "name": "bug-fix",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 61,
-      "full_tokens": 1792,
-      "name": "build-api",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 40,
-      "full_tokens": 1844,
-      "name": "build-component",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 37,
-      "full_tokens": 964,
-      "name": "build-fix",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 40,
-      "full_tokens": 1979,
-      "name": "build-form",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 1771,
-      "name": "build-page",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 51,
-      "full_tokens": 1998,
-      "name": "cache-layer",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1814,
-      "name": "cache-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 62,
-      "full_tokens": 1813,
-      "name": "canary-deploy",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 50,
-      "full_tokens": 1257,
-      "name": "capacity-plan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 39,
-      "full_tokens": 879,
-      "name": "changelog",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1056,
-      "name": "changelog-scan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 60,
-      "full_tokens": 1745,
-      "name": "chaos-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 55,
-      "full_tokens": 1828,
-      "name": "charts-ui",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 60,
-      "full_tokens": 1321,
-      "name": "ci-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1097,
-      "name": "clickable-prototype",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 1991,
-      "name": "client-routing",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 51,
-      "full_tokens": 1866,
-      "name": "code-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 57,
-      "full_tokens": 1019,
-      "name": "compare-options",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 56,
-      "full_tokens": 1164,
-      "name": "compatibility-scan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 834,
-      "name": "competitor-watch",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 914,
-      "name": "compliance-check",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 65,
-      "full_tokens": 1876,
-      "name": "component-library",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 1626,
-      "name": "config-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 2000,
-      "name": "connection-pool",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 1172,
-      "name": "context-measure",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 55,
-      "full_tokens": 1224,
-      "name": "context-pack",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1034,
-      "name": "context-pin",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1149,
-      "name": "context-prune",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 51,
-      "full_tokens": 990,
-      "name": "context-retrieve",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 39,
-      "full_tokens": 1033,
-      "name": "contract-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 792,
-      "name": "contribution-guide",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 933,
-      "name": "cost-audit-ai",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 1100,
-      "name": "cost-monitor",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 1066,
-      "name": "cost-scan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 55,
-      "full_tokens": 1694,
-      "name": "coverage-gate",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1939,
-      "name": "cron-job",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1938,
-      "name": "crud-module",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 59,
-      "full_tokens": 1928,
-      "name": "css-architecture",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 1004,
-      "name": "cut-scope",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 1970,
-      "name": "dark-mode",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 56,
-      "full_tokens": 1799,
-      "name": "data-anonymise",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 51,
-      "full_tokens": 1646,
-      "name": "data-dictionary",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 1560,
-      "name": "data-export",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1996,
-      "name": "data-fetching",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 1604,
-      "name": "data-import",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 1678,
-      "name": "data-partition",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1611,
-      "name": "data-quality",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1731,
-      "name": "data-retention",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 51,
-      "full_tokens": 1979,
-      "name": "data-table",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1780,
-      "name": "database-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 50,
-      "full_tokens": 1566,
-      "name": "dead-code-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 975,
-      "name": "deep-links",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 57,
-      "full_tokens": 1028,
-      "name": "demo-prototype",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 38,
-      "full_tokens": 814,
-      "name": "dependency-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 57,
-      "full_tokens": 1234,
-      "name": "dependency-map",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 1680,
-      "name": "dependency-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 50,
-      "full_tokens": 1064,
-      "name": "dependency-scan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1324,
-      "name": "deploy",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1108,
-      "name": "deploy-checklist",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 1186,
-      "name": "deploy-verification",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 52,
-      "full_tokens": 1671,
-      "name": "design-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 64,
-      "full_tokens": 1888,
-      "name": "design-system",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 55,
-      "full_tokens": 1925,
-      "name": "design-to-code",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 1211,
-      "name": "disaster-recovery",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 62,
-      "full_tokens": 1249,
-      "name": "discovery",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 72,
-      "full_tokens": 1860,
-      "name": "django-orm",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 813,
-      "name": "doc-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 858,
-      "name": "doc-structure",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 836,
-      "name": "doc-sync",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 50,
-      "full_tokens": 1390,
-      "name": "docker-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 58,
-      "full_tokens": 1069,
-      "name": "docs-check",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1076,
-      "name": "docs-gap",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1998,
-      "name": "dto-design",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 971,
-      "name": "e2e-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 899,
-      "name": "email-integrate",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 52,
-      "full_tokens": 1862,
-      "name": "email-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 29,
-      "full_tokens": 765,
-      "name": "encryption-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 50,
-      "full_tokens": 1168,
-      "name": "env-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1770,
-      "name": "error-handling",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1630,
-      "name": "error-handling-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 62,
-      "full_tokens": 1999,
-      "name": "error-states",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1171,
-      "name": "estimate",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 1696,
-      "name": "etl-pipeline",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1014,
-      "name": "eval-set",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 1961,
-      "name": "event-handler",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 55,
-      "full_tokens": 1238,
-      "name": "evidence-pack",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 1030,
-      "name": "example-scan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 960,
-      "name": "experiment",
       "over_budget": false
     },
     {
       "description_tokens": 42,
       "full_tokens": 880,
-      "name": "experiment-design",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 60,
-      "full_tokens": 1847,
-      "name": "fastapi-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 56,
-      "full_tokens": 1249,
-      "name": "feasibility",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 1654,
-      "name": "feature-flag",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 837,
-      "name": "feedback-loop",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 1621,
-      "name": "file-upload",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1730,
-      "name": "flaky-fix",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 39,
-      "full_tokens": 1430,
-      "name": "flutter-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 60,
-      "full_tokens": 1900,
-      "name": "font-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 62,
-      "full_tokens": 1995,
-      "name": "form-validation",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 835,
-      "name": "funnel-analysis",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 807,
-      "name": "glossary-writer",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 38,
-      "full_tokens": 1480,
-      "name": "go-cli",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 1827,
-      "name": "go-concurrency",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 56,
-      "full_tokens": 1833,
-      "name": "go-services",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 1969,
-      "name": "graphql-api",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1017,
-      "name": "guardrails",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 907,
-      "name": "handover-doc",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1173,
-      "name": "health-check",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 59,
-      "full_tokens": 1942,
-      "name": "i18n-ready",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 55,
-      "full_tokens": 1913,
-      "name": "image-optimise",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 34,
-      "full_tokens": 1195,
-      "name": "incident-comms",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 835,
-      "name": "incident-plan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 34,
-      "full_tokens": 888,
-      "name": "incident-response",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1604,
-      "name": "index-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 34,
-      "full_tokens": 784,
-      "name": "input-validation-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 1292,
-      "name": "instinct-create",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1258,
-      "name": "instinct-prune",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1294,
-      "name": "instinct-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 978,
-      "name": "integration-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 62,
-      "full_tokens": 1996,
-      "name": "keyboard-navigation",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 40,
-      "full_tokens": 1247,
-      "name": "kickoff",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 57,
-      "full_tokens": 1327,
-      "name": "kubernetes-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 862,
-      "name": "landing-optimise",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1335,
-      "name": "laravel-queues",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 1386,
-      "name": "laravel-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 812,
-      "name": "launch-checklist",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 35,
-      "full_tokens": 815,
-      "name": "licence-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 55,
-      "full_tokens": 1212,
-      "name": "license-check",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 1003,
-      "name": "llm-caching",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1017,
-      "name": "llm-endpoint",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1011,
-      "name": "llm-feature",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1000,
-      "name": "llm-streaming",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1207,
-      "name": "load-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 64,
-      "full_tokens": 1934,
-      "name": "loading-states",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1643,
-      "name": "logging-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1254,
-      "name": "logging-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 852,
-      "name": "maps-integrate",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 813,
-      "name": "mcp-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 55,
-      "full_tokens": 1274,
-      "name": "memory-search",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1964,
-      "name": "middleware",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1544,
-      "name": "migration",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 57,
-      "full_tokens": 878,
-      "name": "migration-guide",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 55,
-      "full_tokens": 1726,
-      "name": "migration-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 1119,
-      "name": "milestone-plan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 975,
-      "name": "mobile-accessibility",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 39,
-      "full_tokens": 970,
-      "name": "mobile-api-client",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 945,
-      "name": "mobile-error-states",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 38,
-      "full_tokens": 948,
-      "name": "mobile-forms",
+      "name": "api-client-gen",
       "over_budget": false
     },
     {
       "description_tokens": 37,
-      "full_tokens": 961,
-      "name": "mobile-nav",
+      "full_tokens": 900,
+      "name": "api-docs",
       "over_budget": false
     },
     {
-      "description_tokens": 49,
-      "full_tokens": 939,
-      "name": "mobile-notifications",
+      "description_tokens": 47,
+      "full_tokens": 1101,
+      "name": "api-explore",
       "over_budget": false
     },
     {
       "description_tokens": 41,
-      "full_tokens": 964,
-      "name": "mobile-performance",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1029,
-      "name": "mobile-screen",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 40,
-      "full_tokens": 978,
-      "name": "mobile-state",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 974,
-      "name": "mobile-testing",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 890,
-      "name": "mobile-theming",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 1779,
-      "name": "mock-strategy",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 51,
       "full_tokens": 1993,
-      "name": "modal-dialog",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 949,
-      "name": "model-compare",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 980,
-      "name": "model-fallback",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 33,
-      "full_tokens": 1226,
-      "name": "monitoring-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1714,
-      "name": "multi-tenant-data",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1584,
-      "name": "mutation-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 38,
-      "full_tokens": 1007,
-      "name": "mvp-scope",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1994,
-      "name": "navigation",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 69,
-      "full_tokens": 1963,
-      "name": "nextjs-app-router",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 59,
-      "full_tokens": 1862,
-      "name": "nextjs-testing",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 69,
-      "full_tokens": 1822,
-      "name": "nextjs-upgrade",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 64,
-      "full_tokens": 1782,
-      "name": "node-api-patterns",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 1828,
-      "name": "node-queues",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 946,
-      "name": "oauth-integrate",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 39,
-      "full_tokens": 1096,
-      "name": "offline-sync",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 40,
-      "full_tokens": 1234,
-      "name": "on-call-handover",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 859,
-      "name": "onboarding-flow",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 1798,
-      "name": "pagination",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 51,
-      "full_tokens": 1099,
-      "name": "pattern-scan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 927,
-      "name": "payment-integrate",
+      "name": "api-gateway",
       "over_budget": false
     },
     {
       "description_tokens": 34,
-      "full_tokens": 943,
-      "name": "pentest-prep",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 66,
-      "full_tokens": 1155,
-      "name": "pentest-run",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 39,
-      "full_tokens": 991,
-      "name": "performance-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 52,
-      "full_tokens": 1690,
-      "name": "performance-test",
+      "full_tokens": 1589,
+      "name": "api-review",
       "over_budget": false
     },
     {
       "description_tokens": 44,
-      "full_tokens": 756,
-      "name": "permission-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 30,
-      "full_tokens": 958,
-      "name": "poc-to-production",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 40,
-      "full_tokens": 1177,
-      "name": "postmortem",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 860,
-      "name": "pricing-page",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 31,
-      "full_tokens": 775,
-      "name": "privacy-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 1758,
-      "name": "project-brief",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1264,
-      "name": "project-memory",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 930,
-      "name": "prompt-design",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 893,
-      "name": "prompt-injection-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 913,
-      "name": "prompt-versioning",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 55,
-      "full_tokens": 1781,
-      "name": "property-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 872,
-      "name": "prototype",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 66,
-      "full_tokens": 1073,
-      "name": "prototype-measure",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 61,
-      "full_tokens": 1095,
-      "name": "prototype-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 998,
-      "name": "push-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 40,
-      "full_tokens": 1549,
-      "name": "query-optimise",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1640,
-      "name": "query-plan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 52,
-      "full_tokens": 1754,
-      "name": "queue-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 928,
-      "name": "rag-chunking",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 945,
-      "name": "rag-retrieval",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 58,
-      "full_tokens": 1004,
-      "name": "rag-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 1822,
-      "name": "rate-limit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 57,
-      "full_tokens": 1884,
-      "name": "rbac-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 1529,
-      "name": "react-native-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 38,
-      "full_tokens": 1578,
-      "name": "react-patterns",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 865,
-      "name": "readme",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 1852,
-      "name": "realtime-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 39,
-      "full_tokens": 1012,
-      "name": "refactor",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 1725,
-      "name": "regression-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1886,
-      "name": "release",
+      "full_tokens": 1720,
+      "name": "api-test",
       "over_budget": false
     },
     {
       "description_tokens": 35,
-      "full_tokens": 756,
-      "name": "release-notes-writer",
+      "full_tokens": 1690,
+      "name": "api-versioning",
       "over_budget": false
     },
     {
-      "description_tokens": 52,
-      "full_tokens": 1190,
-      "name": "release-rollout",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1151,
-      "name": "remember",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 51,
-      "full_tokens": 1675,
-      "name": "replication-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1985,
-      "name": "repository-pattern",
+      "description_tokens": 29,
+      "full_tokens": 988,
+      "name": "app-release",
       "over_budget": false
     },
     {
       "description_tokens": 37,
-      "full_tokens": 1719,
-      "name": "request-validation",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 63,
-      "full_tokens": 1276,
-      "name": "research-first",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 60,
-      "full_tokens": 1915,
-      "name": "responsive-fix",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1180,
-      "name": "restore-runbook",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 836,
-      "name": "retention-plan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 43,
-      "full_tokens": 1668,
-      "name": "review-response",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 52,
-      "full_tokens": 1189,
-      "name": "risk-register",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1163,
-      "name": "roadmap",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1188,
-      "name": "rollback-plan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 935,
-      "name": "root-cause",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 901,
-      "name": "runbook",
+      "full_tokens": 1185,
+      "name": "assumption-log",
       "over_budget": false
     },
     {
       "description_tokens": 40,
-      "full_tokens": 1519,
-      "name": "rust-services",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1585,
-      "name": "schema-design",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 55,
-      "full_tokens": 1757,
-      "name": "schema-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 52,
-      "full_tokens": 916,
-      "name": "search-integrate",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1860,
-      "name": "search-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 38,
-      "full_tokens": 852,
-      "name": "secrets-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 40,
-      "full_tokens": 1187,
-      "name": "secrets-rotation",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 1098,
-      "name": "security-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 1573,
-      "name": "seed-data",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 842,
-      "name": "seo-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 52,
-      "full_tokens": 1877,
-      "name": "seo-page",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 54,
-      "full_tokens": 1800,
-      "name": "service-layer",
+      "full_tokens": 1706,
+      "name": "audit-log",
       "over_budget": false
     },
     {
       "description_tokens": 32,
-      "full_tokens": 773,
-      "name": "session-audit",
+      "full_tokens": 866,
+      "name": "auth-audit",
       "over_budget": false
     },
     {
-      "description_tokens": 51,
-      "full_tokens": 1215,
-      "name": "session-handover",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 50,
-      "full_tokens": 1221,
-      "name": "session-summary",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 861,
-      "name": "shield-scan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 971,
-      "name": "smoke-check",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 57,
-      "full_tokens": 1710,
-      "name": "snapshot-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1740,
-      "name": "soft-delete",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 60,
-      "full_tokens": 1008,
-      "name": "source-verify",
+      "description_tokens": 45,
+      "full_tokens": 1750,
+      "name": "auth-setup",
       "over_budget": false
     },
     {
       "description_tokens": 43,
-      "full_tokens": 1716,
-      "name": "spec-writer",
+      "full_tokens": 1963,
+      "name": "background-worker",
       "over_budget": false
     },
     {
-      "description_tokens": 40,
-      "full_tokens": 922,
-      "name": "spike",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 51,
-      "full_tokens": 1161,
-      "name": "sprint-plan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 1215,
-      "name": "sprint-retro",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1120,
-      "name": "sprint-status",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 1130,
-      "name": "stakeholder-map",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1733,
-      "name": "start",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1988,
-      "name": "state-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 877,
-      "name": "storage-integrate",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 965,
-      "name": "store-listing",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 64,
-      "full_tokens": 1018,
-      "name": "stub-api",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 14781,
-      "name": "studio-help",
-      "over_budget": true
-    },
-    {
-      "description_tokens": 45,
-      "full_tokens": 1174,
-      "name": "success-criteria",
+      "description_tokens": 39,
+      "full_tokens": 1233,
+      "name": "backlog-groom",
       "over_budget": false
     },
     {
       "description_tokens": 35,
-      "full_tokens": 978,
-      "name": "supply-chain-audit",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 53,
-      "full_tokens": 1075,
-      "name": "supply-chain-sign",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 877,
-      "name": "support-docs",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1135,
-      "name": "task-breakdown",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 40,
-      "full_tokens": 976,
-      "name": "tdd",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 1620,
-      "name": "tech-debt",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 57,
-      "full_tokens": 1740,
-      "name": "test-data",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 1797,
-      "name": "test-isolation",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1774,
-      "name": "test-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 63,
-      "full_tokens": 1823,
-      "name": "theme-setup",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 46,
-      "full_tokens": 1098,
-      "name": "threat-model",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 61,
-      "full_tokens": 1905,
-      "name": "toast-notifications",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 840,
-      "name": "tutorial-writer",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 50,
-      "full_tokens": 1546,
-      "name": "ui-review",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 41,
-      "full_tokens": 972,
-      "name": "unit-test",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 48,
-      "full_tokens": 1101,
-      "name": "upgrade-scan",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 47,
-      "full_tokens": 1184,
-      "name": "uptime-slo",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 49,
-      "full_tokens": 839,
-      "name": "user-guide",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1108,
-      "name": "version-tag",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 61,
-      "full_tokens": 1714,
-      "name": "visual-regression",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1602,
-      "name": "vue-patterns",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 44,
-      "full_tokens": 917,
-      "name": "webhook-consume",
-      "over_budget": false
-    },
-    {
-      "description_tokens": 42,
-      "full_tokens": 1884,
-      "name": "webhook-setup",
+      "full_tokens": 1096,
+      "name": "backup-plan",
       "over_budget": false
     },
     {
       "description_tokens": 43,
-      "full_tokens": 1946,
-      "name": "websocket-api",
+      "full_tokens": 1136,
+      "name": "benchmark-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1918,
+      "name": "billing-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1211,
+      "name": "brainstorm",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 33,
+      "full_tokens": 989,
+      "name": "bug-fix",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 51,
+      "full_tokens": 1782,
+      "name": "build-api",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1839,
+      "name": "build-component",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 32,
+      "full_tokens": 960,
+      "name": "build-fix",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 1972,
+      "name": "build-form",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1764,
+      "name": "build-page",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 1985,
+      "name": "cache-layer",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 31,
+      "full_tokens": 1803,
+      "name": "cache-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1800,
+      "name": "canary-deploy",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1250,
+      "name": "capacity-plan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 24,
+      "full_tokens": 864,
+      "name": "changelog",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1045,
+      "name": "changelog-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 50,
+      "full_tokens": 1736,
+      "name": "chaos-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 1813,
+      "name": "charts-ui",
       "over_budget": false
     },
     {
       "description_tokens": 44,
-      "full_tokens": 1047,
-      "name": "wireframe",
+      "full_tokens": 1305,
+      "name": "ci-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1092,
+      "name": "clickable-prototype",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 1983,
+      "name": "client-routing",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 1855,
+      "name": "code-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1007,
+      "name": "compare-options",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1153,
+      "name": "compatibility-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 829,
+      "name": "competitor-watch",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 905,
+      "name": "compliance-check",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 51,
+      "full_tokens": 1862,
+      "name": "component-library",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1614,
+      "name": "config-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1994,
+      "name": "connection-pool",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 1164,
+      "name": "context-measure",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1213,
+      "name": "context-pack",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 1025,
+      "name": "context-pin",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1143,
+      "name": "context-prune",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 978,
+      "name": "context-retrieve",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 33,
+      "full_tokens": 1027,
+      "name": "contract-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 786,
+      "name": "contribution-guide",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 927,
+      "name": "cost-audit-ai",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 1095,
+      "name": "cost-monitor",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1055,
+      "name": "cost-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 1679,
+      "name": "coverage-gate",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1932,
+      "name": "cron-job",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1932,
+      "name": "crud-module",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1915,
+      "name": "css-architecture",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 994,
+      "name": "cut-scope",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1964,
+      "name": "dark-mode",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 50,
+      "full_tokens": 1792,
+      "name": "data-anonymise",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1636,
+      "name": "data-dictionary",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 1554,
+      "name": "data-export",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1988,
+      "name": "data-fetching",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 1597,
+      "name": "data-import",
       "over_budget": false
     },
     {
       "description_tokens": 47,
-      "full_tokens": 1437,
+      "full_tokens": 1670,
+      "name": "data-partition",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1602,
+      "name": "data-quality",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1724,
+      "name": "data-retention",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1971,
+      "name": "data-table",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1773,
+      "name": "database-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1558,
+      "name": "dead-code-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 967,
+      "name": "deep-links",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1014,
+      "name": "demo-prototype",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 32,
+      "full_tokens": 807,
+      "name": "dependency-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 1224,
+      "name": "dependency-map",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1670,
+      "name": "dependency-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1056,
+      "name": "dependency-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1317,
+      "name": "deploy",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 33,
+      "full_tokens": 1095,
+      "name": "deploy-checklist",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 1180,
+      "name": "deploy-verification",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1662,
+      "name": "design-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 53,
+      "full_tokens": 1877,
+      "name": "design-system",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1914,
+      "name": "design-to-code",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 1203,
+      "name": "disaster-recovery",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 1235,
+      "name": "discovery",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 1835,
+      "name": "django-orm",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 806,
+      "name": "doc-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 845,
+      "name": "doc-structure",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 830,
+      "name": "doc-sync",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 1380,
+      "name": "docker-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1059,
+      "name": "docs-check",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1066,
+      "name": "docs-gap",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1988,
+      "name": "dto-design",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 965,
+      "name": "e2e-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 890,
+      "name": "email-integrate",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1852,
+      "name": "email-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 25,
+      "full_tokens": 761,
+      "name": "encryption-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1160,
+      "name": "env-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1764,
+      "name": "error-handling",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1625,
+      "name": "error-handling-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1987,
+      "name": "error-states",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1165,
+      "name": "estimate",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1692,
+      "name": "etl-pipeline",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1008,
+      "name": "eval-set",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1955,
+      "name": "event-handler",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1228,
+      "name": "evidence-pack",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1022,
+      "name": "example-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 953,
+      "name": "experiment",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 32,
+      "full_tokens": 870,
+      "name": "experiment-design",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 1832,
+      "name": "fastapi-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 1242,
+      "name": "feasibility",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 1644,
+      "name": "feature-flag",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 826,
+      "name": "feedback-loop",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1614,
+      "name": "file-upload",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1720,
+      "name": "flaky-fix",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 30,
+      "full_tokens": 1421,
+      "name": "flutter-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1889,
+      "name": "font-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 52,
+      "full_tokens": 1984,
+      "name": "form-validation",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 827,
+      "name": "funnel-analysis",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 800,
+      "name": "glossary-writer",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 29,
+      "full_tokens": 1471,
+      "name": "go-cli",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1817,
+      "name": "go-concurrency",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 1824,
+      "name": "go-services",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1961,
+      "name": "graphql-api",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 1005,
+      "name": "guardrails",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 896,
+      "name": "handover-doc",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 1165,
+      "name": "health-check",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 1931,
+      "name": "i18n-ready",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 1904,
+      "name": "image-optimise",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 27,
+      "full_tokens": 1188,
+      "name": "incident-comms",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 827,
+      "name": "incident-plan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 25,
+      "full_tokens": 879,
+      "name": "incident-response",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1598,
+      "name": "index-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 30,
+      "full_tokens": 779,
+      "name": "input-validation-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1286,
+      "name": "instinct-create",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 1248,
+      "name": "instinct-prune",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1282,
+      "name": "instinct-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 32,
+      "full_tokens": 970,
+      "name": "integration-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1982,
+      "name": "keyboard-navigation",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 30,
+      "full_tokens": 1237,
+      "name": "kickoff",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1316,
+      "name": "kubernetes-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 32,
+      "full_tokens": 853,
+      "name": "landing-optimise",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1331,
+      "name": "laravel-queues",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 31,
+      "full_tokens": 1377,
+      "name": "laravel-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 33,
+      "full_tokens": 803,
+      "name": "launch-checklist",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 25,
+      "full_tokens": 804,
+      "name": "licence-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1201,
+      "name": "license-check",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 996,
+      "name": "llm-caching",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 1010,
+      "name": "llm-endpoint",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 30,
+      "full_tokens": 999,
+      "name": "llm-feature",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 989,
+      "name": "llm-streaming",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1195,
+      "name": "load-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 52,
+      "full_tokens": 1922,
+      "name": "loading-states",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 1637,
+      "name": "logging-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1245,
+      "name": "logging-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 846,
+      "name": "maps-integrate",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 805,
+      "name": "mcp-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 1264,
+      "name": "memory-search",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 1956,
+      "name": "middleware",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1537,
+      "name": "migration",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 863,
+      "name": "migration-guide",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1716,
+      "name": "migration-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1108,
+      "name": "milestone-plan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 964,
+      "name": "mobile-accessibility",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 33,
+      "full_tokens": 964,
+      "name": "mobile-api-client",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 939,
+      "name": "mobile-error-states",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 30,
+      "full_tokens": 940,
+      "name": "mobile-forms",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 28,
+      "full_tokens": 953,
+      "name": "mobile-nav",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 929,
+      "name": "mobile-notifications",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 958,
+      "name": "mobile-performance",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 30,
+      "full_tokens": 1018,
+      "name": "mobile-screen",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 973,
+      "name": "mobile-state",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 962,
+      "name": "mobile-testing",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 885,
+      "name": "mobile-theming",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 1773,
+      "name": "mock-strategy",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1985,
+      "name": "modal-dialog",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 944,
+      "name": "model-compare",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 973,
+      "name": "model-fallback",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 29,
+      "full_tokens": 1222,
+      "name": "monitoring-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1701,
+      "name": "multi-tenant-data",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 1575,
+      "name": "mutation-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 31,
+      "full_tokens": 999,
+      "name": "mvp-scope",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1987,
+      "name": "navigation",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1944,
+      "name": "nextjs-app-router",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 1851,
+      "name": "nextjs-testing",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 52,
+      "full_tokens": 1804,
+      "name": "nextjs-upgrade",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 50,
+      "full_tokens": 1768,
+      "name": "node-api-patterns",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1816,
+      "name": "node-queues",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 942,
+      "name": "oauth-integrate",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 33,
+      "full_tokens": 1090,
+      "name": "offline-sync",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 31,
+      "full_tokens": 1224,
+      "name": "on-call-handover",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 854,
+      "name": "onboarding-flow",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 1788,
+      "name": "pagination",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 1088,
+      "name": "pattern-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 922,
+      "name": "payment-integrate",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 28,
+      "full_tokens": 937,
+      "name": "pentest-prep",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 56,
+      "full_tokens": 1144,
+      "name": "pentest-run",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 33,
+      "full_tokens": 985,
+      "name": "performance-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1681,
+      "name": "performance-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 747,
+      "name": "permission-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 26,
+      "full_tokens": 954,
+      "name": "poc-to-production",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 33,
+      "full_tokens": 1171,
+      "name": "postmortem",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 852,
+      "name": "pricing-page",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 26,
+      "full_tokens": 770,
+      "name": "privacy-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 1748,
+      "name": "project-brief",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1259,
+      "name": "project-memory",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 30,
+      "full_tokens": 919,
+      "name": "prompt-design",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 885,
+      "name": "prompt-injection-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 907,
+      "name": "prompt-versioning",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1770,
+      "name": "property-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 863,
+      "name": "prototype",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 51,
+      "full_tokens": 1059,
+      "name": "prototype-measure",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 50,
+      "full_tokens": 1083,
+      "name": "prototype-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 991,
+      "name": "push-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 1543,
+      "name": "query-optimise",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 45,
+      "full_tokens": 1631,
+      "name": "query-plan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 1742,
+      "name": "queue-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 922,
+      "name": "rag-chunking",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 935,
+      "name": "rag-retrieval",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 994,
+      "name": "rag-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1817,
+      "name": "rate-limit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1870,
+      "name": "rbac-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 32,
+      "full_tokens": 1520,
+      "name": "react-native-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 29,
+      "full_tokens": 1569,
+      "name": "react-patterns",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 856,
+      "name": "readme",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 30,
+      "full_tokens": 1841,
+      "name": "realtime-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 1008,
+      "name": "refactor",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1721,
+      "name": "regression-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1878,
+      "name": "release",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 26,
+      "full_tokens": 747,
+      "name": "release-notes-writer",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1174,
+      "name": "release-rollout",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 1143,
+      "name": "remember",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 1663,
+      "name": "replication-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 1978,
+      "name": "repository-pattern",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 29,
+      "full_tokens": 1710,
+      "name": "request-validation",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 1260,
+      "name": "research-first",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 1902,
+      "name": "responsive-fix",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1172,
+      "name": "restore-runbook",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 31,
+      "full_tokens": 825,
+      "name": "retention-plan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1662,
+      "name": "review-response",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1179,
+      "name": "risk-register",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 1156,
+      "name": "roadmap",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1181,
+      "name": "rollback-plan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 928,
+      "name": "root-cause",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 895,
+      "name": "runbook",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 31,
+      "full_tokens": 1510,
+      "name": "rust-services",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 1575,
+      "name": "schema-design",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 48,
+      "full_tokens": 1750,
+      "name": "schema-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 908,
+      "name": "search-integrate",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1855,
+      "name": "search-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 848,
+      "name": "secrets-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 1182,
+      "name": "secrets-rotation",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1093,
+      "name": "security-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1566,
+      "name": "seed-data",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 837,
+      "name": "seo-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1866,
+      "name": "seo-page",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1789,
+      "name": "service-layer",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 28,
+      "full_tokens": 769,
+      "name": "session-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1203,
+      "name": "session-handover",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1212,
+      "name": "session-summary",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 854,
+      "name": "shield-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 964,
+      "name": "smoke-check",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 47,
+      "full_tokens": 1700,
+      "name": "snapshot-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1730,
+      "name": "soft-delete",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 44,
+      "full_tokens": 992,
+      "name": "source-verify",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1709,
+      "name": "spec-writer",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 916,
+      "name": "spike",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1146,
+      "name": "sprint-plan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 1210,
+      "name": "sprint-retro",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1110,
+      "name": "sprint-status",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1125,
+      "name": "stakeholder-map",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1727,
+      "name": "start",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 1976,
+      "name": "state-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 870,
+      "name": "storage-integrate",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 40,
+      "full_tokens": 961,
+      "name": "store-listing",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 53,
+      "full_tokens": 1006,
+      "name": "stub-api",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 14774,
+      "name": "studio-help",
+      "over_budget": true
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1166,
+      "name": "success-criteria",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 29,
+      "full_tokens": 972,
+      "name": "supply-chain-audit",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1063,
+      "name": "supply-chain-sign",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 869,
+      "name": "support-docs",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 35,
+      "full_tokens": 1128,
+      "name": "task-breakdown",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 970,
+      "name": "tdd",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1612,
+      "name": "tech-debt",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 43,
+      "full_tokens": 1726,
+      "name": "test-data",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 39,
+      "full_tokens": 1787,
+      "name": "test-isolation",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 1769,
+      "name": "test-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 46,
+      "full_tokens": 1805,
+      "name": "theme-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 1090,
+      "name": "threat-model",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1894,
+      "name": "toast-notifications",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 831,
+      "name": "tutorial-writer",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 1537,
+      "name": "ui-review",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 38,
+      "full_tokens": 968,
+      "name": "unit-test",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 42,
+      "full_tokens": 1095,
+      "name": "upgrade-scan",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 36,
+      "full_tokens": 1173,
+      "name": "uptime-slo",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 41,
+      "full_tokens": 831,
+      "name": "user-guide",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 32,
+      "full_tokens": 1098,
+      "name": "version-tag",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 49,
+      "full_tokens": 1702,
+      "name": "visual-regression",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 32,
+      "full_tokens": 1593,
+      "name": "vue-patterns",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 910,
+      "name": "webhook-consume",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 32,
+      "full_tokens": 1875,
+      "name": "webhook-setup",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 1940,
+      "name": "websocket-api",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 37,
+      "full_tokens": 1039,
+      "name": "wireframe",
+      "over_budget": false
+    },
+    {
+      "description_tokens": 34,
+      "full_tokens": 1424,
       "name": "wordpress-setup",
       "over_budget": false
     }

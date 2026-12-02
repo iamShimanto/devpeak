@@ -1,6 +1,6 @@
 ---
 name: data-fetching
-description: Wire data fetching for one page or feature — loading, error, and retry states, stale-while-revalidate, dedup, cache keys, no fetch in render; use it when a page or feature needs data from the server.
+description: Wire data fetching for one page or feature — loading/error/retry, stale-while-revalidate, dedup, cache keys, no fetch in render; when a page or feature needs server data.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: cron-job
-description: Add one scheduled job — its schedule, its idempotency, and its failure handling — so recurring work runs on time and never twice; use it when work must run on a schedule.
+description: Add one scheduled job — schedule, idempotency, failure handling — so recurring work runs on time, never twice; when work must run on a schedule.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: experiment
-description: Run a controlled experiment on a prototype — control against variant, measured, decided — and record the result; use it whenever a prototype must be judged by what users do, not by what they say.
+description: Run a controlled experiment on a prototype — control vs variant, measured, decided, result recorded; whenever a prototype is judged by what users do, not what they say.
 invoked-by: model
 cost: medium
 ---

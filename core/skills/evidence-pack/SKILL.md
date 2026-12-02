@@ -1,6 +1,6 @@
 ---
 name: evidence-pack
-description: Assemble the citation pack the spec cites — one entry per claim, with source URL, version, and date checked — and keep it true as the research changes; use it at the end of every research run, before the spec is written.
+description: Assemble the spec's citation pack — an entry per claim, source URL, version, date — keep it true as research changes; at the end of every research run, before the spec is written.
 invoked-by: model
 cost: low
 ---

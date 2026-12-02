@@ -1,6 +1,6 @@
 ---
 name: spike
-description: Run a timeboxed technical investigation that ends in a written answer, never in production code; use it whenever a plan cannot commit until one unknown is settled.
+description: Run a timeboxed investigation ending in a written answer, never production code; whenever a plan cannot commit until one unknown is settled.
 invoked-by: model
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: tech-debt
-description: Keep the register of known shortcuts — what was cut, what it costs every week, and what to pay down first; use it when a shortcut is taken, on a schedule, and before any sprint is filled.
+description: Keep the register of known shortcuts — what was cut, its weekly cost, what to pay down first; when a shortcut is taken, on a schedule, before a sprint fills.
 invoked-by: both
 cost: medium
 ---

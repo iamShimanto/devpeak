@@ -1,6 +1,6 @@
 ---
 name: graphql-api
-description: Build one GraphQL API — the schema, the resolvers, and the error shape — so clients ask for exactly the fields they need; use it when the spec calls for GraphQL instead of REST.
+description: Build one GraphQL API — schema, resolvers, error shape — so clients ask for exactly the fields they need; when the spec needs GraphQL over REST.
 invoked-by: model
 cost: medium
 ---

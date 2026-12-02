@@ -1,6 +1,6 @@
 ---
 name: compliance-check
-description: "Check a feature against the rules it must meet: privacy, data handling and the project's own baselines; use it when a feature touches personal data or a regulated flow."
+description: Check a feature against its rules — privacy, data handling, project baselines; when a feature touches personal data or a regulated flow.
 invoked-by: both
 cost: high
 ---

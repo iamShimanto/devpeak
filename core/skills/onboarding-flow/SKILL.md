@@ -1,6 +1,6 @@
 ---
 name: onboarding-flow
-description: Design or fix one onboarding flow — the steps from signup to the first success — so a new user reaches value before they leave; use it when signups stall before activation.
+description: Design or fix one onboarding flow — steps from signup to first success — so a new user reaches value before leaving; when signups stall before activation.
 invoked-by: both
 cost: medium
 ---

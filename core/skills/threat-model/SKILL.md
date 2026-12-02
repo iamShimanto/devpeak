@@ -1,6 +1,6 @@
 ---
 name: threat-model
-description: "Model the threats for one feature: assets, actors, entry points, mitigations, and accepted residual risk; use it before building a feature that touches auth, money, secrets or user data."
+description: Model threats for one feature — assets, actors, entry points, mitigations, residual risk accepted; before a build touching auth, money, secrets, user data.
 invoked-by: both
 cost: high
 ---

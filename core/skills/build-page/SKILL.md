@@ -1,6 +1,6 @@
 ---
 name: build-page
-description: Build one Next.js page from the spec — App Router, Server Components first, accessible forms, loading and error states; use it when the spec calls for a new page or screen.
+description: Build one Next.js page — App Router, Server Components first, accessible forms, loading/error states; when the spec calls for a new page or screen.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: ui-review
-description: Review one finished screen against its design, its copy, and its states — spacing, wording, empty, loading, and error — before it ships; use it when a screen is built and needs judging as a user sees it.
+description: Review one screen against its design, copy, states — spacing, wording, empty, loading, error — before it ships; when a built screen needs judging as a user sees it.
 invoked-by: both
 cost: medium
 ---

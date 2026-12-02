@@ -1,6 +1,6 @@
 ---
 name: data-quality
-description: Check one dataset against its rules and report what fails — completeness, uniqueness, ranges, and referential integrity; use it when a dataset must be trusted before it is used, reported on, or loaded downstream.
+description: Check one dataset's rules — completeness, uniqueness, ranges, referential integrity — reporting failures; when it must be trusted before use, reporting, or loading downstream.
 invoked-by: both
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: websocket-api
-description: Build one websocket endpoint — the channel, the messages, and the close — so one client holds a live connection to the server; use it when a feature needs a live connection.
+description: Build one websocket endpoint — channel, messages, close — so one client holds a live connection to the server; when a feature needs a live connection.
 invoked-by: model
 cost: medium
 ---

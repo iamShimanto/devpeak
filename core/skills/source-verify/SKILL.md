@@ -1,6 +1,6 @@
 ---
 name: source-verify
-description: Verify one claim against its source — find the source, check the claim matches it word for word where it matters, and mark the claim verified or unverified; use it whenever a spec, a doc, or a plan states something the studio did not check.
+description: Verify one claim against its source — find the source, check the claim matches word for word, mark verified/unverified; whenever a spec, doc, or plan states something unchecked.
 invoked-by: model
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: mobile-notifications
-description: Handle the notifications that live inside the app — local reminders, badges, grouping, and quiet hours — so the app speaks once, clearly, and then stops; use it when the app reminds the user itself.
+description: Handle in-app notifications — local reminders, badges, grouping, quiet hours — so the app speaks once, clearly, then stops; when the app reminds the user itself.
 invoked-by: both
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: build-fix
-description: Fix a broken build or CI run — read the actual failure, fix its cause, verify green, keep the fix minimal; use it whenever a build or CI run goes red.
+description: Fix a broken build or CI run — read the failure, fix the cause, verify green, keep it minimal; whenever a build or CI run goes red.
 invoked-by: model
 cost: medium
 ---

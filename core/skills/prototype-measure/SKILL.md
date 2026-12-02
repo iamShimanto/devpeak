@@ -1,6 +1,6 @@
 ---
 name: prototype-measure
-description: Measure whether a prototype answered its question — success criteria set before the build, evidence collected during it, verdict after — so the prototype is judged on its question, not on how it looked; use it when a prototype is done and its answer needs proving.
+description: Measure whether a prototype answered its question — criteria before the build, evidence during it, verdict after — judged on its question, not its looks; when a prototype is done, its answer needing proof.
 invoked-by: model
 cost: medium
 ---

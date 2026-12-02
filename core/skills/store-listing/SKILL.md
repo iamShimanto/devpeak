@@ -1,6 +1,6 @@
 ---
 name: store-listing
-description: Write the store listing — screenshots that show the real app, copy that says what it does, and the privacy answers the store asks for; use it when the app is about to be listed.
+description: Write the store listing — screenshots showing the real app, copy saying what it does, the privacy answers the store asks for; when the app is about to be listed.
 invoked-by: user
 cost: medium
 ---

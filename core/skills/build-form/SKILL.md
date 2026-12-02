@@ -1,6 +1,6 @@
 ---
 name: build-form
-description: Build one accessible form — labels, field errors, client and server validation, submit states, and no lost input; use it when the spec calls for a form on a page.
+description: Build one accessible form — labels, errors, client/server validation, submit states, no lost input; when the spec needs a form on a page.
 invoked-by: model
 cost: medium
 ---

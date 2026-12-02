@@ -1,6 +1,6 @@
 ---
 name: memory-search
-description: Search Peak Memory before planning — sessions, project facts, and approved instincts, ranked — so the same mistake is not made twice; use it at the start of any plan or build, and whenever a decision is about to be re-made.
+description: Search Peak Memory first — ranked sessions, project facts, approved instincts — so no mistake repeats; at the start of any plan or build, whenever a decision is about to be remade.
 invoked-by: model
 cost: low
 ---

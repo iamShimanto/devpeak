@@ -1,6 +1,6 @@
 ---
 name: project-brief
-description: Turn a goal into a one-page project brief — ask one round of questions first, then write design/project-brief.md; use it after start or whenever a goal needs pinning down before any spec work.
+description: Turn a goal into a one-page brief — one round of questions first, then write design/project-brief.md; after start, or when a goal needs pinning down.
 invoked-by: both
 cost: low
 ---

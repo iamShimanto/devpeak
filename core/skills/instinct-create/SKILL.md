@@ -1,6 +1,6 @@
 ---
 name: instinct-create
-description: Propose one small behaviour rule learned from a correction — an instinct — as a pending file for the user to approve, edit or delete; use it when the same correction has happened more than once.
+description: Propose one small behaviour rule learned from a correction — an instinct — as a pending file to approve, edit, delete; when the same correction has happened more than once.
 invoked-by: model
 cost: low
 ---

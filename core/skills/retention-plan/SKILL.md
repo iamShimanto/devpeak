@@ -1,6 +1,6 @@
 ---
 name: retention-plan
-description: Write the plan that keeps users coming back — who leaves, when, and what brings them back — from the numbers as they are; use it when users sign up once and never return.
+description: Write the retention plan from the numbers — who leaves, when, what brings them back; when users sign up once and never return.
 invoked-by: model
 cost: medium
 ---

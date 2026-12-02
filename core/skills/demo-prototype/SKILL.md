@@ -1,6 +1,6 @@
 ---
 name: demo-prototype
-description: Demo a prototype to stakeholders — the script, what is shown and what is explicitly not promised — and leave a record of the decisions and open questions; use it when a prototype is ready to be shown to people who did not build it.
+description: Demo a prototype to stakeholders — the script, what is shown, what is not promised — leave a record of decisions, open questions; when a prototype is ready to show outsiders.
 invoked-by: model
 cost: medium
 ---

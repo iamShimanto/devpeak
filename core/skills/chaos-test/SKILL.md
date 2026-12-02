@@ -1,6 +1,6 @@
 ---
 name: chaos-test
-description: Inject a real failure into a running system and prove it survives — killed database, slow dependency, lost disk — with a written hypothesis and a measured recovery; use it when a service must be proven resilient, not just assumed resilient.
+description: Inject a real failure into a live system and prove it survives — killed database, slow dependency, lost disk — hypothesis written, recovery measured; when a service must prove resilient, not assumed so.
 invoked-by: model
 cost: medium
 ---

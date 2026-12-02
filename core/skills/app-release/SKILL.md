@@ -1,6 +1,6 @@
 ---
 name: app-release
-description: Release the app to the stores — version, staged rollout, monitoring, and a rollback that works; use it when a build is ready to reach users.
+description: Release the app to the stores — version, staged rollout, monitoring, working rollback; when a build is ready for users.
 invoked-by: both
 cost: high
 ---

@@ -1,6 +1,6 @@
 ---
 name: config-review
-description: Review environment and config changes in one change — required values, defaults, per-environment behaviour, and secrets that must never be committed; use it when a change touches .env, config files, or feature flags.
+description: Review env/config changes in one change — required values, defaults, per-environment behaviour, secrets never committed; when a change touches .env, config, or flags.
 invoked-by: both
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: nextjs-upgrade
-description: Move one Next.js app to a newer framework version and prove nothing changed — the changelog read, the codemods, the breaking fixes, and the green build; use it when a Next.js version is behind, a security fix needs a newer release, or a feature needs a new framework capability.
+description: Move one Next.js app to a newer version, prove nothing changed — changelog read, codemods, breaking fixes, green build; when the version is behind, a security fix needs one, or a feature needs new capability.
 invoked-by: both
 cost: medium
 ---

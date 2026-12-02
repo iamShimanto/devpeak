@@ -1,6 +1,6 @@
 ---
 name: cache-setup
-description: Set up caching for a project — the cache store, its connection, and the TTL policy — so repeated reads stop hitting the database; use it when the spec calls for a cache.
+description: Set up caching so repeated reads stop hitting the database — cache store, connection, TTL policy; when the spec needs a cache.
 invoked-by: model
 cost: medium
 ---

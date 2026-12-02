@@ -1,6 +1,6 @@
 ---
 name: wireframe
-description: Draw low-fidelity screens and the flow between them on paper or in simple markup before any code exists; use it when a screen's layout and flow must be agreed before it is built.
+description: Draw low-fidelity screens and their flow, on paper or in simple markup, before any code exists; when a screen's layout and flow must be agreed first.
 invoked-by: both
 cost: low
 ---

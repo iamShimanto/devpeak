@@ -1,6 +1,6 @@
 ---
 name: api-review
-description: Review one API change at the contract — versioning, error shape, pagination, and breaking changes — before it ships; use it when an endpoint is added or changed.
+description: Review one API change at the contract before it ships — versioning, error shape, pagination, breaking changes; when an endpoint changes.
 invoked-by: both
 cost: medium
 ---

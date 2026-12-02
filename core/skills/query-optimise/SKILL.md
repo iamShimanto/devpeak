@@ -1,6 +1,6 @@
 ---
 name: query-optimise
-description: Make one slow query fast with evidence — measure first, fix, then measure again; use it when a query is slow in production or a page, report, or job waits on it.
+description: Make one slow query fast with evidence — measure, fix, measure again; when a query is slow in production or holds up a page, report, or job.
 invoked-by: both
 cost: low
 ---

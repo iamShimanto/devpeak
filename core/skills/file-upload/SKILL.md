@@ -1,6 +1,6 @@
 ---
 name: file-upload
-description: Add one file upload — size and type limits, validation, safe storage, and a test with a bad file on Next.js + Node with PostgreSQL; use it when the spec calls for users uploading a file.
+description: Add one file upload — size/type limits, validation, safe storage, a bad-file test on Next.js + Node with PostgreSQL; when the spec needs a user file upload.
 invoked-by: model
 cost: medium
 ---

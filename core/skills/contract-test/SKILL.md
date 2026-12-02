@@ -1,6 +1,6 @@
 ---
 name: contract-test
-description: Test an API against its written contract — request and response shapes, status codes, breaking-change detection; use it when an endpoint is added or changed.
+description: Test an API against its written contract — request/response shapes, status codes, breaking-change detection; when an endpoint changes.
 invoked-by: model
 cost: medium
 ---

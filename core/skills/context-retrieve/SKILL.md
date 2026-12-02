@@ -1,6 +1,6 @@
 ---
 name: context-retrieve
-description: Retrieve filed exploration output on demand — find the one filed item a later step asks for, load only that item, never the whole filing cabinet; use it whenever a run needs something the pack filed away.
+description: Retrieve exploration output on demand — find the one item a later step asks for, load only it, never the whole cabinet; whenever a run needs something filed.
 invoked-by: model
 cost: low
 ---

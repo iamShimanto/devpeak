@@ -1,6 +1,6 @@
 ---
 name: llm-streaming
-description: Stream a model's tokens to the UI as they arrive — partial rendering, a stop that works, and a final answer that is still validated; use it when the user must see the answer forming, not wait for it.
+description: Stream a model's tokens to the UI as they arrive — partial rendering, working stop, final answer still validated; when the user must watch the answer form.
 invoked-by: both
 cost: medium
 ---

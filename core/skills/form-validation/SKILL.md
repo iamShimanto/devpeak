@@ -1,6 +1,6 @@
 ---
 name: form-validation
-description: Define and wire client-side validation for one form — rules per field, validate-as-you-type vs on-submit, error messages next to the field, server errors mapped back to fields, never losing input; use it when a form must catch bad input before submit.
+description: Wire client-side validation for one form — rules per field, validate-as-you-type/on-submit, errors beside the field, server errors mapped back, never losing input; when a form must catch bad input pre-submit.
 invoked-by: model
 cost: low
 ---

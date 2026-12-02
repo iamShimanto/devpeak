@@ -1,6 +1,6 @@
 ---
 name: navigation
-description: Build one web app's navigation — sidebar, topbar, breadcrumbs, tabs, active state, collapsed state on small screens, keyboard-reachable; use it when the spec calls for the navigation of a web app.
+description: Build a web app's navigation — sidebar, topbar, breadcrumbs, tabs, active state, collapsed state, keyboard-reachable; when the spec calls for a web app's navigation.
 invoked-by: model
 cost: medium
 ---

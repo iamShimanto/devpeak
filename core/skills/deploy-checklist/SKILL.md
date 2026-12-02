@@ -1,6 +1,6 @@
 ---
 name: deploy-checklist
-description: Write and run the deploy checklist for one service — the ordered steps a deploy must follow, with a gate at each step; use it before every deploy and whenever the deploy steps change.
+description: Write and run the deploy checklist for one service — ordered steps, a gate at each step; before every deploy, when its steps change.
 invoked-by: both
 cost: low
 ---

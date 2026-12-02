@@ -1,6 +1,6 @@
 ---
 name: deep-links
-description: Wire deep links and universal links — every link lands on the right screen with the right parameters, or on a named fallback; use it when anything outside the app must open a screen inside it.
+description: Wire deep and universal links — every link lands on the right screen, right parameters, or a named fallback; when anything outside the app must open one inside.
 invoked-by: both
 cost: medium
 ---

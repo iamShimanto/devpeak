@@ -1,6 +1,6 @@
 ---
 name: css-architecture
-description: Decide how one project's CSS is organised — the naming convention, the layers, the Tailwind-versus-modules decision, where global styles live, and what is never inlined; use it when a project needs its CSS organised before the styles grow.
+description: Decide one project's CSS organisation — naming, layers, Tailwind-vs-modules, where global styles live, what is never inlined; when a project needs its CSS organised before styles grow.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: mobile-state
-description: Decide what state lives where in the app — local, server, and what survives a restart — and wire it once; use it when a screen needs state that outlives itself.
+description: Decide where state lives in the app and wire it once — local, server, what survives a restart; when a screen needs state that outlives it.
 invoked-by: both
 cost: medium
 ---

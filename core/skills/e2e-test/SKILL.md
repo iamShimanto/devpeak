@@ -1,6 +1,6 @@
 ---
 name: e2e-test
-description: Write an end-to-end test for one user journey — seeded data, stable selectors, the real app running, no flaky waits; use it when a journey must be proven from the user's side.
+description: Write an end-to-end test for one user journey — seeded data, stable selectors, real app, no flaky waits; when a journey must be proven from the user side.
 invoked-by: both
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: performance-test
-description: Assert single-request latency and resource budgets inside the test suite — one request, one budget, failing CI when it slips; use it when a request must stay fast and the budget must be proven on every change.
+description: Assert single-request latency and resource budgets in tests — one request, one budget, failing CI on a slip; when a request must stay fast and its budget proven each change.
 invoked-by: model
 cost: medium
 ---

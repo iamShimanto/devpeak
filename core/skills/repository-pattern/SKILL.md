@@ -1,6 +1,6 @@
 ---
 name: repository-pattern
-description: Build one repository — the queries, the mapping, and the boundary — so services never talk to the database directly; use it when a service needs data access in one place.
+description: Build one repository so services never touch the database directly — queries, mapping, boundary; when a service needs centralised data access.
 invoked-by: model
 cost: medium
 ---

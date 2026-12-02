@@ -1,6 +1,6 @@
 ---
 name: doc-structure
-description: Design the documentation structure for a project — what docs exist, where each lives, and what each must answer — before any of them is written; use it when a project has no docs yet or its docs have grown into a maze.
+description: Design a project's doc structure — what docs exist, where each lives, what each answers — before any is written; when a project has no docs yet or its docs are a maze.
 invoked-by: model
 cost: low
 ---

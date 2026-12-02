@@ -1,6 +1,6 @@
 ---
 name: benchmark-scan
-description: Scan published benchmarks for one option — what was measured, on what hardware, by whom — and report the numbers with their conditions, never a bare number; use it when a performance claim decides between options.
+description: Scan published benchmarks for an option — what was measured, hardware, by whom — report numbers with conditions, never bare; when a performance claim decides between options.
 invoked-by: model
 cost: medium
 ---

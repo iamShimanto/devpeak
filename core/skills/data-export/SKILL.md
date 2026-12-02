@@ -1,6 +1,6 @@
 ---
 name: data-export
-description: Extract data out of the database for a named use — format, scope, counts, and personal data handled; use it when someone with a right to the data needs a file of it.
+description: Extract data from the database for a named use — format, scope, counts, personal data handled; when someone entitled to the data needs a file.
 invoked-by: both
 cost: low
 ---

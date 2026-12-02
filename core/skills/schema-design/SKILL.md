@@ -1,6 +1,6 @@
 ---
 name: schema-design
-description: Design the data model for one feature — entities, fields, relations, indexes, and what not to store on PostgreSQL; use it when a spec needs a data model before any table is created.
+description: Design one feature's data model — entities, fields, relations, indexes, what not to store on PostgreSQL; when a spec needs a data model first.
 invoked-by: both
 cost: low
 ---

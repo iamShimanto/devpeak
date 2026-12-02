@@ -1,6 +1,6 @@
 ---
 name: state-setup
-description: Set up state for one feature — server state versus client state, caching, and no duplicated server data in local state; use it when a feature needs data fetched, cached, or shared across components.
+description: Set up state for one feature — server vs client state, caching, no duplicated server data locally; when a feature needs data fetched, cached, shared.
 invoked-by: model
 cost: low
 ---

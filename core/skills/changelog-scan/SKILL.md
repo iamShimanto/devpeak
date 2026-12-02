@@ -1,6 +1,6 @@
 ---
 name: changelog-scan
-description: Read the release notes and changelog between the version in use and the target version — breaking changes, deprecations, and migration notes — and list what the upgrade must handle; use it before any version moves.
+description: Read release notes/changelog, current to target versions — breaking changes, deprecations, migration notes — list what the upgrade must handle; before any version moves.
 invoked-by: model
 cost: low
 ---

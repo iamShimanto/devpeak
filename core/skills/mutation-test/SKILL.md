@@ -1,6 +1,6 @@
 ---
 name: mutation-test
-description: Prove tests can actually catch faults by seeding small mutations into the code and checking the suite kills each one — a mutation score, not a coverage number; use it when passing tests must be proven able to fail.
+description: Prove tests can catch faults — seed small mutations in the code, check the suite kills each — a mutation score, not a coverage number; when passing tests must prove able to fail.
 invoked-by: model
 cost: medium
 ---

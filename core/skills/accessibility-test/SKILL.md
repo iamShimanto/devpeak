@@ -1,6 +1,6 @@
 ---
 name: accessibility-test
-description: Run automated accessibility checks inside the test suite and CI — axe rules on every page, failing the build on violations; use it when a page must stay accessible on every change, not just on audit day.
+description: Run accessibility checks in tests and CI — axe rules on every page, failing the build on violations; when a page must stay accessible on every change, not just audit day.
 invoked-by: both
 cost: low
 ---

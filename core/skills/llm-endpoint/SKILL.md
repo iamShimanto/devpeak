@@ -1,6 +1,6 @@
 ---
 name: llm-endpoint
-description: Build the HTTP endpoint behind an LLM feature — validation, timeouts, retries that never duplicate, and a response the UI can trust; use it when an LLM feature needs its server side.
+description: Build an LLM feature's HTTP endpoint — validation, timeouts, retries that never duplicate, a UI-trusted response; when an LLM feature needs a server side.
 invoked-by: both
 cost: medium
 ---

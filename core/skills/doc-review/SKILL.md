@@ -1,6 +1,6 @@
 ---
 name: doc-review
-description: Review one document for accuracy — stale claims, dead links, wrong commands, and missing steps — and return findings by severity; use it before a doc ships and whenever a doc is suspected of lying.
+description: Review one document for accuracy — stale claims, dead links, wrong commands, missing steps — findings by severity; before a doc ships, whenever one is suspected of lying.
 invoked-by: model
 cost: medium
 ---

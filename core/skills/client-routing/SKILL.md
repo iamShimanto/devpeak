@@ -1,6 +1,6 @@
 ---
 name: client-routing
-description: Define one web app's client routing — route map, guards, redirects, 404 handling, scroll restoration, loading boundaries per route; use it when the spec calls for the routes of a web app.
+description: Define one web app's client routing — route map, guards, redirects, 404 handling, scroll restoration, loading boundaries; when the spec needs its routes.
 invoked-by: model
 cost: medium
 ---

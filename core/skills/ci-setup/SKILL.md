@@ -1,6 +1,6 @@
 ---
 name: ci-setup
-description: Define the continuous-integration pipeline for a project — the steps every change must pass, in the order they must run — and prove the same steps run green locally; use it when a project has no pipeline yet or the pipeline needs to change.
+description: Define the CI pipeline for a project — the steps every change must pass, in order — prove the same steps run green locally; when a project has no pipeline or it needs to change.
 invoked-by: both
 cost: medium
 ---

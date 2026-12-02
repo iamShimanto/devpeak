@@ -1,6 +1,6 @@
 ---
 name: remember
-description: Record one durable fact about the project — a decision, a convention, or a lesson — into Peak Memory so the studio does not learn it twice; use it whenever a decision is made or a mistake is found.
+description: Record one durable fact — decision, convention, lesson — into Peak Memory so the studio does not learn it twice; whenever a decision is made or a mistake is found.
 invoked-by: both
 cost: low
 ---

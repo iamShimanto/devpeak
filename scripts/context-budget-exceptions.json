@@ -5,7 +5,7 @@
       "reason": "It lists the whole roster, so its size is the roster itself; its sections load through context-retrieve instead of whole. Recorded in the eval-standards rule.",
       "since": "Phase 8",
       "skill": "studio-help",
-      "tokens": 14781
+      "tokens": 14774
     }
   ]
 }

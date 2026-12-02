@@ -1,6 +1,6 @@
 ---
 name: discovery
-description: Learn the problem before fixing the goal — who hurts, how it hurts today, what has already been tried, and what is still unknown; use it when the goal is vague, the users are unclear, or a solution is being proposed for a problem nobody has described.
+description: Learn the problem before fixing the goal — who hurts, how it hurts, what was tried, what is unknown; when the goal is vague, users unclear, or a solution is proposed for an undescribed problem.
 invoked-by: both
 cost: medium
 ---

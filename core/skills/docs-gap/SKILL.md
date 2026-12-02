@@ -1,6 +1,6 @@
 ---
 name: docs-gap
-description: Record what the official docs did not answer as open questions with owners and dates — never as guesses — and track each gap until it is answered or the spec is changed; use it whenever a docs check finds silence.
+description: Record what docs left unanswered as open questions — owners, dates, never guesses — and track each gap until answered or the spec changes; whenever a docs check finds silence.
 invoked-by: model
 cost: low
 ---

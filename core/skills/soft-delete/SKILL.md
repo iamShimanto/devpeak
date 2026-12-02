@@ -1,6 +1,6 @@
 ---
 name: soft-delete
-description: Implement soft-delete for one table — the flag, the query rules that hide deleted rows, the restore path, and the real delete on PostgreSQL; use it when a feature needs an undo window instead of a permanent delete.
+description: Implement soft-delete for a table — flag, query rules hiding deleted rows, restore path, real delete, PostgreSQL; when a feature needs an undo window, not a permanent delete.
 invoked-by: both
 cost: low
 ---

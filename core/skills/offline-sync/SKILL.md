@@ -1,6 +1,6 @@
 ---
 name: offline-sync
-description: Make the app work without a connection — a visible queue, a sync that drains it, and a conflict rule decided in advance; use it when the app must work offline.
+description: Make the app work without a connection — visible queue, sync that drains it, conflict rule set in advance; when it must work offline.
 invoked-by: both
 cost: high
 ---

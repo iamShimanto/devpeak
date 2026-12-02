@@ -1,6 +1,6 @@
 ---
 name: task-breakdown
-description: Split a milestone into one-job tasks in build order — each with its inputs, outputs, and done-checklist; use it when the plan exists and the next run needs its task list.
+description: Split a milestone into one-job tasks in build order — inputs, outputs, done-checklist each; when the plan exists and the next run needs tasks.
 invoked-by: model
 cost: medium
 ---

@@ -1,6 +1,6 @@
 ---
 name: email-integrate
-description: Integrate one email provider — sending, templates, and bounces — so mail reaches the inbox and failures are visible; use it when a product sends its first email or its mail stops arriving.
+description: Integrate one email provider — sending, templates, bounces — so mail reaches the inbox, failures visible; when a product first sends email or mail stops.
 invoked-by: model
 cost: medium
 ---

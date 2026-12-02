@@ -1,6 +1,6 @@
 ---
 name: image-optimise
-description: Optimise images on one page or feature — the built-in image component, responsive sizes, lazy loading below the fold, modern formats, and no layout shift; use it when a page's images are slow, heavy, or shifting the layout.
+description: Optimise images on one page or feature — built-in image component, responsive sizes, lazy loading below-fold, modern formats, no layout shift; when a page's images are slow, heavy, shifting.
 invoked-by: model
 cost: low
 ---

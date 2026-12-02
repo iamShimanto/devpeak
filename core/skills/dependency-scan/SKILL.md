@@ -1,6 +1,6 @@
 ---
 name: dependency-scan
-description: Evaluate one candidate dependency before adopting it — size, transitive dependencies, maintenance signals, and licence pointer — and say whether it earns its place; use it before a new package is added.
+description: Evaluate one candidate dependency before adopting — size, transitive dependencies, maintenance, licence — and say whether it earns its place; before a new package is added.
 invoked-by: model
 cost: low
 ---

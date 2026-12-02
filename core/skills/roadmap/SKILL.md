@@ -1,6 +1,6 @@
 ---
 name: roadmap
-description: Sequence the work beyond the current milestone — themes in order, what each depends on, and what would change the order; use it when the next milestone is clear but the ones after it are not.
+description: Sequence work beyond the current milestone — themes in order, dependencies, what changes the order; when the next milestone is clear but the ones after are not.
 invoked-by: both
 cost: medium
 ---

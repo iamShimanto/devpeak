@@ -1,6 +1,6 @@
 ---
 name: shield-scan
-description: Run PeakShield over the studio or a user project, triage every finding, and drive each to a fix or a written exception; use it before every release and whenever a change touches trust.
+description: Run PeakShield on the studio or a project, triage findings, drive each to a fix or written exception; before every release, whenever a change touches trust.
 invoked-by: both
 cost: medium
 ---

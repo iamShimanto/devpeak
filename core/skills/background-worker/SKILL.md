@@ -1,6 +1,6 @@
 ---
 name: background-worker
-description: Run one background worker process — its supervision, its scale, and its dead-letter handling — so queued work keeps running when a job fails; use it when queued work needs a process that owns it.
+description: Run one background worker process — supervision, scale, dead-letter handling — so queued work keeps running when a job fails; when queued work needs a process that owns it.
 invoked-by: model
 cost: medium
 ---

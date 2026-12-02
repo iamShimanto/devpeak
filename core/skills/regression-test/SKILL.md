@@ -1,6 +1,6 @@
 ---
 name: regression-test
-description: Own the regression suite that guards every fixed bug — one guard test per bug, named for the bug, run on every change; use it when a fixed bug must never come back.
+description: Own the regression suite guarding every fixed bug — one guard test per bug, named for it, run on every change; when a fixed bug must never return.
 invoked-by: both
 cost: medium
 ---

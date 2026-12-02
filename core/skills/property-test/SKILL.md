@@ -1,6 +1,6 @@
 ---
 name: property-test
-description: Prove a property holds for every generated input — invariants over hundreds of random cases, with the failing case shrunk to its smallest form; use it when an example test passes but the rule behind it is still unproven.
+description: Prove a property holds for all generated inputs — invariants over hundreds of random cases, failing case shrunk smallest; when an example test passes but its rule is unproven.
 invoked-by: model
 cost: medium
 ---

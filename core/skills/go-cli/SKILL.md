@@ -1,6 +1,6 @@
 ---
 name: go-cli
-description: Build one Go command-line tool the standard way — commands, flags, exit codes, and output — with a test; use it when the spec calls for a CLI tool in Go.
+description: Build one Go command-line tool with a test — commands, flags, exit codes, output; when the spec needs a CLI tool in Go.
 invoked-by: model
 cost: medium
 ---

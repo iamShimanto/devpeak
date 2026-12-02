@@ -1,6 +1,6 @@
 ---
 name: multi-tenant-data
-description: Design data isolation for one multi-tenant feature — tenant key, query scoping, and what a tenant must never see on PostgreSQL; use it when a feature serves more than one tenant from shared tables.
+description: Design multi-tenant data isolation — tenant key, query scoping, what tenants must never see on PostgreSQL; when several tenants share its tables.
 invoked-by: both
 cost: low
 ---

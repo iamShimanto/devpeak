@@ -1,6 +1,6 @@
 ---
 name: charts-ui
-description: Build one dashboard chart — the right chart type for the data, an accessible data-table fallback, loading and empty states, responsive sizing, and no chart that lies about the data; use it when a dashboard needs a chart.
+description: Build one dashboard chart — the right type, accessible data-table fallback, loading/empty states, responsive sizing, no lying chart; when a dashboard needs one.
 invoked-by: model
 cost: medium
 ---

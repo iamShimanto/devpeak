@@ -148,322 +148,322 @@ Claude-specific notes:
 
 ## Skills
 
-- **a11y-check** — Audit one finished web page or screen for accessibility — WCAG checks, keyboard path, screen-reader labels, contrast, and focus order — with findings by severity; use it when a page is built and needs proving usable by everyone before it ships.
-- **acceptance-test** — Turn the spec's acceptance criteria into an automated suite that gates release — every criterion executable, every failure blocking; use it when a milestone must be proven releasable, not just demoed.
-- **accessibility-test** — Run automated accessibility checks inside the test suite and CI — axe rules on every page, failing the build on violations; use it when a page must stay accessible on every change, not just on audit day.
-- **activation-metric** — Define and measure the one activation metric — the action that makes a new user a user — so the team optimises for the right number; use it when the team argues about what counts as an active user.
-- **adr-writer** — Write one architecture decision record — the context, the decision, the alternatives, and the consequences — so a future reader knows why, not just what; use it whenever a technical decision is made.
-- **agent-build** — Build one agent — the loop, the tools it may call, the memory it keeps, and the rules for when it stops or asks a human; use it when a job needs an agent instead of a script.
-- **agent-handoff** — Hand work from one agent to another, or to a human — with the state, the evidence, and the next step, so nothing is lost in the move; use it when an agent stops, escalates, or finishes a leg.
-- **agent-tools** — Define the tools an agent may call — each one's input, output, failure, and cost — so the agent's hands are known before it moves; use it when an agent gains a tool.
-- **ai-incident** — Run the AI failure runbook — a wrong answer, an abusive output, a leak — with the fix, the tell, and the prevention; use it when an AI feature fails in front of a user.
-- **ai-privacy** — Keep personal data out of AI calls — redact what must never leave, set what the model may keep, and prove it; use it when an AI feature touches user data.
-- **ai-telemetry** — Log every AI call — latency, tokens, cost, and outcome, never the user's data — so the feature can be measured, billed, and debugged; use it when an AI feature runs in production.
-- **analytics-setup** — Set up analytics for a product — what is measured, how it is sent, and what is never collected — so decisions are made from numbers, not guesses; use it when a product starts or its numbers stop being trusted.
-- **animation-pass** — Run one motion pass over finished UI — transitions, micro-interactions, reduced-motion support, and animation performance — fixing findings in place; use it when the UI is built and its motion needs checking before it ships.
-- **api-client-gen** — Generate the client for one API — typed, versioned, and regenerated from the contract — so callers never hand-write what the contract already says; use it when a service gains a second caller or the contract changes.
-- **api-docs** — Write the API documentation for one API — every endpoint, its parameters, its responses, and its errors, true against the contract; use it when an API gains or changes an endpoint.
-- **api-explore** — Explore one unfamiliar API before the spec uses it — endpoints, auth, errors, limits, and pagination, from the official docs — and write the contract the build may rely on; use it whenever a feature calls a third-party API or a new internal service.
-- **api-gateway** — Build the API gateway at the edge — routing, authentication, and limits for all services — so clients hit one door and services stay behind it; use it when more than one service serves one API.
-- **api-review** — Review one API change at the contract — versioning, error shape, pagination, and breaking changes — before it ships; use it when an endpoint is added or changed.
-- **api-test** — Test one HTTP API's behaviour at the wire — auth, errors, pagination, idempotency, and the response clients actually get; use it when an endpoint is added or changed and its behaviour must be proven, not just its shape.
-- **api-versioning** — Version one API — the versioning scheme, the deprecation rule, and the migration path — so old clients keep working while the API moves; use it when the API gains a breaking change.
-- **app-release** — Release the app to the stores — version, staged rollout, monitoring, and a rollback that works; use it when a build is ready to reach users.
-- **assumption-log** — Record what the plan takes as true — each assumption with its owner, how it gets tested, and what breaks if it is wrong; use it whenever a plan relies on something nobody has verified.
-- **audit-log** — Add an audit log that records who changed which row, when, and from what to what — and prove it cannot be silently skipped on PostgreSQL; use it when a feature changes data that must be accountable.
-- **auth-audit** — Audit authentication and authorisation across one service: every route's check, sessions, roles, and failures; use it when a service gains a route, a role, or a login flow.
-- **auth-setup** — Add session-cookie authentication to a project — login, logout, password hashing, protected routes, and session expiry, with tests on Next.js + Node with PostgreSQL; use it when the spec calls for users signing in.
-- **background-worker** — Run one background worker process — its supervision, its scale, and its dead-letter handling — so queued work keeps running when a job fails; use it when queued work needs a process that owns it.
-- **backlog-groom** — Keep the backlog ordered, sized, and ready — refine the top items, order them by value, drop what is stale; use it on a schedule between sprints, so sprint-plan never fills from an unready list.
-- **backup-plan** — Write the backup plan for one project's data — what is copied, how often, where it lives, and how long it is kept; use it before the data matters and on a schedule after that.
-- **benchmark-scan** — Scan published benchmarks for one option — what was measured, on what hardware, by whom — and report the numbers with their conditions, never a bare number; use it when a performance claim decides between options.
-- **billing-setup** — Build the project's billing domain — plans, invoices, and dunning — so the product charges correctly and failed payments are handled; use it when the spec calls for charging users.
-- **brainstorm** — Explore two or three approaches for a goal before committing to one — honest trade-offs, one recommendation, and the user's pick recorded; use it when the goal is clear but the shape of the solution is not.
-- **bug-fix** — Fix one bug — reproduce it first, find the root cause, make the minimal fix, add a regression test, verify the original report is resolved; use it on every bug report.
-- **build-api** — Build one contract-first API endpoint that is not plain CRUD — contract, validation, service, route, error shape, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a search, a calculation, an action, or a webhook endpoint.
-- **build-component** — Build one reusable React/Next.js component — clear props, one job, tests, and a usage note; use it when a page or the component plan calls for a new shared piece.
-- **build-fix** — Fix a broken build or CI run — read the actual failure, fix its cause, verify green, keep the fix minimal; use it whenever a build or CI run goes red.
-- **build-form** — Build one accessible form — labels, field errors, client and server validation, submit states, and no lost input; use it when the spec calls for a form on a page.
-- **build-page** — Build one Next.js page from the spec — App Router, Server Components first, accessible forms, loading and error states; use it when the spec calls for a new page or screen.
-- **cache-layer** — Build the in-code caching layer — the keys, the reads and writes, and the invalidation — so the service caches without the cache leaking into every function; use it when a service reads the same data twice.
-- **cache-setup** — Set up caching for a project — the cache store, its connection, and the TTL policy — so repeated reads stop hitting the database; use it when the spec calls for a cache.
-- **canary-deploy** — Release a new version to a small share of traffic first and let its own signals decide whether it spreads — the shares, the bake window, and the stop line; use it when a release reaches users and a bad one must hurt few of them before it is stopped.
-- **capacity-plan** — Size the team's available capacity per sprint — people, hours, and focus — against the planned load, so a sprint is filled with what fits; use it before every sprint-plan, and whenever the team changes.
-- **changelog** — Write the changelog entry for one release — what changed, what broke, and what to do about it — in the project's own changelog; use it when a release is cut.
-- **changelog-scan** — Read the release notes and changelog between the version in use and the target version — breaking changes, deprecations, and migration notes — and list what the upgrade must handle; use it before any version moves.
-- **chaos-test** — Inject a real failure into a running system and prove it survives — killed database, slow dependency, lost disk — with a written hypothesis and a measured recovery; use it when a service must be proven resilient, not just assumed resilient.
-- **charts-ui** — Build one dashboard chart — the right chart type for the data, an accessible data-table fallback, loading and empty states, responsive sizing, and no chart that lies about the data; use it when a dashboard needs a chart.
-- **ci-setup** — Define the continuous-integration pipeline for a project — the steps every change must pass, in the order they must run — and prove the same steps run green locally; use it when a project has no pipeline yet or the pipeline needs to change.
-- **clickable-prototype** — Build an interactive prototype with fake navigation and stub data that a stranger can click through end to end, with no backend; use it when a flow must be proved with real clicks before it is built.
-- **client-routing** — Define one web app's client routing — route map, guards, redirects, 404 handling, scroll restoration, loading boundaries per route; use it when the spec calls for the routes of a web app.
-- **code-review** — Review a change before merge — scope, correctness, security basics, readability, and test coverage, with findings by severity and an APPROVED / NEEDS CHANGES verdict; use it on every change before it merges.
-- **compare-options** — Compare two or more approaches for one decision — stack, library, or shape — on the same criteria, agreed before scoring, and record the decision with its reversal cost; use it when a choice is contested or expensive to reverse.
-- **compatibility-scan** — Check one candidate against the project's stack, versions, and platforms — the version matrix, the conflicts, and what must change — before the candidate is adopted; use it whenever a new library, tool, or service is proposed.
-- **competitor-watch** — Watch the competitors that matter — what they ship, what they charge, and where they are weak — and report what it means for this product; use it on a schedule, not when a rival surprises you.
-- **compliance-check** — Check a feature against the rules it must meet: privacy, data handling and the project's own baselines; use it when a feature touches personal data or a regulated flow.
-- **component-library** — Build and maintain the shared component library — which components live in it, versioning, docs with usage examples, and a deprecation rule — so every page imports from it; use it when a project needs one shared source of components instead of copies per page.
-- **config-review** — Review environment and config changes in one change — required values, defaults, per-environment behaviour, and secrets that must never be committed; use it when a change touches .env, config files, or feature flags.
-- **connection-pool** — Set up the database connection pool — its size, its timeouts, and its failure — so the service reuses connections instead of opening one per request; use it when the service talks to the database.
-- **context-measure** — Measure the context a run or a skill used — record it per run, report the top users, and flag what is over budget; use it after every golden run and whenever a run's cost is in question.
-- **context-pack** — Build a context pack for one run — summarise the files it needs into the pack format with a token budget, pin what matters, file the rest for retrieval; use it when a run is drowning in context or about to start a long job.
-- **context-pin** — Decide what stays pinned in a run — decisions, contracts, and test results — and record the pin list the pack must keep; use it before a pack is built and whenever a run must not lose a fact.
-- **context-prune** — Prune a context pack or a bloated skill — drop the exploration output, keep every pinned item intact, and record the prune with its reason and date; use it on a schedule and before every long run.
-- **context-retrieve** — Retrieve filed exploration output on demand — find the one filed item a later step asks for, load only that item, never the whole filing cabinet; use it whenever a run needs something the pack filed away.
-- **contract-test** — Test an API against its written contract — request and response shapes, status codes, breaking-change detection; use it when an endpoint is added or changed.
-- **contribution-guide** — Write the contribution guide for a project — setup, branch rules, tests, review, and conduct — so a stranger can land a first change; use it when a project opens to contributors.
-- **cost-audit-ai** — Audit what the AI features actually cost — per feature, per call, per user — and find the spend that buys nothing; use it when the AI bill grows or before a feature scales.
-- **cost-monitor** — Watch what a service costs to run — compute, storage, traffic, and third-party calls — against the budget the project set; use it every month and whenever a bill surprises.
-- **cost-scan** — Research the cost of one option — tokens, time, money, and maintenance — with the numbers and their conditions, so the decision weighs what the option really costs; use it when a choice has a price the spec must carry.
-- **coverage-gate** — Enforce numeric coverage thresholds in CI — lines, branches, and functions, per module and overall, with a red build below the bar; use it when coverage must be a rule the build enforces, not a number the team hopes for.
-- **cron-job** — Add one scheduled job — its schedule, its idempotency, and its failure handling — so recurring work runs on time and never twice; use it when work must run on a schedule.
-- **crud-module** — Build one CRUD module module-wise — route, service, repository, schema, and test on Next.js + Node with PostgreSQL; use it when the spec calls for a create/read/update/delete feature.
-- **css-architecture** — Decide how one project's CSS is organised — the naming convention, the layers, the Tailwind-versus-modules decision, where global styles live, and what is never inlined; use it when a project needs its CSS organised before the styles grow.
-- **cut-scope** — Shrink an existing scope to fit a fixed box of time or budget without cutting the question the prototype must answer; use it when the box is fixed and the scope no longer fits inside it.
-- **dark-mode** — Implement the light/dark switch for one app — theme tokens for both modes, a system default, a persisted user override, and no flash on load; use it when the spec calls for a dark mode.
-- **data-anonymise** — Anonymise or pseudonymise personal data for non-production use — what is replaced, what stays consistent, and the proof no real person remains; use it before any personal data leaves production for testing, demos, or analysis.
-- **data-dictionary** — Write and keep the data dictionary for one project — every table and field, what it means, who owns it, and what it must never hold; use it when a project gains a table and whenever a field changes meaning.
-- **data-export** — Extract data out of the database for a named use — format, scope, counts, and personal data handled; use it when someone with a right to the data needs a file of it.
-- **data-fetching** — Wire data fetching for one page or feature — loading, error, and retry states, stale-while-revalidate, dedup, cache keys, no fetch in render; use it when a page or feature needs data from the server.
-- **data-import** — Load real external data into the database once — format, mapping, validation, and counts reconciled; use it when a file or feed from outside must land in the tables.
-- **data-partition** — Partition one large table — the partition key, the boundary rule, query pruning, and the migration that splits it on PostgreSQL; use it when one table outgrows a single layout and its queries only ever touch part of it.
-- **data-quality** — Check one dataset against its rules and report what fails — completeness, uniqueness, ranges, and referential integrity; use it when a dataset must be trusted before it is used, reported on, or loaded downstream.
-- **data-retention** — Set the retention rule for one dataset — how long rows live, when they are archived or deleted, and the proof the deletion ran; use it when a dataset gains a lifetime rule and on review after that.
-- **data-table** — Build one data table — sortable columns, filters, pagination, row selection, empty state, accessible headers; use it when the spec calls for a list of records the user must sort, filter, and page through.
-- **database-test** — Test the data layer itself — migrations on a copy, transactions and rollbacks, repositories against a real database; use it when a change touches the schema, a query, or money moving between rows.
-- **dead-code-review** — Find code nothing calls and remove it safely — reachability proven, tests green, deletion recorded — before it rots further; use it when a module is suspected of carrying dead code, and on a schedule.
-- **deep-links** — Wire deep links and universal links — every link lands on the right screen with the right parameters, or on a named fallback; use it when anything outside the app must open a screen inside it.
-- **demo-prototype** — Demo a prototype to stakeholders — the script, what is shown and what is explicitly not promised — and leave a record of the decisions and open questions; use it when a prototype is ready to be shown to people who did not build it.
-- **dependency-audit** — Audit one project's dependencies: known vulnerable versions, unpinned versions, unused packages; use it when dependencies change and before every release.
-- **dependency-map** — Record what blocks what — task on task, task on decision, task on the outside world — so the build order is real and no task waits on a surprise; use it whenever a plan has more than a few tasks, and before any sprint is filled.
-- **dependency-review** — Review dependency changes in one change — new packages, version bumps, and lockfile drift — before they merge; use it when a pull request touches package.json, a lockfile, or a dependency list.
-- **dependency-scan** — Evaluate one candidate dependency before adopting it — size, transitive dependencies, maintenance signals, and licence pointer — and say whether it earns its place; use it before a new package is added.
-- **deploy** — Run one deploy from the reviewed change: production build, migrations, traffic switch, and the live check that proves it worked; use it when a reviewed change is ready for production.
-- **deploy-checklist** — Write and run the deploy checklist for one service — the ordered steps a deploy must follow, with a gate at each step; use it before every deploy and whenever the deploy steps change.
-- **deploy-verification** — Prove a deploy worked on the live service — health, surface, and the one metric that says the new version is doing its job; use it after every deploy and after every rollback.
-- **design-review** — Review one design before it is built — completeness, states, flows, and component coverage — so the build starts from a design with no gaps; use it when a design is ready and before any code is written from it.
-- **design-system** — Define the project's design system — tokens for colour, type, spacing, and radius, component rules, usage documentation, and versioning — the source of truth every page follows; use it when a project needs one shared visual language before its pages diverge.
-- **design-to-code** — Translate one approved design into working code — map every screen element to existing components, flag what has no component, match spacing, type, and colour exactly; use it when an approved design is ready to be built.
-- **disaster-recovery** — Write and rehearse the disaster recovery plan — what counts as a disaster, how the service comes back, and in what order; use it before the service matters and rehearse it on a schedule.
-- **discovery** — Learn the problem before fixing the goal — who hurts, how it hurts today, what has already been tried, and what is still unknown; use it when the goal is vague, the users are unclear, or a solution is being proposed for a problem nobody has described.
-- **django-orm** — Build one Django feature with the ORM — app, models, migration, queries that stay fast with select_related and prefetch_related where they matter and no N+1, and tests, with admin registration where it helps; use it when the spec calls for a Django feature that reads or writes the database.
-- **doc-review** — Review one document for accuracy — stale claims, dead links, wrong commands, and missing steps — and return findings by severity; use it before a doc ships and whenever a doc is suspected of lying.
-- **doc-structure** — Design the documentation structure for a project — what docs exist, where each lives, and what each must answer — before any of them is written; use it when a project has no docs yet or its docs have grown into a maze.
-- **doc-sync** — Keep the project's docs in sync with its code — find every doc the change made stale, and fix it in the same step; use it on every change that moves behaviour, names, or commands.
-- **docker-setup** — Write the container definition for one service — image, build, and compose file — and prove the image builds and the service answers health inside it; use it when a service needs to ship as a container.
-- **docs-check** — Check the current official documentation for one library, API, or pattern — version-checked at build time — and record what the spec may cite and what the docs did not answer; use it for every unfamiliar item before the spec cites it.
-- **docs-gap** — Record what the official docs did not answer as open questions with owners and dates — never as guesses — and track each gap until it is answered or the spec is changed; use it whenever a docs check finds silence.
-- **dto-design** — Design the data objects that cross a boundary — their shape, their validation, and their mapping — so layers never share their internals; use it when data moves between layers or services.
-- **e2e-test** — Write an end-to-end test for one user journey — seeded data, stable selectors, the real app running, no flaky waits; use it when a journey must be proven from the user's side.
-- **email-integrate** — Integrate one email provider — sending, templates, and bounces — so mail reaches the inbox and failures are visible; use it when a product sends its first email or its mail stops arriving.
-- **email-setup** — Set up the project's own email sending — templates, a sending service, and bounce handling — so the product sends mail reliably and failures are visible; use it when the spec calls for the product sending email.
-- **encryption-audit** — Audit encryption: in transit, at rest, key management, and algorithms; use it when sensitive data is stored or sent.
-- **env-audit** — Audit the environment values a project needs — what is required, what is set, what is missing, and what must never be committed; use it before every deploy and whenever a variable is added or changed.
-- **error-handling** — Define one API's error shape — the error codes, the mapping from failures, and the response — so every failure is answered the same way; use it when an endpoint can fail.
-- **error-handling-review** — Review the error paths in one change — every failure answered, nothing swallowed, no leak, a message the user can act on — before it ships; use it when a change adds or moves error handling.
-- **error-states** — Design and build every failure state for one page or feature — no connection, server error, empty data, permission denied, each with a message the user can act on and a retry they can reach; use it when a page or feature can fail in front of a user.
-- **estimate** — Size a spec in writing — a size per milestone, the uncertainty on each, and what would move it; use it when someone asks how big a job is before committing to it, and never from memory alone.
-- **etl-pipeline** — Build one repeatable extract-transform-load pipeline — source, transform, load, schedule, and failure handling; use it when the same data must move on a schedule, not once.
-- **eval-set** — Write an eval set that proves a feature — questions or cases with expected answers and a pass bar, before the feature is built; use it when an AI feature, a RAG system, or a prompt must be judged.
-- **event-handler** — Handle one internal domain event — its trigger, its handler, and its failure — so one change causes the next step without coupling; use it when a change must cause another step inside the system.
-- **evidence-pack** — Assemble the citation pack the spec cites — one entry per claim, with source URL, version, and date checked — and keep it true as the research changes; use it at the end of every research run, before the spec is written.
-- **example-scan** — Find and vet official examples and starter code for one library — check each runs against the cited version and proves what it claims — before a pattern is copied from it; use it whenever a build starts from an example.
-- **experiment** — Run a controlled experiment on a prototype — control against variant, measured, decided — and record the result; use it whenever a prototype must be judged by what users do, not by what they say.
-- **experiment-design** — Design one experiment — the hypothesis, the measurement, and the decision — before it runs; use it whenever a change must be judged by its result, not by who proposed it.
-- **fastapi-setup** — Set up one FastAPI service the standard way — project layout, routers, Pydantic schemas, dependencies, error shape, health endpoint, and a test with the test client; use it when the spec calls for a new FastAPI service or a new feature in one.
-- **feasibility** — Test whether a goal can be built at all — technical, data, access, cost, and time — and return a go or no-go with the blocking question named; use it before a goal is estimated or planned, whenever it might not be buildable.
-- **feature-flag** — Ship behaviour behind a flag so it can be switched on, rolled out, and killed without a deploy — the flag, its audiences, and its removal date; use it when behaviour must reach users gradually or be switched off fast.
-- **feedback-loop** — Build the loop that turns user feedback into decisions — collect it, sort it, act on it, and tell the user what happened; use it when feedback piles up unread or decisions ignore it.
-- **file-upload** — Add one file upload — size and type limits, validation, safe storage, and a test with a bad file on Next.js + Node with PostgreSQL; use it when the spec calls for users uploading a file.
-- **flaky-fix** — Triage, quarantine, and fix tests that pass and fail on the same code — classify the cause, prove the fix with repeated runs, and keep the suite trusted; use it when a test flickers or the team stops trusting CI.
-- **flutter-setup** — Build one Flutter screen the standard way — widgets, state, navigation, and data fetching — with a test; use it when the spec calls for a screen in Flutter.
-- **font-setup** — Set up webfonts for one project — the font choice, a loading strategy with no invisible text and no flash of unstyled text, matching fallbacks, and subsetting where it matters; use it when a project needs its fonts chosen and loaded properly.
-- **form-validation** — Define and wire client-side validation for one form — rules per field, validate-as-you-type vs on-submit, error messages next to the field, server errors mapped back to fields, never losing input; use it when a form must catch bad input before submit.
-- **funnel-analysis** — Analyse one funnel — where users enter, where they leave, and what moves them — from the numbers as they are; use it when a number stalls and nobody knows where it leaks.
-- **glossary-writer** — Write the glossary for a project — every term, its meaning, and what it is not — so the team stops arguing about words; use it when a project grows its own vocabulary.
-- **go-cli** — Build one Go command-line tool the standard way — commands, flags, exit codes, and output — with a test; use it when the spec calls for a CLI tool in Go.
-- **go-concurrency** — Add concurrency to one Go feature the safe way — goroutines, channels, context cancellation, errgroup, worker pools, and the race detector; use it when a feature must do work in parallel or handle many things at once.
-- **go-services** — Build one Go HTTP service the standard-library-first way — module layout, handler, middleware, config, graceful shutdown, health endpoint, and test; use it when the spec calls for a new Go service or a new feature inside one.
-- **graphql-api** — Build one GraphQL API — the schema, the resolvers, and the error shape — so clients ask for exactly the fields they need; use it when the spec calls for GraphQL instead of REST.
-- **guardrails** — Design the runtime guardrails for an AI feature — what the input may not contain, what the output may not do, and what happens when a guardrail trips; use it when an AI feature ships to real users.
-- **handover-doc** — Write the handover document for a project — what it is, where things live, what is fragile, and what is unfinished — so a new maintainer can take over in one read; use it when ownership changes or a project pauses.
-- **health-check** — Define and run the health check for one service — its endpoint, its dependency checks, and what healthy actually means; use it after every deploy and whenever a service feels wrong.
-- **i18n-ready** — Make one page or feature translation-ready — strings out of code, locale routing, date, number, and currency formatting, and RTL readiness — with no hard-coded copy left; use it when a page or feature must ship in more than one language.
-- **image-optimise** — Optimise images on one page or feature — the built-in image component, responsive sizes, lazy loading below the fold, modern formats, and no layout shift; use it when a page's images are slow, heavy, or shifting the layout.
-- **incident-comms** — Run the communication during an incident — who is told what, when, and through which channel; use it the moment an incident is declared.
-- **incident-plan** — Write the incident response plan before an incident: severities, detection, containment, recovery, review; use it before a feature ships and after every incident review.
-- **incident-response** — Run the incident response when an incident happens: detect, contain, eradicate, recover, learn; use it the moment an incident is declared.
-- **index-audit** — Audit the indexes on one database against the real queries — missing, unused, and duplicate; use it when a table grows slow, write costs climb, or before a big release.
-- **input-validation-audit** — Audit input validation at every boundary: injection, traversal, oversized input, wrong types; use it on every change that adds an input.
-- **instinct-create** — Propose one small behaviour rule learned from a correction — an instinct — as a pending file for the user to approve, edit or delete; use it when the same correction has happened more than once.
-- **instinct-prune** — Review the approved instincts on a schedule — remove the stale, the duplicated, and the superseded — with the user approving each removal; use it when the project changes, or once a month.
-- **instinct-review** — Review the studio's proposed instincts — check the evidence, the scope and the guardrails — and record the user's approve, edit or reject decision; use it whenever pending instincts are waiting, or before a release.
-- **integration-test** — Test across module boundaries — service plus repository plus route against a real test database; use it when layers must be proven to work together, not just alone.
-- **keyboard-navigation** — Implement keyboard support for one page or feature — tab order, roving tabindex where it fits, shortcuts with visible hints, focus visible and never lost, and escape closing overlays; use it when a page or feature must be fully usable without a mouse.
-- **kickoff** — Align the people before work starts — roles, cadence, comms, and the decisions needed first; use it once a project is approved and before the first task is taken.
-- **kubernetes-setup** — Write the Kubernetes manifests for one service — deployment, service, and config — with resource limits, health probes, and a rollout that can roll back; use it when a service moves to a cluster and whenever its manifests change.
-- **landing-optimise** — Improve one landing page — what it promises, what it proves, and what it asks — measured by conversion, not opinion; use it when a page gets traffic but few signups.
-- **laravel-queues** — Add one Laravel queue job the standard way — job, retry policy, idempotency, and visible failures — with a test; use it when the spec calls for background work in Laravel.
-- **laravel-setup** — Set up one Laravel feature the standard way — routes, controller, service, models, and migration — with a test; use it when the spec calls for a feature in Laravel.
-- **launch-checklist** — Write and run the launch checklist for one release or launch — the steps in order, the gates, and the sign-off — so nothing ships half-ready; use it before every launch.
-- **licence-audit** — Audit licences: dependency licences, the project's own licence, and content licences; use it when dependencies change and before every release.
-- **license-check** — Compare the licences of candidate libraries before adopting one — what each licence allows, forbids, and requires — against the project's licence policy; use it when choosing between options, before a dependency is added.
-- **llm-caching** — Cache what the model already said — exact matches and near matches — so a repeated question costs nothing and answers instantly; use it when the same prompts keep coming back.
-- **llm-endpoint** — Build the HTTP endpoint behind an LLM feature — validation, timeouts, retries that never duplicate, and a response the UI can trust; use it when an LLM feature needs its server side.
-- **llm-feature** — Design one LLM-powered feature the right way — prompt, evals, and guardrails written before any code; use it when the spec calls for a feature that uses a language model.
-- **llm-streaming** — Stream a model's tokens to the UI as they arrive — partial rendering, a stop that works, and a final answer that is still validated; use it when the user must see the answer forming, not wait for it.
-- **load-test** — Run a load test against one service — the traffic shape, the limits it must hold, and the breaking point; use it before a launch, after a scaling change, and whenever slowness is suspected.
-- **loading-states** — Design and build loading states for one page or feature — skeletons that match the final layout, spinners only where a skeleton cannot fit, progressive loading, no layout shift when data lands; use it when a page or feature loads data the user must wait for.
-- **logging-review** — Review the logs one change adds — what is logged, what must never be logged, levels, and the request id — before it ships; use it when a change adds or changes logging.
-- **logging-setup** — Set up structured logging for one service — what is logged, at which level, in which shape, and where the logs go; use it when a service starts and whenever debugging means guessing.
-- **maps-integrate** — Integrate one maps provider — geocoding, places, and map display — with keys kept secret and usage kept inside its limits; use it when a product needs places, addresses, or a map.
-- **mcp-audit** — Audit MCP server configs: what each server can do, what it can reach, and what secrets it holds; use it when an MCP server is added or changed and before every release.
-- **memory-search** — Search Peak Memory before planning — sessions, project facts, and approved instincts, ranked — so the same mistake is not made twice; use it at the start of any plan or build, and whenever a decision is about to be re-made.
-- **middleware** — Build one middleware — what it does before and after the handler, its order, and its failure — so cross-cutting work lives in one place; use it when every request needs the same step.
-- **migration** — Write one safe database migration — forward-only, re-runnable where possible, with a rollback note and a test on a copy first on PostgreSQL; use it when an approved design needs to change the schema.
-- **migration-guide** — Write the guide for moving from an old version or system — the steps in order, the breaking changes, and the rollback — so the upgrade works the first time; use it whenever a release breaks compatibility or a system is replaced.
-- **migration-review** — Review one schema migration before it runs — backwards compatibility, data volume, locking, and the rollback — before it reaches production; use it when a migration is written and before it is applied anywhere that matters.
-- **milestone-plan** — Define one milestone — its date, its exit criteria, what is in and out, and what it depends on; use it when a theme from the roadmap needs turning into a checkpoint the team can aim at.
-- **mobile-accessibility** — Make the app usable by everyone — labels a screen reader can read, contrast a low-vision user can see, and text that survives enlargement; use it when a screen ships, not after.
-- **mobile-api-client** — Build the app's API client once — auth, retries, timeouts, and the offline queue — so no screen talks to the network by hand; use it when the app calls an API.
-- **mobile-error-states** — Design every way the app can fail on the screen — no connection, server error, empty data, crash — with a retry the user can reach; use it when a screen gains a failure mode.
-- **mobile-forms** — Build a form the phone way — validation as the user types, the right keyboard, and errors that say how to fix them; use it when a screen collects input.
-- **mobile-nav** — Draw the app's navigation map — every screen, every route, back behaviour, and deep-link entry; use it when the app gains a screen or a flow changes.
-- **mobile-notifications** — Handle the notifications that live inside the app — local reminders, badges, grouping, and quiet hours — so the app speaks once, clearly, and then stops; use it when the app reminds the user itself.
-- **mobile-performance** — Make the app fast on a slow phone — startup time, list scrolling, memory, and battery, measured on a real device; use it when the app feels slow or before a release.
-- **mobile-screen** — Build one mobile screen the standard way — layout, state, data fetching, and a test — in the project's mobile stack; use it when the spec calls for a screen in the app.
-- **mobile-state** — Decide what state lives where in the app — local, server, and what survives a restart — and wire it once; use it when a screen needs state that outlives itself.
-- **mobile-testing** — Test the app the way it will be used — unit tests for logic, widget tests for screens, and device checks for the things only a device shows; use it when a mobile feature must be proven.
-- **mobile-theming** — Build the app's theme once — tokens for colour, type, and spacing, with dark mode — so a fix lands everywhere; use it when the app gains a second screen or a dark mode.
-- **mock-strategy** — Decide which test double goes where — mock, stub, fake, or spy — and where the boundary sits; use it when a test suite's doubles are unclear, leaky, or hiding real behaviour.
-- **modal-dialog** — Build one modal or dialog flow — focus trap, escape to close, return focus on close, backdrop behaviour, confirm vs cancel, accessible labelling; use it when the spec calls for one dialog that does one job.
-- **model-compare** — Compare models on the same eval set — quality, cost, and latency side by side — so the choice is a number, not a preference; use it when a feature needs a model, or the current one is questioned.
-- **model-fallback** — Design what happens when the model fails — the fallback chain, the degraded answer, and the moment a human is called; use it when an AI feature must keep working when its model does not.
-- **monitoring-setup** — Set up monitoring for one service — what is measured, what alerts, and who is woken; use it when a service ships and before it matters.
-- **multi-tenant-data** — Design data isolation for one multi-tenant feature — tenant key, query scoping, and what a tenant must never see on PostgreSQL; use it when a feature serves more than one tenant from shared tables.
-- **mutation-test** — Prove tests can actually catch faults by seeding small mutations into the code and checking the suite kills each one — a mutation score, not a coverage number; use it when passing tests must be proven able to fail.
-- **mvp-scope** — Define the minimum viable slice — the smallest set that still proves value to a real user; use it when a prototype needs a floor before anything is built.
-- **navigation** — Build one web app's navigation — sidebar, topbar, breadcrumbs, tabs, active state, collapsed state on small screens, keyboard-reachable; use it when the spec calls for the navigation of a web app.
-- **nextjs-app-router** — Build one App Router route or page group the right way — route, layout, loading and error states, Server Component data fetching, metadata, and the caching and revalidation choice, with a test; use it when the spec calls for a new route or a group of related pages in Next.js.
-- **nextjs-testing** — Add tests for one Next.js page or route handler — what to test, test setup, mocking data fetching instead of the framework, loading, error, and empty states, and accessibility assertions; use it when a page or route handler needs tests.
-- **nextjs-upgrade** — Move one Next.js app to a newer framework version and prove nothing changed — the changelog read, the codemods, the breaking fixes, and the green build; use it when a Next.js version is behind, a security fix needs a newer release, or a feature needs a new framework capability.
-- **node-api-patterns** — Set up the recurring patterns for one Node API service — project layout, router and middleware shape, shared error shape, request validation, and a health endpoint; use it when a new Node service starts or an existing one needs its patterns made consistent.
-- **node-queues** — Add one BullMQ background job to a Node service — job definition, queue, retry and backoff policy, idempotency, and failure visibility; use it when a request must hand slow work to a worker instead of doing it inline.
-- **oauth-integrate** — Integrate one OAuth provider — login, scopes, token storage, and refresh — so users sign in safely and tokens never leak; use it when a product adds sign-in with a third party.
-- **offline-sync** — Make the app work without a connection — a visible queue, a sync that drains it, and a conflict rule decided in advance; use it when the app must work offline.
-- **on-call-handover** — Hand over on-call duty cleanly — what is running, what is fragile, what is already broken, and who to wake; use it at every rotation change and before any holiday.
-- **onboarding-flow** — Design or fix one onboarding flow — the steps from signup to the first success — so a new user reaches value before they leave; use it when signups stall before activation.
-- **pagination** — Define the pagination contract for list endpoints — page or cursor, page size, and the total — so clients page through results without missing or repeating rows; use it when a list endpoint returns more than one page.
-- **pattern-scan** — Find the idiomatic pattern for one problem in the ecosystem — from the official docs and examples — before inventing a shape of your own; use it when a feature needs a pattern the studio has not used before.
-- **payment-integrate** — Integrate one payment provider — charges, refunds, webhooks, and failure handling — with money handled safely and testably; use it when a product takes its first payment or changes provider.
-- **pentest-prep** — Prepare a feature for a penetration test: scope, accounts, data rules and the findings process; use it before an external test is booked.
-- **pentest-run** — Run the executable pentest for a feature: boot its server and run the scripted black-box checks — auth, ownership, input safety, headers, cookies — with a pass/fail per check; use it after pentest-prep wrote the test pack, never as a substitute for an external test.
-- **performance-review** — Review a change against the performance budget — page, API, and query timings, profiling, and concrete fixes; use it when a change could make something slow.
-- **performance-test** — Assert single-request latency and resource budgets inside the test suite — one request, one budget, failing CI when it slips; use it when a request must stay fast and the budget must be proven on every change.
-- **permission-audit** — Audit permissions end to end: workflow permissions, plugin permissions, MCP server scopes, file modes, service accounts; use it when permissions change and before every release.
-- **poc-to-production** — Promote a proof of concept to production safely, or kill it; use it whenever a working PoC is proposed as the real thing.
-- **postmortem** — Write the postmortem after an incident — what happened, why, and what changes so it does not happen again; use it within days of every incident, never during it.
-- **pricing-page** — Build or fix one pricing page — the plans, the prices, and what each plan actually includes — so a buyer can choose without asking; use it when pricing changes or buyers keep asking what is included.
-- **privacy-audit** — Audit personal data handling: collection, flow, storage, retention, and deletion; use it when a feature touches personal data.
-- **project-brief** — Turn a goal into a one-page project brief — ask one round of questions first, then write design/project-brief.md; use it after start or whenever a goal needs pinning down before any spec work.
-- **project-memory** — Keep the project's durable memory true — add, correct, or remove facts in facts.md with their reasons and dates; use it when a decision changes, a convention is set, or a fact is found wrong.
-- **prompt-design** — Write a prompt that does the job every time — instructions, examples, and the output shape, with the failure cases tested; use it when an LLM feature needs its prompt.
-- **prompt-injection-review** — Review agent, skill, and command files for prompt-injection surface: hidden instructions, untrusted content treated as instruction, scope creep; use it on every new agent, skill, or prompt.
-- **prompt-versioning** — Version every prompt like code — a registry, a change log, and a rollback that works — so a prompt change can be compared, reverted, and blamed; use it when a prompt changes.
-- **property-test** — Prove a property holds for every generated input — invariants over hundreds of random cases, with the failing case shrunk to its smallest form; use it when an example test passes but the rule behind it is still unproven.
-- **prototype** — Build the smallest working thing that answers one question and can be touched, meant to be thrown away; use it whenever an idea must be felt before the team commits to building it properly.
-- **prototype-measure** — Measure whether a prototype answered its question — success criteria set before the build, evidence collected during it, verdict after — so the prototype is judged on its question, not on how it looked; use it when a prototype is done and its answer needs proving.
-- **prototype-review** — Review a prototype against the question it was built to answer and give the verdict — KEEP, KILL, or EXTEND — so a prototype never drifts into a product by accident; use it when a prototype is finished and the team must decide what happens to it.
-- **push-setup** — Set up push notifications end to end — permission asked at the right moment, tokens stored and refreshed, topics and deep links wired; use it when the app must reach the user when it is closed.
-- **query-optimise** — Make one slow query fast with evidence — measure first, fix, then measure again; use it when a query is slow in production or a page, report, or job waits on it.
-- **query-plan** — Read one query's EXPLAIN ANALYZE plan and say where its time goes — scan type, join order, rows estimated vs actual, and the bottleneck on PostgreSQL; use it when one query is slow and before anyone tries to fix it.
-- **queue-setup** — Add one background job via a queue — job definition, retry policy, failure visibility, and an idempotency note on Node with PostgreSQL; use it when the spec calls for work that runs after the request finishes.
-- **rag-chunking** — Split documents into chunks a retriever can use — small enough to be relevant, large enough to make sense, with headings kept as context; use it when the RAG index is built or rebuilt.
-- **rag-retrieval** — Tune how the RAG system finds its answers — how many chunks, how they are ranked, and what happens when nothing is relevant; use it when the evals say the right chunk is not coming back.
-- **rag-setup** — Set up retrieval-augmented generation — documents in, grounded answers out — with chunking, an index, and an eval set that proves the answers come from the docs; use it when the model must answer from your documents, not from memory.
-- **rate-limit** — Add rate limiting to one API — the limit, the key, and the response when it is exceeded — so one client cannot crowd out the rest; use it when the spec calls for a limit on calls.
-- **rbac-setup** — Add role-based access control to a project — roles, permissions, and the check every protected route runs — so a signed-in user can only do what their role allows; use it when the spec calls for roles beyond a plain signed-in user.
-- **react-native-setup** — Build one React Native screen the standard way — screen, navigation, state, and data fetching — with a test; use it when the spec calls for a screen in React Native.
-- **react-patterns** — Build one React feature the standard way — components, hooks, state, and data fetching — with a test; use it when the spec calls for a feature in React.
-- **readme** — Write or refresh a project's README — what it is, how to run it, how to test it — from the truth of the repo, not from memory; use it when a project starts and whenever the README stops being true.
-- **realtime-setup** — Set up realtime updates for a project — channels, presence, and the scale limits — so clients see changes as they happen; use it when the spec calls for live updates.
-- **refactor** — Refactor one module safely — tests green before, small behaviour-preserving moves, tests green after; use it when a module is hard to read, test, or extend.
-- **regression-test** — Own the regression suite that guards every fixed bug — one guard test per bug, named for the bug, run on every change; use it when a fixed bug must never come back.
-- **release** — Prepare a release — run the release checklist, write the changelog entry and PR description, bump the version, and note rollout and rollback; use it when a reviewed, tested change is ready to ship.
-- **release-notes-writer** — Write the release notes for one release — what is new, what is fixed, and what to watch — in the users' language; use it when a release ships.
-- **release-rollout** — Roll a release out to users in stages — the order, the traffic share at each stage, and the signal that lets the next stage start; use it when a release reaches users and whenever the rollout needs to change.
-- **remember** — Record one durable fact about the project — a decision, a convention, or a lesson — into Peak Memory so the studio does not learn it twice; use it whenever a decision is made or a mistake is found.
-- **replication-setup** — Set up read replicas and replication for one database — what replicates, read routing, lag, and failover on PostgreSQL; use it when read load outgrows the primary or reads need to survive a primary failure.
-- **repository-pattern** — Build one repository — the queries, the mapping, and the boundary — so services never talk to the database directly; use it when a service needs data access in one place.
-- **request-validation** — Validate one request's input — the shape, the types, and the rejection — so bad input never reaches the service; use it when an endpoint accepts input.
-- **research-first** — Research first, code second — decide what the plan must check before the spec cites it, write the research brief, and assemble the citation pack the spec may use; use it whenever the plan touches a library, API, or pattern the studio has not used before.
-- **responsive-fix** — Find and fix a responsive or layout break — reproduce it at the failing width, fix the layout rather than adding a per-device hack, and verify at mobile, tablet, and desktop widths; use it when a page or component breaks at some screen size.
-- **restore-runbook** — Restore a project's data from a backup — pick the copy, restore it to a safe place first, prove it, then cut over; use it when data is lost or corrupted and whenever a backup must be proven.
-- **retention-plan** — Write the plan that keeps users coming back — who leaves, when, and what brings them back — from the numbers as they are; use it when users sign up once and never return.
-- **review-response** — Answer review findings as the author — fix what is right, push back on what is not with a reason, and re-request review clean; use it when a review comes back NEEDS CHANGES.
-- **risk-register** — Keep the living list of what could go wrong — each risk with its likelihood, impact, owner, mitigation, and trigger; use it from the first plan and on every status update, so a risk is never discovered twice.
-- **roadmap** — Sequence the work beyond the current milestone — themes in order, what each depends on, and what would change the order; use it when the next milestone is clear but the ones after it are not.
-- **rollback-plan** — Write the rollback plan for one deploy — how the last good version comes back, in what order, and how the service is proven working again; use it before every deploy and the moment one fails.
-- **root-cause** — Find the root cause of a recurring failure — evidence, five-whys, the fix at the cause, and a guard so it cannot return silently; use it when a failure keeps coming back.
-- **runbook** — Write a runbook for one operation — the steps in order, the checks, and what to do when a step fails — so anyone can run it at 3am; use it whenever an operation is repeated or risky.
-- **rust-services** — Build one Rust service the standard way — modules, handlers, error shape, and graceful shutdown — with a test; use it when the spec calls for a service in Rust.
-- **schema-design** — Design the data model for one feature — entities, fields, relations, indexes, and what not to store on PostgreSQL; use it when a spec needs a data model before any table is created.
-- **schema-review** — Review one proposed schema change before it is applied — correctness, backwards compatibility, data migration need, and index impact on PostgreSQL; use it when a schema design or migration is proposed and before it runs.
-- **search-integrate** — Integrate one search provider or engine — indexing, querying, and ranking — so users find what exists and never find what does not; use it when a product's search is a database LIKE or returns nothing useful.
-- **search-setup** — Build the project's own search — the index, the query, and the ranking — so users find records by text instead of exact ids; use it when the spec calls for search over the project's own data.
-- **secrets-audit** — Sweep one repo or change for secrets: keys, tokens and passwords in code, logs, tests, config and history; use it on every change and before every release.
-- **secrets-rotation** — Rotate a secret safely — new value in, old value out, with no downtime and no secret ever written down; use it on a schedule and the moment a secret is exposed.
-- **security-review** — Review one change for security — auth, input validation, secrets, dependencies, error leakage, with blocking findings; use it on every change touching auth, secrets, or user data.
-- **seed-data** — Seed a database with fixed demo and test rows — realistic, repeatable, and idempotent, never real user data; use it when a fresh environment needs data to develop, demo, or test against.
-- **seo-audit** — Audit one site's search visibility — what ranks, what is invisible, and what to fix first — with the evidence from the site itself; use it when traffic stalls or before a launch.
-- **seo-page** — Implement on-page SEO for one page — title, meta description, canonical, Open Graph, structured data, headings, and internal links — verified in a real render; use it when a page is ready to be found and shared.
-- **service-layer** — Build one service layer — the business rules, the transaction boundary, and the calls to repositories — so routes stay thin and rules live in one place; use it when a feature has rules that belong above the data layer.
-- **session-audit** — Audit sessions, cookies, and tokens: expiry, rotation, fixation, storage, and logout; use it when a login or session flow changes.
-- **session-handover** — Write the handover for the next session — goal, state, next steps, open risks — so work picks up in one read instead of starting over; use it when a session ends with work unfinished, or before a long pause.
-- **session-summary** — Write the end-of-session summary — goal, decisions, files changed, tests, open risks — into Peak Memory so the next session starts from the record, not from scratch; use it at the end of every session.
-- **shield-scan** — Run PeakShield over the studio or a user project, triage every finding, and drive each to a fix or a written exception; use it before every release and whenever a change touches trust.
-- **smoke-check** — Check a change or a deploy still works at the surface — health endpoint, main pages load, login works, no console errors; use it after every change and every deploy.
-- **snapshot-test** — Catch output-shape drift by snapshotting serialised output — DOM, API responses, and rendered text — and failing when the shape changes without review; use it when a change must be proven not to have silently reshaped an output.
-- **soft-delete** — Implement soft-delete for one table — the flag, the query rules that hide deleted rows, the restore path, and the real delete on PostgreSQL; use it when a feature needs an undo window instead of a permanent delete.
-- **source-verify** — Verify one claim against its source — find the source, check the claim matches it word for word where it matters, and mark the claim verified or unverified; use it whenever a spec, a doc, or a plan states something the studio did not check.
-- **spec-writer** — Turn an approved brief into a buildable spec — data model, API contract, tasks, risks, and a done-checklist; use it after the brief is approved and before any building starts.
-- **spike** — Run a timeboxed technical investigation that ends in a written answer, never in production code; use it whenever a plan cannot commit until one unknown is settled.
-- **sprint-plan** — Fill one fixed-length sprint from the groomed backlog within the team's capacity — what is in, what waits, and the done line; use it when the team works in fixed-length sprints and the backlog is groomed.
-- **sprint-retro** — Look back at the end of a sprint — what worked, what did not, and one or two concrete improvements with owners; use it at the end of every sprint, and never as a status meeting.
-- **sprint-status** — Report where the sprint stands — done, in flight, blocked, and next — with every claim citing the task or milestone it comes from; use it when someone asks for a status update, and on a schedule during the sprint.
-- **stakeholder-map** — Name every stakeholder — role, interest, influence, what they decide, and how they are kept informed; use it before the first decision is made, and whenever a new voice appears.
-- **start** — Guided onboarding for a new project — ask the goal, stack, and constraints, then create the project brief; use it when starting anything new or when someone says "make me a project".
-- **state-setup** — Set up state for one feature — server state versus client state, caching, and no duplicated server data in local state; use it when a feature needs data fetched, cached, or shared across components.
-- **storage-integrate** — Integrate one object storage provider — uploads, downloads, and access rules — so files are stored safely and served only to those allowed; use it when a product stores user files.
-- **store-listing** — Write the store listing — screenshots that show the real app, copy that says what it does, and the privacy answers the store asks for; use it when the app is about to be listed.
-- **stub-api** — Build a fake API and data layer so a prototype runs standalone — static data or an in-memory store behind the real contract — so the prototype can be tested before the real API exists; use it whenever a prototype needs data but the real API is not built yet.
-- **studio-help** — Show what DevPeak can do — list every skill, agent, and rule grouped by job, and say what to do next; use it when someone asks what the studio offers or where to start.
-- **success-criteria** — Make the goal measurable — three to five criteria, each with a number, a measurement, and a deadline; use it before the brief is approved, so done is a measurement, not an opinion.
-- **supply-chain-audit** — Audit the supply chain: lockfiles, package sources, provenance, and build integrity; use it when the build changes and before every release.
-- **supply-chain-sign** — Sign and verify the shipped content: write the hash manifest over every skill file and every example file, and verify the tree against it before a release; use it when a release is cut and whenever content changes.
-- **support-docs** — Write the support content for a product — the FAQ and the support page — from the questions users actually ask; use it when support tickets repeat the same questions.
-- **task-breakdown** — Split a milestone into one-job tasks in build order — each with its inputs, outputs, and done-checklist; use it when the plan exists and the next run needs its task list.
-- **tdd** — Build one behaviour test-first — a failing test before any code, the minimal code to green, then refactor; use it for a new behaviour or a bug fixed with a test.
-- **tech-debt** — Keep the register of known shortcuts — what was cut, what it costs every week, and what to pay down first; use it when a shortcut is taken, on a schedule, and before any sprint is filled.
-- **test-data** — Design the data each test needs — fixtures, factories, and per-test rows that are small, named, and independent, so a test fails for its own reason; use it when a test needs data, or when tests start failing for each other's rows.
-- **test-isolation** — Keep every test isolated — fresh state per test, no shared rows, no shared files, parallel-safe by construction; use it when tests pass alone but fail together, or the suite cannot run in parallel.
-- **test-review** — Review test code itself — assertions, mocks, and whether the tests cover the change they guard; use it when a change's tests need judging on their own merit, before merge.
-- **theme-setup** — Set up the project's theme — design tokens for colour, type, and spacing, with the light theme as the base — so every page reads the tokens and nothing hard-codes a colour; use it when a project starts and needs one theme before its first pages are built.
-- **threat-model** — Model the threats for one feature: assets, actors, entry points, mitigations, and accepted residual risk; use it before building a feature that touches auth, money, secrets or user data.
-- **toast-notifications** — Build the in-app toast/feedback system — success, error, and info toasts, auto-dismiss with a manual close, stacked toasts, and screen-reader announcements, never blocking the page; use it when the app needs to tell the user what just happened.
-- **tutorial-writer** — Write one tutorial — the goal, the prerequisites, the steps in order, and the finished result — so a reader ends with something working; use it when a feature or a workflow needs teaching.
-- **ui-review** — Review one finished screen against its design, its copy, and its states — spacing, wording, empty, loading, and error — before it ships; use it when a screen is built and needs judging as a user sees it.
-- **unit-test** — Write unit tests for one module — behaviour not implementation, edges and error cases, tests that can fail; use it when a module needs tests or its tests are too weak.
-- **upgrade-scan** — Research the upgrade path between two versions — breaking changes, codemods, the order of steps, and the rollback — and write the plan the upgrade will follow; use it before any version moves.
-- **uptime-slo** — Set and watch the uptime target for one service — the number, what it allows, and what happens when the budget is spent; use it when a service ships and whenever the target needs to change.
-- **user-guide** — Write the user guide for one feature — what it does, how to use it step by step, and the common mistakes — for the person using it, not the person who built it; use it when a feature ships to users.
-- **version-tag** — Tag a release version the semantic way — the number, the reason, and the record that ties the tag to the change; use it with every release and whenever a version is cut.
-- **visual-regression** — Catch real layout changes with screenshot and pixel-diff testing — baselines, thresholds, and masked regions, reviewed before any baseline moves; use it when a UI change must be proven to look the same, or to look different only where intended.
-- **vue-patterns** — Build one Vue feature the standard way — single-file components, Composition API, composables, and state — with a test; use it when the spec calls for a feature in Vue.
-- **webhook-consume** — Consume one inbound webhook — verify it, handle it once, and fail safely — so another system's events change this system correctly; use it when a provider or partner sends events.
-- **webhook-setup** — Send webhooks out of a project — signing, delivery, and retries — so other systems learn about events reliably; use it when the spec calls for notifying outside systems.
-- **websocket-api** — Build one websocket endpoint — the channel, the messages, and the close — so one client holds a live connection to the server; use it when a feature needs a live connection.
-- **wireframe** — Draw low-fidelity screens and the flow between them on paper or in simple markup before any code exists; use it when a screen's layout and flow must be agreed before it is built.
-- **wordpress-setup** — Set up one WordPress feature the standard way — content model, templates, hooks, and the theme-versus-plugin line — with a test; use it when the spec calls for a feature on a WordPress site.
+- **a11y-check** — Audit one finished page/screen for accessibility — WCAG, keyboard, screen-reader labels, contrast, focus order — findings by severity; when a page is built and needs proving usable by all before shipping.
+- **acceptance-test** — Turn acceptance criteria into a suite gating release — every criterion executable, every failure blocking; when a milestone must be proven releasable, not demoed.
+- **accessibility-test** — Run accessibility checks in tests and CI — axe rules on every page, failing the build on violations; when a page must stay accessible on every change, not just audit day.
+- **activation-metric** — Define and measure the one activation metric — the action that makes a new user a user — so the team optimises for the right number; when the team argues what counts as active.
+- **adr-writer** — Write one architecture decision record — context, decision, alternatives, consequences — so a future reader knows why, not just what; whenever a technical decision is made.
+- **agent-build** — Build one agent — loop, tools it may call, memory it keeps, rules for stopping or asking a human; when a job needs an agent instead of a script.
+- **agent-handoff** — Hand work to another agent or a human — state, evidence, next step, so nothing is lost in the move; when an agent stops, escalates, or finishes a leg.
+- **agent-tools** — Define an agent's tools so its hands are known before it moves — input, output, failure, cost each; when an agent gains a tool.
+- **ai-incident** — Run the AI failure runbook for a wrong answer, abusive output, or leak — fix, tell, prevention; when an AI feature fails for a user.
+- **ai-privacy** — Keep personal data out of AI calls — redact what never leaves, cap what the model keeps, prove it; when an AI feature touches user data.
+- **ai-telemetry** — Log every AI call — latency, tokens, cost, outcome, never user data — for measuring, billing, debugging; when an AI feature runs in production.
+- **analytics-setup** — Set up product analytics — measured, sent, never collected — so decisions use numbers, not guesses; when a product starts or its numbers are distrusted.
+- **animation-pass** — Run one motion pass over finished UI — transitions, micro-interactions, reduced-motion, performance — fixing findings in place; when the UI is built and its motion needs checking before shipping.
+- **api-client-gen** — Generate one API's client — typed, versioned, regenerated from the contract — so callers never hand-write it; when a service gains a second caller or its contract changes.
+- **api-docs** — Write one API's documentation — every endpoint, its parameters, responses, errors, true against the contract; when an API gains or changes an endpoint.
+- **api-explore** — Explore one unfamiliar API before the spec uses it — endpoints, auth, errors, limits, pagination, docs — write the build's contract; whenever a feature calls a third-party API or new service.
+- **api-gateway** — Build the edge API gateway — routing, authentication, limits for all services — so clients hit one door, services stay behind it; when several services serve one API.
+- **api-review** — Review one API change at the contract before it ships — versioning, error shape, pagination, breaking changes; when an endpoint changes.
+- **api-test** — Test one HTTP API's wire behaviour — auth, errors, pagination, idempotency, the response clients get; when an endpoint is added or changed, behaviour must be proven, not shape.
+- **api-versioning** — Version one API — scheme, deprecation rule, migration path — old clients keep working as the API moves; when the API gains a breaking change.
+- **app-release** — Release the app to the stores — version, staged rollout, monitoring, working rollback; when a build is ready for users.
+- **assumption-log** — Record what the plan takes as true — each assumption, its owner, how it is tested, what breaks if wrong; when a plan relies on something unverified.
+- **audit-log** — Add an audit log — who changed which row, when, from what to what — and prove it cannot be skipped silently on PostgreSQL; when a feature changes accountable data.
+- **auth-audit** — Audit auth across one service — every route's check, sessions, roles, failures; when a service gains a route, role, or login flow.
+- **auth-setup** — Add session-cookie authentication — login, logout, password hashing, protected routes, session expiry, with tests, Next.js + Node, PostgreSQL; when the spec calls for user sign-in.
+- **background-worker** — Run one background worker process — supervision, scale, dead-letter handling — so queued work keeps running when a job fails; when queued work needs a process that owns it.
+- **backlog-groom** — Keep the backlog ordered, sized, ready — refine top items, order by value, drop the stale; between sprints, so sprint-plan never fills from an unready list.
+- **backup-plan** — Write one project's backup plan — what is copied, how often, where it lives, how long it is kept; before the data matters, then on a schedule.
+- **benchmark-scan** — Scan published benchmarks for an option — what was measured, hardware, by whom — report numbers with conditions, never bare; when a performance claim decides between options.
+- **billing-setup** — Build the project's billing domain — plans, invoices, dunning — charges correct, failed payments handled; when the spec calls for charging users.
+- **brainstorm** — Explore two or three approaches for a goal before committing — honest trade-offs, one recommendation, the user's pick recorded; when the goal is clear but the shape is not.
+- **bug-fix** — Fix one bug — reproduce first, find the root cause, minimal fix, regression test, verify the report is resolved; on every bug report.
+- **build-api** — Build one contract-first API endpoint beyond plain CRUD — contract, validation, service, route, error shape, test, Next.js + Node with PostgreSQL; when the spec needs search, calculation, action, or webhook.
+- **build-component** — Build one reusable React/Next.js component — clear props, one job, tests, usage note; when a page or the component plan needs a new shared piece.
+- **build-fix** — Fix a broken build or CI run — read the failure, fix the cause, verify green, keep it minimal; whenever a build or CI run goes red.
+- **build-form** — Build one accessible form — labels, errors, client/server validation, submit states, no lost input; when the spec needs a form on a page.
+- **build-page** — Build one Next.js page — App Router, Server Components first, accessible forms, loading/error states; when the spec calls for a new page or screen.
+- **cache-layer** — Build the in-code caching layer — keys, reads/writes, invalidation — so caching never leaks into every function; when a service reads the same data twice.
+- **cache-setup** — Set up caching so repeated reads stop hitting the database — cache store, connection, TTL policy; when the spec needs a cache.
+- **canary-deploy** — Release a new version to a small traffic share first, let its own signals decide whether it spreads — the shares, the bake window, the stop line; when a release reaches users, a bad one hurting few.
+- **capacity-plan** — Size the team's capacity per sprint — people, hours, focus — against the planned load, so a sprint holds what fits; before every sprint-plan, and whenever the team changes.
+- **changelog** — Write one release's changelog entry — what changed, what broke, what to do; when a release is cut.
+- **changelog-scan** — Read release notes/changelog, current to target versions — breaking changes, deprecations, migration notes — list what the upgrade must handle; before any version moves.
+- **chaos-test** — Inject a real failure into a live system and prove it survives — killed database, slow dependency, lost disk — hypothesis written, recovery measured; when a service must prove resilient, not assumed so.
+- **charts-ui** — Build one dashboard chart — the right type, accessible data-table fallback, loading/empty states, responsive sizing, no lying chart; when a dashboard needs one.
+- **ci-setup** — Define the CI pipeline for a project — the steps every change must pass, in order — prove the same steps run green locally; when a project has no pipeline or it needs to change.
+- **clickable-prototype** — Build an interactive prototype — fake navigation, stub data, a stranger clicking through end to end, no backend; when a flow must be proved with real clicks before it is built.
+- **client-routing** — Define one web app's client routing — route map, guards, redirects, 404 handling, scroll restoration, loading boundaries; when the spec needs its routes.
+- **code-review** — Review a change before merge — scope, correctness, security basics, readability, coverage, findings by severity, APPROVED / NEEDS CHANGES verdict; on every change.
+- **compare-options** — Compare two or more approaches for one decision — stack, library, shape — on pre-agreed criteria, record decision, reversal cost; when a choice is contested or costly to reverse.
+- **compatibility-scan** — Check one candidate against the project's stack, versions, platforms — version matrix, conflicts, required changes — before adoption; whenever a new library, tool, service is proposed.
+- **competitor-watch** — Watch the competitors that matter — what they ship, charge, where they are weak — and report what it means for this product; on a schedule, not when a rival surprises you.
+- **compliance-check** — Check a feature against its rules — privacy, data handling, project baselines; when a feature touches personal data or a regulated flow.
+- **component-library** — Build/maintain the shared component library — its components, versioning, docs with examples, deprecation rule — so every page imports from it; when a project needs one shared source, not copies per page.
+- **config-review** — Review env/config changes in one change — required values, defaults, per-environment behaviour, secrets never committed; when a change touches .env, config, or flags.
+- **connection-pool** — Set up the database connection pool — size, timeouts, failure — so the service reuses connections instead of opening one per request; when the service talks to the database.
+- **context-measure** — Measure context a run or skill used — record per run, report top users, flag over-budget use; after every golden run and when a run's cost is in question.
+- **context-pack** — Build one run's context pack — summarise its files into the pack format within a token budget, pin what matters, file the rest; when a run drowns in context or starts a long job.
+- **context-pin** — Decide what stays pinned in a run — decisions, contracts, test results — and record the pin list; before a pack is built, whenever a run must not lose one.
+- **context-prune** — Prune a context pack or bloated skill — drop exploration output, keep pinned items intact, record the prune with reason and date; on a schedule and before every long run.
+- **context-retrieve** — Retrieve exploration output on demand — find the one item a later step asks for, load only it, never the whole cabinet; whenever a run needs something filed.
+- **contract-test** — Test an API against its written contract — request/response shapes, status codes, breaking-change detection; when an endpoint changes.
+- **contribution-guide** — Write a project's contribution guide — setup, branch rules, tests, review, conduct — so a stranger can land a first change; when it opens to contributors.
+- **cost-audit-ai** — Audit what AI features cost — per feature, per call, per user — and find spend that buys nothing; when the AI bill grows or before a feature scales.
+- **cost-monitor** — Watch a service's running cost — compute, storage, traffic, third-party calls — against the project budget; every month and whenever a bill surprises.
+- **cost-scan** — Research one option's cost — tokens, time, money, maintenance — with numbers, conditions, so the decision weighs the real cost; when a choice has a price the spec must carry.
+- **coverage-gate** — Enforce coverage thresholds in CI — lines, branches, functions, per module/overall, red build below the bar; when coverage must be a rule, not a hoped-for number.
+- **cron-job** — Add one scheduled job — schedule, idempotency, failure handling — so recurring work runs on time, never twice; when work must run on a schedule.
+- **crud-module** — Build one CRUD module module-wise — route, service, repository, schema, test on Next.js + Node with PostgreSQL; when the spec needs create/read/update/delete.
+- **css-architecture** — Decide one project's CSS organisation — naming, layers, Tailwind-vs-modules, where global styles live, what is never inlined; when a project needs its CSS organised before styles grow.
+- **cut-scope** — Shrink a scope to fit a fixed time or budget box without cutting the question it must answer; when the box is fixed and the scope no longer fits.
+- **dark-mode** — Implement the light/dark switch for one app — theme tokens for both modes, system default, persisted override, no flash on load; when the spec needs dark mode.
+- **data-anonymise** — Anonymise/pseudonymise personal data for non-production use — what is replaced, what stays consistent, proof no real person remains; before personal data leaves production for testing, demos, analysis.
+- **data-dictionary** — Write and keep one project's data dictionary — every table and field, meaning, owner, what it must never hold; when a project gains a table or a field changes meaning.
+- **data-export** — Extract data from the database for a named use — format, scope, counts, personal data handled; when someone entitled to the data needs a file.
+- **data-fetching** — Wire data fetching for one page or feature — loading/error/retry, stale-while-revalidate, dedup, cache keys, no fetch in render; when a page or feature needs server data.
+- **data-import** — Load real external data into the database once — format, mapping, validation, counts reconciled; when outside data must land in the tables.
+- **data-partition** — Partition one large table — partition key, boundary rule, query pruning, the migration splitting it, PostgreSQL; when one table outgrows a single layout, its queries only touch part of it.
+- **data-quality** — Check one dataset's rules — completeness, uniqueness, ranges, referential integrity — reporting failures; when it must be trusted before use, reporting, or loading downstream.
+- **data-retention** — Set one dataset's retention rule — how long rows live, when archived or deleted, proof the deletion ran; when a dataset gains a lifetime rule, and on review after that.
+- **data-table** — Build one data table — sortable columns, filters, pagination, row selection, empty state, accessible headers; when the spec calls for a sortable, filterable, pageable list.
+- **database-test** — Test the data layer — migrations on a copy, transactions and rollbacks, repositories against a real database; when a change touches schema, query, or money between rows.
+- **dead-code-review** — Find code nothing calls and remove it safely — reachability proven, tests green, deletion recorded; when a module is suspected of carrying dead code, and on a schedule.
+- **deep-links** — Wire deep and universal links — every link lands on the right screen, right parameters, or a named fallback; when anything outside the app must open one inside.
+- **demo-prototype** — Demo a prototype to stakeholders — the script, what is shown, what is not promised — leave a record of decisions, open questions; when a prototype is ready to show outsiders.
+- **dependency-audit** — Audit a project's dependencies — vulnerable, unpinned versions, unused packages; when dependencies change, before every release.
+- **dependency-map** — Record what blocks what — task on task/decision/outside world — so the build order is real, no task waits on a surprise; whenever a plan has more than a few tasks, before a sprint is filled.
+- **dependency-review** — Review dependency changes — new packages, version bumps, lockfile drift — before merge; when a pull request touches package.json, lockfile, or dependencies.
+- **dependency-scan** — Evaluate one candidate dependency before adopting — size, transitive dependencies, maintenance, licence — and say whether it earns its place; before a new package is added.
+- **deploy** — Run one deploy from the reviewed change — production build, migrations, traffic switch, live check proving it worked; when a reviewed change is ready to ship.
+- **deploy-checklist** — Write and run the deploy checklist for one service — ordered steps, a gate at each step; before every deploy, when its steps change.
+- **deploy-verification** — Prove a deploy worked on the live service — health, surface, the one metric that says the new version is doing its job; after every deploy and rollback.
+- **design-review** — Review one design before it is built — completeness, states, flows, component coverage — so the build starts gap-free; when a design is ready, before code is written from it.
+- **design-system** — Define the design system — colour/type/spacing/radius tokens, component rules, usage docs, versioning — the source of truth every page follows; when a project needs one shared visual language before pages diverge.
+- **design-to-code** — Translate an approved design into working code — map every element to components, flag missing components, match spacing, type, colour; when an approved design is ready to build.
+- **disaster-recovery** — Write and rehearse a disaster recovery plan — what counts as one, how the service comes back, in what order; before the service matters, then on schedule.
+- **discovery** — Learn the problem before fixing the goal — who hurts, how it hurts, what was tried, what is unknown; when the goal is vague, users unclear, or a solution is proposed for an undescribed problem.
+- **django-orm** — Build one Django ORM feature — app, models, migration, fast queries with select_related/prefetch_related, no N+1, tests, admin where it helps; when the spec calls for Django reads or writes.
+- **doc-review** — Review one document for accuracy — stale claims, dead links, wrong commands, missing steps — findings by severity; before a doc ships, whenever one is suspected of lying.
+- **doc-structure** — Design a project's doc structure — what docs exist, where each lives, what each answers — before any is written; when a project has no docs yet or its docs are a maze.
+- **doc-sync** — Keep project docs in sync with code — find every doc the change made stale, fix it in the same step; on every change moving behaviour, names, or commands.
+- **docker-setup** — Write the container definition for one service — image, build, compose file — proving image builds, service answers health in it; when a service must ship as one.
+- **docs-check** — Check current official docs for a library, API, or pattern — version-checked at build time — record what the spec may cite, what docs left unanswered; for every unfamiliar item the spec will cite.
+- **docs-gap** — Record what docs left unanswered as open questions — owners, dates, never guesses — and track each gap until answered or the spec changes; whenever a docs check finds silence.
+- **dto-design** — Design data objects crossing a boundary — shape, validation, mapping — so layers never share internals; when data moves between layers or services.
+- **e2e-test** — Write an end-to-end test for one user journey — seeded data, stable selectors, real app, no flaky waits; when a journey must be proven from the user side.
+- **email-integrate** — Integrate one email provider — sending, templates, bounces — so mail reaches the inbox, failures visible; when a product first sends email or mail stops.
+- **email-setup** — Set up the project's email sending — templates, sending service, bounce handling — so mail is reliable, failures visible; when the spec calls for the product sending email.
+- **encryption-audit** — Audit encryption — transit, rest, key management, algorithms; when sensitive data is stored or sent.
+- **env-audit** — Audit the environment values a project needs — required, set, missing, and what must never be committed; before every deploy and whenever a variable is added or changed.
+- **error-handling** — Define one API's error shape — error codes, mapping from failures, response — so every failure is answered the same way; when an endpoint can fail.
+- **error-handling-review** — Review error paths in one change — every failure answered, nothing swallowed, no leak, an actionable message; when a change adds or moves error handling, before it ships.
+- **error-states** — Build every failure state for one page or feature — no connection, server error, empty data, permission denied, each with an actionable message and retry; when a page or feature can fail for a user.
+- **estimate** — Size a spec in writing — size per milestone, uncertainty on each, what would move it; when someone asks a job's size before committing, and never from memory alone.
+- **etl-pipeline** — Build one repeatable extract-transform-load pipeline — source, transform, load, schedule, failure handling; when the same data moves on a schedule, not once.
+- **eval-set** — Write an eval set proving a feature — questions or cases with expected answers and a pass bar, before it is built; when an AI feature, RAG system, or prompt must be judged.
+- **event-handler** — Handle one internal domain event — trigger, handler, failure — so one change causes the next step without coupling; when a change must cause another step inside the system.
+- **evidence-pack** — Assemble the spec's citation pack — an entry per claim, source URL, version, date — keep it true as research changes; at the end of every research run, before the spec is written.
+- **example-scan** — Find and vet official examples and starter code for one library — check each runs on the cited version, proves its claims — before a pattern is copied; whenever a build starts from one.
+- **experiment** — Run a controlled experiment on a prototype — control vs variant, measured, decided, result recorded; whenever a prototype is judged by what users do, not what they say.
+- **experiment-design** — Design one experiment before it runs — hypothesis, measurement, decision; when a change is judged by its result, not its proposer.
+- **fastapi-setup** — Set up one FastAPI service — layout, routers, Pydantic schemas, dependencies, error shape, health endpoint, test-client test; when the spec calls for a new FastAPI service or feature.
+- **feasibility** — Test whether a goal is buildable — technical, data, access, cost, time — return go/no-go, naming the blocking question; before a goal is estimated or planned, whenever it might not be buildable.
+- **feature-flag** — Ship behaviour behind a flag so it can be switched on, rolled out, killed deploy-free — flag, audiences, removal date; when behaviour must reach users gradually or switch off fast.
+- **feedback-loop** — Build the loop turning user feedback into decisions — collect, sort, act, report back; when feedback piles up unread or decisions ignore it.
+- **file-upload** — Add one file upload — size/type limits, validation, safe storage, a bad-file test on Next.js + Node with PostgreSQL; when the spec needs a user file upload.
+- **flaky-fix** — Triage, quarantine, and fix flickering tests — classify the cause, prove the fix by rerunning, keep the suite trusted; when a test flickers or the team stops trusting CI.
+- **flutter-setup** — Build one Flutter screen with a test — widgets, state, navigation, data fetching; when the spec needs a screen in Flutter.
+- **font-setup** — Set up one project's webfonts — font choice, loading strategy, no invisible text or unstyled-text flash, matching fallbacks, subsetting where needed; when a project needs fonts chosen, loaded well.
+- **form-validation** — Wire client-side validation for one form — rules per field, validate-as-you-type/on-submit, errors beside the field, server errors mapped back, never losing input; when a form must catch bad input pre-submit.
+- **funnel-analysis** — Analyse one funnel from the numbers — where users enter, leave, and what moves them; when a number stalls and nobody knows where it leaks.
+- **glossary-writer** — Write a project's glossary so the team stops arguing about words — terms, meanings, what they are not; when a project's vocabulary grows.
+- **go-cli** — Build one Go command-line tool with a test — commands, flags, exit codes, output; when the spec needs a CLI tool in Go.
+- **go-concurrency** — Add concurrency to one Go feature — goroutines, channels, context cancellation, errgroup, worker pools, race detector; when a feature must work in parallel or handle many at once.
+- **go-services** — Build one stdlib-first Go HTTP service — module layout, handler, middleware, config, graceful shutdown, health endpoint, test; when the spec calls for a new Go service or a new feature in one.
+- **graphql-api** — Build one GraphQL API — schema, resolvers, error shape — so clients ask for exactly the fields they need; when the spec needs GraphQL over REST.
+- **guardrails** — Design runtime guardrails for an AI feature — forbidden inputs, forbidden outputs, what happens when one trips; when an AI feature ships to real users.
+- **handover-doc** — Write the handover doc — what it is, where things live, what is fragile, unfinished — so a new maintainer takes over in one read; when ownership changes or a project pauses.
+- **health-check** — Define and run the health check for one service — endpoint, dependency checks, what healthy means; after every deploy and when a service feels wrong.
+- **i18n-ready** — Make one page or feature translation-ready — strings out of code, locale routing, date/number/currency formats, RTL readiness — no hard-coded copy; when a page or feature must ship multilingual.
+- **image-optimise** — Optimise images on one page or feature — built-in image component, responsive sizes, lazy loading below-fold, modern formats, no layout shift; when a page's images are slow, heavy, shifting.
+- **incident-comms** — Run incident communication — who is told what, when, through which channel; the moment an incident is declared.
+- **incident-plan** — Write the incident response plan — severities, detection, containment, recovery, review; before a feature ships, after every incident review.
+- **incident-response** — Run incident response — detect, contain, eradicate, recover, learn; the moment an incident is declared.
+- **index-audit** — Audit one database's indexes against real queries — missing, unused, duplicate; when a table grows slow, write costs climb, or before a release.
+- **input-validation-audit** — Audit input validation at every boundary — injection, traversal, oversize, wrong types; on every change adding an input.
+- **instinct-create** — Propose one small behaviour rule learned from a correction — an instinct — as a pending file to approve, edit, delete; when the same correction has happened more than once.
+- **instinct-prune** — Review approved instincts on a schedule — remove the stale, duplicated, superseded — user approves each removal; when the project changes, or monthly.
+- **instinct-review** — Review the studio's proposed instincts — check evidence, scope, guardrails — record the user's approve/edit/reject; whenever instincts are pending, or before a release.
+- **integration-test** — Test across module boundaries — service, repository, route on a real test database; when layers must work together, not just alone.
+- **keyboard-navigation** — Implement keyboard support for one page or feature — tab order, roving tabindex where it fits, shortcut hints, focus never lost, escape closes overlays; when a page or feature must work mouseless.
+- **kickoff** — Align the people before work starts — roles, cadence, comms, decisions needed first; once approved, before the first task.
+- **kubernetes-setup** — Write one service's Kubernetes manifests — deployment, service, config — resource limits, health probes, rollback-capable rollout; when a service moves to a cluster or manifests change.
+- **landing-optimise** — Improve one landing page, measured by conversion, not opinion — what it promises, proves, asks; when traffic brings few signups.
+- **laravel-queues** — Add one Laravel queue job the standard way — job, retry policy, idempotency, visible failures — with a test; when the spec needs background work in Laravel.
+- **laravel-setup** — Set up one Laravel feature with a test — routes, controller, service, models, migration; when the spec needs a Laravel feature.
+- **launch-checklist** — Write and run the launch checklist for one release so nothing ships half-ready — steps in order, gates, sign-off; before every launch.
+- **licence-audit** — Audit licences — dependency, project, content licences; when dependencies change, before every release.
+- **license-check** — Compare candidate licences before adopting — what each allows, forbids, requires — against the project licence policy; when choosing between options, before adding a dependency.
+- **llm-caching** — Cache what the model already said — exact and near matches — so repeats cost nothing and answer instantly; when the same prompts keep coming back.
+- **llm-endpoint** — Build an LLM feature's HTTP endpoint — validation, timeouts, retries that never duplicate, a UI-trusted response; when an LLM feature needs a server side.
+- **llm-feature** — Design one LLM-powered feature — prompt, evals, guardrails before any code; when the spec needs a language-model feature.
+- **llm-streaming** — Stream a model's tokens to the UI as they arrive — partial rendering, working stop, final answer still validated; when the user must watch the answer form.
+- **load-test** — Load-test one service — traffic shape, limits it must hold, breaking point; before a launch, after a scaling change, when slowness is suspected.
+- **loading-states** — Build loading states for one page or feature — layout-matching skeletons, spinners where skeletons cannot fit, progressive loading, no layout shift on landing; when a page or feature loads data users wait for.
+- **logging-review** — Review the logs one change adds before it ships — what is logged, what must never be logged, levels, request id; when a change touches logging.
+- **logging-setup** — Set up structured logging for one service — what is logged, level, shape, destination; when a service starts and whenever debugging means guessing.
+- **maps-integrate** — Integrate one maps provider — geocoding, places, map display — keys kept secret, usage inside its limits; when a product needs places, addresses, or a map.
+- **mcp-audit** — Audit MCP server configs — what each server can do, can reach, what secrets it holds; when an MCP server changes and before every release.
+- **memory-search** — Search Peak Memory first — ranked sessions, project facts, approved instincts — so no mistake repeats; at the start of any plan or build, whenever a decision is about to be remade.
+- **middleware** — Build one middleware — before and after the handler, its order, its failure — so shared work lives in one place; when every request needs the same step.
+- **migration** — Write one safe database migration — forward-only, re-runnable where possible, rollback note, tested on a copy on PostgreSQL; when an approved design must change the schema.
+- **migration-guide** — Write the migration guide — steps in order, breaking changes, rollback — so the upgrade works first try; whenever a release breaks compatibility or a system is replaced.
+- **migration-review** — Review a schema migration before it runs — backwards compatibility, data volume, locking, rollback — before production; when a migration is written, before it applies anywhere important.
+- **milestone-plan** — Define one milestone — date, exit criteria, what is in and out, what it depends on; when a roadmap theme needs a checkpoint the team can aim at.
+- **mobile-accessibility** — Make the app usable by everyone — screen-reader labels, low-vision contrast, text surviving enlargement; when a screen ships, not after.
+- **mobile-api-client** — Build the app's API client once so screens never touch the network — auth, retries, timeouts, offline queue; when the app calls an API.
+- **mobile-error-states** — Design every on-screen failure — no connection, server error, empty data, crash — with a retry the user can reach; when a screen gains a failure mode.
+- **mobile-forms** — Build a form the phone way — live validation, right keyboard, errors that explain the fix; when a screen collects input.
+- **mobile-nav** — Draw the app's navigation map — every screen, route, back behaviour, deep-link entry; when screens or flows change.
+- **mobile-notifications** — Handle in-app notifications — local reminders, badges, grouping, quiet hours — so the app speaks once, clearly, then stops; when the app reminds the user itself.
+- **mobile-performance** — Make the app fast on a slow phone — startup, list scrolling, memory, battery, measured on-device; when the app feels slow or before a release.
+- **mobile-screen** — Build one mobile screen in the mobile stack — layout, state, data fetching, test; when the spec needs a screen in the app.
+- **mobile-state** — Decide where state lives in the app and wire it once — local, server, what survives a restart; when a screen needs state that outlives it.
+- **mobile-testing** — Test the app as it will be used — unit tests for logic, widget tests for screens, device-only checks; when a mobile feature must be proven.
+- **mobile-theming** — Build the app's theme once so a fix lands everywhere — tokens for colour, type, spacing, dark mode; when the app gains a second screen or dark mode.
+- **mock-strategy** — Decide which test double goes where — mock, stub, fake, spy — and where the boundary sits; when doubles are unclear, leaky, or hiding real behaviour.
+- **modal-dialog** — Build one modal or dialog flow — focus trap, escape to close, return focus, backdrop, confirm vs cancel, accessible labels; when the spec calls for one dialog doing one job.
+- **model-compare** — Compare models on one eval set — quality, cost, latency side by side — so the choice is a number, not a preference; when a feature needs a model or questions the current one.
+- **model-fallback** — Design what happens when the model fails — fallback chain, degraded answer, when a human is called; when an AI feature must keep working without its model.
+- **monitoring-setup** — Set up monitoring for one service — what is measured, what alerts, who wakes; when a service ships, before it matters.
+- **multi-tenant-data** — Design multi-tenant data isolation — tenant key, query scoping, what tenants must never see on PostgreSQL; when several tenants share its tables.
+- **mutation-test** — Prove tests can catch faults — seed small mutations in the code, check the suite kills each — a mutation score, not a coverage number; when passing tests must prove able to fail.
+- **mvp-scope** — Define the minimum viable slice — smallest set proving value to a real user; when a prototype needs a floor before building.
+- **navigation** — Build a web app's navigation — sidebar, topbar, breadcrumbs, tabs, active state, collapsed state, keyboard-reachable; when the spec calls for a web app's navigation.
+- **nextjs-app-router** — Build one App Router route or page group — route, layout, loading/error states, Server Component fetching, metadata, caching/revalidation, test; when the spec calls for a new route or related pages.
+- **nextjs-testing** — Add tests for one Next.js page/route handler — what to test, setup, mock data fetching, not the framework, loading/error/empty states, a11y assertions; when a page or route handler needs tests.
+- **nextjs-upgrade** — Move one Next.js app to a newer version, prove nothing changed — changelog read, codemods, breaking fixes, green build; when the version is behind, a security fix needs one, or a feature needs new capability.
+- **node-api-patterns** — Set one Node API service's recurring patterns — layout, router/middleware, shared error shape, request validation, health endpoint; when a new Node service starts or an existing one needs consistency.
+- **node-queues** — Add one BullMQ job to a Node service — job definition, queue, retry/backoff, idempotency, failure visibility; when a request must hand slow work to a worker, not inline.
+- **oauth-integrate** — Integrate one OAuth provider — login, scopes, token storage, refresh — so users sign in safely and tokens never leak; when a product adds third-party sign-in.
+- **offline-sync** — Make the app work without a connection — visible queue, sync that drains it, conflict rule set in advance; when it must work offline.
+- **on-call-handover** — Hand over on-call cleanly — what is running, fragile, already broken, who to wake; at every rotation and before any holiday.
+- **onboarding-flow** — Design or fix one onboarding flow — steps from signup to first success — so a new user reaches value before leaving; when signups stall before activation.
+- **pagination** — Define list endpoints' pagination contract — page or cursor, page size, total — so clients page results without missing/repeating rows; when a list endpoint returns multiple pages.
+- **pattern-scan** — Find the idiomatic pattern for one problem — from official docs and examples — before inventing your own shape; when a feature needs a pattern new to the studio.
+- **payment-integrate** — Integrate one payment provider — charges, refunds, webhooks, failure handling — money handled safely, testably; when a product first takes payment or switches provider.
+- **pentest-prep** — Prepare a feature for a penetration test — scope, accounts, data rules, findings process; before an external test.
+- **pentest-run** — Run a feature's executable pentest — boot its server, scripted black-box checks on auth, ownership, input safety, headers, cookies, pass/fail per check; after pentest-prep wrote the pack, never a substitute for an external one.
+- **performance-review** — Review a change against the performance budget — page, API, query timings, profiling, concrete fixes; when a change could slow things.
+- **performance-test** — Assert single-request latency and resource budgets in tests — one request, one budget, failing CI on a slip; when a request must stay fast and its budget proven each change.
+- **permission-audit** — Audit permissions end to end — workflow, plugin, MCP server scopes, file modes, service accounts; when permissions change, before every release.
+- **poc-to-production** — Promote a proof of concept to production safely, or kill it; whenever a PoC is proposed as the real thing.
+- **postmortem** — Write the postmortem after an incident — what happened, why, what stops it happening again; days after every incident, never during it.
+- **pricing-page** — Build or fix one pricing page — plans, prices, what each plan includes — so buyers choose without asking; when pricing changes or buyers keep asking what is included.
+- **privacy-audit** — Audit data handling — collection, flow, storage, retention, deletion; when a feature touches personal data.
+- **project-brief** — Turn a goal into a one-page brief — one round of questions first, then write design/project-brief.md; after start, or when a goal needs pinning down.
+- **project-memory** — Keep the project's durable memory true — add, correct, or remove facts in facts.md with reasons and dates; when a decision changes, a convention is set, or a fact is wrong.
+- **prompt-design** — Write a reliable prompt — instructions, examples, output shape, failure cases tested; when an LLM feature needs its prompt.
+- **prompt-injection-review** — Review agent, skill, and command files for prompt-injection surface — hidden instructions, untrusted content as instruction, scope creep; on every new file.
+- **prompt-versioning** — Version every prompt like code — registry, change log, working rollback — so a prompt change can be compared, reverted, blamed; when a prompt changes.
+- **property-test** — Prove a property holds for all generated inputs — invariants over hundreds of random cases, failing case shrunk smallest; when an example test passes but its rule is unproven.
+- **prototype** — Build the smallest working thing that answers one question and can be touched, meant to be thrown away; when an idea must be felt before the team commits.
+- **prototype-measure** — Measure whether a prototype answered its question — criteria before the build, evidence during it, verdict after — judged on its question, not its looks; when a prototype is done, its answer needing proof.
+- **prototype-review** — Review a prototype against its build question, give the verdict — KEEP, KILL, or EXTEND — so it never drifts into a product by accident; when a prototype is finished and the team must decide its fate.
+- **push-setup** — Set up push notifications — permission at the right moment, tokens stored and refreshed, topics and deep links wired; when the app must reach the user while closed.
+- **query-optimise** — Make one slow query fast with evidence — measure, fix, measure again; when a query is slow in production or holds up a page, report, or job.
+- **query-plan** — Read one query's EXPLAIN ANALYZE plan, say where its time goes — scan type, join order, rows estimated vs actual, PostgreSQL bottleneck; when a query is slow, before anyone fixes it.
+- **queue-setup** — Add one queued background job — definition, retry policy, failure visibility, idempotency note on Node with PostgreSQL; when the spec calls for post-request work.
+- **rag-chunking** — Split documents into retrievable chunks — small enough for relevance, large enough to make sense, headings as context; when the RAG index is built or rebuilt.
+- **rag-retrieval** — Tune how the RAG system finds answers — chunk count, ranking, what happens when nothing is relevant; when evals say the right chunk never comes back.
+- **rag-setup** — Set up retrieval-augmented generation — documents in, grounded answers out — chunking, index, evals proving answers come from docs; when the model must answer from your documents, not memory.
+- **rate-limit** — Add rate limiting to one API — the limit, the key, the response when exceeded — so one client cannot crowd out the rest; when the spec needs a limit on calls.
+- **rbac-setup** — Add role-based access control — roles, permissions, per-route checks — so a signed-in user only does what its role allows; when the spec calls for roles beyond plain sign-in.
+- **react-native-setup** — Build one React Native screen with a test — screen, navigation, state, data fetching; when the spec needs a React Native screen.
+- **react-patterns** — Build one React feature with a test — components, hooks, state, data fetching; when the spec needs a feature in React.
+- **readme** — Write or refresh a project's README — what it is, how to run and test it — from repo truth, not memory; when a project starts and whenever it stops being true.
+- **realtime-setup** — Set up realtime updates so clients see changes live — channels, presence, scale limits; when the spec needs live updates.
+- **refactor** — Refactor one module safely — tests green before and after, small behaviour-preserving moves; when a module is hard to read, test, extend.
+- **regression-test** — Own the regression suite guarding every fixed bug — one guard test per bug, named for it, run on every change; when a fixed bug must never return.
+- **release** — Prepare a release — release checklist, changelog entry and PR description, version bump, rollout and rollback noted; when a reviewed, tested change is ready to ship.
+- **release-notes-writer** — Write one release's notes in plain language — what is new, fixed, and what to watch; when a release ships.
+- **release-rollout** — Roll a release out in stages — order, traffic share, the signal starting the next; when a release reaches users and the rollout needs to change.
+- **remember** — Record one durable fact — decision, convention, lesson — into Peak Memory so the studio does not learn it twice; whenever a decision is made or a mistake is found.
+- **replication-setup** — Set up read replicas for one database — what replicates, read routing, lag, failover on PostgreSQL; when read load outgrows the primary or reads must survive it.
+- **repository-pattern** — Build one repository so services never touch the database directly — queries, mapping, boundary; when a service needs centralised data access.
+- **request-validation** — Validate one request's input so bad input never reaches it — shape, types, rejection; when an endpoint accepts input.
+- **research-first** — Research first, code second — decide what the plan must check before the spec cites it, write the brief, assemble the citation pack; whenever the plan touches an unused library, API, pattern.
+- **responsive-fix** — Find and fix a responsive/layout break — reproduce at the failing width, fix the layout, not a device hack, verify at mobile, tablet, desktop; when a page or component breaks at some width.
+- **restore-runbook** — Restore project data from a backup — pick the copy, restore it somewhere safe, prove it, cut over; when data is lost or corrupted, or a backup must be proven.
+- **retention-plan** — Write the retention plan from the numbers — who leaves, when, what brings them back; when users sign up once and never return.
+- **review-response** — Answer review findings as the author — fix what is right, push back with a reason, re-request review clean; when a review comes back NEEDS CHANGES.
+- **risk-register** — Keep the living list of what could go wrong — each risk with likelihood, impact, owner, mitigation, trigger; from the first plan, every status update, never found twice.
+- **roadmap** — Sequence work beyond the current milestone — themes in order, dependencies, what changes the order; when the next milestone is clear but the ones after are not.
+- **rollback-plan** — Write one deploy's rollback plan — how the last good version returns, in what order, how the service is proven working; before every deploy and the moment one fails.
+- **root-cause** — Find a recurring failure's root cause — evidence, five-whys, fix at the cause, a guard against silent return; when a failure keeps coming back.
+- **runbook** — Write a runbook for one operation — steps in order, checks, what to do when a step fails — so anyone can run it at 3am; when an operation is repeated or risky.
+- **rust-services** — Build one Rust service with a test — modules, handlers, error shape, graceful shutdown; when the spec needs a service in Rust.
+- **schema-design** — Design one feature's data model — entities, fields, relations, indexes, what not to store on PostgreSQL; when a spec needs a data model first.
+- **schema-review** — Review a proposed schema change pre-application — correctness, backwards compatibility, migration need, index impact, PostgreSQL; when a schema design or migration is proposed, before it runs.
+- **search-integrate** — Integrate one search provider or engine — indexing, querying, ranking — so users find what exists, not what doesn't; when search is a database LIKE or returns nothing useful.
+- **search-setup** — Build the project's own search — index, query, ranking — so users find records by text instead of exact ids; when the spec calls for search over the project's own data.
+- **secrets-audit** — Sweep a repo or change for secrets — keys, tokens, passwords in code, logs, tests, config and history; on every change, before every release.
+- **secrets-rotation** — Rotate a secret safely — new value in, old value out, no downtime, no secret ever written down; on a schedule and the moment one is exposed.
+- **security-review** — Review one change for security — auth, input validation, secrets, dependencies, error leakage, blocking findings; on changes touching auth, secrets, user data.
+- **seed-data** — Seed a database with fixed demo/test rows — realistic, repeatable, idempotent, never real user data; when a fresh environment needs dev, demo, or test data.
+- **seo-audit** — Audit one site's search visibility — what ranks, what is invisible, what to fix first — with the site's own evidence; when traffic stalls or before a launch.
+- **seo-page** — Implement on-page SEO for one page — title, meta, canonical, Open Graph, structured data, headings, links — verified live; when a page is ready to be found and shared.
+- **service-layer** — Build a service layer — business rules, transaction boundary, repository calls — so routes stay thin, rules live in one place; when a feature has rules above the data layer.
+- **session-audit** — Audit sessions, cookies, tokens — expiry, rotation, fixation, storage, logout; when login or session flows change.
+- **session-handover** — Write the next session's handover — goal, state, next steps, open risks — so work picks up in one read; when a session ends unfinished, or before a long pause.
+- **session-summary** — Write the end-of-session summary — goal, decisions, files changed, tests, open risks — into Peak Memory so the next session starts from it; at the end of every session.
+- **shield-scan** — Run PeakShield on the studio or a project, triage findings, drive each to a fix or written exception; before every release, whenever a change touches trust.
+- **smoke-check** — Check a change or deploy at the surface — health endpoint, main pages load, login works, no console errors; after every change and deploy.
+- **snapshot-test** — Catch output-shape drift — snapshot serialised output, DOM, API responses, rendered text — failing on unreviewed shape changes; when a change must prove it did not silently reshape output.
+- **soft-delete** — Implement soft-delete for a table — flag, query rules hiding deleted rows, restore path, real delete, PostgreSQL; when a feature needs an undo window, not a permanent delete.
+- **source-verify** — Verify one claim against its source — find the source, check the claim matches word for word, mark verified/unverified; whenever a spec, doc, or plan states something unchecked.
+- **spec-writer** — Turn an approved brief into a buildable spec — data model, API contract, tasks, risks, done-checklist; after approval, before any building starts.
+- **spike** — Run a timeboxed investigation ending in a written answer, never production code; whenever a plan cannot commit until one unknown is settled.
+- **sprint-plan** — Fill one fixed-length sprint from the groomed backlog within capacity — in, waiting, the done line; when the team works in fixed-length sprints.
+- **sprint-retro** — Look back at a sprint's end — what worked, what did not, one or two concrete improvements with owners; at the end of every sprint, never a status meeting.
+- **sprint-status** — Report where the sprint stands — done, in flight, blocked, next — every claim citing its task or milestone; when someone asks for status, or on a schedule during the sprint.
+- **stakeholder-map** — Name every stakeholder — role, interest, influence, what they decide, how they are kept informed; before the first decision, and whenever a new voice appears.
+- **start** — Guided onboarding for a new project — ask goal, stack, constraints, then create the project brief; when starting something new, or on \"make me a project\".
+- **state-setup** — Set up state for one feature — server vs client state, caching, no duplicated server data locally; when a feature needs data fetched, cached, shared.
+- **storage-integrate** — Integrate one object storage provider — uploads, downloads, access rules — so files stay safe and reach only the allowed; when a product stores user files.
+- **store-listing** — Write the store listing — screenshots showing the real app, copy saying what it does, the privacy answers the store asks for; when the app is about to be listed.
+- **stub-api** — Build a fake API/data layer so a prototype runs standalone on static data or an in-memory store behind the real contract, testable before the real API; whenever a prototype needs data, the real API not yet built.
+- **studio-help** — Show what DevPeak can do — every skill, agent, rule grouped by job, and what to do next; when asked what the studio offers or where to start.
+- **success-criteria** — Make the goal measurable — three to five criteria, each with number, measurement, deadline; before the brief is approved, so done is a measurement.
+- **supply-chain-audit** — Audit the supply chain — lockfiles, sources, provenance, build integrity; when the build changes, before every release.
+- **supply-chain-sign** — Sign and verify the shipped content — write the hash manifest over all skill/example files, verify the tree before a release; when a release is cut or content changes.
+- **support-docs** — Write the support content for a product from questions users actually ask — FAQ and support page; when tickets repeat the same questions.
+- **task-breakdown** — Split a milestone into one-job tasks in build order — inputs, outputs, done-checklist each; when the plan exists and the next run needs tasks.
+- **tdd** — Build one behaviour test-first — failing test first, minimal code to green, then refactor; for new behaviour or a bug fixed with a test.
+- **tech-debt** — Keep the register of known shortcuts — what was cut, its weekly cost, what to pay down first; when a shortcut is taken, on a schedule, before a sprint fills.
+- **test-data** — Design each test's data — fixtures, factories, small named independent rows, so a test fails for its own reason; when a test needs data, or tests fail for each other's rows.
+- **test-isolation** — Keep every test isolated — fresh state per test, no shared rows or files, parallel-safe; when tests pass alone but fail together, or cannot run in parallel.
+- **test-review** — Review test code itself — assertions, mocks, whether the tests cover the change they guard; when a change's tests need judging on merit, before merge.
+- **theme-setup** — Set up the project theme — colour, type, spacing tokens, light theme as base — so every page reads the tokens, nothing hard-codes colour; when a project starts, needing one theme first.
+- **threat-model** — Model threats for one feature — assets, actors, entry points, mitigations, residual risk accepted; before a build touching auth, money, secrets, user data.
+- **toast-notifications** — Build the in-app toast/feedback system — success, error, info toasts, auto-dismiss/manual close, stacked, screen-reader announcements, never blocking; when the app must tell the user what happened.
+- **tutorial-writer** — Write one tutorial — goal, prerequisites, steps, finished result — so the reader ends with something working; when a feature or workflow needs teaching.
+- **ui-review** — Review one screen against its design, copy, states — spacing, wording, empty, loading, error — before it ships; when a built screen needs judging as a user sees it.
+- **unit-test** — Write unit tests for one module — behaviour over implementation, edges, error cases, tests that can fail; when a module needs tests or they are too weak.
+- **upgrade-scan** — Research the upgrade path between two versions — breaking changes, codemods, step order, rollback — and write the plan the upgrade will follow; before any version moves.
+- **uptime-slo** — Set and watch one service's uptime target — the number, what it allows, what happens when it is spent; when a service ships or its target changes.
+- **user-guide** — Write the user guide for one feature — what it does, how to use it step by step, the common mistakes — for the user, not the builder; when a feature ships to users.
+- **version-tag** — Tag a release version semantically — number, reason, record tying tag to change; with every release and whenever a version is cut.
+- **visual-regression** — Catch layout changes via screenshot/pixel-diff testing — baselines, thresholds, masks, reviewed before baselines move; when a UI change must prove it looks the same, or different only where intended.
+- **vue-patterns** — Build one Vue feature with a test — single-file components, Composition API, composables, state; when the spec needs a Vue feature.
+- **webhook-consume** — Consume one inbound webhook — verify, handle once, fail safely — so another system's events land correctly; when a provider or partner sends events.
+- **webhook-setup** — Send webhooks so other systems learn of events reliably — signing, delivery, retries; when the spec needs outside systems notified.
+- **websocket-api** — Build one websocket endpoint — channel, messages, close — so one client holds a live connection to the server; when a feature needs a live connection.
+- **wireframe** — Draw low-fidelity screens and their flow, on paper or in simple markup, before any code exists; when a screen's layout and flow must be agreed first.
+- **wordpress-setup** — Set up one WordPress feature — content model, templates, hooks, theme-versus-plugin line, tested; when the spec needs a WordPress feature.
 
 ## Rules
 

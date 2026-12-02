@@ -1,6 +1,6 @@
 ---
 name: build-component
-description: Build one reusable React/Next.js component — clear props, one job, tests, and a usage note; use it when a page or the component plan calls for a new shared piece.
+description: Build one reusable React/Next.js component — clear props, one job, tests, usage note; when a page or the component plan needs a new shared piece.
 invoked-by: model
 cost: low
 ---

@@ -1,6 +1,6 @@
 ---
 name: pricing-page
-description: Build or fix one pricing page — the plans, the prices, and what each plan actually includes — so a buyer can choose without asking; use it when pricing changes or buyers keep asking what is included.
+description: Build or fix one pricing page — plans, prices, what each plan includes — so buyers choose without asking; when pricing changes or buyers keep asking what is included.
 invoked-by: model
 cost: medium
 ---

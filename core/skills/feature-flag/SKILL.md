@@ -1,6 +1,6 @@
 ---
 name: feature-flag
-description: Ship behaviour behind a flag so it can be switched on, rolled out, and killed without a deploy — the flag, its audiences, and its removal date; use it when behaviour must reach users gradually or be switched off fast.
+description: Ship behaviour behind a flag so it can be switched on, rolled out, killed deploy-free — flag, audiences, removal date; when behaviour must reach users gradually or switch off fast.
 invoked-by: both
 cost: low
 ---

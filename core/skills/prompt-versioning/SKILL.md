@@ -1,6 +1,6 @@
 ---
 name: prompt-versioning
-description: Version every prompt like code — a registry, a change log, and a rollback that works — so a prompt change can be compared, reverted, and blamed; use it when a prompt changes.
+description: Version every prompt like code — registry, change log, working rollback — so a prompt change can be compared, reverted, blamed; when a prompt changes.
 invoked-by: both
 cost: medium
 ---

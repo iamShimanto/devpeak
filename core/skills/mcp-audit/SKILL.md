@@ -1,6 +1,6 @@
 ---
 name: mcp-audit
-description: "Audit MCP server configs: what each server can do, what it can reach, and what secrets it holds; use it when an MCP server is added or changed and before every release."
+description: Audit MCP server configs — what each server can do, can reach, what secrets it holds; when an MCP server changes and before every release.
 invoked-by: both
 cost: medium
 ---

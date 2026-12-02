@@ -1,6 +1,6 @@
 ---
 name: middleware
-description: Build one middleware — what it does before and after the handler, its order, and its failure — so cross-cutting work lives in one place; use it when every request needs the same step.
+description: Build one middleware — before and after the handler, its order, its failure — so shared work lives in one place; when every request needs the same step.
 invoked-by: model
 cost: medium
 ---
