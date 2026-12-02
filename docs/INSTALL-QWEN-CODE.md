@@ -221,17 +221,35 @@ the CLI's output.
 
 ## Golden run
 
-**IN PROGRESS, 2026-12-02** — the full standard loop is running
-through real Qwen Code CLI 0.29.1: `/start` → `/brief` →
-`/spec` → `/crud` → `/tdd` → `/review` → `/release`, on the
-loans feature (same contracts as the Gemini and Kimi runs),
-via Sir's LLMSwitch gateway + Step-5-Preview. This section
-will carry the verdict (per-step outcomes, test counts, hook
-proof) when the run finishes; until then nothing here claims a
-pass. Full evidence — per-step outcomes, prompts, transcripts,
-the relay, and the work — in
+**LOOP COMPLETE, RELEASE NOT GREEN — 2026-12-01–02.** The full
+standard loop ran through real Qwen Code CLI 0.29.1: `/start` →
+`/brief` → `/spec` → `/crud` → `/tdd` → `/review` → `/release`,
+on the loans feature (same contracts as the Gemini and Kimi
+runs), via Sir's LLMSwitch gateway + Step-5-Preview. All 7 steps
+completed; tests **82/82 green** (independently re-run). **But
+the release is NOT green:** the review returned NEEDS CHANGES (1
+blocking, 3 major, 4 minor) — the blocking finding is a real
+schema bug (the one-accrual-per-month UNIQUE is per-day, not
+per-month, so two accrual rows in a month make the statement
+disagree with itself; reproduced live twice) — and the changelog
+records the review gate as NOT green. A fix loop is owed
+(separate order). Full evidence — per-step outcomes, prompts,
+transcripts, the relay, and the work — in
 `workspace/devpeak-live-tests-proof/wave2-qwen/PROOF-LOG.md`
 (GOLDEN RUN section) and `.../wave2-qwen/golden-run/`.
+Notable run facts: the model served is
+`nvidia:stepfun-ai/step-5-preview` on every step (token counts
+unmeasurable — the gateway returns no usage); Qwen sends the
+model from the project's `.qwen/settings.json`, not the
+`OPENAI_MODEL` env var (first probe 502'd until `--model` was
+pinned in the wrapper); project hooks need folder trust
+(`security.folderTrust.enabled` + `trustedFolders.json`);
+step 3 failed three times on long-stream cuts ("Model stream
+ended without a finish reason") before the spec was written in
+two bounded part-writes; the hook's live deny is NOT proved
+(the model refuses secret writes before the tool call, twice —
+same split as Codex); the rounding unit settled as integer
+thousandths (10010@9% → 75.075, vs Gemini 75.08 and Kimi 75/76).
 
 **Honesty rule:** the model that answers is
 `nvidia:stepfun-ai/step-5-preview` served by LLMSwitch (Sir's

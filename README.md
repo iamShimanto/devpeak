@@ -11,7 +11,7 @@ tests, reviews and ships real development work.
 You describe a goal in plain language. The studio breaks it into a plan,
 writes the code, tests it, reviews it and prepares the release — following
 your rules at every step. It works in Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Zed, VS Code / GitHub Copilot, Qwen Code CLI, Cursor and OpenCode, from one shared core: agents and skills
+Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Qwen Code CLI, Cursor and OpenCode, from one shared core: agents and skills
 are written once in `core/` and adapted per harness, never rewritten per harness.
 
 Coding and development first. Worldwide target, English only in v1.
@@ -76,22 +76,11 @@ Copy `.kimi-code/` and `AGENTS.md` into your project root, then open the project
 Full steps, install, auth (`/login` or API key) and the model tiers (k3 / kimi-for-coding / kimi-for-coding-highspeed): [docs/INSTALL-KIMI-CODE.md](docs/INSTALL-KIMI-CODE.md).
 **Golden run PASS 2026-12-01** (full loop, loans M1, 43/43 tests) — through LLMSwitch + Step-5-Preview, so it proves harness mechanics, not the Kimi model; proof in `workspace/devpeak-live-tests-proof/wave1-kimi/`.
 
-### Zed
-
-Copy `.zed/` and `AGENTS.md` into your project root, then install the skills where Zed looks for them: `cp -r .zed/skills/* ~/.agents/skills/` (Zed loads skills only from `<worktree>/.agents/skills/` and `~/.agents/skills/`, never from `.zed/` itself). Skills live in `.zed/skills/` and ARE the slash commands (invoked as `/<name>`); there is no agents, commands or rules directory — Zed has none of those mechanisms — and no `ZED.md`, because Zed reads `AGENTS.md` natively. `.zed/settings.json` names `agent.default_model` only (provider `zed.dev`, model `claude-sonnet-4-5`); the secret-scan hook is NOT wired in the project, because Zed has no hook mechanism — it runs as a git pre-commit check (`cp core/hooks/studio-check.py .git/hooks/pre-commit`). One honest limit: the 316 skill descriptions total 60,968 bytes, 19.1% over Zed's 50KB catalog cap, so roughly the last fifth of the catalog is dropped from the agent's view (dropped skills stay invocable by hand). Full steps, install, model tiers (claude-opus-5.5 / claude-sonnet-4-5 / claude-haiku-5.5) and the headless launch recipe: [docs/INSTALL-ZED.md](docs/INSTALL-ZED.md).
-No live Zed run has happened on the studio's own machine yet — the editor is installed (1.30.2) and runs headless under Xvfb, but no model is configured there, so the Zed rows are adapter-verified, not live-run.
-
-### VS Code / GitHub Copilot
-
-Copy `.github/` and `AGENTS.md` into your project root, then open the project in VS Code (or run `copilot` in the project root — VS Code, the Copilot app and Copilot CLI share one harness and one hook format). Skills live in `.github/skills/`, agents as `.agent.md` in `.github/agents/`, commands as prompt files in `.github/prompts/`, rules as targeted instructions in `.github/instructions/` (`applyTo: '**'`), and the secret-scan hook is already wired in `.github/hooks/devpeak.json` (one flat PreToolUse entry on `Write|Edit`, via `scripts/vscode_hook_translate.py` — Copilot answers `permissionDecision` deny/allow, so the translator maps the hook's exit 2 to a deny with the reason and exit 0 to `{}`). Copilot reads `AGENTS.md` natively, so there is no separate main file. Prompt files are deprecated — they run only in Local harness sessions, and the Local harness is removed by February 2027 — so the durable path is the skills, which are slash commands themselves.
-Full steps, install, auth (GitHub login with a Copilot subscription) and the model tiers (GPT-5.3-Codex / GPT-6.1 Terra / GPT-5.6 Luna): [docs/INSTALL-VS-CODE.md](docs/INSTALL-VS-CODE.md).
-**Golden run BLOCKED, honestly recorded** — neither VS Code nor the Copilot CLI is installed on the build machine, and the run also needs a GitHub login with a Copilot subscription; proof of what was provable without them (translator probe 7/7, frontmatter check 571/571, hook wiring) in `workspace/devpeak-live-tests-proof/wave2-vscode/`.
-
 ### Qwen Code CLI
 
 Copy `.qwen/` and `AGENTS.md` into your project root, then open the project in Qwen Code CLI. Skills live in `.qwen/skills/`, agents in `.qwen/agents/`, commands as Markdown in `.qwen/commands/`, rules in `.qwen/rules/`, and the secret-scan hook is already wired in `.qwen/settings.json` (PreToolUse on `write_file|edit|replace`, exit 2 blocks). Qwen reads `AGENTS.md` natively, so there is no separate main file. Unlike Kimi, Qwen binds a model from an agent's `model:` frontmatter field, so the `model:` line sync writes is a real binding here.
 Full steps, install, auth (Coding Plan or `--auth-type openai` — the free OAuth tier was discontinued 2026-04-15) and the model tiers (qwen3-coder-plus / qwen3-coder-plus / qwen3-coder-flash): [docs/INSTALL-QWEN-CODE.md](docs/INSTALL-QWEN-CODE.md).
-**Golden run COMPLETE 2026-12-02, release NOT green** (full loop, loans feature, 82/82 tests) — through LLMSwitch + Step-5-Preview, so it proves harness mechanics, not the Qwen model; review NEEDS CHANGES (1 blocking B1 + 3 major), fix loop owed; proof in `workspace/devpeak-live-tests-proof/wave2-qwen/`.
+**Golden run LOOP COMPLETE, RELEASE NOT GREEN 2026-12-01–02** (full loop, loans feature, 82/82 tests) — through LLMSwitch + Step-5-Preview, so it proves harness mechanics, not the Qwen model; the review returned NEEDS CHANGES (1 blocking schema bug, reproduced twice) and the changelog records the review gate as NOT green — a fix loop is owed. Proof in `workspace/devpeak-live-tests-proof/wave2-qwen/`.
 
 ### Cursor / OpenCode
 
@@ -830,7 +819,7 @@ See [docs/EVALS.md](docs/EVALS.md) for how evals work,
 [docs/EVAL-REPORT.md](docs/EVAL-REPORT.md) for the published report
 — generated from a real run, never hand-written.
 
-Current: 123 agents, 316 skills, 35 rules, 110 commands, 180 templates.
+Current: 110 agents, 316 skills, 35 rules, 110 commands, 180 templates.
 
 - **Coverage audit (new):** `scripts/coverage.py` generates
   `core/skills/INDEX.md`, `core/agents/INDEX.md` and

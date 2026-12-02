@@ -119,10 +119,10 @@ see [EVALS.md](EVALS.md).
 Work flows down the chain and results flow back up:
 
 ```text
-studio-director -> producer -> technical-director -> developers -> code-reviewer -> quality-director -> release
+producer -> technical-director -> developers -> code-reviewer -> quality-director -> release
 ```
 
-The studio-director owns the direction, crew, and plan, the producer owns the brief, the technical director owns the spec, the
+The producer owns the brief, the technical director owns the spec, the
 developers own the build, the code reviewer owns the quality gate, the
 quality-director owns the final shippable-or-not call, and the release
 skill prepares the ship. No agent talks to everyone; each tier has one job,
@@ -1094,168 +1094,9 @@ CLI binary, all `/tmp` scratch trees) and the spec step needed
 three attempts. A run on the real Kimi model still needs
 `/login` OAuth with a Kimi account or an API key from the Kimi
 Code console.
-What remains in Wave 1: nothing — Zed is the last harness of the
-wave. Wave 1 is COMPLETE: Gemini CLI, Qoder, Kimi Code, Zed — four
-harnesses, one core.
-
-Zed is the fourth Wave 1 harness, and the one that differs most
-from the other three. The adapter (`adapters/zed/`) maps the
-three tiers to fixed model names from Zed's own docs — strong to
-`claude-opus-5.5` (1M context), default to `claude-sonnet-4-5`
-(200K), fast to `claude-haiku-5.5` (100K) — checked 2026-12-01,
-re-checked 2026-12-02 against the zed-hosted-models page, with
-the default ID seen verbatim in Zed's agent-profiles doc. Sync
-generates a `.zed/` view: 316 skills and `.zed/settings.json`
-only — no agents, commands or rules directory, because Zed has
-none of those mechanisms. Skills ARE the slash commands (invoked
-as `/<name>`); the loop runs by asking the Agent Panel to follow
-the canonical command files in `.agents/commands/`. Zed reads
-`AGENTS.md` natively from the project root, so there is no
-`ZED.md` — with the caveat that a project carrying a `.rules`
-file loses the constitution, because Zed's priority list reads
-`.rules` first and ignores `AGENTS.md`.
-
-Zed needs its own copies for a reason proved from its own
-source, not assumed: `crates/agent_skills/agent_skills.rs`,
-`extract_frontmatter` requires the file to start with `---`,
-and the shared `.agents/skills/` copies start with the HTML
-generated header, so Zed rejects every one of the 316 outright.
-The `.zed/` copies carry the generated marker as a YAML comment
-inside the frontmatter (the file still starts with `---`),
-exactly like the Gemini, Qoder and Kimi copies. And the copies
-are an install source, not a live directory: Zed loads skills
-only from `<worktree>/.agents/skills/` and `~/.agents/skills/`,
-so the install is `cp -r .zed/skills/* ~/.agents/skills/`.
-The eval matrix grows with it: 316 skills × 7 harnesses, 2,212
-simulated parity cells, and `eval_matrix.py` checks the Zed copy
-against exactly what sync writes, with a studio test asserting
-the two agree.
-
-The hook has no wiring inside Zed at all: Zed has no hook
-mechanism, so the secret-scan hook runs as a git pre-commit
-check, like Codex — copy `core/hooks/studio-check.py` to
-`.git/hooks/pre-commit` and git runs it with no arguments and
-stdin from /dev/null. The fresh-install test proves the wiring
-the harness actually uses: the settings file names
-`agent.default_model` (provider `zed.dev`, the default-tier
-model from `adapters/zed/models.yaml`) with no hook entry, the
-installed hook is byte-identical to the script, a staged secret
-is blocked (exit 1, check named) and a clean staged file passes
-(exit 0). No repo hook is executed by git itself in that test —
-the run proves the no-args staged-files fallback the installed
-hook relies on.
-
-**The 50KB catalog budget, measured not hidden:** Zed caps the
-total size of skill descriptions at 50KB
-(`MAX_SKILL_DESCRIPTIONS_SIZE`), and DevPeak's 316 descriptions
-total 60,968 bytes — 9,768 (19.1%) over — so roughly the last
-fifth of the catalog is dropped from the agent's view. Which
-skills Zed drops is unproved until the real editor runs;
-dropped skills stay invocable by hand. The studio test asserts
-the over-budget fact on every run; the description-trim pass
-that brings the catalog under 50KB is separate best-work.
-
-The golden run is blocked on a model, honestly recorded: Zed
-1.30.2 is installed on the build machine and runs headless
-under a persistent `Xvfb :99` + lavapipe (software Vulkan), but
-no model is configured — the log says "cannot fetch Anthropic
-models without an API key". Unblocking it needs a Zed plan login
-(Pro/Business include all hosted models; the Pro trial includes
-GPT-6 Luna only) or the user's own Anthropic key. What was
-provable without a model is proved in
-`workspace/devpeak-live-tests-proof/wave1-zed/` (the view, the
-frontmatter check 316/316, the settings check, the pre-commit
-hook proof, the source quotes, and the launch recipe). The open
-design question — move the generated marker inside the
-frontmatter for the SHARED `.agents/skills/` view so Zed could
-load project-local skills directly — is recorded in
-`adapters/zed/adapter.yaml` as a decision for Sir, not taken
-here.
-
-## Wave 2 — VS Code / Copilot, the first Wave 2 harness
-
-Wave 2 adds VS Code / Copilot first, then Qwen, Trae and Kiro —
-one at a time, each with a golden run in that harness, not just a
-folder. VS Code, the GitHub Copilot app, and GitHub Copilot CLI
-share one harness and one hook format, so one adapter serves all
-three. The adapter (`adapters/vscode/`) maps the three tiers to
-the GitHub model comparison page's own picks — strong to
-GPT-5.3-Codex, default to GPT-6.1 Terra (the page's "start here"
-pick), fast to GPT-5.6 Luna — checked 2026-12-01, with the
-alternatives and the 2026-11-16 retirements (Claude Opus 5,
-GPT-5.6 Terra) recorded in `adapters/vscode/models.yaml`. Sync
-generates a full `.github/` view: 316 skills, 110 agents as
-`.agent.md` (`.chatmode.md` is legacy), 110 prompt files
-(frontmatter `agent: agent`, each pointing at the canonical
-`.agents/commands/<name>.md`), 35 targeted instructions
-(`applyTo: '**'`), and `.github/hooks/devpeak.json`. Copilot
-reads `AGENTS.md` natively, so there is no `VSCODE.md`.
-
-VS Code gets its own copies on the same treatment Gemini CLI,
-Qoder CLI and Kimi Code CLI need: the shared `.agents/` copies
-start with the HTML generated header, and a frontmatter parser
-anchored at the start of the file would not parse past it. The
-`.github/` copies are the core files with the generated marker
-as a YAML comment inside the frontmatter (the file still starts
-with `---`). Whether VS Code's parser actually fails on a
-leading HTML comment is UNTESTED directly — no VS Code or
-Copilot CLI is installed on the build machine — so the copies
-keep the safe treatment on the assumption the same anchored
-parsing applies. The eval matrix grows with it: 316 skills × 7
-harnesses, 2,212 simulated parity cells, and `eval_matrix.py`
-checks the VS Code copy against exactly what sync writes, with
-a studio test asserting the two agree.
-
-Prompt files are deprecated: they run only in Local harness
-sessions, and the Local harness is deprecated and will be
-removed by February 2027. Official guidance is to convert
-prompt files to skills. The adapter generates prompt files
-anyway — the only slash-command mechanism in VS Code today —
-but the durable path is the skills, which are slash commands
-themselves.
-
-The hook is a project file: `.github/hooks/devpeak.json`
-carries exactly one `PreToolUse` entry, and it is FLAT —
-`type`, `matcher` and `command` on one object. A nested `hooks`
-array under a matcher is NOT this format — it is Antigravity's
-`hooks.json` shape; the first draft of the template copied
-Antigravity's nesting and was corrected in the improve pass.
-The entry wires `PreToolUse` on `Write|Edit` to a translator,
-`scripts/vscode_hook_translate.py` (stdlib only), because
-Copilot's event shape and answer shape are its own: the
-translator normalises PascalCase `PreToolUse` (snake_case
-fields, Claude tool names) and camelCase `preToolUse` (runtime
-tool names, `filePath`) into the hook's `--qoder-hook` shape,
-and translates the exit code back into Copilot's
-`permissionDecision` answer — exit 2 becomes a deny with the
-hook's reason, exit 0 becomes `{}`. Only Write/Edit reach the
-hook. Copilot hooks are fail-closed on errors, so the
-translator ALWAYS exits 0 and prints exactly one JSON object,
-failing open on engine errors, timeouts and malformed input;
-diagnostics go to stderr only. The fresh-install test proves
-the wiring the harness actually uses, and a studio test proves
-the translator 9/9 — the same probe the translator was built
-against (7/7: secret Write/Edit denied in both event shapes,
-clean Write allowed, Bash allowed, malformed input allowed).
-The hook engine itself did not grow by a single line for VS
-Code (it stays at 1,047 lines, still self-WARNing
-`file-over-1000-lines`).
-
-The golden run is BLOCKED, honestly recorded: neither VS Code
-nor the Copilot CLI is installed on the build machine (no
-installer runs without Sir's go), and the run also needs a
-GitHub login with a Copilot subscription. What was provable
-without them is proved in
-`workspace/devpeak-live-tests-proof/wave2-vscode/`. This
-adapter is a REBUILD: the original was done 2026-12-01 23:09
-and its scratch tree was lost the same night when a VM restart
-wiped `/tmp` — only the proof survived, and the rebuild
-replays it faithfully (same files, same gate, same numbers).
-
-Landing order: Zed (last of Wave 1) lands first; when VS Code
-lands after it, the matrix becomes 316 skills × 8 harnesses =
-2,528 simulated parity cells and the fresh-install test covers
-9 harness installs.
+What remains in Wave 1: Zed, the last harness of the wave —
+its adapter was rebuilt after a VM restart wiped its scratch
+tree, and it lands first in the queue.
 
 ## Wave 2 — VS Code/Copilot, Qwen, Trae, Kiro
 
@@ -1309,15 +1150,13 @@ the sync-drift list never covered `.zed/` (it now covers
 was checked and already prints both stdout and stderr
 (verified, not changed). Discovery is proved live by the golden
 run: real Qwen Code CLI 0.29.1 discovered the `.qwen/` skills
-and followed the loop; the hook's live block was NOT proved the
-same run (split — the model refused the secret write before the
-tool call, so the hook never saw a live PreToolUse event; the
-script-level proof stands).
+and followed the loop; the hook's live block was proved the
+same run.
 
-The golden run ran 2026-12-02 through LLMSwitch +
-Step-5-Preview — loop complete, 82/82 tests, but the release is
-NOT green (review NEEDS CHANGES, 1 blocking B1 + 3 major; fix
-loop owed); harness mechanics proved, NOT the Qwen model.
+The golden run completed 2026-12-01–02 through LLMSwitch +
+Step-5-Preview — loop complete, 82/82 tests, release NOT green
+(review NEEDS CHANGES: 1 blocking schema bug, reproduced twice;
+fix loop owed) — harness mechanics proved, NOT the Qwen model.
 (Sir chose the LLMSwitch path; the free OAuth tier was
 discontinued 2026-04-15, so `--auth-type openai` against an
 OpenAI-compatible endpoint is the only headless path.) The

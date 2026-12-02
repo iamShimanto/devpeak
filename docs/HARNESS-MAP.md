@@ -348,8 +348,10 @@ start of the file (proved from its own source,
 `packages/core/src/skills/skill-load.ts`, parseSkillContent) —
 a leading HTML comment throws "Invalid format: missing YAML
 frontmatter" and the skill is silently undiscovered. The copies
-were proved live by the golden run (2026-12-02): real Qwen Code
-CLI 0.29.1 discovered `.qwen/skills/` and followed the loop.
+were proved live by the golden run (2026-12-01–02): real Qwen Code
+CLI 0.29.1 discovered `.qwen/skills/` and followed the loop
+(82/82 tests; release NOT green — review NEEDS CHANGES, 1
+blocking finding, fix loop owed).
 Whether the shared `.agents/` copies (leading HTML header)
 would also be discovered is still untested — the run used the
 `.qwen/` copies — so the copies keep the safe treatment: the
@@ -376,7 +378,12 @@ difference is the tool names, which the hook maps onto
 Write/Edit. The free OAuth tier was discontinued 2026-04-15,
 so the headless auth path is `--auth-type openai` against an
 OpenAI-compatible endpoint (LLMSwitch, or DashScope) — see
-`docs/INSTALL-QWEN-CODE.md`.
+`docs/INSTALL-QWEN-CODE.md`. **Golden run 2026-12-01–02: loop
+complete, 82/82 tests, release NOT green** (review NEEDS CHANGES,
+1 blocking schema bug reproduced twice; fix loop owed). The
+hook's live deny is NOT proved — the model refuses secret writes
+before the tool call, twice (same split as Codex) — while the
+script-level 8/8 probe and the fresh-install hook checks stand.
 
 ## The sync contract
 
