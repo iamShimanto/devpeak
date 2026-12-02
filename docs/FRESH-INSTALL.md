@@ -2,42 +2,44 @@
 
 # Fresh-install test
 
-Generated: 2026-12-01T18:49:22Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
+Generated: 2026-12-02T00:51:55Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
 
-What this is: a clone of DevPeak at commit `f93e945d0bedf962e380898da7a45bac1a05bc98` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
+What this is: a clone of DevPeak at commit `abb097905f84e2e2371d9cb123f93768ab82b770` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
 
-What this is NOT: a live harness run. This test itself runs no harness — the harness rows test the generated VIEWS (the files a harness reads), not a run through a harness. Live runs are proved separately: the Gemini CLI golden run PASSED 2026-12-01 on the real model (API key), and the Kimi Code CLI golden run PASSED 2026-12-01 via LLMSwitch + Step-5-Preview (harness mechanics, not the Kimi model). Qoder CLI 1.1.103 is installed but not logged in; Codex CLI is logged in (ChatGPT, 2026-12-01) and its golden run ran 2026-12-02 (release BLOCKED on a real validation bug, fix loop owed); Claude Code and Antigravity CLIs are absent. Qwen Code CLI 0.29.1 is installed; its free OAuth tier was discontinued 2026-04-15, so the LLMSwitch path is the only headless one, and the Qwen golden run via LLMSwitch is in progress (see docs/INSTALL-QWEN-CODE.md). For Gemini CLI the install test proves the generated view + the hook's BeforeTool JSON protocol, not a live Gemini run. For Qoder, Kimi Code and Qwen Code the install tests prove the generated view + the hook's PreToolUse exit-code protocol (Kimi's with Kimi-shaped events, since its Write/Edit take `path`; Qwen's with Qwen-shaped events, since its tools are named write_file/edit/replace), not a live run. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
+What this is NOT: a live harness run. This test itself runs no harness — the harness rows test the generated VIEWS (the files a harness reads), not a run through a harness. Live runs are proved separately: the Gemini CLI golden run PASSED 2026-12-01 on the real model (API key), and the Kimi Code CLI golden run PASSED 2026-12-01 via LLMSwitch + Step-5-Preview (harness mechanics, not the Kimi model). Qoder CLI 1.1.103 is installed but not logged in; Codex CLI is logged in (ChatGPT, 2026-12-01) and its golden run ran 2026-12-02 (loop complete, release BLOCKED on a real validation bug, fix loop PASS 16/16); Claude Code and Antigravity CLIs are absent. For Gemini CLI the install test proves the generated view + the hook's BeforeTool JSON protocol, not a live Gemini run. For Qoder and Kimi Code the install tests prove the generated view + the hook's PreToolUse exit-code protocol (Kimi's with Kimi-shaped events, since its Write/Edit take `path`), not a live run. For VS Code / Copilot the install test proves the generated view + the hook's PreToolUse permissionDecision protocol, via the translator fed Copilot-shaped events, not a live VS Code run. For Zed the install test proves the generated view + the settings file (default model, no hook entry) + the pre-commit hook proof (installed hook blocks a staged secret, passes a clean file), not a live Zed run — Zed 1.30.2 runs headless under Xvfb but no model is configured, so the golden run is blocked on a Zed plan or an Anthropic key. For Qwen Code the install test proves the generated view + the hook's PreToolUse exit-code protocol, fed Qwen-shaped events (its tools are named write_file/edit/replace), not a live Qwen-model run — Qwen Code CLI 0.29.1 is installed; its free OAuth tier was discontinued 2026-04-15, so the LLMSwitch path is the only headless one, and the golden run via LLMSwitch ran 2026-12-02 (loop complete, release NOT green — review NEEDS CHANGES, fix loop owed). The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
 
 ## Gate inside the fresh clone — PASS
 
 | Step | Seconds | Exit |
 | --- | --- | --- |
-| validate_core | 1.4 | 0 |
-| sync_harnesses | 3.4 | 0 |
-| sync_drift | 0.3 | 0 |
-| studio_tests | 62.1 | 0 |
-| run_evals | 55.1 | 0 |
-| eval_report_check | 0.3 | 0 |
-| peak_shield | 4.3 | 0 |
-| coverage_check | 0.2 | 0 |
-| **Total** | **127.1** | — |
+| validate_core | 1.0 | 0 |
+| sync_harnesses | 0.6 | 0 |
+| sync_drift | 0.2 | 0 |
+| studio_tests | 28.0 | 0 |
+| run_evals | 36.5 | 0 |
+| eval_report_check | 0.1 | 0 |
+| peak_shield | 1.7 | 0 |
+| coverage_check | 0.1 | 0 |
+| **Total** | **68.2** | — |
 
 ## Harness installs — budget 5 minutes each
 
 | Harness | Install (s) | Within budget | Result |
 | --- | --- | --- | --- |
-| Claude Code | 0.9 | yes | PASS |
-| Codex | 1.3 | yes | PASS |
-| Google Antigravity | 0.4 | yes | PASS |
+| Claude Code | 0.5 | yes | PASS |
+| Codex | 1.0 | yes | PASS |
+| Google Antigravity | 0.5 | yes | PASS |
 | Cursor / OpenCode | 0.5 | yes | PASS |
-| Gemini CLI | 1.1 | yes | PASS |
-| Qoder CLI | 1.3 | yes | PASS |
-| Kimi Code CLI | 1.2 | yes | PASS |
-| Qwen Code CLI | 0.9 | yes | PASS |
+| Gemini CLI | 0.9 | yes | PASS |
+| Qoder CLI | 1.0 | yes | PASS |
+| Kimi Code CLI | 0.7 | yes | PASS |
+| Zed | 0.9 | yes | PASS |
+| VS Code / Copilot | 1.1 | yes | PASS |
+| Qwen Code CLI | 0.8 | yes | PASS |
 
 ### Claude Code
 
-- .claude/agents: 110
+- .claude/agents: 123
 - .claude/commands: 110
 - .claude/skills: 316
 - hook_blocked_secret: True
@@ -46,7 +48,7 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 
 ### Codex
 
-- .agents/agents: 110
+- .agents/agents: 123
 - .agents/commands: 110
 - .agents/skills: 316
 - hook_blocked_secret: True
@@ -57,7 +59,7 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 
 ### Google Antigravity
 
-- .agents/agents: 110
+- .agents/agents: 123
 - .agents/rules: 35
 - .agents/skills: 316
 - hook_blocked_secret: True
@@ -66,7 +68,7 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 
 ### Cursor / OpenCode
 
-- .agents/agents: 110
+- .agents/agents: 123
 - .agents/skills: 316
 - hook_blocked_secret: True
 - hook_passed_clean: True
@@ -75,7 +77,7 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 ### Gemini CLI
 
 - .agents/skills: 316
-- .gemini/agents: 110
+- .gemini/agents: 123
 - .gemini/commands: 110
 - .gemini/skills: 316
 - hook_blocked_secret: True
@@ -86,7 +88,7 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 
 ### Qoder CLI
 
-- .qoder/agents: 110
+- .qoder/agents: 123
 - .qoder/commands: 110
 - .qoder/rules: 35
 - .qoder/skills: 316
@@ -99,7 +101,7 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 
 ### Kimi Code CLI
 
-- .kimi-code/agents: 110
+- .kimi-code/agents: 123
 - .kimi-code/rules: 35
 - .kimi-code/skills: 316
 - hook_blocked_secret: True
@@ -109,9 +111,35 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 - hook_passed_clean: True
 - hook_wiring: hooks-config.toml.tmpl
 
+### Zed
+
+- .zed/skills: 316
+- hook_blocked_secret: True
+- hook_passed_clean: True
+- hook_precommit_blocked_secret: True
+- hook_precommit_installed: True
+- hook_precommit_installed_clean: True
+- hook_precommit_passed_clean: True
+- hook_wiring: .zed/settings.json
+
+### VS Code / Copilot
+
+- .github/agents: 123
+- .github/instructions: 35
+- .github/prompts: 110
+- .github/skills: 316
+- hook_blocked_secret: True
+- hook_passed_clean: True
+- hook_vscode_bash: None
+- hook_vscode_camelcase-create-secret: deny
+- hook_vscode_clean: None
+- hook_vscode_edit-secret: deny
+- hook_vscode_secret: deny
+- hook_wiring: .github/hooks/devpeak.json
+
 ### Qwen Code CLI
 
-- .qwen/agents: 110
+- .qwen/agents: 123
 - .qwen/commands: 110
 - .qwen/rules: 35
 - .qwen/skills: 316
@@ -125,5 +153,5 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 
 ## Verdict
 
-**PASS** — clone 13.5 s, gate 127.1 s, slowest harness install 1.3 s (budget 300 s).
+**PASS** — clone 3.1 s, gate 68.2 s, slowest harness install 1.1 s (budget 300 s).
 
