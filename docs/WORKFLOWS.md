@@ -1138,8 +1138,10 @@ Qwen's PreToolUse JSON shape and its exit-2-blocks protocol
 match Qoder's exactly. The one difference is the tool names —
 Qwen's tools are `write_file` / `edit` / `replace`, and the
 hook maps them onto Write/Edit before the dispatch (a 2-line
-alias plus doc lines: the hook grows 1,047 → 1,056 lines, the
-split decision still open). The fresh-install test proves the
+alias plus doc lines: the hook grows 1,047 → 1,056 lines; the
+split has since landed — the engine lives in the
+`core/hooks/studio_check/` package now, split from the old
+1,064-line single file). The fresh-install test proves the
 wiring the harness actually uses: the settings parse as JSON
 with context `["QWEN.md", "AGENTS.md"]`, model
 `qwen3-coder-plus`, matcher `write_file|edit|replace`, timeout

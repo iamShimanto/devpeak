@@ -90,7 +90,9 @@ core clean, keep every harness in sync, and prove each addition with a test.
 ## Adding a harness
 
 1. Create `adapters/<name>/` with `adapter.yaml` and `models.yaml`.
-2. Teach `scripts/sync_harnesses.py` where the new view lives.
+2. Teach `scripts/sync_harnesses.py` where the new view lives (a
+   `view_*` function in `scripts/sync_views_wave1.py` or
+   `scripts/sync_views_wave2.py`, called from `main()` in order).
 3. Add an install guide under `docs/` and a row in
    `docs/HARNESS-MAP.md`.
 4. Prove a fresh install with the 5-minute quickstart in the README.
