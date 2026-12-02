@@ -461,6 +461,7 @@ def check_harness(clone, project, harness, core):
                 ".qwen/skills": core["skills"],
                 ".trae/skills": core["skills"],
                 ".kiro/skills": core["skills"],
+                ".codebuddy/skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
                 ".gemini/agents": core["agents"],
@@ -469,11 +470,13 @@ def check_harness(clone, project, harness, core):
                 ".qwen/agents": core["agents"],
                 ".trae/agents": core["agents"],
                 ".kiro/agents": core["agents"],
+                ".codebuddy/agents": core["agents"],
                 ".claude/commands": core["commands"],
                 ".agents/commands": core["commands"],
                 ".gemini/commands": core["commands"],
                 ".qoder/commands": core["commands"],
                 ".qwen/commands": core["commands"],
+                ".codebuddy/commands": core["commands"],
                 ".agents/rules": core["rules"],
                 ".qoder/rules": core["rules"],
                 ".kimi-code/rules": core["rules"],
@@ -483,7 +486,8 @@ def check_harness(clone, project, harness, core):
                 ".github/instructions": core["rules"],
                 ".qwen/rules": core["rules"],
                 ".trae/rules": core["rules"],
-                ".kiro/steering": core["rules"]}
+                ".kiro/steering": core["rules"],
+                ".codebuddy/rules": core["rules"]}
     for rel, suffix in harness["counts"]:
         got = count_files(os.path.join(project, rel), suffix)
         checks[rel] = got
