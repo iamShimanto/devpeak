@@ -3,26 +3,27 @@ Wave 2 VS Code / Copilot).
 
 The generated views agree with core/:
 - sync is idempotent: two runs hash identically (1 check);
-- every skill reaches all nine skill views (9 checks);
-- every agent reaches all eight agent views (8 checks);
+- every skill reaches all ten skill views (10 checks);
+- every agent reaches all nine agent views (9 checks);
 - every command reaches all four markdown command views (4 checks);
 - every rule reaches the shared rules views (5 checks);
-- the adapters exist and resolve every tier (10 checks);
+- the adapters exist and resolve every tier (11 checks);
 - .codex-plugin/plugin.json lists exactly the skills, agents and
   commands on disk (3 checks);
 - the generated root files match regeneration (3 checks);
 - the template groups on disk match the plan targets (14 checks:
   total + one per group);
 - a clean-checkout simulation: core/ + scripts/ copied to a temp
-  dir, sync run there, views identical to the repo's (25 checks:
+  dir, sync run there, views identical to the repo's (29 checks:
   one per view × subdir — .kimi-code has no commands dir, .zed
   has skills only, .trae has skills + agents + rules (no commands
+  dir), .kiro has skills + agents + steering + hooks (no commands
   dir), .github has prompts + instructions instead of
   commands + rules);
 - the hook wiring files exist in every view that needs them
-  (8 checks: .claude settings, .agents hooks, Antigravity hooks,
+  (9 checks: .claude settings, .agents hooks, Antigravity hooks,
   Gemini settings, Qoder settings, Kimi hooks template, VS Code
-  hooks file, Qwen settings);
+  hooks file, Qwen settings, Kiro hooks file);
 - sync refuses nothing and warns about nothing on a clean tree
   (1 check: no WARNING on stdout);
 - the view counts match disk (4 checks: one per subdir — skills,
@@ -34,7 +35,7 @@ The generated views agree with core/:
   and every .gemini/skills file parses under Gemini CLI's own
   frontmatter regex (2 checks).
 - the generated .gemini/ + .qoder/ + .kimi-code/ + .zed/ + .github/ +
-  .qwen/ + .trae/ frontmatter is strict YAML (1 check: no unquoted
+  .qwen/ + .trae/ + .kiro/ frontmatter is strict YAML (1 check: no unquoted
   ': ' in a value — the bug the 2026-12-01 golden run caught, 42 files).
 - the Qoder marker in eval_matrix.py matches sync's
   with_yaml_comment_marker and every .qoder/ file parses, carries
@@ -66,9 +67,16 @@ The generated views agree with core/:
   with_yaml_comment_marker and every .trae/ file parses, carries
   the marker, binds a model from adapters/trae/models.yaml, and
   the view carries no commands dir, no settings file and no
-  TRAE.md (7 checks).
+  TRAE.md (6 checks).
+- the Kiro marker in eval_matrix.py matches sync's
+  with_yaml_comment_marker and every .kiro/ file parses, carries
+  the marker, binds a model from adapters/kiro/models.yaml,
+  carries the resources: block that loads steering + skills,
+  every steering file carries inclusion: always, the hook file
+  wires the translator, and the view carries no commands dir,
+  no settings file and no KIRO.md (8 checks).
 
-  Total: 139 checks.
+  Total: 154 checks.
 """
 import hashlib
 import json
@@ -118,12 +126,26 @@ QWEN_FRONTMATTER = re.compile(
 TRAE_FRONTMATTER = re.compile(
     r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
 
+# Kiro parses SKILL.md / custom-agent / steering frontmatter the
+# same way: the skills doc (kiro.dev/docs/skills/) shows
+# SKILL.md starting with `---` frontmatter carrying name: +
+# description:, the custom-agents doc shows
+# .kiro/agents/<name>.md with frontmatter name: + description: +
+# model: + tools: + permissions: + resources:, and the steering
+# doc shows .kiro/steering/*.md with frontmatter inclusion: ...
+# (the frontmatter must be the first content in the file). No BOM
+# or CRLF handling is documented, so the pattern is Qwen's own
+# (anchored at the start of the file, no BOM allowance) — a
+# leading HTML comment would fail the parse the same way.
+KIRO_FRONTMATTER = re.compile(
+    r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
+
 
 def hash_views(base):
     digest = hashlib.sha256()
     for view in (".claude", ".agents", ".codex-plugin", ".gemini",
                  ".qoder", ".kimi-code", ".zed", ".github", ".qwen",
-                 ".trae"):
+                 ".trae", ".kiro"):
         for dirpath, _dirnames, filenames in os.walk(
                 os.path.join(base, view)):
             for filename in sorted(filenames):
@@ -156,7 +178,7 @@ class TestSync(unittest.TestCase):
     def test_skills_in_both_views(self):
         skills = set(list_skill_names())
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code", ".zed",
-                              ".github", ".qwen", ".trae"):
+                              ".github", ".qwen", ".trae", ".kiro"):
             with self.subTest(view=view):
                 on_disk = {d for d in os.listdir(
                     os.path.join(ROOT, view, "skills"))}
@@ -167,7 +189,7 @@ class TestSync(unittest.TestCase):
     def test_agents_in_both_views(self):
         agents = set(list_agent_names())
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
-                              ".github", ".qwen", ".trae"):
+                              ".github", ".qwen", ".trae", ".kiro"):
             with self.subTest(view=view):
                 # .github agents are <name>.agent.md (the current
                 # custom-agent format — .chatmode.md is legacy).
@@ -209,7 +231,7 @@ class TestSync(unittest.TestCase):
     def test_adapters_resolve_every_tier(self):
         for harness in ("claude", "codex", "antigravity", "gemini",
                           "qoder", "kimi", "zed", "vscode", "qwen",
-                          "trae"):
+                          "trae", "kiro"):
             with self.subTest(harness=harness):
                 path = os.path.join(ROOT, "adapters", harness,
                                     "models.yaml")
@@ -275,7 +297,8 @@ class TestSync(unittest.TestCase):
             self.assertEqual(code, 0, "sync failed in clean checkout: "
                              "%s" % out)
             for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
-                                  ".zed", ".github", ".qwen", ".trae"):
+                                  ".zed", ".github", ".qwen", ".trae",
+                                  ".kiro"):
                 # .kimi-code has no commands directory (Kimi Code
                 # has no custom slash-command mechanism).
                 # .zed has skills only (Zed has no agents, commands
@@ -284,6 +307,10 @@ class TestSync(unittest.TestCase):
                 # .trae has skills + agents + rules (Trae has no
                 # custom slash-command directory — commands are
                 # IDE-managed — and no settings file).
+                # .kiro has skills + agents + steering + hooks
+                # (Kiro has no commands directory — skills ARE the
+                # slash commands — and no settings file; steering
+                # is the rules dir under its own name).
                 # .github has prompts + instructions instead of commands +
                 # rules (prompt files and targeted instructions are
                 # the VS Code shapes).
@@ -296,6 +323,8 @@ class TestSync(unittest.TestCase):
                     subdirs = ("skills",)
                 elif view == ".trae":
                     subdirs = ("skills", "agents", "rules")
+                elif view == ".kiro":
+                    subdirs = ("skills", "agents", "steering", "hooks")
                 else:
                     subdirs = ("skills", "agents", "commands")
                 for subdir in subdirs:
@@ -318,10 +347,14 @@ class TestSync(unittest.TestCase):
         # ~/.kimi-code/config.toml — Kimi has no project hook file,
           # and the template reuses --qoder-hook), the Qwen
           # settings (PreToolUse write_file|edit|replace, --qoder-hook
-          # mode, timeout 30), and the VS Code
+          # mode, timeout 30), the VS Code
           # hooks file (a flat PreToolUse entry wiring the
           # translator — see test_vscode_marker_matches_evals for
-          # the flat-shape assertions).
+          # the flat-shape assertions), and the Kiro hooks file
+          # (.kiro/hooks/devpeak.json, schema v1, one PreToolUse
+          # entry wiring the translator — see
+          # test_kiro_marker_matches_evals for the shape
+          # assertions).
         for path, label in (
                 (os.path.join(ROOT, ".claude", "settings.json"),
                  "Claude settings"),
@@ -340,7 +373,9 @@ class TestSync(unittest.TestCase):
                   (os.path.join(ROOT, ".github", "hooks", "devpeak.json"),
                    "VS Code hooks file"),
                   (os.path.join(ROOT, ".qwen", "settings.json"),
-                   "Qwen settings")):
+                   "Qwen settings"),
+                  (os.path.join(ROOT, ".kiro", "hooks", "devpeak.json"),
+                   "Kiro hooks file")):
             with self.subTest(wiring=label):
                 self.assertTrue(os.path.isfile(path),
                                 "%s is missing (%s)" % (label, path))
@@ -367,13 +402,17 @@ class TestSync(unittest.TestCase):
                 # so they count here. .kimi-code has no commands
                 # directory at all. .trae has no commands directory
                 # either (commands are IDE-managed), but it counts
-                # in the skills and agents checks.
+                # in the skills and agents checks. .kiro has no
+                # commands directory either (skills ARE the slash
+                # commands), but it counts in the skills and
+                # agents checks.
                 if subdir == "skills":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
-                                     ".zed", ".github", ".qwen", ".trae")
+                                     ".zed", ".github", ".qwen", ".trae",
+                                     ".kiro")
                 elif subdir == "agents":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
-                                     ".github", ".qwen", ".trae")
+                                     ".github", ".qwen", ".trae", ".kiro")
                 else:
                     views = VIEWS + (".qoder", ".qwen")
                 for view in views:
@@ -478,7 +517,7 @@ class TestSync(unittest.TestCase):
         # agents are <name>.agent.md, its commands are prompt
         # files and its rules are targeted instructions.
         bad = []
-        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae"):
+        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro"):
             if view == ".github":
                 shapes = (("skills", list_skill_names(), "SKILL.md"),
                           ("agents", list_agent_names(), ".agent.md"),
@@ -1228,6 +1267,39 @@ class TestSync(unittest.TestCase):
                 os.path.exists(os.path.join(ROOT, ".trae", "TRAE.md")),
                 ".trae/TRAE.md exists but Trae reads AGENTS.md "
                 "natively — no TRAE.md is generated")
+
+    def test_kiro_marker_matches_evals(self):
+        # eval_matrix.py: yaml_marker_expected must produce exactly
+        # what sync writes (with_yaml_comment_marker) — if the two
+        # drift, the parity check would fail every skill. Kiro's
+        # skills doc shows SKILL.md starting with `---`
+        # frontmatter carrying name: + description:, the
+        # custom-agents doc shows .kiro/agents/<name>.md with
+        # frontmatter name: + description: + model: + tools: +
+        # permissions: + resources:, and the steering doc shows
+        # .kiro/steering/*.md with frontmatter inclusion: ... as
+        # the first content in the file — so every .kiro file must
+        # start with --- and carry the marker as line 2, exactly
+        # like the Gemini/Qoder/Kimi/Zed/Qwen/Trae views. The
+        # pattern used here is Kiro's own shape (anchored at the
+        # start of the file, no BOM allowance) — the same as
+        # Qwen's and Trae's. Kiro binds a model from the agent's
+        # `model:` field, so every agent file's model must be one
+        # of the three values in adapters/kiro/models.yaml (the
+        # tier resolution sync writes). Custom agents do NOT
+        # auto-include steering or skills, so every agent file
+        # must also carry the resources: block sync injects
+        # (file://.kiro/steering/**/*.md + skill://
+        # .kiro/skills/**/SKILL.md). Steering files carry
+        # inclusion: always frontmatter with the marker on line 2
+        # and the rule text unchanged below it, and the steering
+        # dir must carry every core rule. The hook is a real
+        # mechanism here: .kiro/hooks/devpeak.json (schema v1)
+        # must carry exactly one PreToolUse hook, matcher
+        # "write", wiring scripts/kiro_hook_translate.py with
+        # timeout 30. Kiro has no commands directory, no project
+        # settings file, and reads AGENTS.md natively — no
+        # KIRO.md is generated.
         sys.path.insert(0, os.path.join(ROOT, "scripts"))
         import eval_matrix
         import sync_harnesses
@@ -1239,6 +1311,150 @@ class TestSync(unittest.TestCase):
                 sync_harnesses.with_yaml_comment_marker(core_text),
                 "eval_matrix.yaml_marker_expected disagrees with "
                 "sync_harnesses.with_yaml_comment_marker")
+        with self.subTest(check="all kiro skills parse"):
+            for name in list_skill_names():
+                text = read_text(os.path.join(
+                    ROOT, ".kiro", "skills", name, "SKILL.md"))
+                match = KIRO_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".kiro/skills/%s does not parse under "
+                    "Kiro's frontmatter shape" % name)
+                self.assertIn("name:", match.group(1),
+                              ".kiro/skills/%s frontmatter has no name"
+                              % name)
+                self.assertIn("description:", match.group(1),
+                              ".kiro/skills/%s frontmatter has no "
+                              "description" % name)
+                self.assertEqual(text.split("\n")[1], GEMINI_MARKER,
+                                 ".kiro/skills/%s does not carry the "
+                                 "generated marker as line 2" % name)
+        with self.subTest(check="all kiro agents parse"):
+            for name in list_agent_names():
+                text = read_text(os.path.join(
+                    ROOT, ".kiro", "agents", name + ".md"))
+                match = KIRO_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".kiro/agents/%s does not parse under "
+                    "Kiro's frontmatter shape" % name)
+                self.assertIn("name:", match.group(1),
+                              ".kiro/agents/%s frontmatter has no name"
+                              % name)
+                self.assertIn("description:", match.group(1),
+                              ".kiro/agents/%s frontmatter has no "
+                              "description" % name)
+                self.assertIn("model:", match.group(1),
+                              ".kiro/agents/%s frontmatter has no "
+                              "model (sync must resolve model_tier)"
+                              % name)
+                self.assertEqual(text.split("\n")[1], GEMINI_MARKER,
+                                 ".kiro/agents/%s does not carry the "
+                                 "generated marker as line 2" % name)
+        with self.subTest(check="kiro agents load steering + skills"):
+            for name in list_agent_names():
+                text = read_text(os.path.join(
+                    ROOT, ".kiro", "agents", name + ".md"))
+                match = KIRO_FRONTMATTER.match(text)
+                self.assertIn("resources:", match.group(1),
+                              ".kiro/agents/%s has no resources: block "
+                              "— a Kiro custom agent without it loads "
+                              "neither steering nor skills" % name)
+                self.assertIn("file://.kiro/steering/**/*.md",
+                              match.group(1),
+                              ".kiro/agents/%s resources: does not name "
+                              "the steering glob" % name)
+                self.assertIn("skill://.kiro/skills/**/SKILL.md",
+                              match.group(1),
+                              ".kiro/agents/%s resources: does not name "
+                              "the skills glob" % name)
+        with self.subTest(check="kiro steering carries all rules"):
+            for name in list_rule_names():
+                text = read_text(os.path.join(
+                    ROOT, ".kiro", "steering", name + ".md"))
+                match = KIRO_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".kiro/steering/%s does not parse under "
+                    "Kiro's frontmatter shape" % name)
+                self.assertIn("inclusion: always", match.group(1),
+                              ".kiro/steering/%s frontmatter has no "
+                              "inclusion: always" % name)
+                self.assertEqual(text.split("\n")[1], GEMINI_MARKER,
+                                 ".kiro/steering/%s does not carry the "
+                                 "generated marker as line 2" % name)
+                core_rule = read_text(os.path.join(
+                    ROOT, "core", "rules", name + ".md"))
+                self.assertEqual(match.group(2), core_rule,
+                                 ".kiro/steering/%s does not carry the "
+                                 "rule text unchanged" % name)
+        with self.subTest(check="kiro agent models match models.yaml"):
+            models = {}
+            for line in read_text(os.path.join(
+                    ROOT, "adapters", "kiro", "models.yaml")).split("\n"):
+                line = line.strip()
+                if not line or line.startswith("#") or ":" not in line:
+                    continue
+                key, value = line.split(":", 1)
+                models[key.strip()] = value.strip().strip('"').strip("'")
+            allowed = set(models.values())
+            self.assertEqual(len(allowed), 3,
+                             "adapters/kiro/models.yaml must map 3 "
+                             "tiers to 3 models, got %r" % models)
+            for name in list_agent_names():
+                text = read_text(os.path.join(
+                    ROOT, ".kiro", "agents", name + ".md"))
+                match = KIRO_FRONTMATTER.match(text)
+                model = None
+                for line in match.group(1).split("\n"):
+                    if line.startswith("model:"):
+                        model = line.split(":", 1)[1].strip()
+                self.assertIn(model, allowed,
+                              ".kiro/agents/%s model %r is not in "
+                              "adapters/kiro/models.yaml" % (name, model))
+        with self.subTest(check="kiro hook file wires the translator"):
+            hook = load_json(os.path.join(
+                ROOT, ".kiro", "hooks", "devpeak.json"))
+            self.assertEqual(hook.get("version"), "v1",
+                             ".kiro/hooks/devpeak.json version is %r, "
+                             "not 'v1'" % hook.get("version"))
+            hooks = hook.get("hooks")
+            self.assertIsInstance(hooks, list,
+                                  ".kiro/hooks/devpeak.json has no "
+                                  "hooks list")
+            self.assertEqual(len(hooks), 1,
+                             ".kiro/hooks/devpeak.json must carry "
+                             "exactly one hook, got %d" % len(hooks or []))
+            entry = hooks[0]
+            self.assertEqual(entry.get("trigger"), "PreToolUse",
+                             "Kiro hook trigger is %r, not 'PreToolUse'"
+                             % entry.get("trigger"))
+            self.assertEqual(entry.get("matcher"), "write",
+                             "Kiro hook matcher is %r, not 'write'"
+                             % entry.get("matcher"))
+            action = entry.get("action") or {}
+            self.assertEqual(action.get("type"), "command",
+                             "Kiro hook action type is %r, not "
+                             "'command'" % action.get("type"))
+            self.assertIn("scripts/kiro_hook_translate.py",
+                          str(action.get("command", "")),
+                          "Kiro hook does not name "
+                          "scripts/kiro_hook_translate.py")
+            self.assertEqual(entry.get("timeout"), 30,
+                             "Kiro hook timeout is %r, not 30"
+                             % entry.get("timeout"))
+        with self.subTest(check="kiro view carries no commands, "
+                                "settings or KIRO.md"):
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, ".kiro",
+                                            "settings.json")),
+                ".kiro/settings.json exists but Kiro CLI settings "
+                "live in ~/.kiro/settings/cli.json")
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, ".kiro", "commands")),
+                ".kiro/commands exists but Kiro has no project-file "
+                "command mechanism")
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, "KIRO.md")),
+                "KIRO.md exists but Kiro reads AGENTS.md natively "
+                "— no KIRO.md is generated")
 
 
 if __name__ == "__main__":

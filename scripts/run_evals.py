@@ -57,8 +57,8 @@ Codex (`.agents/skills/` + a listing in
 `.codex-plugin/plugin.json`), Antigravity (`.agents/skills/`),
 Gemini CLI (`.gemini/skills/`), Qoder CLI (`.qoder/skills/`),
 Kimi Code CLI (`.kimi-code/skills/`), Zed (`.zed/skills/`), VS Code / Copilot
-(`.github/skills/`), Qwen Code CLI (`.qwen/skills/`) and Trae
-(`.trae/skills/`, the last seven carrying
+(`.github/skills/`), Qwen Code CLI (`.qwen/skills/`), Trae
+(`.trae/skills/`) and Kiro (`.kiro/skills/`, the last eight carrying
 the marker as a YAML comment inside the
 frontmatter) — proving the skill reaches that harness's view intact (the generated view file is the core file with the
 generated header prepended).
@@ -133,7 +133,7 @@ HEADING_RE = re.compile(r"(?m)^#{1,6}\s+\S")
 
 GENERATED_VIEWS = [".claude", ".agents", ".codex-plugin", ".gemini",
                    ".qoder", ".kimi-code", ".zed", ".github", ".qwen",
-                   ".trae"]
+                   ".trae", ".kiro"]
 
 # Generated single files at the repo root, also covered by the drift
 # check (the sync writes them from core/, so a hand edit must show).

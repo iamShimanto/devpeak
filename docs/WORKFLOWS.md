@@ -1226,6 +1226,98 @@ A candidate path, NOT proved: the separate open-source
 whether it reads `.trae/skills/` or `AGENTS.md` is unverified
 (its README does not mention skills discovery).
 
+Kiro is the fourth and last Wave 2 harness. The adapter
+(`adapters/kiro/`) maps the three tiers to Kiro's model table —
+strong to `claude-opus-5.5` (1M context), default to
+`claude-sonnet-5.5` (1M), fast to `claude-haiku-5.5` (1M) —
+checked 2026-12-02 from kiro.dev/docs/models/, with the model
+IDs as the kebab-case of the display names, proved by Kiro's
+own docs (`model: claude-sonnet-4.6` in the custom-agent docs,
+`kiro-cli settings chat.defaultModel claude-opus-4.6` in the
+headless doc). Sync generates a `.kiro/` view: 316 skills, 123
+agents, 35 steering files, and `.kiro/hooks/devpeak.json` —
+and no commands directory and no settings file: Kiro has no
+project-file command mechanism (the `/` menu pulls from
+steering, agents and skills — skills ARE the slash commands),
+and Kiro CLI settings live in `~/.kiro/settings/cli.json`.
+Kiro reads `AGENTS.md` natively from the project root, so there
+is no `KIRO.md`.
+
+Kiro gets its own copies on the same treatment Gemini CLI,
+Qoder CLI, Kimi Code CLI, Qwen Code CLI and Trae need: the
+skills doc shows SKILL.md starting with `---` frontmatter
+carrying `name:` + `description:`, so the shared `.agents/`
+copies (leading HTML comment) would fail the frontmatter parse.
+The copies carry the generated marker as a YAML comment inside
+the frontmatter (the file still starts with `---`). Rules get
+`inclusion: always` frontmatter (built by `build_kiro_rule` in
+sync) with the marker on line 2 and the rule text unchanged.
+Like Qwen and Trae, Kiro **binds** a model from an agent's
+`model:` frontmatter field. Unlike every other harness, a Kiro
+custom agent loads NEITHER steering NOR skills unless its
+`resources:` block names them — sync injects
+`file://.kiro/steering/**/*.md` +
+`skill://.kiro/skills/**/SKILL.md` into every generated agent
+(`add_kiro_resources` in sync), the exact URIs from Kiro's own
+agent docs, with the 32-file / 100,000-character cap recorded
+as a known limit. The eval matrix grows with it: 316 skills ×
+11 harnesses, 3,476 simulated parity cells, and
+`eval_matrix.py` checks the Kiro copy against exactly what
+sync writes, with a studio test asserting the two agree — the
+test also proves every agent's model is one of the three mapped
+values, every agent carries its `resources:` block, and every
+steering file carries `inclusion: always`.
+
+The hook is a REAL mechanism here, unlike Trae: Kiro's
+`.kiro/hooks/devpeak.json` (schema v1) wires one PreToolUse
+hook, matcher `write`, to a translator
+(`scripts/kiro_hook_translate.py`) that maps Kiro's fs_write /
+fs_append / str_replace onto the studio-check `--qoder-hook`
+event and passes the exit code straight through (exit 2
+blocks, 0 allows). No hook-engine growth: the translator is a
+new script, `core/hooks/studio-check.py` gains zero lines for
+Kiro (stays 1,064 lines, still self-WARNing
+`file-over-1000-lines`), and sync grows by the config-driven
+Kiro section only. The fresh-install test proves the wiring
+the harness actually uses: the hook file parses as JSON with
+version `v1`, exactly one PreToolUse entry, matcher `write`,
+naming the translator, timeout 30 s, and Kiro-shaped events
+are blocked or allowed exactly like Qoder's — planted-secret
+fs_write exits 2, clean fs_write exits 0, fs_append secret
+exits 2, str_replace secret exits 2 under all three spellings
+the translator accepts (`old_string`/`new_string`,
+`old_str`/`new_str`, `old_text`/`new_text` — Kiro's tools doc
+does not name str_replace's input fields), read_file and
+delete_file exit 0 without invoking the hook — plus the
+assertions that the view carries no commands directory and no
+KIRO.md.
+
+The golden run is BLOCKED, honestly recorded: Kiro CLI is not
+installed on the build machine (install needs Sir's go — a
+`curl | bash` pipe, zip + install script, `.deb`, or Homebrew)
+and needs Sir's Kiro sign-in (Builder ID device flow) or a
+paid-plan API key (`ksk_...`, Pro/Pro+/Pro Max/Power only,
+admin-enabled) before the agent runs — and LLMSwitch cannot
+serve it: Kiro documents no base-URL, provider or
+third-party-key setting, its auth page lists sign-in only, and
+its model list is locked to Kiro's backend. What was provable
+without a run IS proved in
+`workspace/devpeak-live-tests-proof/wave2-kiro/` (PROOF-LOG.md
++ `kiro-source-check.txt`, `hook-kiro-runs.log`,
+`models-check.txt`): the view generates from core/ (sync drift
+zero), every skill, agent and steering file parses under
+Kiro's frontmatter shape, every agent carries its `model:`
+binding and its `resources:` block, and the hook translator
+blocks a planted secret and passes clean writes and reads.
+The headless path itself is documented and real — `kiro-cli
+chat --v3 --no-interactive --trust-all-tools`, prompt as an
+argument or piped stdin, `--output-format stream-json`,
+`--agent` / `--model` / `--effort`, exit codes 0/1/3/4 — so
+once the install + auth exist, the run is a normal headless
+run, not a GUI drive. Wave 2 is complete with Kiro: four
+harnesses, one at a time, in the order VS Code/Copilot, Qwen,
+Trae, Kiro.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +

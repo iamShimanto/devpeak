@@ -24,6 +24,7 @@ generated views live in — one row per harness, one folder per view.
 
 | Qwen Code CLI (Wave 2, second) | `.qwen/skills/` | `.qwen/agents/` | `AGENTS.md` (read natively) | qwen3-coder-plus / qwen3-coder-plus / qwen3-coder-flash | `.qwen/settings.json`, PreToolUse write_file/edit/replace |
 | Trae (Wave 2, third) | `.trae/skills/` | `.trae/agents/` | `AGENTS.md` (read natively) | gpt-5.4 / Dola-Seed-2.0-Code / gemini-3-flash-solo | git pre-commit check (no hook mechanism) |
+| Kiro (Wave 2, fourth) | `.kiro/skills/` | `.kiro/agents/` | `AGENTS.md` (read natively) | claude-opus-5.5 / claude-sonnet-5.5 / claude-haiku-5.5 | `.kiro/hooks/devpeak.json`, PreToolUse write |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -54,6 +55,7 @@ generated views live in — one row per harness, one folder per view.
 
 | `adapters/qwen/` | `.qwen/` mapping, Qwen Code model names, `settings.json` template (commands are Markdown; no main-file template — Qwen reads `AGENTS.md` natively) |
 | `adapters/trae/` | `.trae/` mapping, Trae model names, rule generation with `alwaysApply: true` (no commands dir, no settings file, no main-file template — Trae reads `AGENTS.md` natively; the hook runs as a git pre-commit check) |
+| `adapters/kiro/` | `.kiro/` mapping, Kiro model names, steering generation with `inclusion: always`, agent `resources:` injection, `hooks.json.tmpl` (PreToolUse write → `scripts/kiro_hook_translate.py`, exit 2 blocks) (no commands dir, no settings file, no main-file template — Kiro reads `AGENTS.md` natively; skills ARE the slash commands) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -425,6 +427,53 @@ and no project settings file, so there is no `.trae/commands/`
 and no `.trae/settings.json` — the loop runs by asking Trae to
 follow `.agents/commands/<name>.md`, and the hook runs as a git
 pre-commit check.
+
+### Kiro — why it gets its own copies
+
+Kiro gets its own skill and custom-agent copies on the same
+treatment Gemini CLI, Qoder CLI, Kimi Code CLI, Qwen Code CLI
+and Trae need: the shared `.agents/` copies start with the HTML
+generated header, and Kiro's skills doc shows SKILL.md starting
+with `---` frontmatter carrying `name:` + `description:`, so
+the shared copy would fail the frontmatter parse and be
+silently undiscovered. The copies carry the generated marker as
+a YAML comment inside the frontmatter (the file still starts
+with `---`), exactly like the Gemini, Qoder, Kimi, Qwen and
+Trae copies. **Golden run BLOCKED, honestly recorded** — Kiro
+CLI is not installed on the build machine and needs Sir's go to
+install plus a Kiro sign-in or paid-plan API key, and there is
+no documented way to point it at a third-party model endpoint
+(LLMSwitch cannot serve it), so no loop has run; what is proved
+is the view (sync drift zero, 3,476/3,476 simulated cells),
+every skill, agent and steering file parsing under Kiro's
+frontmatter shape, every agent carrying its `model:` binding
+and its `resources:` block, every steering file carrying
+`inclusion: always`, and the hook translator proof (planted
+secret blocked on fs_write / fs_append / str_replace under all
+three spellings, clean writes and reads allowed). Kiro reads
+`AGENTS.md` natively from the project root, so there is no
+`KIRO.md`. Its models are Kiro's model table: strong
+`claude-opus-5.5`, default `claude-sonnet-5.5`, fast
+`claude-haiku-5.5` — re-check the table before a launch, Kiro
+retires models. Unlike Kimi, Kiro **binds** a model from an
+agent's `model:` frontmatter field, so the `model:` line sync
+writes is a real binding here — and unlike every other harness,
+a Kiro custom agent loads NEITHER steering NOR skills unless
+its `resources:` block names them, so sync injects
+`file://.kiro/steering/**/*.md` +
+`skill://.kiro/skills/**/SKILL.md` into every generated agent
+(32-file / 100,000-character cap recorded as a known limit).
+Kiro has no custom slash-command mechanism (skills ARE the
+slash commands) and no project settings file, so there is no
+`.kiro/commands/` and no `.kiro/settings.json` — the loop runs
+by invoking the skill or by asking Kiro to follow
+`.agents/commands/<name>.md`. The hook is a REAL mechanism
+here, unlike Trae: `.kiro/hooks/devpeak.json` (schema v1) wires
+one PreToolUse hook, matcher `write`, to
+`scripts/kiro_hook_translate.py`, which maps Kiro's fs_write /
+fs_append / str_replace onto the studio-check `--qoder-hook`
+event and passes the exit code through (exit 2 blocks).
+Proof in `workspace/devpeak-live-tests-proof/wave2-kiro/`.
 
 ## The sync contract
 

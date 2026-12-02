@@ -11,7 +11,7 @@ tests, reviews and ships real development work.
 You describe a goal in plain language. The studio breaks it into a plan,
 writes the code, tests it, reviews it and prepares the release — following
 your rules at every step. It works in Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Zed, VS Code / GitHub Copilot, Qwen Code CLI, Trae,
+Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Zed, VS Code / GitHub Copilot, Qwen Code CLI, Trae, Kiro,
 Cursor and OpenCode, from one shared core: agents and skills
 are written once in `core/` and adapted per harness, never rewritten per harness.
 
@@ -88,6 +88,12 @@ Full steps, install, auth (Coding Plan or `--auth-type openai` — the free OAut
 Copy `.trae/` and `AGENTS.md` into your project root, then open the project in Trae. Skills live in `.trae/skills/`, subagents in `.trae/agents/`, rules in `.trae/rules/`, and there is no commands directory and no settings file — Trae commands are IDE-managed in Settings → Commands, and Trae has no project settings file, so the secret-scan hook runs as a git pre-commit check (copy `core/hooks/studio-check.py` to `.git/hooks/pre-commit`). Trae reads `AGENTS.md` natively, so there is no separate main file. Like Qwen, Trae binds a model from an agent's `model:` frontmatter field, so the `model:` line sync writes is a real binding here — and the subagents Beta toggle ("Enable Subagents Directory") must be on for `.trae/agents/` to load.
 Full steps, install, sign-in (a Trae account is required) and the model tiers (gpt-5.4 / Dola-Seed-2.0-Code / gemini-3-flash-solo): [docs/INSTALL-TRAE.md](docs/INSTALL-TRAE.md).
 **Golden run BLOCKED, honestly recorded** — Trae is not installed on the studio's build machine and has no individual-plan headless path (the only documented CLI is Enterprise-only), so no loop has run; what is proved is the view (sync drift zero, 3,160/3,160 simulated cells), the frontmatter + model binding, and the pre-commit hook proof. Proof in `workspace/devpeak-live-tests-proof/wave2-trae/`.
+
+### Kiro
+
+Copy `.kiro/` and `AGENTS.md` into your project root, then open the project in Kiro (IDE or CLI). Skills live in `.kiro/skills/`, custom agents in `.kiro/agents/`, steering in `.kiro/steering/`, and the hook in `.kiro/hooks/devpeak.json`, and there is no commands directory and no project settings file — Kiro has no project-file command mechanism (skills ARE the slash commands), and Kiro CLI settings live in `~/.kiro/settings/cli.json`. The hook is a real mechanism here: one PreToolUse hook, matcher `write`, running `scripts/kiro_hook_translate.py` (exit 2 blocks). Kiro reads `AGENTS.md` natively, so there is no separate main file. Like Qwen and Trae, Kiro binds a model from an agent's `model:` frontmatter field, so the `model:` line sync writes is a real binding here — and unlike every other harness, a Kiro custom agent loads neither steering nor skills unless its `resources:` block names them, so sync injects `file://.kiro/steering/**/*.md` + `skill://.kiro/skills/**/SKILL.md` into every generated agent (32-file / 100,000-character cap recorded as a known limit).
+Full steps, install, sign-in (a Kiro account or paid-plan API key is required — there is no third-party model path, so LLMSwitch cannot serve it) and the model tiers (claude-opus-5.5 / claude-sonnet-5.5 / claude-haiku-5.5): [docs/INSTALL-KIRO-CODE.md](docs/INSTALL-KIRO-CODE.md).
+**Golden run BLOCKED, honestly recorded** — Kiro CLI is not installed on the studio's build machine and needs Sir's go to install plus a Kiro sign-in or paid-plan API key, so no loop has run; what is proved is the view (sync drift zero, 3,476/3,476 simulated cells), the frontmatter + model binding + `resources:` injection, and the hook translator proof. Proof in `workspace/devpeak-live-tests-proof/wave2-kiro/`.
 
 ### Cursor / OpenCode
 

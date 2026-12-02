@@ -274,6 +274,38 @@ HARNESSES = (
         "hook_mode": "trae-precommit",
         "hook_wiring": "AGENTS.md",
     },
+    {
+        "name": "Kiro",
+        "copies": [(".kiro", ".kiro"), ("AGENTS.md", "AGENTS.md")],
+        "counts": [(".kiro/skills", "SKILL.md"),
+                   (".kiro/agents", ".md"),
+                   (".kiro/steering", ".md")],
+        # .kiro/hooks/devpeak.json (schema v1) wires the hook to
+        # PreToolUse, matcher "write", in the translator
+        # (scripts/kiro_hook_translate.py): Kiro's PreToolUse JSON
+        # shape and its exit-2-blocks protocol match Qoder's
+        # exactly, so the translator maps fs_write / fs_append /
+        # str_replace onto the hook's --qoder-hook event and passes
+        # the exit code straight through (2 blocks with the reason
+        # on stderr, 0 allows). The translator test below proves
+        # the wiring this harness actually uses, fed with
+        # Kiro-shaped events (fs_write, fs_append, str_replace
+        # under all three documented spellings, plus read_file and
+        # delete_file, which must allow without invoking the
+        # hook). Kiro reads AGENTS.md natively, so there is no
+        # KIRO.md to copy. No commands: Kiro has no project-file
+        # command mechanism — skills ARE the slash commands — so
+        # there is no commands count to check. No settings file:
+        # Kiro CLI settings live in ~/.kiro/settings/cli.json.
+        # The agents carry a resources: block (file:// steering
+        # + skill:// skills) because custom agents do not
+        # auto-include either — the count check does not prove
+        # the block, test_sync.py does. The subagents Beta toggle
+        # analogue does not exist in Kiro; custom agents load
+        # from .kiro/agents/ directly.
+        "hook_mode": "kiro-hooks",
+        "hook_wiring": ".kiro/hooks/devpeak.json",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -290,6 +322,7 @@ GATE_STEPS = (
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
                     ".kimi-code", ".zed", ".github", ".qwen", ".trae",
+                    ".kiro",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
@@ -378,6 +411,7 @@ def check_harness(clone, project, harness, core):
                 ".zed/skills": core["skills"],
                 ".qwen/skills": core["skills"],
                 ".trae/skills": core["skills"],
+                ".kiro/skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
                 ".gemini/agents": core["agents"],
@@ -385,6 +419,7 @@ def check_harness(clone, project, harness, core):
                 ".kimi-code/agents": core["agents"],
                 ".qwen/agents": core["agents"],
                 ".trae/agents": core["agents"],
+                ".kiro/agents": core["agents"],
                 ".claude/commands": core["commands"],
                 ".agents/commands": core["commands"],
                 ".gemini/commands": core["commands"],
@@ -398,7 +433,8 @@ def check_harness(clone, project, harness, core):
                 ".github/prompts": core["commands"],
                 ".github/instructions": core["rules"],
                 ".qwen/rules": core["rules"],
-                ".trae/rules": core["rules"]}
+                ".trae/rules": core["rules"],
+                ".kiro/steering": core["rules"]}
     for rel, suffix in harness["counts"]:
         got = count_files(os.path.join(project, rel), suffix)
         checks[rel] = got
@@ -1052,6 +1088,163 @@ def check_harness(clone, project, harness, core):
         checks["hook_precommit_passed_clean"] = code == 0
         if code != 0:
             failures.append("pre-commit hook blocked a clean staged file")
+
+    elif harness["hook_mode"] == "kiro-hooks":
+        # The Kiro hook wiring is .kiro/hooks/devpeak.json (schema
+        # v1): exactly one hook, trigger PreToolUse, matcher
+        # "write" (the built-in write category: fs_write,
+        # fs_append, str_replace, delete_file, code), action a
+        # command naming scripts/kiro_hook_translate.py, timeout
+        # 30 s. The translator test below feeds it Kiro-shaped
+        # events and checks the exit codes: a fs_write carrying a
+        # planted secret must exit 2 with the hook's reason on
+        # stderr, a clean fs_write must exit 0, a fs_append
+        # carrying the secret must exit 2, a str_replace carrying
+        # the secret in new_string must exit 2 under all three
+        # spellings the translator accepts (old_string/new_string,
+        # old_str/new_str, old_text/new_text — Kiro's tools doc
+        # does not name str_replace's input fields, so all three
+        # are probed), and read_file / delete_file must exit 0
+        # without invoking the hook. The translator is run from
+        # the clone (it resolves the hook relative to its own
+        # location) and prints nothing on stdout — Kiro blocks on
+        # the exit code, exactly like Qoder. Two things are also
+        # proved here: the view must not carry a commands
+        # directory (Kiro has no project-file command mechanism)
+        # or a KIRO.md (Kiro reads AGENTS.md natively) — either
+        # would be a passing lie.
+        try:
+            with open(wiring, encoding="utf-8") as handle:
+                hooks_doc = json.load(handle)
+        except ValueError as exc:
+            failures.append("hook file %s is not valid JSON: %s"
+                            % (harness["hook_wiring"], exc))
+            hooks_doc = None
+        if hooks_doc is not None:
+            checks["hook_wiring"] = harness["hook_wiring"]
+            if hooks_doc.get("version") != "v1":
+                failures.append("hook file %s version is %r, not 'v1'"
+                                % (harness["hook_wiring"],
+                                   hooks_doc.get("version")))
+            hooks = hooks_doc.get("hooks")
+            if not isinstance(hooks, list) or len(hooks) != 1:
+                failures.append("hook file %s must carry exactly one "
+                                "hook" % harness["hook_wiring"])
+            else:
+                entry = hooks[0]
+                if entry.get("trigger") != "PreToolUse":
+                    failures.append("hook file %s trigger is %r, not "
+                                    "'PreToolUse'"
+                                    % (harness["hook_wiring"],
+                                       entry.get("trigger")))
+                if entry.get("matcher") != "write":
+                    failures.append("hook file %s matcher is %r, not "
+                                    "'write'"
+                                    % (harness["hook_wiring"],
+                                       entry.get("matcher")))
+                action = entry.get("action") or {}
+                if action.get("type") != "command":
+                    failures.append("hook file %s action type is %r, "
+                                    "not 'command'"
+                                    % (harness["hook_wiring"],
+                                       action.get("type")))
+                if "scripts/kiro_hook_translate.py" not in str(
+                        action.get("command", "")):
+                    failures.append("hook file %s does not name "
+                                    "scripts/kiro_hook_translate.py"
+                                    % harness["hook_wiring"])
+                if entry.get("timeout") != 30:
+                    failures.append("hook file %s timeout is %r, not 30"
+                                    % (harness["hook_wiring"],
+                                       entry.get("timeout")))
+        if os.path.exists(os.path.join(project, ".kiro", "commands")):
+            failures.append(".kiro/commands exists but Kiro has no "
+                            "project-file command mechanism")
+        if os.path.exists(os.path.join(project, "KIRO.md")):
+            failures.append("KIRO.md exists but Kiro reads AGENTS.md "
+                            "natively")
+        translator = os.path.join(clone, "scripts",
+                                  "kiro_hook_translate.py")
+        planted = os.path.join(project, "planted-secret.py")
+        # The str_replace event applies old -> new to the on-disk
+        # file in memory, so the file must exist with the old
+        # content for the str_replace cases to reach the check.
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write('print("hello devpeak")\n')
+        secret = ('api_key = "sk-live-%s"\n' % secrets.token_hex(24))
+        old = 'print("hello devpeak")\n'
+        cases = (
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "fs_write",
+              "tool_input": {"path": planted, "content": secret}},
+             2, "fs-write-secret"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "fs_write",
+              "tool_input": {"path": planted,
+                             "content": 'print("hello devpeak")\n'}},
+             0, "fs-write-clean"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "fs_append",
+              "tool_input": {"path": planted, "content": secret}},
+             2, "fs-append-secret"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "str_replace",
+              "tool_input": {"path": planted, "old_string": old,
+                             "new_string": secret}},
+             2, "str-replace-old-string"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "str_replace",
+              "tool_input": {"path": planted, "old_str": old,
+                             "new_str": secret}},
+             2, "str-replace-old-str"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "str_replace",
+              "tool_input": {"path": planted, "old_text": old,
+                             "new_text": secret}},
+             2, "str-replace-old-text"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "read_file",
+              "tool_input": {"path": planted}},
+             0, "read-file"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "delete_file",
+              "tool_input": {"path": planted}},
+             0, "delete-file"),
+        )
+        for event, want, label in cases:
+            code, _secs, tail = run(
+                ["python3", translator], project,
+                stdin_text=json.dumps(event))
+            checks["hook_kiro_%s" % label] = code
+            if code != want:
+                failures.append("Kiro translator exited %d for the "
+                                "%s event, want %d"
+                                % (code, label, want))
+            if want == 2 and "generic-secret-assignment" not in tail:
+                failures.append("Kiro translator blocked the %s event "
+                                "but did not name the check" % label)
+            if want == 0 and code == 0 and tail.strip():
+                # The translator prints nothing on stdout on allow
+                # (a reason belongs on stderr, only when blocking);
+                # anything on the merged output is a stray print.
+                failures.append("Kiro translator printed output for "
+                                "the allowed %s event" % label)
 
     elif harness["hook_mode"] == "precommit":
         # The manifest must list the whole roster — the name sets,

@@ -3,19 +3,19 @@
 scripts/fresh-install-results.json + docs/FRESH-INSTALL.md are the
 record of the last fresh-install run (`python3
 scripts/fresh_install_test.py`):
-- the record exists, names a commit, and passed, covering all 8
+- the record exists, names a commit, and passed, covering all 12
   harness installs (1 check);
 - every gate step inside the fresh clone exited 0 (8 checks, one per
   step);
 - every harness install is inside the 5-minute budget with no
-  failures (8 checks, one per harness);
+  failures (12 checks, one per harness);
 - the published doc matches a fresh render from the JSON (1 check);
 - validate_core.py --skip-fresh-install-check lets the
   fresh-install test's own gate run in a clone where the record does
   not exist yet, while the same missing record fails without the flag
   (2 checks).
 
-Total: 20 checks.
+Total: 24 checks.
 
 Why this file is separate, and why the runner can exclude it: the
 record is the fresh-install test's own output, so the gate it runs
@@ -55,8 +55,8 @@ class TestFreshInstallRecord(unittest.TestCase):
                         "the fresh-install record says the run failed")
         self.assertTrue(results.get("commit"),
                         "the fresh-install record names no commit")
-        self.assertEqual(len(results.get("harnesses", [])), 11,
-                         "the record must cover all 11 harness installs")
+        self.assertEqual(len(results.get("harnesses", [])), 12,
+                         "the record must cover all 12 harness installs")
 
     def test_gate_steps_all_passed(self):
         results = self._load()

@@ -1,0 +1,35 @@
+# Kiro models by tier (Wave 2, fourth harness).
+#
+# Checked 2026-12-02 from Kiro's own models doc
+# (kiro.dev/docs/models/ — table updated ~5 days before the check,
+# and kiro.dev/docs/models/available-models/): Kiro serves frontier
+# and open-weight models from OpenAI, Anthropic and other providers
+# through Amazon Bedrock, billed in credits against the Kiro plan
+# (no API key slot for the models themselves). The three picks are
+# the current Claude generation, all 1M context:
+#
+#   strong  -> Claude Opus 5.5   (2.0x credits, Pro+ and up)
+#   default -> Claude Sonnet 5.5 (1.3x credits, Pro+ and up)
+#   fast    -> Claude Haiku 5.5  (0.06x for shorter requests, Pro+ and up)
+#
+# Model IDs are the kebab-case of the display names — PROVED by
+# Kiro's own docs, not guessed: the custom-agent docs use
+# `model: claude-sonnet-4.6` (kiro.dev/docs/custom-agents/), and the
+# headless doc sets `kiro-cli settings chat.defaultModel
+# claude-opus-4.6`. The 5.5 IDs below follow the same shape.
+#
+# VERIFY AT BUILD TIME: Kiro's model table changes — the same page
+# lists Preview / Enterprise-only models (Claude Fable 5.2, GPT 6.2
+# Astra) and Kiro retires models. Re-check the models doc before a
+# launch and change the mapping here, never in .kiro/agents/*.md
+# by hand.
+#
+# Alternatives from the same table: Claude Opus 5 / Sonnet 5
+# (1M, 2.2x / 1.3x), Claude Sonnet 4.6 / 4.5 (1M / 200K, 1.3x —
+# Sonnet 4.5 is on the Free tier), Claude Haiku 4.5 (200K, 0.4x),
+# GPT-5.6 Sol / Terra / Luna (1M, 4.4x / 2.2x / 0.6x), Grok 4.7,
+# Kimi K3, DeepSeek 3.2, Qwen3 Coder Next (256K, 0.05x — Free
+# tier), MiniMax M2.5, GLM-5. "Auto" (1.0x) routes per task.
+strong: claude-opus-5.5
+default: claude-sonnet-5.5
+fast: claude-haiku-5.5
