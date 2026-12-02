@@ -14,6 +14,7 @@ clone to a shipped feature in about five minutes.
 - **Qoder** — see [INSTALL-QODER.md](INSTALL-QODER.md)
 - **Kimi Code CLI** — see [INSTALL-KIMI-CODE.md](INSTALL-KIMI-CODE.md)
 - **Zed** — see [INSTALL-ZED.md](INSTALL-ZED.md)
+- **VS Code / GitHub Copilot** — see [INSTALL-VS-CODE.md](INSTALL-VS-CODE.md)
 - **Qwen Code CLI** — see [INSTALL-QWEN-CODE.md](INSTALL-QWEN-CODE.md)
 - **Trae** — see [INSTALL-TRAE.md](INSTALL-TRAE.md)
 - **Cursor / OpenCode** — see [INSTALL-CURSOR-OPENCODE.md](INSTALL-CURSOR-OPENCODE.md)

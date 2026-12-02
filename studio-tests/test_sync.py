@@ -61,12 +61,12 @@ The generated views agree with core/:
 - the Qwen marker in eval_matrix.py matches sync's
   with_yaml_comment_marker and every .qwen/ file parses under
   Qwen Code's own frontmatter regex, carries the marker, and
-  wires the hook (6 checks).
+  wires the hook (5 checks).
 - the Trae marker in eval_matrix.py matches sync's
   with_yaml_comment_marker and every .trae/ file parses, carries
   the marker, binds a model from adapters/trae/models.yaml, and
   the view carries no commands dir, no settings file and no
-  TRAE.md (6 checks).
+  TRAE.md (7 checks).
 
   Total: 139 checks.
 """
