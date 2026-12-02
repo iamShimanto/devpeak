@@ -233,11 +233,13 @@ def render():
     lines.append("## Golden-run matrix (simulated)")
     lines.append("")
     lines.append("Every skill × Claude Code, Codex, Antigravity, "
-                 "Gemini CLI, Qoder CLI, Kimi Code CLI and Qwen Code CLI. A "
+                 "Gemini CLI, Qoder CLI, Kimi Code CLI, Zed, VS Code / "
+                 "Copilot and Qwen Code CLI. A "
                  "cell passes when the skill reaches that harness's "
                  "generated view intact (the view file is the core file "
                  "with the generated header prepended — for Gemini CLI, "
-                 "Qoder CLI, Kimi Code CLI and Qwen Code CLI the marker "
+                 "Qoder CLI, Kimi Code CLI, Zed, VS Code / Copilot and Qwen "
+                 "Code CLI the marker "
                  "is a YAML comment inside the frontmatter, see "
                  "scripts/eval_matrix.py). This is a "
                  "parity check, not a live harness run: live runs so far "
