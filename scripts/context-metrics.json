@@ -424,7 +424,7 @@
     },
     {
       "description_tokens": 36,
-      "full_tokens": 994,
+      "full_tokens": 993,
       "name": "cut-scope",
       "over_budget": false
     },
@@ -958,7 +958,7 @@
     },
     {
       "description_tokens": 36,
-      "full_tokens": 996,
+      "full_tokens": 995,
       "name": "llm-caching",
       "over_budget": false
     },
@@ -970,7 +970,7 @@
     },
     {
       "description_tokens": 30,
-      "full_tokens": 999,
+      "full_tokens": 998,
       "name": "llm-feature",
       "over_budget": false
     },

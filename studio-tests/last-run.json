@@ -24,8 +24,8 @@
     },
     "test_fresh_install": {
       "failed": 0,
-      "passed": 24,
-      "total": 24
+      "passed": 25,
+      "total": 25
     },
     "test_golden": {
       "failed": 0,
@@ -44,8 +44,8 @@
     },
     "test_shield": {
       "failed": 0,
-      "passed": 24,
-      "total": 24
+      "passed": 25,
+      "total": 25
     },
     "test_sync": {
       "failed": 0,
@@ -53,9 +53,9 @@
       "total": 154
     }
   },
-  "generated_at": "2026-12-02T02:18:02.992246Z",
+  "generated_at": "2026-12-02T02:30:46.644993Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "860a065",
-  "passed": 1465,
-  "total": 1465
+  "git_head": "e095203",
+  "passed": 1467,
+  "total": 1467
 }
