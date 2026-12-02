@@ -345,6 +345,49 @@ HARNESSES = (
         "hook_mode": "codebuddy-settings",
         "hook_wiring": ".codebuddy/settings.json",
     },
+    {
+        "name": "Grok",
+        "copies": [(".grok", ".grok"), ("AGENTS.md", "AGENTS.md")],
+        "counts": [(".grok/skills", "SKILL.md"),
+                   (".grok/agents", ".md"),
+                   (".grok/commands", ".md"),
+                   (".grok/rules", ".md")],
+        # .grok/hooks/devpeak.json wires the hook to PreToolUse,
+        # matcher "Write|Edit|write|search_replace", in the
+        # translator (scripts/grok_hook_translate.py): Grok's
+        # PreToolUse JSON event is camelCase (hookEventName,
+        # sessionId, toolName, toolInput — the hooks doc) with
+        # snake_case accepted as a fallback for Claude-shaped
+        # events, and the exit-2-blocks protocol matches Claude
+        # Code / Qoder / Qwen / Kiro / CodeBuddy exactly, so the
+        # translator maps Write / Edit (and the notebook variants
+        # when they carry checkable content) plus Grok's native
+        # `write` and `search_replace` tools onto the hook's
+        # --qoder-hook event and passes the exit code straight
+        # through (2 blocks with the reason on stderr, 0 allows).
+        # The translator test below proves the wiring this harness
+        # actually uses, fed with Grok-shaped events (camelCase
+        # Write with content, Edit with new_string under all five
+        # spellings the translator accepts, native `write` and
+        # `search_replace`, plus read_file and bash, which must
+        # allow without invoking the hook, and one snake_case
+        # Write as the fallback). Grok reads AGENTS.md natively,
+        # so there is no GROK.md to copy. Grok HAS a project-file
+        # command mechanism on the evidence in
+        # adapters/grok/adapter.yaml (three third-party references
+        # agreeing on .grok/commands/*.md — xAI's own docs pages
+        # document skills-as-commands and user-level
+        # ~/.agents/commands/ discovery, not this dir), so the
+        # view carries a commands count. Grok has NO project
+        # settings file: the session model comes from [models]
+        # default in ~/.grok/config.toml, -m/--model, /model, or
+        # GROK_DEFAULT_MODEL, so there is no model to check here.
+        # The hook command names the translator through
+        # $GROK_WORKSPACE_ROOT (the hooks doc's own env list).
+        # Project hooks require /hooks-trust on first open.
+        "hook_mode": "grok-hooks",
+        "hook_wiring": ".grok/hooks/devpeak.json",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -361,7 +404,7 @@ GATE_STEPS = (
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
                     ".kimi-code", ".zed", ".github", ".qwen", ".trae",
-                    ".kiro", ".codebuddy",
+                    ".kiro", ".codebuddy", ".grok",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
@@ -462,6 +505,7 @@ def check_harness(clone, project, harness, core):
                 ".trae/skills": core["skills"],
                 ".kiro/skills": core["skills"],
                 ".codebuddy/skills": core["skills"],
+                ".grok/skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
                 ".gemini/agents": core["agents"],
@@ -471,12 +515,14 @@ def check_harness(clone, project, harness, core):
                 ".trae/agents": core["agents"],
                 ".kiro/agents": core["agents"],
                 ".codebuddy/agents": core["agents"],
+                ".grok/agents": core["agents"],
                 ".claude/commands": core["commands"],
                 ".agents/commands": core["commands"],
                 ".gemini/commands": core["commands"],
                 ".qoder/commands": core["commands"],
                 ".qwen/commands": core["commands"],
                 ".codebuddy/commands": core["commands"],
+                ".grok/commands": core["commands"],
                 ".agents/rules": core["rules"],
                 ".qoder/rules": core["rules"],
                 ".kimi-code/rules": core["rules"],
@@ -487,7 +533,8 @@ def check_harness(clone, project, harness, core):
                 ".qwen/rules": core["rules"],
                 ".trae/rules": core["rules"],
                 ".kiro/steering": core["rules"],
-                ".codebuddy/rules": core["rules"]}
+                ".codebuddy/rules": core["rules"],
+                ".grok/rules": core["rules"]}
     for rel, suffix in harness["counts"]:
         got = count_files(os.path.join(project, rel), suffix)
         checks[rel] = got
@@ -1584,6 +1631,167 @@ def check_harness(clone, project, harness, core):
                 # (a reason belongs on stderr, only when blocking);
                 # anything on the merged output is a stray print.
                 failures.append("CodeBuddy translator printed output for "
+                                "the allowed %s event" % label)
+
+    elif harness["hook_mode"] == "grok-hooks":
+        try:
+            with open(wiring, encoding="utf-8") as handle:
+                hook_file = json.load(handle)
+        except ValueError as exc:
+            failures.append("Grok hook file %s is not valid JSON: %s"
+                            % (harness["hook_wiring"], exc))
+            hook_file = None
+        if hook_file is not None:
+            checks["hook_wiring"] = harness["hook_wiring"]
+            pre = hook_file.get("hooks", {}).get("PreToolUse", [])
+            if not pre:
+                failures.append(".grok/hooks/devpeak.json has no "
+                                "PreToolUse hooks")
+            elif len(pre) != 1:
+                failures.append(".grok/hooks/devpeak.json must carry "
+                                "exactly one PreToolUse entry, got %d"
+                                % len(pre))
+            else:
+                if pre[0].get("matcher") != \
+                        "Write|Edit|write|search_replace":
+                    failures.append(".grok/hooks/devpeak.json PreToolUse "
+                                    "matcher is %r, not "
+                                    "'Write|Edit|write|search_replace'"
+                                    % pre[0].get("matcher"))
+                hook_entry = pre[0].get("hooks", [{}])[0]
+                if "scripts/grok_hook_translate.py" not in \
+                        hook_entry.get("command", ""):
+                    failures.append(".grok/hooks/devpeak.json does not "
+                                    "name scripts/grok_hook_translate.py")
+                if "$GROK_WORKSPACE_ROOT" not in \
+                        hook_entry.get("command", ""):
+                    failures.append(".grok/hooks/devpeak.json does not "
+                                    "name $GROK_WORKSPACE_ROOT")
+                if hook_entry.get("timeout") != 30:
+                    failures.append(".grok/hooks/devpeak.json hook "
+                                    "timeout is %r, not 30"
+                                    % hook_entry.get("timeout"))
+        if os.path.exists(os.path.join(project, "GROK.md")):
+            failures.append("GROK.md exists but Grok reads AGENTS.md "
+                            "natively — generating one would drift from "
+                            "the constitution")
+        translator = os.path.join(clone, "scripts",
+                                  "grok_hook_translate.py")
+        planted = os.path.join(project, "planted-secret.py")
+        # The Edit events apply old -> new to the on-disk file in
+        # memory, so the file must exist with the old content for
+        # the Edit cases to reach the check.
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write('print("hello devpeak")\n')
+        secret = ('api_key = "sk-live-%s"\n' % secrets.token_hex(24))
+        old = 'print("hello devpeak")\n'
+        # Grok-shaped events are camelCase (hookEventName,
+        # sessionId, toolName, toolInput); the last case is the
+        # snake_case fallback for a Claude-shaped event.
+        cases = (
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "Write",
+              "toolInput": {"file_path": planted, "content": secret}},
+             2, "write-secret"),
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "Write",
+              "toolInput": {"file_path": planted,
+                            "content": 'print("hello devpeak")\n'}},
+             0, "write-clean"),
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "Write",
+              "toolInput": {"file_path": planted, "text": secret}},
+             2, "write-text-secret"),
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "Edit",
+              "toolInput": {"file_path": planted, "old_string": old,
+                            "new_string": secret}},
+             2, "edit-old-string"),
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "Edit",
+              "toolInput": {"file_path": planted, "old_str": old,
+                            "new_str": secret}},
+             2, "edit-old-str"),
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "Edit",
+              "toolInput": {"file_path": planted, "old_text": old,
+                            "new_text": secret}},
+             2, "edit-old-text"),
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "Edit",
+              "toolInput": {"file_path": planted, "oldStr": old,
+                            "newStr": secret}},
+             2, "edit-oldStr"),
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "Edit",
+              "toolInput": {"file_path": planted, "oldText": old,
+                            "newText": secret}},
+             2, "edit-oldText"),
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "write",
+              "toolInput": {"file_path": planted, "content": secret}},
+             2, "native-write-secret"),
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "search_replace",
+              "toolInput": {"file_path": planted, "old_string": old,
+                            "new_string": secret}},
+             2, "native-search-replace-secret"),
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "read_file",
+              "toolInput": {"file_path": planted}},
+             0, "read-file"),
+            ({"hookEventName": "PreToolUse",
+              "cwd": project,
+              "sessionId": "fresh-install-test",
+              "toolName": "bash",
+              "toolInput": {"command": "ls"}},
+             0, "bash"),
+            ({"hook_event_name": "PreToolUse",
+              "cwd": project,
+              "session_id": "fresh-install-test",
+              "tool_name": "Write",
+              "tool_input": {"file_path": planted, "content": secret}},
+             2, "snake-case-write-secret"),
+        )
+        for event, want, label in cases:
+            code, _secs, tail = run(
+                ["python3", translator], project,
+                stdin_text=json.dumps(event))
+            checks["hook_grok_%s" % label] = code
+            if code != want:
+                failures.append("Grok translator exited %d for the "
+                                "%s event, want %d"
+                                % (code, label, want))
+            if want == 2 and "generic-secret-assignment" not in tail:
+                failures.append("Grok translator blocked the %s "
+                                "event but did not name the check" % label)
+            if want == 0 and code == 0 and tail.strip():
+                # The translator prints nothing on stdout on allow
+                # (a reason belongs on stderr, only when blocking);
+                # anything on the merged output is a stray print.
+                failures.append("Grok translator printed output for "
                                 "the allowed %s event" % label)
 
     elif harness["hook_mode"] == "precommit":

@@ -16,7 +16,8 @@ directory is on sys.path, so plain sibling imports work):
                               Zed views (the blocks of main(), verbatim)
   scripts/sync_views_wave2.py VS Code, Qwen, Trae, Kiro, root-file views
                               (the blocks of main(), verbatim)
-  scripts/sync_views_wave3.py CodeBuddy view + settings (the blocks
+  scripts/sync_views_wave3.py CodeBuddy view + settings and Grok
+                              view + hooks (the blocks
                               of main(), verbatim); later Wave 3
                               harnesses land here in landing order
 All public helpers are re-exported here, so `import sync_harnesses`
@@ -82,6 +83,23 @@ Reads:
   adapters/codebuddy/hooks-settings.json.tmpl
                               template for the generated
                               .codebuddy/settings.json
+  adapters/grok/models.yaml  Grok model names by tier (checked
+                              2026-12-02 from the official models
+                              page — grok-4.7 is the flagship and
+                              the coding agent's default; the
+                              fast tier is the dedicated coding
+                              model grok-build-0.1, see the file)
+  adapters/grok/adapter.yaml Grok adapter notes (docs links,
+                              commands dir YES per three
+                              third-party references — xAI's own
+                              docs do not document a project
+                              .grok/commands/ dir, see the file;
+                              no settings file, hook =
+                              .grok/hooks/devpeak.json, model:
+                              binding UNVERIFIED)
+  adapters/grok/hooks.json.tmpl
+                              template for the generated
+                              .grok/hooks/devpeak.json
 
 Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   .claude/skills/<name>/SKILL.md
@@ -304,10 +322,72 @@ Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
                               blocks)
   (no CODEBUDDY.md — CodeBuddy reads AGENTS.md natively when no
   CODEBUDDY.md exists; generating one would shadow it)
+  .grok/skills/<name>/SKILL.md
+                              same marker rule as .gemini/, .qoder/,
+                              .kimi-code/, .zed/, .qwen/, .trae/,
+                              .kiro/ and .codebuddy/: Grok's skills
+                              doc shows SKILL.md starting with
+                              `---` frontmatter carrying name: +
+                              description:, so the shared .agents/
+                              copy (leading HTML comment) would fail
+                              the frontmatter parse. The .grok copy
+                              carries the same YAML-comment marker.
+                              (Grok accepts `model`, `effort`,
+                              `license` and `compatibility` in a
+                              SKILL.md and does NOT apply them —
+                              the core skill files carry none of
+                              those, so nothing is lost.)
+  .grok/agents/<name>.md     same marker rule, frontmatter
+                              model_tier replaced by the resolved
+                              Grok model from
+                              adapters/grok/models.yaml. Whether
+                              Grok BINDS a model from the agent's
+                              `model:` field is UNVERIFIED from the
+                              official docs (see
+                              adapters/grok/adapter.yaml) — the
+                              line is written (the Kimi precedent),
+                              the binding is not claimed. No
+                              skills: injection: no such field is
+                              documented for Grok agent definitions.
+  .grok/commands/<name>.md   core command file with the marker as a
+                              YAML comment inside the frontmatter —
+                              Markdown (Grok HAS a project-file
+                              command mechanism on the evidence in
+                              adapters/grok/adapter.yaml — three
+                              third-party references agreeing on
+                              .grok/commands/*.md; xAI's own docs
+                              pages document skills-as-commands and
+                              user-level ~/.agents/commands/
+                              discovery, not this dir); the core
+                              frontmatter fields ride along verbatim
+  .grok/rules/*.md            plain Markdown with the HTML generated
+                              header, the rule text unchanged
+                              (Grok STRIPS frontmatter such as
+                              globs or alwaysApply rather than
+                              applying it, so no alwaysApply
+                              builder — the Qoder/Kimi shape)
+  .grok/hooks/devpeak.json    one PreToolUse hook, matcher
+                              "Write|Edit|write|search_replace",
+                              command
+                              scripts/grok_hook_translate.py
+                              through $GROK_WORKSPACE_ROOT, timeout
+                              30 s — the translator maps Grok's
+                              Write / Edit / write / search_replace
+                              onto the studio-check --qoder-hook
+                              event and passes the exit code through
+                              (exit 2 blocks). Project hooks require
+                              /hooks-trust on first open. No
+                              .grok/settings.json — Grok has no
+                              project settings file; the session
+                              model comes from [models] default in
+                              ~/.grok/config.toml, -m/--model,
+                              /model, or GROK_DEFAULT_MODEL.
+  (no GROK.md — Grok reads AGENTS.md natively; generating one
+  would drift from the constitution)
   AGENTS.md                    shared constitution; also the Qoder,
                               Kimi, Zed, VS Code / Copilot, Qwen Code,
-                              Trae, Kiro and CodeBuddy main file (all
-                              eight read it natively)
+                              Trae, Kiro, CodeBuddy and Grok main file (all
+                              nine read it natively)
   core/commands/INDEX.md       grouped index of all commands, from core/
   docs/COMMANDS.md             one-page quick reference: all commands, one line each
   AGENTS.md                    shared constitution, rosters from core
@@ -421,6 +501,8 @@ from sync_views_wave2 import (
 from sync_views_wave3 import (
     view_codebuddy,
     view_codebuddy_settings,
+    view_grok,
+    view_grok_hooks,
 )
 
 __all__ = [
@@ -474,6 +556,8 @@ __all__ = [
     "view_gemini",
     "view_gemini_commands",
     "view_gemini_settings",
+    "view_grok",
+    "view_grok_hooks",
     "view_kimi",
     "view_kiro",
     "view_kiro_hooks",
@@ -538,12 +622,14 @@ def main():
     view_kiro_hooks()
     codebuddy_models = view_codebuddy(agents, skills, rules, commands)
     view_codebuddy_settings(codebuddy_models)
+    view_grok(agents, skills, rules, commands)
+    view_grok_hooks()
     view_root_files(agents, skills, rules, commands, core_empty)
 
     print("sync: done — %d agents, %d skills, %d rules, %d commands "
           "from core/ into .claude/, .agents/, .codex-plugin/, .gemini/, "
-          ".qoder/, .kimi-code/, .zed/, .github/, .qwen/, .trae/, .kiro/ "
-          "and .codebuddy/"
+          ".qoder/, .kimi-code/, .zed/, .github/, .qwen/, .trae/, .kiro/, "
+          ".codebuddy/ and .grok/"
           % (len(agents), len(skills), len(rules), len(commands)))
     return 0
 

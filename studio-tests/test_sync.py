@@ -3,28 +3,32 @@ Wave 2 VS Code / Copilot).
 
 The generated views agree with core/:
 - sync is idempotent: two runs hash identically (1 check);
-- every skill reaches all eleven skill views (11 checks);
-- every agent reaches all ten agent views (10 checks);
-- every command reaches all five markdown command views (5 checks);
-- every rule reaches the shared rules views (5 checks);
-- the adapters exist and resolve every tier (11 checks);
+- every skill reaches all twelve skill views (12 checks);
+- every agent reaches all eleven agent views (11 checks);
+- every command reaches all six markdown command views (6 checks);
+- every rule reaches the shared rules views (6 checks);
+- the adapters exist and resolve every tier (12 checks);
 - .codex-plugin/plugin.json lists exactly the skills, agents and
   commands on disk (3 checks);
 - the generated root files match regeneration (3 checks);
 - the template groups on disk match the plan targets (14 checks:
   total + one per group);
 - a clean-checkout simulation: core/ + scripts/ copied to a temp
-  dir, sync run there, views identical to the repo's (33 checks:
+  dir, sync run there, views identical to the repo's (38 checks:
   one per view × subdir — .kimi-code has no commands dir, .zed
   has skills only, .trae has skills + agents + rules (no commands
   dir), .kiro has skills + agents + steering + hooks (no commands
   dir), .codebuddy has skills + agents + commands + rules (no
-  hooks dir — the hook lives in settings.json), .github has prompts + instructions instead of
+  hooks dir — the hook lives in settings.json), .grok has skills +
+  agents + commands + rules + hooks (the hook is a JSON file, not
+  a settings file — Grok has no project settings file),
+  .github has prompts + instructions instead of
   commands + rules);
 - the hook wiring files exist in every view that needs them
-  (10 checks: .claude settings, .agents hooks, Antigravity hooks,
+  (11 checks: .claude settings, .agents hooks, Antigravity hooks,
   Gemini settings, Qoder settings, Kimi hooks template, VS Code
-  hooks file, Qwen settings, Kiro hooks file, CodeBuddy settings);
+  hooks file, Qwen settings, Kiro hooks file, CodeBuddy settings,
+  Grok hooks file);
 - sync refuses nothing and warns about nothing on a clean tree
   (1 check: no WARNING on stdout);
 - the view counts match disk (4 checks: one per subdir — skills,
@@ -83,8 +87,16 @@ The generated views agree with core/:
   alwaysApply: true, every command file parses, the settings
   file wires the hook and names the default model, and the view
   carries no CODEBUDDY.md (8 checks).
+- the Grok marker in eval_matrix.py matches sync's
+  with_yaml_comment_marker and every .grok/ file parses,
+  carries the marker, every agent's model is one of the three
+  tiers in adapters/grok/models.yaml (the binding is UNVERIFIED
+  — the test pins the line, not a binding claim), every rule
+  file is plain Markdown with no frontmatter, every command
+  file parses, the hook file wires the hook, and the view
+  carries no GROK.md and no settings file (9 checks).
 
-  Total: 170 checks.
+  Total: 190 checks.
 """
 import hashlib
 import json
@@ -165,11 +177,30 @@ CODEBUDDY_FRONTMATTER = re.compile(
     r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
 
 
+# Grok parses SKILL.md / subagent / command frontmatter the
+# same way: the skills doc
+# (docs.grok.com/build/features/skills-plugins-marketplaces)
+# shows SKILL.md starting with `---` frontmatter carrying
+# name: + description:, and the xai-grok-agent crate parses an
+# agent definition as "a Markdown file with YAML frontmatter"
+# (.grok/agents/<name>.md — name: + description: required,
+# tools: + disallowedTools: in the source's own frontmatter
+# example). The commands dir is third-party-attested, not
+# xAI-documented (see adapters/grok/adapter.yaml), but every
+# command file is Markdown with frontmatter, so the same
+# anchored pattern applies. Rules carry NO frontmatter at all
+# (Grok STRIPS frontmatter such as globs or alwaysApply rather
+# than applying it) — they are checked as plain Markdown in
+# test_grok_marker_matches_evals, not with this regex.
+GROK_FRONTMATTER = re.compile(
+    r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
+
+
 def hash_views(base):
     digest = hashlib.sha256()
     for view in (".claude", ".agents", ".codex-plugin", ".gemini",
                  ".qoder", ".kimi-code", ".zed", ".github", ".qwen",
-                 ".trae", ".kiro", ".codebuddy"):
+                 ".trae", ".kiro", ".codebuddy", ".grok"):
         for dirpath, _dirnames, filenames in os.walk(
                 os.path.join(base, view)):
             for filename in sorted(filenames):
@@ -203,7 +234,7 @@ class TestSync(unittest.TestCase):
         skills = set(list_skill_names())
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code", ".zed",
                               ".github", ".qwen", ".trae", ".kiro",
-                              ".codebuddy"):
+                              ".codebuddy", ".grok"):
             with self.subTest(view=view):
                 on_disk = {d for d in os.listdir(
                     os.path.join(ROOT, view, "skills"))}
@@ -215,7 +246,7 @@ class TestSync(unittest.TestCase):
         agents = set(list_agent_names())
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
                               ".github", ".qwen", ".trae", ".kiro",
-                              ".codebuddy"):
+                              ".codebuddy", ".grok"):
             with self.subTest(view=view):
                 # .github agents are <name>.agent.md (the current
                 # custom-agent format — .chatmode.md is legacy).
@@ -231,12 +262,13 @@ class TestSync(unittest.TestCase):
         commands = set(list_command_names())
         # .gemini/commands is TOML, not markdown — its count is
         # checked by test_gemini_command_toml_files. .qoder/commands,
-        # .qwen/commands and .codebuddy/commands are markdown, so
-        # they belong here.
+        # .qwen/commands, .codebuddy/commands and .grok/commands are
+        # markdown, so they belong here.
         # .kimi-code has no commands directory at all (Kimi Code has
         # no custom slash-command mechanism) — test_kimi_marker_matches_evals
         # asserts its absence.
-        for view in VIEWS + (".qoder", ".qwen", ".codebuddy"):
+        for view in VIEWS + (".qoder", ".qwen", ".codebuddy",
+                              ".grok"):
             with self.subTest(view=view):
                 on_disk = {f[:-3] for f in os.listdir(
                     os.path.join(ROOT, view, "commands"))
@@ -247,7 +279,8 @@ class TestSync(unittest.TestCase):
 
     def test_rules_in_shared_view(self):
         rules = set(list_rule_names())
-        for view in (".agents", ".qoder", ".kimi-code", ".qwen", ".trae"):
+        for view in (".agents", ".qoder", ".kimi-code", ".qwen", ".trae",
+                     ".grok"):
             with self.subTest(view=view):
                 on_disk = {f[:-3] for f in os.listdir(
                     os.path.join(ROOT, view, "rules")) if f.endswith(".md")}
@@ -258,7 +291,7 @@ class TestSync(unittest.TestCase):
     def test_adapters_resolve_every_tier(self):
         for harness in ("claude", "codex", "antigravity", "gemini",
                           "qoder", "kimi", "zed", "vscode", "qwen",
-                          "trae", "kiro", "codebuddy"):
+                          "trae", "kiro", "codebuddy", "grok"):
             with self.subTest(harness=harness):
                 path = os.path.join(ROOT, "adapters", harness,
                                     "models.yaml")
@@ -325,7 +358,7 @@ class TestSync(unittest.TestCase):
                              "%s" % out)
             for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
                                   ".zed", ".github", ".qwen", ".trae",
-                                  ".kiro", ".codebuddy"):
+                                  ".kiro", ".codebuddy", ".grok"):
                 # .kimi-code has no commands directory (Kimi Code
                 # has no custom slash-command mechanism).
                 # .zed has skills only (Zed has no agents, commands
@@ -342,6 +375,11 @@ class TestSync(unittest.TestCase):
                 # (CodeBuddy HAS a project-file command mechanism,
                 # and its hook lives in settings.json, so there is
                 # no hooks dir to compare).
+                # .grok has skills + agents + commands + rules +
+                # hooks (Grok HAS a project-file command mechanism,
+                # and its hook is a JSON file under .grok/hooks/,
+                # not a settings file — Grok has no project
+                # settings file).
                 # .github has prompts + instructions instead of commands +
                 # rules (prompt files and targeted instructions are
                 # the VS Code shapes).
@@ -358,6 +396,9 @@ class TestSync(unittest.TestCase):
                     subdirs = ("skills", "agents", "steering", "hooks")
                 elif view == ".codebuddy":
                     subdirs = ("skills", "agents", "commands", "rules")
+                elif view == ".grok":
+                    subdirs = ("skills", "agents", "commands", "rules",
+                               "hooks")
                 else:
                     subdirs = ("skills", "agents", "commands")
                 for subdir in subdirs:
@@ -391,6 +432,10 @@ class TestSync(unittest.TestCase):
           # (.codebuddy/settings.json, model + one PreToolUse
           # entry wiring the translator — see
           # test_codebuddy_marker_matches_evals for the shape
+          # assertions), and the Grok hooks file
+          # (.grok/hooks/devpeak.json, one PreToolUse entry
+          # wiring the translator — see
+          # test_grok_marker_matches_evals for the shape
           # assertions).
         for path, label in (
                 (os.path.join(ROOT, ".claude", "settings.json"),
@@ -414,7 +459,9 @@ class TestSync(unittest.TestCase):
                   (os.path.join(ROOT, ".kiro", "hooks", "devpeak.json"),
                    "Kiro hooks file"),
                   (os.path.join(ROOT, ".codebuddy", "settings.json"),
-                   "CodeBuddy settings")):
+                   "CodeBuddy settings"),
+                  (os.path.join(ROOT, ".grok", "hooks", "devpeak.json"),
+                   "Grok hooks file")):
             with self.subTest(wiring=label):
                 self.assertTrue(os.path.isfile(path),
                                 "%s is missing (%s)" % (label, path))
@@ -437,10 +484,11 @@ class TestSync(unittest.TestCase):
                 # rules) — it counts in the skills check only.
                 # .github has no commands directory either: its
                 # commands are prompt files, counted below.
-                # .qoder/commands, .qwen/commands and
-                # .codebuddy/commands are markdown, so they count
-                # here. .kimi-code has no commands directory at
-                # all. .trae has no commands directory either
+                # .qoder/commands, .qwen/commands,
+                # .codebuddy/commands and .grok/commands are
+                # markdown, so they count here. .kimi-code has no
+                # commands directory at all. .trae has no commands
+                # directory either
                 # (commands are IDE-managed), but it counts in the
                 # skills and agents checks. .kiro has no commands
                 # directory either (skills ARE the slash commands),
@@ -448,13 +496,14 @@ class TestSync(unittest.TestCase):
                 if subdir == "skills":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
                                      ".zed", ".github", ".qwen", ".trae",
-                                     ".kiro", ".codebuddy")
+                                     ".kiro", ".codebuddy", ".grok")
                 elif subdir == "agents":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
                                      ".github", ".qwen", ".trae", ".kiro",
-                                     ".codebuddy")
+                                     ".codebuddy", ".grok")
                 else:
-                    views = VIEWS + (".qoder", ".qwen", ".codebuddy")
+                    views = VIEWS + (".qoder", ".qwen", ".codebuddy",
+                                     ".grok")
                 for view in views:
                     count = len(os.listdir(
                         os.path.join(ROOT, view, subdir)))
@@ -557,7 +606,7 @@ class TestSync(unittest.TestCase):
         # agents are <name>.agent.md, its commands are prompt
         # files and its rules are targeted instructions.
         bad = []
-        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro", ".codebuddy"):
+        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro", ".codebuddy", ".grok"):
             if view == ".github":
                 shapes = (("skills", list_skill_names(), "SKILL.md"),
                           ("agents", list_agent_names(), ".agent.md"),
@@ -1383,6 +1432,226 @@ class TestSync(unittest.TestCase):
                 "CODEBUDDY.md exists but CodeBuddy reads AGENTS.md "
                 "natively when none exists — generating one would "
                 "shadow the constitution")
+
+    def test_grok_marker_matches_evals(self):
+        # Grok carries the same marker as the other views
+        # (with_yaml_comment_marker). The marker is the only thing
+        # that distinguishes a generated Grok file from a
+        # hand-written one, and evals compares the same expected
+        # string: if they drift, a generated file looks hand-edited
+        # (or vice versa) and the parity table lies. The marker
+        # string is defined ONCE in scripts/sync_markers.py; the
+        # evals module keeps its own expected value, and this test
+        # pins them together — and then checks the view carries it.
+        # Grok's own docs describe the shapes the test pins:
+        # SKILL.md starts with --- frontmatter carrying name: +
+        # description: (docs.grok.com/build/features/
+        # skills-plugins-marketplaces), a subagent file
+        # .grok/agents/<name>.md is "a Markdown file with YAML
+        # frontmatter" (the xai-grok-agent crate) with name: +
+        # description: required — and model: is WRITTEN but its
+        # binding is UNVERIFIED from the official docs (the
+        # skills doc says SKILL.md model: is accepted but NOT
+        # applied; the subagents doc lists no frontmatter fields
+        # at all), so the test checks each agent's model is one
+        # of the three tiers in adapters/grok/models.yaml and that
+        # all three tiers are used, and pins the LINE, not a
+        # binding claim. A command file is Markdown with
+        # frontmatter (the .grok/commands/ dir is
+        # third-party-attested, not xAI-documented — see
+        # adapters/grok/adapter.yaml — so the test pins the file
+        # shape sync writes, not the dir's documentation). A rule
+        # file carries NO frontmatter at all: Grok STRIPS
+        # frontmatter such as globs or alwaysApply rather than
+        # applying it (project-rules doc), so the test asserts the
+        # file is exactly the HTML generated header + the core
+        # rule text unchanged. The hook file wires the hook:
+        # hooks.PreToolUse must carry exactly one entry with
+        # matcher "Write|Edit|write|search_replace" (a regex over
+        # tool names — the Claude names are mapped to Grok's
+        # automatically, so "Write" matches Write and
+        # NotebookWrite and "Edit" matches Edit and NotebookEdit,
+        # and the native tools `write` and `search_replace` are
+        # named explicitly), one command hook naming
+        # scripts/grok_hook_translate.py through
+        # $GROK_WORKSPACE_ROOT, timeout 30. The view must carry
+        # no GROK.md: Grok reads AGENTS.md natively (the
+        # project-rules doc), so generating one would drift from
+        # the constitution. And no settings file: Grok has no
+        # project settings file — the session model comes from
+        # [models] default in ~/.grok/config.toml, -m/--model,
+        # /model, or GROK_DEFAULT_MODEL — so the view must carry
+        # no .grok/settings.json and no .grok/config.toml.
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import eval_matrix
+        import sync_harnesses
+        core_text = read_text(os.path.join(
+            ROOT, "core", "skills", "start", "SKILL.md"))
+        with self.subTest(check="marker_matches_evals"):
+            self.assertEqual(
+                eval_matrix.yaml_marker_expected(core_text),
+                sync_harnesses.with_yaml_comment_marker(core_text),
+                "eval_matrix.yaml_marker_expected disagrees with "
+                "sync_harnesses.with_yaml_comment_marker for Grok")
+        for name in list_skill_names():
+            with self.subTest(kind="skill", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".grok", "skills", name, "SKILL.md"))
+                match = GROK_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".grok/skills/%s/SKILL.md does not "
+                    "parse as a Grok skill" % name)
+                front = match.group(1)
+                self.assertIn("name: %s" % name, front,
+                              ".grok skill %s is missing name:" % name)
+                self.assertIn("description:", front,
+                              ".grok skill %s is missing "
+                              "description:" % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    ".grok skill %s does not carry the marker "
+                    "on line 2" % name)
+        for name in list_agent_names():
+            with self.subTest(kind="agent", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".grok", "agents", name + ".md"))
+                match = GROK_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".grok/agents/%s.md does not parse "
+                    "as a Grok subagent" % name)
+                front = match.group(1)
+                self.assertIn("name: %s" % name, front,
+                              ".grok agent %s is missing name:"
+                              % name)
+                self.assertIn("description:", front,
+                              ".grok agent %s is missing "
+                              "description:" % name)
+                self.assertIn("model:", front,
+                              ".grok agent %s is missing model:"
+                              % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    ".grok agent %s does not carry the marker "
+                    "on line 2" % name)
+        with self.subTest(check="agent_models"):
+            models = {}
+            for line in read_text(os.path.join(
+                    ROOT, "adapters", "grok", "models.yaml")).split(
+                    "\n"):
+                line = line.strip()
+                if not line or line.startswith("#") or ":" not in line:
+                    continue
+                key, value = line.split(":", 1)
+                models[key.strip()] = value.strip().strip('"').strip("'")
+            by_tier = {k: v for k, v in models.items()
+                       if k in ("strong", "default", "fast")}
+            self.assertEqual(len(by_tier), 3,
+                             "adapters/grok/models.yaml must map 3 "
+                             "tiers to 3 models, got %r" % by_tier)
+            seen = set()
+            for name in list_agent_names():
+                text = read_text(os.path.join(
+                    ROOT, ".grok", "agents", name + ".md"))
+                match = GROK_FRONTMATTER.match(text)
+                model = None
+                for line in match.group(1).split("\n"):
+                    if line.startswith("model:"):
+                        model = line.split(":", 1)[1].strip()
+                self.assertIn(
+                    model, set(by_tier.values()),
+                    ".grok agent %s carries model %r, which is "
+                    "not one of the tiers in adapters/grok/"
+                    "models.yaml — the line is written, its "
+                    "binding is UNVERIFIED, so a model outside "
+                    "the tiers is still a sync bug" % (name, model))
+                seen.add(model)
+            self.assertEqual(
+                seen, set(by_tier.values()),
+                ".grok agents use %s, not all three tiers of "
+                "adapters/grok/models.yaml" % sorted(seen))
+        for name in list_rule_names():
+            with self.subTest(kind="rule", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".grok", "rules", name + ".md"))
+                # No frontmatter: Grok STRIPS it rather than
+                # applying it, so the file must be exactly the
+                # HTML generated header + the core rule text.
+                self.assertFalse(
+                    text.startswith("---\n"),
+                    ".grok rule %s carries frontmatter — Grok "
+                    "strips it rather than applying it, so sync "
+                    "must not write it" % name)
+                core = read_text(os.path.join(
+                    ROOT, "core", "rules", name + ".md"))
+                self.assertEqual(
+                    text,
+                    "<!-- DO NOT EDIT — generated by "
+                    "scripts/sync_harnesses.py from core/ -->\n"
+                    + core,
+                    ".grok rule %s is not the generated header + "
+                    "core/rules/%s.md unchanged" % (name, name))
+        for name in list_command_names():
+            with self.subTest(kind="command", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".grok", "commands", name + ".md"))
+                match = GROK_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".grok/commands/%s.md does not "
+                    "parse as a Grok command" % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    ".grok command %s does not carry the "
+                    "marker on line 2" % name)
+        with self.subTest(check="hooks_file"):
+            hook = json.loads(read_text(os.path.join(
+                ROOT, ".grok", "hooks", "devpeak.json")))
+            pre = hook.get("hooks", {}).get("PreToolUse", [])
+            self.assertEqual(len(pre), 1,
+                             ".grok/hooks/devpeak.json must carry "
+                             "exactly one PreToolUse entry, got %d"
+                             % len(pre))
+            self.assertEqual(pre[0].get("matcher"),
+                             "Write|Edit|write|search_replace",
+                             ".grok/hooks/devpeak.json PreToolUse "
+                             "matcher is %r, not "
+                             "'Write|Edit|write|search_replace'"
+                             % pre[0].get("matcher"))
+            hook_entry = pre[0].get("hooks", [{}])[0]
+            self.assertIn("scripts/grok_hook_translate.py",
+                          hook_entry.get("command", ""),
+                          ".grok/hooks/devpeak.json does not name "
+                          "scripts/grok_hook_translate.py")
+            self.assertIn("$GROK_WORKSPACE_ROOT",
+                          hook_entry.get("command", ""),
+                          ".grok/hooks/devpeak.json hook command does "
+                          "not use $GROK_WORKSPACE_ROOT")
+            self.assertEqual(hook_entry.get("timeout"), 30,
+                             ".grok/hooks/devpeak.json hook timeout "
+                             "is %r, not 30" % hook_entry.get("timeout"))
+            self.assertNotIn("failClosed", pre[0],
+                             ".grok/hooks/devpeak.json sets failClosed "
+                             "— the studio's translators are fail-open "
+                             "by design; see adapters/grok/adapter.yaml")
+        with self.subTest(check="no_grok_md"):
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, "GROK.md")),
+                "GROK.md exists but Grok reads AGENTS.md natively "
+                "— generating one would drift from the constitution")
+        with self.subTest(check="no_settings_file"):
+            self.assertFalse(
+                os.path.exists(os.path.join(
+                    ROOT, ".grok", "settings.json")),
+                ".grok/settings.json exists but Grok has no "
+                "project settings file — the session model comes "
+                "from ~/.grok/config.toml, -m/--model, /model, or "
+                "GROK_DEFAULT_MODEL")
+            self.assertFalse(
+                os.path.exists(os.path.join(
+                    ROOT, ".grok", "config.toml")),
+                ".grok/config.toml exists but a project config "
+                "contributes only [mcp_servers], [plugins] and "
+                "[permission] — it carries no model or hook, so "
+                "sync must not generate one")
 
     def test_trae_marker_matches_evals(self):
         # eval_matrix.py: yaml_marker_expected must produce exactly

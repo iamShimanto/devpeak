@@ -13,7 +13,7 @@ Stdlib only.
 
 import os
 
-from sync_common import ADAPTERS, ROOT
+from sync_common import ADAPTERS, GENERATED_MD, ROOT
 from sync_io import (
     load_json_template,
     load_simple_yaml,
@@ -138,3 +138,125 @@ def view_codebuddy_settings(codebuddy_models):
             "default", "claude-sonnet-5.5")
     write_json(os.path.join(ROOT, ".codebuddy", "settings.json"),
                with_generated_key(codebuddy_settings))
+
+
+def view_grok(agents, skills, rules, commands):
+    # --- skills + agents + commands + rules: Grok view (.grok/) ---
+    # Same marker rule as .gemini/, .qoder/, .kimi-code/, .zed/,
+    # .qwen/, .trae/, .kiro/ and .codebuddy/ (see
+    # with_yaml_comment_marker): Grok's skills doc shows
+    # .grok/skills/<name>/SKILL.md starting with `---`
+    # frontmatter carrying name: + description:, and the
+    # xai-grok-agent crate parses an agent definition as "a
+    # Markdown file with YAML frontmatter" (.grok/agents/<name>.md
+    # — name: + description: required, tools: + disallowedTools:
+    # in the source's own frontmatter example), so the shared
+    # .agents/ copies (leading HTML comment) would fail the
+    # frontmatter parse and be silently undiscovered. Skills and
+    # agents get the YAML-comment marker; commands too (core
+    # command files start with frontmatter, and Grok commands are
+    # Markdown — the extra core frontmatter fields name:/cost:/
+    # model_tier:/group: ride along verbatim, see
+    # adapters/grok/adapter.yaml; Grok's skills doc says extra
+    # keys are ignored). Rules are plain Markdown with no
+    # frontmatter — Grok STRIPS frontmatter such as globs or
+    # alwaysApply rather than applying it (project-rules doc) —
+    # so they carry the HTML header like the shared view (the
+    # Qoder/Kimi shape), with the rule text unchanged. Grok reads
+    # AGENTS.md natively (the AGENTS.md family is walked from
+    # cwd to the repo root), so there is no GROK.md — generating
+    # one would drift from the constitution. Agents do NOT get a
+    # skills: injection: no such field is documented for Grok
+    # agent definitions, and the main session auto-invokes skills
+    # by description. The model: line IS written (replace_model_
+    # tier, the Kimi precedent — Kimi's files carry model: even
+    # though Kimi ignores it): whether Grok BINDS a subagent
+    # model from it is UNVERIFIED from the official docs (the
+    # skills doc says SKILL.md model: is accepted but NOT
+    # applied; the subagents doc lists no frontmatter fields at
+    # all), so the adapter records the gap and the test pins the
+    # line's presence, not a binding claim.
+    for skill in skills:
+        path = os.path.join(ROOT, ".grok", "skills", skill["name"],
+                            "SKILL.md")
+        write_text(path, with_yaml_comment_marker(skill["text"]))
+    prune_dir(os.path.join(ROOT, ".grok", "skills"),
+              {s["name"] for s in skills})
+    grok_models = load_simple_yaml(
+        os.path.join(ADAPTERS, "grok", "models.yaml"))
+    if agents and not grok_models:
+        print("sync: WARNING — adapters/grok/models.yaml missing or "
+              "empty; no .grok/agents files written.")
+    for agent in agents:
+        model = grok_models.get(agent["tier"])
+        if not model:
+            print("sync: WARNING — no Grok model for tier %r (agent "
+                  "%s); skipped .grok/agents/%s"
+                  % (agent["tier"], agent["name"], agent["file"]))
+            continue
+        path = os.path.join(ROOT, ".grok", "agents", agent["file"])
+        write_text(path, with_yaml_comment_marker(
+            replace_model_tier(agent["text"], model)))
+    prune_dir(os.path.join(ROOT, ".grok", "agents"),
+              {a["file"] for a in agents if a["tier"] in grok_models})
+    for command in commands:
+        path = os.path.join(ROOT, ".grok", "commands",
+                            command["file"])
+        write_text(path, with_yaml_comment_marker(command["text"]))
+    prune_dir(os.path.join(ROOT, ".grok", "commands"),
+              {c["file"] for c in commands})
+    for rule in rules:
+        path = os.path.join(ROOT, ".grok", "rules", rule["file"])
+        write_text(path, GENERATED_MD + "\n" + rule["text"])
+    prune_dir(os.path.join(ROOT, ".grok", "rules"),
+              {r["file"] for r in rules})
+
+
+def view_grok_hooks():
+    # --- Grok hook file from its adapter template ---
+    # Shape follows Grok's hooks doc: hooks are JSON files, one
+    # per file under .grok/hooks/ (project scope — requires
+    # /hooks-trust on first open) or ~/.grok/hooks/ (personal).
+    # The file keys hooks by event; each entry carries a regex
+    # matcher over tool names and a hooks[] array of command
+    # entries. The matcher names both vocabularies: the Claude
+    # names Write|Edit (mapped to Grok's automatically, per the
+    # doc — "Write" matches Write and NotebookWrite, "Edit"
+    # matches Edit and NotebookEdit) AND Grok's native tools
+    # `write` and `search_replace` (the regex is case-sensitive
+    # in the CodeBuddy precedent, so "Write" does not match
+    # "write"; if Grok's matcher is case-insensitive the extra
+    # alternatives are harmless). The hook command names the
+    # translator through $GROK_WORKSPACE_ROOT (the hooks doc's
+    # own env list — every hook process receives it). Timeout is
+    # in SECONDS (PreToolUse default is 5 s; 30 is set
+    # explicitly, matching Claude Code, Qoder, Qwen, Kiro and
+    # CodeBuddy). There is NO model in this file and no
+    # settings function: Grok has no project settings file —
+    # the session model comes from [models] default in
+    # ~/.grok/config.toml, -m/--model, /model, or
+    # GROK_DEFAULT_MODEL. "failClosed" is deliberately NOT set
+    # (see adapters/grok/adapter.yaml): the studio's translators
+    # are fail-open by design.
+    grok_hook_default = {
+        "hooks": {
+            "PreToolUse": [
+                {
+                    "matcher": "Write|Edit|write|search_replace",
+                    "hooks": [
+                        {
+                            "type": "command",
+                            "command": "python3 \"$GROK_WORKSPACE_ROOT\""
+                                       "/scripts/grok_hook_translate.py",
+                            "timeout": 30,
+                        }
+                    ],
+                }
+            ]
+        },
+    }
+    grok_hook = load_json_template(
+        os.path.join(ADAPTERS, "grok", "hooks.json.tmpl"),
+        grok_hook_default)
+    write_json(os.path.join(ROOT, ".grok", "hooks", "devpeak.json"),
+               with_generated_key(grok_hook))

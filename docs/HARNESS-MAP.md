@@ -26,6 +26,7 @@ generated views live in — one row per harness, one folder per view.
 | Trae (Wave 2, third) | `.trae/skills/` | `.trae/agents/` | `AGENTS.md` (read natively) | gpt-5.4 / Dola-Seed-2.0-Code / gemini-3-flash-solo | git pre-commit check (no hook mechanism) |
 | Kiro (Wave 2, fourth) | `.kiro/skills/` | `.kiro/agents/` | `AGENTS.md` (read natively) | claude-opus-5.5 / claude-sonnet-5.5 / claude-haiku-5.5 | `.kiro/hooks/devpeak.json`, PreToolUse write |
 | CodeBuddy (Wave 3, first) | `.codebuddy/skills/` | `.codebuddy/agents/` | `AGENTS.md` (read natively) | claude-opus-5.5 / claude-sonnet-5.5 / deepseek-v4.1-flash | `.codebuddy/settings.json`, PreToolUse Write\|Edit |
+| Grok (Wave 3, second) | `.grok/skills/` | `.grok/agents/` | `AGENTS.md` (read natively) | grok-4.7 / grok-4.7 / grok-build-0.1 | `.grok/hooks/devpeak.json`, PreToolUse Write\|Edit\|write\|search_replace |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -58,6 +59,7 @@ generated views live in — one row per harness, one folder per view.
 | `adapters/trae/` | `.trae/` mapping, Trae model names, rule generation with `alwaysApply: true` (no commands dir, no settings file, no main-file template — Trae reads `AGENTS.md` natively; the hook runs as a git pre-commit check) |
 | `adapters/kiro/` | `.kiro/` mapping, Kiro model names, steering generation with `inclusion: always`, agent `resources:` injection, `hooks.json.tmpl` (PreToolUse write → `scripts/kiro_hook_translate.py`, exit 2 blocks) (no commands dir, no settings file, no main-file template — Kiro reads `AGENTS.md` natively; skills ARE the slash commands) |
 | `adapters/codebuddy/` | `.codebuddy/` mapping, CodeBuddy model names, rule generation with `alwaysApply: true`, command generation (CodeBuddy HAS a project-file command mechanism), `hooks-settings.json.tmpl` (PreToolUse Write\|Edit → `scripts/codebuddy_hook_translate.py`, exit 2 blocks; model as a plain string) (no main-file template — CodeBuddy reads `AGENTS.md` natively when no CODEBUDDY.md exists) |
+| `adapters/grok/` | `.grok/` mapping, Grok model names, `hooks.json.tmpl` (PreToolUse Write\|Edit\|write\|search_replace → `scripts/grok_hook_translate.py`, exit 2 blocks; `failClosed` deliberately NOT set — the studio's translators are fail-open by design) (no main-file template — Grok reads `AGENTS.md` natively; no settings file — Grok has no project settings file; commands dir YES per three third-party references — xAI's own docs do not document a project `.grok/commands/` dir, see the file; `model:` binding UNVERIFIED) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -534,11 +536,79 @@ translator accepts all five spellings and the live shape is
 unprobed — recorded as an open item in
 `adapters/codebuddy/adapter.yaml`.
 
+### Grok — why it gets its own copies
+
+Grok gets its own skill, subagent, rule and command copies
+on the same treatment Gemini CLI, Qoder CLI, Kimi Code CLI,
+Qwen Code CLI, Trae, Kiro and CodeBuddy need: the shared
+`.agents/` copies start with the HTML generated header, and
+Grok's skills doc shows SKILL.md starting with `---`
+frontmatter carrying `name:` + `description:`, so the shared
+copy would fail the frontmatter parse and be silently
+undiscovered. The copies carry the generated marker as a YAML
+comment inside the frontmatter (the file still starts with
+`---`), exactly like the Gemini, Qoder, Kimi, Qwen, Trae,
+Kiro and CodeBuddy copies. **Golden run BLOCKED, honestly
+recorded** — the Grok CLI is not installed on the build
+machine and needs Sir's go naming the exact file to install,
+plus a browser-OAuth sign-in or `XAI_API_KEY`, and no
+third-party-model path has been proved on this machine
+(Grok natively supports custom / BYOK models in
+`~/.grok/config.toml` — unverified here), so no loop has
+run; what is proved is the view (sync drift zero, 4,108/4,108
+simulated cells), every skill, subagent, rule and command file
+parsing under Grok's frontmatter shape, every subagent
+carrying its `model:` line (binding UNVERIFIED — flagged, not
+claimed), every rule plain Markdown with no frontmatter, the
+hook file wiring the hook, and the hook translator proof
+(planted secret blocked on Write / Edit under all five
+spellings and on native `write` / `search_replace` and
+NotebookWrite / NotebookEdit, clean writes and reads
+allowed). Grok reads `AGENTS.md` natively, so there is no
+`GROK.md`, and Grok has no project settings file, so there
+is no settings file either — the session model comes from
+`[models] default` in `~/.grok/config.toml`, `-m`/`--model`,
+`/model`, or `GROK_DEFAULT_MODEL`. Its models are the
+official list, checked 2026-12-02: strong `grok-4.7`,
+default `grok-4.7`, fast `grok-build-0.1` — the fast tier's
+price and context are third-party-reported, so re-verify
+before citing them. Unlike Qwen, Trae, Kiro and CodeBuddy,
+whether Grok binds a model from a subagent's `model:`
+frontmatter field is UNVERIFIED from the official docs —
+the line is written on the Kimi precedent and the binding is
+flagged unverified everywhere. Grok HAS a project-file
+command mechanism on the evidence in
+`adapters/grok/adapter.yaml` (three third-party references
+agreeing on `.grok/commands/*.md` — xAI's own docs pages
+document skills-as-commands and user-level
+`~/.agents/commands/` discovery, not this dir), so there IS
+a `.grok/commands/` dir (110 commands) and the loop runs by
+invoking the skill or the command of the same name. Sync
+does NOT inject a `skills:` list into the generated
+subagents (no such field is documented for Grok agent
+definitions — the main session auto-invokes skills by
+description anyway). The hook is a REAL mechanism here,
+unlike Trae: `.grok/hooks/devpeak.json` wires one PreToolUse
+hook, matcher `Write|Edit|write|search_replace` (a regex over
+tool names — the Claude names are mapped to Grok's
+automatically, so NotebookWrite / NotebookEdit are caught
+too, and the native `write` / `search_replace` tools are
+named explicitly), to `scripts/grok_hook_translate.py`,
+which maps Grok's camelCase Write / Edit / `write` /
+`search_replace` onto the studio-check `--qoder-hook` event
+and passes the exit code through (exit 2 blocks). Write's
+and Edit's `tool_input` field names are NOT documented by
+Grok (the hooks doc shows only a Bash-matcher example), so
+the translator accepts `content` first with `text` as
+fallback and all five Edit spellings, and the live shape is
+unprobed — recorded as an open item in
+`adapters/grok/adapter.yaml`.
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
-`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `.grok/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 

@@ -1,0 +1,292 @@
+# Grok adapter (Wave 3, second harness).
+#
+# Grok Build is xAI's (SpaceXSI's) terminal coding agent: the
+# `grok` CLI/TUI (Rust, Apache 2.0, github.com/xai-org/grok-build,
+# npm package @xai-official/grok, latest 1.0.98 checked 2026-12-02
+# via `npm view`; install `curl -fsSL https://x.ai/cli/install.sh
+# | bash`, or `npm install -g @xai-official/grok`, Node 20+).
+# It runs three ways: interactive TUI (`grok`), headless
+# (`grok -p "prompt"` with --output-format plain/json/
+# streaming-json, -m/--model, -s/--session-id,
+# --always-approve, --cwd), and ACP (`grok agent stdio`).
+# Sign-in is browser OAuth on first launch (`grok login`,
+# device code via `grok login --device-auth` on SSH machines,
+# or `XAI_API_KEY` for CI). This adapter targets the TERMINAL
+# agent only — NOT the desktop app that was renamed Grok Build
+# on 2026-11-30 (the former Cursor editor): that is a different
+# surface (its agent config is bot/agent.ts with defineAgent,
+# model defaults grok-4.7 with reasoning_effort=high and
+# fast=true); do not mix the shapes. The docs cited below are
+# the Terminal UI pages (docs.grok.com/build/*), all checked
+# 2026-12-02.
+# Sources: docs.grok.com/build/overview, /build/features/
+# skills-plugins-marketplaces, /build/features/hooks,
+# /build/features/subagents, /build/features/project-rules,
+# /build/modes-and-commands, /build/settings/reference,
+# /developers/grok-4-7, /developers/models (all updated
+# 2026-11-23 to 2026-11-30); github.com/xai-org/grok-build
+# (xai-grok-agent crate: AgentDefinition::from_file,
+# discovery::discover — via context7 llms.txt).
+harness: grok
+display_name: Grok
+home_page: https://x.ai/build
+docs:
+  overview: https://docs.grok.com/build/overview
+  skills: https://docs.grok.com/build/features/skills-plugins-marketplaces
+  subagents: https://docs.grok.com/build/features/subagents
+  rules: https://docs.grok.com/build/features/project-rules
+  hooks: https://docs.grok.com/build/features/hooks
+  modes-commands: https://docs.grok.com/build/modes-and-commands
+  settings: https://docs.grok.com/build/settings/reference
+  models: https://docs.grok.com/developers/models
+  grok-4-7: https://docs.grok.com/developers/grok-4-7
+  install: https://x.ai/cli
+  source: https://github.com/xai-org/grok-build
+dirs:
+  # Skills: .grok/skills/<name>/SKILL.md, frontmatter name: +
+  # description: (docs.grok.com/build/features/
+  # skills-plugins-marketplaces — "SKILL.md starts with YAML
+  # frontmatter. Extra keys are ignored."; name defaults to the
+  # directory name, description to the first body paragraph;
+  # when-to-use / paths / allowed-tools / argument-hint /
+  # user-invocable / disable-model-invocation / metadata are the
+  # documented fields). Discovery: ./.grok/skills/ (walked up to
+  # the repo root), ~/.grok/skills/, enabled plugins' skills/,
+  # extra [skills] paths in ~/.grok/config.toml — plus, by
+  # compatibility, ~/.agents/skills/. User-invocable skills also
+  # appear as slash commands (/<skill-name>). The shared .agents/
+  # copies carry the HTML generated header, so Grok needs its own
+  # copies with the marker as a YAML comment inside the
+  # frontmatter — exactly the Gemini/Qoder/Kimi/Zed/Qwen/Trae/
+  # Kiro/CodeBuddy shape. The file must start with `---`: the
+  # skills doc's own statement plus the source's SKILL.md
+  # example (name: + description: frontmatter, body after).
+  # NOTE: the skills doc says Grok "accepts `model`, `effort`,
+  # `license`, and `compatibility` and does not apply them" — a
+  # model: line in a SKILL.md is inert. The core skill files
+  # carry no model: line, so nothing is written or lost here.
+  skills: .grok/skills
+  # Custom agents (subagents): .grok/agents/<name>.md,
+  # Markdown with YAML frontmatter (xai-grok-agent crate:
+  # AgentDefinition::from_file "parses an agent definition from
+  # a Markdown file with YAML frontmatter", example
+  # .grok/agents/code-reviewer.md; discovery::discover "finds
+  # all agent definition files in .grok/agents/
+  # directories"). Built-in types are general-purpose (default
+  # full-capability child), explore (read/list/search only) and
+  # plan (drafts a plan, no shell/edits); custom types are added
+  # or overridden under .grok/agents/ or ~/.grok/agents/, and
+  # personas (behavioural overlays only) live under
+  # [subagents.personas] or .grok/personas/*.toml. Frontmatter
+  # fields: name: + description: are REQUIRED (a third-party
+  # adapter reading the Grok source — docs.rs shipmates
+  # GrokBuildAdapter — records the crew frontmatter as YAML
+  # with camelCase multi-word keys, tools: as a comma-separated
+  # scalar, effort: as one of low|medium|high|xhigh|max; the
+  # source's own frontmatter example shows tools: as a list
+  # plus disallowedTools:). model: BINDING IS UNVERIFIED — the
+  # official docs do not state whether an agent definition's
+  # model: binds a model (the skills doc explicitly says SKILL.md
+  # model: is NOT applied; the subagents doc lists no
+  # frontmatter fields at all), and the only agent-side evidence
+  # is the shipmates adapter, which deliberately emits NO
+  # model: key because "which model a seat runs on is a runtime
+  # decision the orchestrator makes at spawn". Sync DOES write
+  # model: (the Kimi precedent — Kimi's files carry model: even
+  # though Kimi ignores it — and if Grok reads all of Claude
+  # Code's vendor frontmatter keys, as shipmates records, model:
+  # is among them), so the tier resolution is recorded in the
+  # file either way; whether it binds must be re-probed with the
+  # real CLI (`grok models` / a subagent spawn) and this note
+  # corrected then. The session model itself comes from
+  # [models] default in ~/.grok/config.toml, -m/--model,
+  # /model, or GROK_DEFAULT_MODEL — NOT from any project file
+  # (project .grok/config.toml contributes only [mcp_servers],
+  # [plugins] and [permission]). Agents do NOT get a skills:
+  # injection: no such field is documented for Grok agent
+  # definitions (the subagents doc names no skills field at
+  # all); the main session auto-invokes skills by description
+  # anyway, and subagents inherit the session's skills. Whether
+  # a subagent inherits .grok/rules/ is NOT documented either —
+  # recorded here as unverified.
+  agents: .grok/agents
+  # Rules: .grok/rules/*.md, plain Markdown, NO frontmatter
+  # (docs.grok.com/build/features/project-rules — "every *.md
+  # file in a .grok/rules/ directory", loaded in full, no size
+  # cap; "frontmatter such as globs or alwaysApply is STRIPPED
+  # rather than applied" for the compatibility dirs, and the
+  # .grok/rules/ files are plain rule text). Grok also reads
+  # AGENTS.md / Agents.md / AGENT.md (walked from cwd to the
+  # repo root), CLAUDE.md / Claude.md / CLAUDE.local.md, and
+  # .claude/rules/ + .cursor/rules/ (plain *.md directly in
+  # those dirs only, no .mdc, no subdirectories). The studio's
+  # rules are always on, and Grok loads every rule file every
+  # session, so the view carries the core rule text unchanged
+  # with only the HTML generated header (the Qoder/Kimi shape) —
+  # NO alwaysApply builder: Grok would strip it. NOTE: a
+  # targeted rule (paths:) has no Grok equivalent — the core
+  # rules are all-scoped, so nothing is lost.
+  rules: .grok/rules
+  # Commands: .grok/commands/<name>.md, Markdown with the
+  # YAML-comment marker. GROK HAS a project-file command
+  # mechanism ON THE EVIDENCE BELOW — but flag it: xAI's own
+  # docs pages read 2026-12-02 do NOT document a project
+  # .grok/commands/ dir. What the official docs DO document:
+  # user-invocable skills appear as slash commands
+  # (/<skill-name>), and Grok "discovers user-level skills and
+  # commands from ~/.agents/skills/ and ~/.agents/commands/".
+  # The project dir is attested by THREE independent
+  # third-party references that agree exactly on the shape:
+  # Microsoft's Agent Package Manager targets matrix
+  # (microsoft.github.io/apm/reference/targets-matrix/ —
+  # grok-build file conventions ".grok/rules/*.md,
+  # .grok/agents/*.md, .grok/commands/*.md, and
+  # .grok/skills/<name>/SKILL.md"), the a4aa-grok dialect
+  # descriptor (docs.rs a4aa-grok — commands:
+  # CommandSurface::MarkdownDir(".grok/commands")), and the
+  # ai-agents-skills surface matrix (Grok "entrypoint-alias"
+  # renders as native command files under .grok/commands/).
+  # The view therefore carries all 110 commands as Markdown
+  # with the marker, like Qoder/Qwen/CodeBuddy — and if the real
+  # CLI ignores the dir, the loop still runs: every command name
+  # matches a skill (user-invocable skills ARE slash commands),
+  # so the commands are reachable as /<name> either way. The
+  # core command files' extra frontmatter (name:, cost:,
+  # model_tier:, group:) rides along verbatim — Grok's skills
+  # doc says extra keys are ignored, and no command-file
+  # rejection is documented; if the real CLI rejects them, the
+  # view must be rebuilt with description-only frontmatter.
+  commands: .grok/commands
+  # Hooks: .grok/hooks/devpeak.json (project scope, JSON file —
+  # docs.grok.com/build/features/hooks). Project hooks REQUIRE
+  # trust before they run: the first time a repo with hooks is
+  # opened, grant it with /hooks-trust or launch with --trust
+  # (stored in ~/.grok/trusted_folders.toml; covers project MCP
+  # and LSP servers too). Personal hooks live in
+  # ~/.grok/hooks/*.json. Grok ALSO reads Claude Code
+  # (.claude/settings.json) and Cursor (.cursor/hooks.json)
+  # hook files, including Cursor's camelCase event names — so a
+  # project that already ships the Claude view gets the hook a
+  # second way; the .grok file is the native path and the one
+  # this adapter owns. There is NO project settings file for
+  # Grok (no .grok/settings.json — settings live in
+  # ~/.grok/config.toml; project .grok/config.toml contributes
+  # only [mcp_servers], [plugins], [permission]).
+  hooks: .grok/hooks/devpeak.json
+# Hooks: .grok/hooks/devpeak.json, PreToolUse, matcher
+# "Write|Edit|write|search_replace" (regex over tool names —
+# the hooks doc's own example uses matcher "Bash"; "Claude tool
+# names such as Bash, Read, and Edit are mapped to Grok's
+# automatically", so the Claude names Write/Edit (+
+# NotebookWrite/NotebookEdit, which contain them) are caught;
+# the matcher ALSO names Grok's native tools — `write`
+# (GROK_WRITE_FILE disables "the `write` tool", settings
+# reference) and `search_replace` (the native edit tool — the
+# file_toolset naming; third-party user guide only, verify with
+# the real CLI) — because the regex is case-sensitive in the
+# CodeBuddy precedent and "Write" does not match "write"; if
+# Grok's matcher is case-insensitive the extra alternatives are
+# harmless). Action: a shell command running
+# scripts/grok_hook_translate.py through $GROK_WORKSPACE_ROOT
+# (the hooks doc: every hook process receives GROK_HOOK_EVENT,
+# GROK_HOOK_NAME, GROK_SESSION_ID and GROK_WORKSPACE_ROOT in
+# its environment), timeout 30 s (PreToolUse default is 5 s —
+# the doc's table — so 30 is set explicitly, matching Claude
+# Code, Qoder, Qwen, Kiro and CodeBuddy). Input is one JSON
+# event on stdin (hookEventName, sessionId, cwd, workspaceRoot,
+# and for tool events toolName + toolInput — camelCase). A
+# PreToolUse hook decides by writing JSON to stdout
+# ({"decision": "deny", "reason": ...}) AND by exit code: exit
+# 0 allows, exit 2 denies; everything else — timeouts, crashes,
+# malformed output — is FAIL-OPEN (recorded, proceeds). The
+# translator maps Grok's Write / Edit / write / search_replace
+# onto the studio-check --qoder-hook event and passes the exit
+# code straight through, exactly like the CodeBuddy and Kiro
+# translators. $GROK_WORKSPACE_ROOT is available to the hook
+# command (the hooks doc's own env list), so the command names
+# the translator through it.
+# FAIL-CLOSED IS AVAILABLE AND DELIBERATELY NOT SET: Grok
+# offers "failClosed": true on a hook — a run that times out,
+# crashes or returns unreadable output then DENIES instead of
+# allowing (PreToolUse + UserPromptSubmit only). The studio does
+# NOT set it, matching the other harnesses' fail-open translator
+# design (a crashed translator allows rather than blocking
+# every write in the session); the translator caps its engine
+# call at 25 s inside the 30 s hook timeout, so a healthy run
+# never trips it. If Sir wants the secret scan fail-closed for
+# Grok, add "failClosed": true to the PreToolUse entry in
+# adapters/grok/hooks.json.tmpl and re-run sync — a one-line
+# change, flagged here for his call, not silently taken.
+hook_mode: grok-hooks
+hook_wiring: .grok/hooks/devpeak.json
+# Grok reads AGENTS.md natively (project-rules doc — the
+# AGENTS.md family is walked from cwd to the repo root, and
+# Grok is "fully compatible with Claude Code with zero
+# configuration", reading CLAUDE.md and .claude/ alongside
+# .grok/). No GROK.md is generated — the repo's AGENTS.md IS
+# the memory file, and generating a second copy would make the
+# two drift. (Grok also reads ~/.grok/AGENTS.md as global
+# rules; the repo file is the project one.)
+main_file: AGENTS.md
+models_file: adapters/grok/models.yaml
+install_doc: docs/INSTALL-GROK.md
+# Notes / open items (recorded, not solved here):
+# - Grok CLI is NOT installed on the build machine (checked
+#   2026-12-02: no `grok` on PATH, no ~/.grok/, no
+#   @xai-official/grok in the global npm list) and installing
+#   it needs Sir's go naming the exact file — the shell
+#   installer (x.ai/cli/install.sh), npm @xai-official/grok
+#   1.0.98 (Node 20+), or the Windows PowerShell installer.
+#   Sign-in is browser OAuth (`grok login`) or XAI_API_KEY.
+#   Golden run BLOCKED on Sir's install + sign-in; see
+#   docs/INSTALL-GROK.md "Golden run".
+# - A third-party-model path is NOT the same here as for other
+#   harnesses: Grok's own config supports custom / BYOK models
+#   natively ([model.<name>] in ~/.grok/config.toml with
+#   base_url + env_key — the settings reference documents it),
+#   so LLMSwitch COULD serve the CLI through an OpenAI-
+#   compatible endpoint — but that path is UNVERIFIED on this
+#   machine (no CLI to test it against), so LLMSwitch serving
+#   Grok is a candidate, NOT a claim. Do not record it as
+#   proved until a real CLI run answers through it — and even
+#   then it proves harness mechanics, NOT the Grok model.
+# - Whether an agent definition's `model:` frontmatter BINDS a
+#   model is UNVERIFIED (see dirs.agents above) — re-probe with
+#   the real CLI and correct this note. The skills doc's
+#   "model: is accepted but not applied" is about SKILL.md
+#   only, and must not be quoted as the agent answer.
+# - The native write/edit tools' tool_input field names are NOT
+#   documented by Grok (the hooks doc names no Write example —
+#   its only example is a Bash matcher). The translator accepts
+#   the Claude shapes ({file_path, content} / old+new under all
+#   five spellings) plus `text` as a Write fallback, for both
+#   the Claude names and the native `write` / `search_replace`
+#   names — the live native shape is unprobed; re-probe with
+#   the real CLI. The translator checks a tool only when it
+#   carries checkable content, and allows it otherwise
+#   (recorded, not hidden) — the CodeBuddy precedent.
+# - The project .grok/commands/ mechanism is third-party-
+#   attested, not xAI-documented (see dirs.commands above) —
+#   re-verify with the real CLI; if it ignores the dir, the
+#   commands still run as skills (/skill:<name>), so the loop
+#   survives either way.
+# - The `grok-build` model id from the CLI's own examples
+#   (-m grok-build, /model grok-build, settings reference
+#   [model] default example) resolves to an UNVERIFIED target
+#   — re-pick from `grok models` at build time (see
+#   adapters/grok/models.yaml).
+# - The skills doc's `paths:` field (gitignore globs — a skill
+#   is hidden until a matching file is touched) is not set on
+#   any generated skill: the core skill files carry no paths:,
+#   so nothing is lost; a skill that should be path-gated needs
+#   a core change, not a view edit.
+# - The studio-help skill is far over the 5k-word
+#   progressive-disclosure note other harnesses carry
+#   (14,774 tokens, the context-budget exception); whether
+#   Grok truncates it is unverified here; no Grok-side trim
+#   is made.
+# - No documented catalog-size cap for skills and no per-file
+#   limit stated; nothing is trimmed for Grok.
+# - Project hooks need /hooks-trust (or --trust) on first open
+#   — the install doc's step 6 covers it; without trust the
+#   hook file is present but never runs, silently.

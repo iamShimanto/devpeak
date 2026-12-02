@@ -16,6 +16,14 @@ crashing — stdout is exactly one JSON object with a decision, exit
 0 in every case. Plus the run-log exemption (1 check): a
 studio-tests/last-run.json whose failure tracebacks quote a
 generated marker is a log, not a hand edit, and passes.
+Plus the Grok translator (18 checks): Grok's camelCase
+PreToolUse events — Write content secret/clean, Write text
+secret/clean, Edit secret under all five spellings, NotebookWrite /
+NotebookEdit secret, native `write` / `search_replace` secret,
+read_file and bash allow, a snake_case Write secret (the fallback
+for a Claude-shaped event) — plus malformed JSON allows and
+non-string content allows, stdout empty, stderr naming
+generic-secret-assignment on blocks.
 
 The planted triggers are built from fragments, the same way the
 hook builds its own patterns from parts: no planted trigger
@@ -1145,6 +1153,191 @@ class TestCodeBuddyTranslator(unittest.TestCase):
                     code, out, err = self._run_translator(
                         json.dumps(self._event(tool, tool_input, tmp)),
                         tmp)
+                    self.assertEqual(code, want,
+                                     "%s exited %d, expected %d:\n%s"
+                                     % (name, code, want, err))
+                    self.assertEqual(out, "",
+                                     "%s printed on stdout:\n%s"
+                                     % (name, out))
+                    if want == 2:
+                        self.assertIn("generic-secret-assignment", err,
+                                      "%s blocked but stderr did not name "
+                                      "the check:\n%s" % (name, err))
+                    if want == 0:
+                        self.assertEqual(err, "",
+                                         "%s allowed but printed on "
+                                         "stderr:\n%s" % (name, err))
+            with self.subTest(case="malformed-json-allows"):
+                code, out, _err = self._run_translator("not json {", tmp)
+                self.assertEqual(code, 0,
+                                 "malformed event exited %d, expected 0"
+                                 % code)
+                self.assertEqual(out, "",
+                                 "malformed event printed on stdout:\\n%s"
+                                 % out)
+            with self.subTest(case="non-string-content-allows"):
+                # A Write event whose content is not a string
+                # must not crash the translator — allow, exit 0.
+                event = self._event(
+                    "Write", {"file_path": new_file, "content": 42}, tmp)
+                code, out, _err = self._run_translator(
+                    json.dumps(event), tmp)
+                self.assertEqual(code, 0,
+                                 "non-string content exited %d, expected 0"
+                                 % code)
+                self.assertEqual(out, "",
+                                 "non-string content printed on stdout:\\n%s"
+                                 % out)
+
+
+class TestGrokTranslator(unittest.TestCase):
+    """scripts/grok_hook_translate.py: Grok PreToolUse
+    -> --qoder-hook.
+
+    Grok calls the hook with one JSON event on stdin
+    (hookEventName, sessionId, cwd, workspaceRoot, toolName,
+    toolInput — docs.grok.com/build/features/hooks, camelCase)
+    and blocks on the exit code: exit 2 blocks the triggering
+    event, exit 0 allows; anything else (timeout, crash,
+    malformed output) is fail-open by Grok. The translator
+    maps Grok's Write / Edit (and the notebook variants
+    NotebookWrite / NotebookEdit, which the "Write|Edit"
+    matcher also catches — the matcher is a regex over tool
+    names) plus Grok's native `write` and `search_replace`
+    tools onto the hook's Write / Edit and passes the hook
+    engine's exit code straight through, with the reason on
+    stderr and nothing on stdout. Write content is read from
+    `content` with `text` as a fallback — Grok's hooks doc
+    shows NO Write example at all (its only hook example is a
+    Bash matcher), so the native tools' tool_input field names
+    are UNVERIFIED and every spelling is covered. Edit's input
+    fields are likewise NOT documented, so the translator
+    accepts old_string/new_string, old_str/new_str,
+    old_text/new_text and the camelCase spellings oldStr/newStr
+    and oldText/newText and normalises the first pair found;
+    all five spellings are probed here. The translator also
+    accepts the snake_case event shape (hook_event_name /
+    session_id / tool_name / tool_input) as a fallback for a
+    Claude-shaped event — Grok reads Claude Code hook files
+    too, so that shape is a real possibility. Only write tools
+    reach the hook; read_file and bash allow without invoking
+    it. The translator is fail-open by design: malformed input,
+    a missing hook file, a timeout or a crash exits 0. The
+    planted secret is built from fragments at runtime, so no
+    trigger appears literally in this file.
+    """
+
+    TRANSLATOR = os.path.join(ROOT, "scripts",
+                              "grok_hook_translate.py")
+
+    def _run_translator(self, event_text, tmp):
+        proc = subprocess.run(
+            [python(), self.TRANSLATOR], cwd=tmp,
+            input=event_text, capture_output=True, text=True,
+            timeout=60)
+        return proc.returncode, proc.stdout, proc.stderr
+
+    @staticmethod
+    def _event(tool_name, tool_input, tmp):
+        return {
+            "hookEventName": "PreToolUse",
+            "cwd": tmp,
+            "workspaceRoot": tmp,
+            "sessionId": "studio-test",
+            "toolName": tool_name,
+            "toolInput": tool_input,
+        }
+
+    @staticmethod
+    def _snake_event(tool_name, tool_input, tmp):
+        return {
+            "hook_event_name": "PreToolUse",
+            "cwd": tmp,
+            "session_id": "studio-test",
+            "tool_name": tool_name,
+            "tool_input": tool_input,
+        }
+
+    def test_grok_translator(self):
+        planted = ("api_" + "key" + " = \"sk-live-"
+                   + secrets.token_hex(24) + "\"\n")
+        with tempfile.TemporaryDirectory(
+                prefix="devpeak-hook-grok-") as tmp:
+            target = os.path.join(tmp, "config.py")
+            with open(target, "w", encoding="utf-8") as handle:
+                handle.write("x = 1\n")
+            new_file = os.path.join(tmp, "new.py")
+            cases = (
+                ("write-content-secret-blocks", "Write",
+                 {"file_path": new_file, "content": planted}, 2),
+                ("write-content-clean-allows", "Write",
+                 {"file_path": new_file,
+                  "content": "print(\"hello devpeak\")\n"}, 0),
+                # Grok's hooks doc shows NO Write example — the
+                # `text` spelling is the translator's fallback,
+                # probed the same way.
+                ("write-text-secret-blocks", "Write",
+                 {"file_path": new_file, "text": planted}, 2),
+                ("write-text-clean-allows", "Write",
+                 {"file_path": new_file,
+                  "text": "print(\"hello devpeak\")\n"}, 0),
+                # Edit's input fields are NOT documented (the
+                # hooks doc shows only a Bash-matcher example), so
+                # all five spellings the translator accepts are
+                # probed — a secret in any of them must block.
+                ("edit-old-string-secret-blocks", "Edit",
+                 {"file_path": target, "old_string": "x = 1\n",
+                  "new_string": planted}, 2),
+                ("edit-old-str-secret-blocks", "Edit",
+                 {"file_path": target, "old_str": "x = 1\n",
+                  "new_str": planted}, 2),
+                ("edit-old-text-secret-blocks", "Edit",
+                 {"file_path": target, "old_text": "x = 1\n",
+                  "new_text": planted}, 2),
+                ("edit-oldStr-secret-blocks", "Edit",
+                 {"file_path": target, "oldStr": "x = 1\n",
+                  "newStr": planted}, 2),
+                ("edit-oldText-secret-blocks", "Edit",
+                 {"file_path": target, "oldText": "x = 1\n",
+                  "newText": planted}, 2),
+                # The "Write|Edit" matcher is a regex over tool
+                # names, so NotebookWrite / NotebookEdit are
+                # caught too — and must block when they carry
+                # checkable content.
+                ("notebook-write-secret-blocks", "NotebookWrite",
+                 {"file_path": new_file, "content": planted}, 2),
+                ("notebook-edit-secret-blocks", "NotebookEdit",
+                 {"file_path": target, "old_string": "x = 1\n",
+                  "new_string": planted}, 2),
+                # Grok's native tools, named explicitly in the
+                # hook file's matcher — their input shapes are
+                # likewise undocumented, so the same spellings
+                # are probed for them.
+                ("native-write-secret-blocks", "write",
+                 {"file_path": new_file, "content": planted}, 2),
+                ("native-search-replace-secret-blocks",
+                 "search_replace",
+                 {"file_path": target, "old_string": "x = 1\n",
+                  "new_string": planted}, 2),
+                ("read-file-allows", "read_file",
+                 {"file_path": target}, 0),
+                ("bash-allows", "bash",
+                 {"command": "ls"}, 0),
+                # The snake_case fallback: a Claude-shaped event
+                # must block the same way.
+                ("snake-case-write-secret-blocks", "Write",
+                 {"file_path": new_file, "content": planted}, 2,
+                 True),
+            )
+            for case in cases:
+                name, tool, tool_input, want = case[:4]
+                snake = len(case) > 4 and case[4]
+                with self.subTest(case=name):
+                    event = (self._snake_event(tool, tool_input, tmp)
+                             if snake
+                             else self._event(tool, tool_input, tmp))
+                    code, out, err = self._run_translator(
+                        json.dumps(event), tmp)
                     self.assertEqual(code, want,
                                      "%s exited %d, expected %d:\n%s"
                                      % (name, code, want, err))

@@ -59,9 +59,9 @@ Codex (`.agents/skills/` + a listing in
 Gemini CLI (`.gemini/skills/`), Qoder CLI (`.qoder/skills/`),
 Kimi Code CLI (`.kimi-code/skills/`), Zed (`.zed/skills/`), VS Code / Copilot
 (`.github/skills/`), Qwen Code CLI (`.qwen/skills/`), Trae
-(`.trae/skills/`), Kiro (`.kiro/skills/`) and CodeBuddy
-(`.codebuddy/skills/`, the last nine carrying
-the marker as a YAML comment inside the
+(`.trae/skills/`), Kiro (`.kiro/skills/`), CodeBuddy
+(`.codebuddy/skills/`) and Grok (`.grok/skills/`, the last ten
+carrying the marker as a YAML comment inside the
 frontmatter) — proving the skill reaches that harness's view intact (the generated view file is the core file with the
 generated header prepended).
 Each row records the skill's cost tier, its context tokens (full
@@ -135,7 +135,7 @@ HEADING_RE = re.compile(r"(?m)^#{1,6}\s+\S")
 
 GENERATED_VIEWS = [".claude", ".agents", ".codex-plugin", ".gemini",
                    ".qoder", ".kimi-code", ".zed", ".github", ".qwen",
-                   ".trae", ".kiro", ".codebuddy"]
+                   ".trae", ".kiro", ".codebuddy", ".grok"]
 
 # Generated single files at the repo root, also covered by the drift
 # check (the sync writes them from core/, so a hand edit must show).

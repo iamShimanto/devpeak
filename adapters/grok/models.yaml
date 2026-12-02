@@ -1,0 +1,79 @@
+# Grok models by tier (Wave 3, second harness).
+#
+# Checked 2026-12-02. Grok Build is xAI's (SpaceXSI's) terminal
+# coding agent — the `grok` CLI/TUI. Its model list is SMALL and
+# officially published, unlike CodeBuddy's dynamic per-account
+# list: the official models page (docs.grok.com/developers/models,
+# updated 2026-11-26) lists exactly one text model, Grok 4.7, and
+# the Grok 4.7 developer guide (docs.grok.com/developers/grok-4-7,
+# updated 2026-11-30) names it "the default model of the coding
+# agent" — i.e. Grok Build runs on grok-4.7 by default.
+#
+#   strong  -> grok-4.7
+#   default -> grok-4.7
+#   fast    -> grok-build-0.1
+#
+# strong / default: grok-4.7 — the flagship for code and
+# everything else: agentic tool calling, configurable reasoning
+# (low / medium / high (default) / xhigh), 500,000-token context,
+# $2.00 / 1M input tokens, $6.00 / 1M output (below 200k context;
+# long-context rates double — see the models page). Knowledge
+# cutoff May 2026. Text + image input, text output. The two tiers
+# share one model honestly: there is only one flagship, and
+# reasoning effort — not a different model id — is the knob
+# between them (see below).
+#
+# fast: grok-build-0.1 — xAI's dedicated coding model: 256k-token
+# context, $1.00 / 1M input, $0.20 cached, $2.00 / 1M output
+# (prices third-party-reported, Oct–Nov 2026 — grokmag.com and
+# datastudios.org, both reading xAI's own pricing; the official
+# models page lists only grok-4.7, so re-verify at build time).
+# Early access since 2026-05-19; calls to the retired
+# grok-code-fast-1 route to it. It is in Grok Build's own model
+# stack (third-party stack tracking records Grok Build adding
+# grok-4.7 and grok-build-0.1 on 2026-11-23), so `-m
+# grok-build-0.1` / `/model grok-build-0.1` is a real selection
+# inside the CLI — the cheap, fast coding model for the fast tier.
+#
+# NOT used as a tier id: Grok 4.7 Fast — the same grok-4.7 model
+# served on faster infrastructure, 2x the standard token rates
+# (1.5x for long-context requests), available ONLY in Cursor and
+# Grok Build, billed through the plan there, NOT on the public
+# API and NOT in Grok Build's free tier (official Grok 4.7 page).
+# No public model id is published for it, so no id is invented
+# here — if the CLI's model picker shows one (`grok models` /
+# `/model`), record it here and re-pick the fast tier then.
+#
+# Also recorded, not used: the CLI's own examples use the id
+# `grok-build` (`-m grok-build`, `/model grok-build`, and the
+# settings reference's `[model] default` example is `"grok-build"`).
+# What that id resolves to inside the CLI catalog is UNVERIFIED —
+# it may be an alias for the default model — so it is not a tier
+# mapping. Verify with `grok models` at build time; if `grok-build`
+# proves to be the fast coding model, the fast tier moves to it.
+#
+# Effort, not model, is the per-agent knob: Grok agent
+# frontmatter takes `effort:` as one of low | medium | high |
+# xhigh | max (third-party adapter reading the Grok source —
+# docs.rs shipmates GrokBuildAdapter; the official docs name the
+# same levels as Grok 4.7 reasoning effort, and `/effort` sets it
+# per session). Core agents declare no effort, so sync writes
+# none — the tier mapping above is the only static knob. If a
+# tier ever needs a fixed effort, add it in sync, never by
+# hand-editing .grok/agents/*.md.
+#
+# VERIFY AT BUILD TIME with `grok models` (or `/model` in the
+# TUI): the catalog is small but the CLI resolves aliases
+# (`grok-4.7` is aliased to the latest stable version, and
+# `grok-4.7-latest` / dated ids exist per the models page), and
+# a plan may not include every model (Grok 4.7 Fast is not in
+# the free tier). Change a tier mapping HERE and re-run
+# scripts/sync_harnesses.py — never in .grok/agents/*.md by hand.
+#
+# No other current text model is on the official models page:
+# grok-4.6 / grok-4.5 / grok-4.3 are the previous flagships at
+# the same $2/$6 (third-party model lists, Nov 2026) — recorded
+# as fallbacks only, not tier mappings.
+strong: grok-4.7
+default: grok-4.7
+fast: grok-build-0.1

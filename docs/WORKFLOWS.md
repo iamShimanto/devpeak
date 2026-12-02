@@ -1443,6 +1443,130 @@ under CodeBuddy's frontmatter shape, every subagent carries
 its `model:` binding, and the hook translator blocks a planted
 secret and passes clean writes and reads.
 
+### Grok (Wave 3, second)
+
+Grok is xAI's coding agent (the `grok` CLI/TUI, Rust, Apache
+2.0, npm `@xai-official/grok` 1.0.98, Node 20+; also a shell
+installer and a Windows PowerShell installer). The adapter
+(`adapters/grok/`) maps the three tiers to the official
+models page — strong to `grok-4.7`, default to `grok-4.7`,
+fast to `grok-build-0.1` — checked 2026-12-02; the models
+page lists exactly one text model (`grok-4.7`, 500K context,
+$2.00/1M in / $6.00/1M out, reasoning low/medium/high
+(default)/xhigh, knowledge cutoff May 2026), and the Grok
+4.7 page calls it "Grok Build: the default model of the
+coding agent". `grok-build-0.1` is the dedicated coding model
+(256K context, $1/$2 per 1M, early access since 2026-05-19,
+in Grok Build's model stack since 2026-11-23) — its price and
+context are third-party-reported, so re-verify before citing
+them. `grok-4.7 Fast` is the same model on faster infra at
+2x rates, only in Cursor and Grok Build, billed through the
+plan, NOT on the public API and NOT in the free tier — no
+public model id is published, so none is invented. The CLI
+examples use the id `grok-build` — what it resolves to is
+UNVERIFIED, so it is not a tier value. Sync generates a
+`.grok/` view: 316 skills, 123 subagents, 35 rules, 110
+commands, and `.grok/hooks/devpeak.json` — and Grok HAS a
+project-file command mechanism on the evidence in
+`adapters/grok/adapter.yaml` (three third-party references
+agreeing on `.grok/commands/<name>.md`, invoked `/<name>`;
+xAI's own docs pages document skills-as-commands and
+user-level `~/.agents/commands/` discovery, not this dir).
+Grok reads `AGENTS.md` natively, so there is no `GROK.md`,
+and Grok has no project settings file, so there is no
+settings file either — the session model comes from `[models]
+default` in `~/.grok/config.toml`, `-m`/`--model`, `/model`,
+or `GROK_DEFAULT_MODEL`.
+
+Grok gets its own copies on the same treatment Gemini CLI,
+Qoder CLI, Kimi Code CLI, Qwen Code CLI, Trae, Kiro and
+CodeBuddy need: the skills doc shows SKILL.md starting with
+`---` frontmatter carrying `name:` + `description:`, so the
+shared `.agents/` copies (leading HTML comment) would fail
+the frontmatter parse. The copies carry the generated marker
+as a YAML comment inside the frontmatter (the file still
+starts with `---`). Rules are plain Markdown with NO
+frontmatter — Grok STRIPS frontmatter such as globs or
+`alwaysApply` rather than applying it, so there is no
+`alwaysApply` builder. Unlike Qwen, Trae, Kiro and CodeBuddy,
+whether Grok binds a model from a subagent's `model:`
+frontmatter field is UNVERIFIED from the official docs —
+sync writes the line on the Kimi precedent and the test pins
+the line's presence, not a binding claim; the per-agent knob
+Grok documents is `effort` (`low`/`medium`/`high`/`xhigh`/
+`max`), and core agents declare no effort, so sync writes
+none. Sync does NOT inject a `skills:` list into the
+generated subagents — no such field is documented for Grok
+agent definitions, and the main session auto-invokes skills
+by description match anyway. The eval matrix grows with it:
+316 skills × 13 harnesses, 4,108 simulated parity cells, and
+`eval_matrix.py` checks the Grok copy against exactly what
+sync writes, with a studio test asserting the two agree — the
+test also proves every subagent's `model:` is one of the three
+mapped values, every rule is plain Markdown with no
+frontmatter, the hook file wires the hook, and the view
+carries no `GROK.md` and no settings file.
+
+The hook is a REAL mechanism here, unlike Trae: Grok's
+`.grok/hooks/devpeak.json` wires one PreToolUse hook, matcher
+`Write|Edit|write|search_replace` (a regex over tool names —
+the Claude names are mapped to Grok's automatically, so
+NotebookWrite / NotebookEdit are caught too, and the native
+`write` / `search_replace` tools are named explicitly because
+the regex is case-sensitive in the CodeBuddy precedent), to a
+translator (`scripts/grok_hook_translate.py`) that maps
+Grok's camelCase Write / Edit / `write` / `search_replace`
+onto the studio-check `--qoder-hook` event and passes the
+exit code straight through (exit 2 blocks, 0 allows). The
+hook command names the translator through
+`$GROK_WORKSPACE_ROOT` (the hooks doc's own env list), and
+project hooks require `/hooks-trust` on first open. The
+translator caps its engine call at 25 s inside the 30 s hook
+timeout, and `failClosed: true` is deliberately NOT set — the
+studio's translators are fail-open by design. No hook-engine
+growth: the translator is a new script, the engine gains zero
+lines for Grok. The fresh-install test proves the wiring the
+harness actually uses: the hook file parses as JSON with
+exactly one PreToolUse entry, matcher
+`Write|Edit|write|search_replace`, naming the translator
+through `$GROK_WORKSPACE_ROOT`, timeout 30 s, and Grok-shaped
+events are blocked or allowed exactly like CodeBuddy's —
+planted-secret Write exits 2 (content and `text` spellings),
+clean Write exits 0, Edit secret exits 2 under all five
+spellings the translator accepts (`old_string`/`new_string`,
+`old_str`/`new_str`, `old_text`/`new_text`, `oldStr`/`newStr`,
+`oldText`/`newText` — Grok's hooks doc shows only a
+Bash-matcher example, so the live shape is unprobed and every
+spelling is covered), native `write` / `search_replace`
+secret exit 2, `read_file` and `bash` exit 0 without invoking
+the hook, and a snake_case Write secret exits 2 (the fallback
+for a Claude-shaped event) — plus the assertions that the
+view carries no `GROK.md` and no settings file.
+
+The golden run is BLOCKED 2026-12-02: the Grok CLI is not
+installed on the build machine (`which grok` empty,
+`~/.local/bin` has no grok, `npm ls -g` empty, no
+`~/.grok/`) and sign-in via browser OAuth (`grok login`) or
+`XAI_API_KEY` does not exist; installing needs Sir's explicit
+go naming the exact file, and no third-party-model path has
+been proved on this machine (Grok natively supports custom /
+BYOK models in `~/.grok/config.toml` — unverified here), so
+a run through LLMSwitch would prove harness mechanics, NOT
+the Grok model. The headless path itself is documented and
+real — `grok -p "prompt"` with `--output-format
+plain/json/streaming-json`, `-m/--model`, `-s/--session-id`,
+`--always-approve`, `--cwd`, `--prompt-file`, `--max-turns`,
+`-c` to resume — so once the install + auth exist, the run is
+a normal headless run, not a GUI drive. What was provable
+without a run IS proved in
+`workspace/devpeak-live-tests-proof/wave3-grok/`
+(PROOF-LOG.md): the view generates from core/ (sync drift
+zero), every skill, subagent, rule and command file parses
+under Grok's frontmatter shape, every subagent carries its
+`model:` line, every rule is plain Markdown with no
+frontmatter, and the hook translator blocks a planted secret
+and passes clean writes and reads.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +
