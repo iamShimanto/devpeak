@@ -3,18 +3,18 @@ Wave 2 VS Code / Copilot).
 
 The generated views agree with core/:
 - sync is idempotent: two runs hash identically (1 check);
-- every skill reaches all thirteen skill views (13 checks);
-- every agent reaches all eleven agent views (11 checks);
-- every command reaches all six markdown command views (6 checks);
+- every skill reaches all fourteen skill views (14 checks);
+- every agent reaches all twelve agent views (12 checks);
+- every command reaches all seven markdown command views (7 checks);
 - every rule reaches the shared rules views (6 checks);
-- the adapters exist and resolve every tier (13 checks);
+- the adapters exist and resolve every tier (14 checks);
 - .codex-plugin/plugin.json lists exactly the skills, agents and
   commands on disk (3 checks);
 - the generated root files match regeneration (3 checks);
 - the template groups on disk match the plan targets (14 checks:
   total + one per group);
 - a clean-checkout simulation: core/ + scripts/ copied to a temp
-  dir, sync run there, views identical to the repo's (39 checks:
+  dir, sync run there, views identical to the repo's (43 checks:
   one per view × subdir — .kimi-code has no commands dir, .zed
   has skills only, .trae has skills + agents + rules (no commands
   dir), .kiro has skills + agents + steering + hooks (no commands
@@ -25,18 +25,24 @@ The generated views agree with core/:
   .openclaw has skills only (OpenClaw has no agents, commands,
   rules, settings or hook file surface — skills ARE the slash
   commands, the hook runs as a git pre-commit check),
+  .pi has skills + agents + prompts + extensions (no rules dir —
+  Pi has no native rules mechanism, rules reach it only as the
+  AGENTS.md roster; the hook is a TypeScript extension, and
+  .pi/settings.json carries defaultModel + defaultProvider
+  only — no hook entry, the extension is auto-discovered),
   .github has prompts + instructions instead of
   commands + rules);
 - the hook wiring files exist in every view that needs them
-  (11 checks: .claude settings, .agents hooks, Antigravity hooks,
+  (12 checks: .claude settings, .agents hooks, Antigravity hooks,
   Gemini settings, Qoder settings, Kimi hooks template, VS Code
   hooks file, Qwen settings, Kiro hooks file, CodeBuddy settings,
-  Grok hooks file);
+  Grok hooks file, Pi extension file);
 - sync refuses nothing and warns about nothing on a clean tree
   (1 check: no WARNING on stdout);
-- the view counts match disk (5 checks: one per subdir — skills,
+- the view counts match disk (6 checks: one per subdir — skills,
   agents, commands — each checked across its views, plus one for
-  the .github prompt files, plus one for the top-level skills/
+  the .github prompt files, plus one for the .pi prompt files,
+  plus one for the top-level skills/
   OpenClaw view);
 - the Gemini TOML commands parse, carry prompt + description, and
   point at the canonical command file (3 checks);
@@ -107,8 +113,18 @@ The generated views agree with core/:
   .openclaw/, no OPENCLAW.md, no openclaw.json and no
   translator script, and every skill: ref in every command
   chain resolves to a dir in skills/ (320 checks).
+- the Pi marker in eval_matrix.py matches sync's
+  with_yaml_comment_marker and every .pi/ file parses,
+  carries the marker, every agent's model is one of the three
+  tiers in adapters/pi/models.yaml (the binding IS verified
+  from the shipped subagent example's source — the agent
+  file's model: is passed as --model to the child `pi`
+  process), every prompt-template file parses, the settings
+  file names the default model + provider, the extension file
+  wires the translator on tool_call, and the view carries no
+  PI.md and no .pi/rules/ (554 checks).
 
-  Total: 514 checks.
+  Total: 1078 checks.
 """
 import hashlib
 import json
@@ -221,12 +237,30 @@ GROK_FRONTMATTER = re.compile(
 OPENCLAW_FRONTMATTER = re.compile(
     r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
 
+# Pi parses SKILL.md / agent / prompt-template frontmatter
+# the same way: the skills doc (docs.pi.dev/latest/skills)
+# shows SKILL.md starting with `---` frontmatter carrying
+# name: + description: (description is REQUIRED — files
+# without it are not loaded), the shipped subagent example
+# reads agent files as Markdown with YAML frontmatter
+# (.pi/agents/<name>.md — name: + description: required),
+# and the prompt-templates doc shows .pi/prompts/<name>.md
+# with frontmatter description: + argument-hint:. No BOM or
+# CRLF handling is documented, so the pattern is Qwen's own
+# (anchored at the start of the file, no BOM allowance) — a
+# leading HTML comment would fail the parse the same way.
+# Pi has no native rules dir, so no rule shape is checked
+# here — rules reach Pi only as the AGENTS.md roster.
+PI_FRONTMATTER = re.compile(
+    r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
+
 
 def hash_views(base):
     digest = hashlib.sha256()
     for view in (".claude", ".agents", ".codex-plugin", ".gemini",
                  ".qoder", ".kimi-code", ".zed", ".github", ".qwen",
-                 ".trae", ".kiro", ".codebuddy", ".grok", "skills"):
+                 ".trae", ".kiro", ".codebuddy", ".grok", ".pi",
+                 "skills"):
         for dirpath, _dirnames, filenames in os.walk(
                 os.path.join(base, view)):
             for filename in sorted(filenames):
@@ -260,7 +294,7 @@ class TestSync(unittest.TestCase):
         skills = set(list_skill_names())
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code", ".zed",
                               ".github", ".qwen", ".trae", ".kiro",
-                              ".codebuddy", ".grok", "skills"):
+                              ".codebuddy", ".grok", ".pi", "skills"):
             with self.subTest(view=view):
                 # OpenClaw's view IS the top-level skills/ dir —
                 # there is no skills/skills.
@@ -280,7 +314,7 @@ class TestSync(unittest.TestCase):
         agents = set(list_agent_names())
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
                               ".github", ".qwen", ".trae", ".kiro",
-                              ".codebuddy", ".grok"):
+                              ".codebuddy", ".grok", ".pi"):
             with self.subTest(view=view):
                 # .github agents are <name>.agent.md (the current
                 # custom-agent format — .chatmode.md is legacy).
@@ -297,19 +331,22 @@ class TestSync(unittest.TestCase):
         # .gemini/commands is TOML, not markdown — its count is
         # checked by test_gemini_command_toml_files. .qoder/commands,
         # .qwen/commands, .codebuddy/commands and .grok/commands are
-        # markdown, so they belong here.
+        # markdown, so they belong here. .pi/prompts is the Pi shape
+        # of the commands (prompt templates — filename is the
+        # command name), so it belongs here under its own subdir.
         # .kimi-code has no commands directory at all (Kimi Code has
         # no custom slash-command mechanism) — test_kimi_marker_matches_evals
         # asserts its absence.
         for view in VIEWS + (".qoder", ".qwen", ".codebuddy",
-                              ".grok"):
+                              ".grok", ".pi"):
             with self.subTest(view=view):
+                subdir = "prompts" if view == ".pi" else "commands"
                 on_disk = {f[:-3] for f in os.listdir(
-                    os.path.join(ROOT, view, "commands"))
+                    os.path.join(ROOT, view, subdir))
                     if f.endswith(".md")}
                 self.assertEqual(on_disk, commands,
-                                 "%s/commands does not match core/commands/"
-                                 % view)
+                                 "%s/%s does not match core/commands/"
+                                 % (view, subdir))
 
     def test_rules_in_shared_view(self):
         rules = set(list_rule_names())
@@ -325,7 +362,8 @@ class TestSync(unittest.TestCase):
     def test_adapters_resolve_every_tier(self):
         for harness in ("claude", "codex", "antigravity", "gemini",
                           "qoder", "kimi", "zed", "vscode", "qwen",
-                          "trae", "kiro", "codebuddy", "grok", "openclaw"):
+                          "trae", "kiro", "codebuddy", "grok", "openclaw",
+                          "pi"):
             with self.subTest(harness=harness):
                 path = os.path.join(ROOT, "adapters", harness,
                                     "models.yaml")
@@ -392,7 +430,8 @@ class TestSync(unittest.TestCase):
                              "%s" % out)
             for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
                                   ".zed", ".github", ".qwen", ".trae",
-                                  ".kiro", ".codebuddy", ".grok", "skills"):
+                                  ".kiro", ".codebuddy", ".grok", ".pi",
+                                  "skills"):
                 # .kimi-code has no commands directory (Kimi Code
                 # has no custom slash-command mechanism).
                 # .zed has skills only (Zed has no agents, commands
@@ -418,6 +457,11 @@ class TestSync(unittest.TestCase):
                 # no agents, commands, rules, settings or hook
                 # file surface — skills ARE the slash commands,
                 # and the hook runs as a git pre-commit check.
+                # .pi has skills + agents + prompts + extensions
+                # (Pi has no native rules dir — rules reach it
+                # only as the AGENTS.md roster — and its hook is
+                # a TypeScript extension under .pi/extensions/,
+                # not a settings entry).
                 # .github has prompts + instructions instead of commands +
                 # rules (prompt files and targeted instructions are
                 # the VS Code shapes).
@@ -437,6 +481,9 @@ class TestSync(unittest.TestCase):
                 elif view == ".grok":
                     subdirs = ("skills", "agents", "commands", "rules",
                                "hooks")
+                elif view == ".pi":
+                    subdirs = ("skills", "agents", "prompts",
+                               "extensions")
                 elif view == "skills":
                     subdirs = ("skills",)
                 else:
@@ -484,7 +531,11 @@ class TestSync(unittest.TestCase):
           # (.grok/hooks/devpeak.json, one PreToolUse entry
           # wiring the translator — see
           # test_grok_marker_matches_evals for the shape
-          # assertions).
+          # assertions), and the Pi extension file
+          # (.pi/extensions/devpeak-secret-scan.ts, the
+          # TypeScript extension wiring the translator on
+          # tool_call — see test_pi_marker_matches_evals for
+          # the shape assertions).
         for path, label in (
                 (os.path.join(ROOT, ".claude", "settings.json"),
                  "Claude settings"),
@@ -509,7 +560,10 @@ class TestSync(unittest.TestCase):
                   (os.path.join(ROOT, ".codebuddy", "settings.json"),
                    "CodeBuddy settings"),
                   (os.path.join(ROOT, ".grok", "hooks", "devpeak.json"),
-                   "Grok hooks file")):
+                   "Grok hooks file"),
+                  (os.path.join(ROOT, ".pi", "extensions",
+                                "devpeak-secret-scan.ts"),
+                   "Pi extension file")):
             with self.subTest(wiring=label):
                 self.assertTrue(os.path.isfile(path),
                                 "%s is missing (%s)" % (label, path))
@@ -534,7 +588,9 @@ class TestSync(unittest.TestCase):
                 # commands are prompt files, counted below.
                 # .qoder/commands, .qwen/commands,
                 # .codebuddy/commands and .grok/commands are
-                # markdown, so they count here. .kimi-code has no
+                # markdown, so they count here. .pi/prompts is
+                # the Pi shape of the commands — counted in the
+                # prompts check below, not here. .kimi-code has no
                 # commands directory at all. .trae has no commands
                 # directory either
                 # (commands are IDE-managed), but it counts in the
@@ -544,11 +600,11 @@ class TestSync(unittest.TestCase):
                 if subdir == "skills":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
                                      ".zed", ".github", ".qwen", ".trae",
-                                     ".kiro", ".codebuddy", ".grok")
+                                     ".kiro", ".codebuddy", ".grok", ".pi")
                 elif subdir == "agents":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
                                      ".github", ".qwen", ".trae", ".kiro",
-                                     ".codebuddy", ".grok")
+                                     ".codebuddy", ".grok", ".pi")
                 else:
                     views = VIEWS + (".qoder", ".qwen", ".codebuddy",
                                      ".grok")
@@ -565,6 +621,14 @@ class TestSync(unittest.TestCase):
                 os.path.join(ROOT, ".github", "prompts")))
             self.assertEqual(count, len(list_command_names()),
                              ".github/prompts has %d entries, expected %d"
+                             % (count, len(list_command_names())))
+        with self.subTest(subdir="prompts", view="pi"):
+            # .pi/prompts is the Pi shape of the commands: one
+            # prompt template per core command.
+            count = len(os.listdir(
+                os.path.join(ROOT, ".pi", "prompts")))
+            self.assertEqual(count, len(list_command_names()),
+                             ".pi/prompts has %d entries, expected %d"
                              % (count, len(list_command_names())))
         with self.subTest(subdir="skills", view="openclaw"):
             # OpenClaw's view IS the top-level skills/ dir — the
@@ -1852,6 +1916,210 @@ class TestSync(unittest.TestCase):
                         ref, core_skills,
                         "core/commands/%s.md names skill:%s, which "
                         "has no dir in core/skills/" % (name, ref))
+
+    def test_pi_marker_matches_evals(self):
+        # Pi carries the same marker as the other views
+        # (with_yaml_comment_marker). The marker is the only thing
+        # that distinguishes a generated Pi file from a
+        # hand-written one, and evals compares the same expected
+        # string: if they drift, a generated file looks hand-edited
+        # (or vice versa) and the parity table lies. The marker
+        # string is defined ONCE in scripts/sync_markers.py; the
+        # evals module keeps its own expected value, and this test
+        # pins them together — and then checks the view carries it.
+        # Pi's own docs describe the shapes the test pins:
+        # SKILL.md starts with --- frontmatter carrying name: +
+        # description: (description is REQUIRED — files without
+        # it are not loaded; descriptions are capped at 1024
+        # chars), agent files are Markdown with YAML frontmatter
+        # (name: + description: REQUIRED — files missing either
+        # are skipped by the shipped subagent example), and
+        # prompt templates are .pi/prompts/<name>.md with
+        # frontmatter description: + argument-hint:. Pi has no
+        # native rules dir, so no rule shape is pinned — rules
+        # reach Pi only as the AGENTS.md roster, exactly like
+        # OpenClaw. The tier table must map three tiers to three
+        # DISTINCT provider/model values, and every agent's
+        # model: must be one of them — the binding IS verified
+        # from the shipped subagent example's source (index.ts
+        # passes the agent file's model: as --model to the child
+        # `pi` process), so the test pins the line AND the
+        # binding, not the line alone. The loop runs through the
+        # prompt templates: every core command is a chain
+        # (agent:<name> + skill:<name> steps) and every skill a
+        # chain names exists in .pi/skills/ — command names do
+        # NOT match skill names 1:1 (measured 85 of the 110
+        # command names are not skill dir names), so the test
+        # pins the templates' existence, not a name match.
+        # The settings file names the default model + provider,
+        # and the extension file wires the translator on
+        # tool_call — the hook is a TypeScript extension, not a
+        # JSON hook file.
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import eval_matrix
+        import sync_harnesses
+        core_text = read_text(os.path.join(
+            ROOT, "core", "skills", "start", "SKILL.md"))
+        with self.subTest(check="marker_matches_evals"):
+            self.assertEqual(
+                eval_matrix.yaml_marker_expected(core_text),
+                sync_harnesses.with_yaml_comment_marker(core_text),
+                "eval_matrix.yaml_marker_expected disagrees with "
+                "sync_harnesses.with_yaml_comment_marker for Pi")
+        tier_models = {}
+        for line in read_text(os.path.join(
+                ROOT, "adapters", "pi", "models.yaml")).split("\n"):
+            line = line.strip()
+            if not line or line.startswith("#") or ":" not in line:
+                continue
+            key, value = line.split(":", 1)
+            tier_models[key.strip()] = value.strip().strip('"') \
+                .strip("'")
+        tier_values = {tier_models[t] for t in
+                       ("strong", "default", "fast")
+                       if t in tier_models}
+        for name in list_skill_names():
+            with self.subTest(kind="skill", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".pi", "skills", name, "SKILL.md"))
+                match = PI_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".pi/skills/%s/SKILL.md does not "
+                    "parse as a Pi skill" % name)
+                front = match.group(1)
+                self.assertIn("name: %s" % name, front,
+                              "Pi skill %s is missing name:" % name)
+                desc = re.search(r"^description:\s*(.*)$", front,
+                                 re.M)
+                self.assertIsNotNone(
+                    desc, "Pi skill %s is missing description: "
+                    "(Pi does not load skills without one)" % name)
+                self.assertLessEqual(
+                    len(desc.group(1).strip().strip('"').strip("'")),
+                    1024,
+                    "Pi skill %s description is over Pi's 1024-char "
+                    "cap" % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    "Pi skill %s does not carry the marker "
+                    "on line 2" % name)
+        for name in list_agent_names():
+            with self.subTest(kind="agent", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".pi", "agents", name + ".md"))
+                match = PI_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".pi/agents/%s.md does not parse as a "
+                    "Pi agent" % name)
+                front = match.group(1)
+                self.assertIn("name: %s" % name, front,
+                              "Pi agent %s is missing name:" % name)
+                self.assertIn("description:", front,
+                              "Pi agent %s is missing description: "
+                              "(Pi skips agent files without one)"
+                              % name)
+                model = re.search(r"^model:\s*(.*)$", front, re.M)
+                self.assertIsNotNone(
+                    model, "Pi agent %s is missing model:" % name)
+                self.assertIn(
+                    model.group(1).strip(), tier_values,
+                    "Pi agent %s model %r is not one of the three "
+                    "tier values in adapters/pi/models.yaml"
+                    % (name, model.group(1).strip()))
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    "Pi agent %s does not carry the marker "
+                    "on line 2" % name)
+        with self.subTest(check="agent_models"):
+            by_tier = {k: v for k, v in tier_models.items()
+                       if k in ("strong", "default", "fast")}
+            self.assertEqual(len(by_tier), 3,
+                             "adapters/pi/models.yaml must map 3 "
+                             "tiers to 3 models, got %r" % by_tier)
+            self.assertEqual(len(set(by_tier.values())), 3,
+                             "adapters/pi/models.yaml tiers are "
+                             "not distinct: %r" % by_tier)
+            for tier, model in sorted(by_tier.items()):
+                self.assertIn(
+                    "/", model,
+                    "adapters/pi/models.yaml tier %r maps to "
+                    "%r — Pi refs are always provider/model"
+                    % (tier, model))
+            used = set()
+            for fname in os.listdir(os.path.join(ROOT, ".pi",
+                                                 "agents")):
+                text = read_text(os.path.join(ROOT, ".pi", "agents",
+                                              fname))
+                model = re.search(r"^model:\s*(.*)$", text, re.M)
+                if model:
+                    used.add(model.group(1).strip())
+            self.assertEqual(
+                used, set(by_tier.values()),
+                "the .pi/agents model: lines use %r, not all three "
+                "tier values %r" % (used, set(by_tier.values())))
+        for name in list_command_names():
+            with self.subTest(kind="prompt", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".pi", "prompts", name + ".md"))
+                match = PI_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".pi/prompts/%s.md does not parse as a "
+                    "Pi prompt template" % name)
+                front = match.group(1)
+                self.assertIn("description:", front,
+                              "Pi prompt template %s is missing "
+                              "description:" % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    "Pi prompt template %s does not carry the "
+                    "marker on line 2" % name)
+        with self.subTest(check="settings"):
+            settings = load_json(os.path.join(
+                ROOT, ".pi", "settings.json"))
+            self.assertEqual(
+                settings.get("defaultModel"),
+                "anthropic/claude-sonnet-5.5",
+                ".pi/settings.json defaultModel is %r, not the "
+                "default tier" % settings.get("defaultModel"))
+            self.assertEqual(
+                settings.get("defaultProvider"), "anthropic",
+                ".pi/settings.json defaultProvider is %r, not "
+                "'anthropic'" % settings.get("defaultProvider"))
+            self.assertNotIn(
+                "extensions", settings,
+                ".pi/settings.json lists extensions — Pi "
+                "auto-discovers them from .pi/extensions/, so "
+                "listing them risks a double load")
+        with self.subTest(check="extension"):
+            ext_path = os.path.join(
+                ROOT, ".pi", "extensions", "devpeak-secret-scan.ts")
+            self.assertTrue(os.path.isfile(ext_path),
+                            ".pi/extensions/devpeak-secret-scan.ts "
+                            "is missing")
+            ext = read_text(ext_path)
+            self.assertIn("scripts/pi_hook_translate.py", ext,
+                          "the Pi extension does not name "
+                          "scripts/pi_hook_translate.py")
+            self.assertIn("tool_call", ext,
+                          "the Pi extension does not hook the "
+                          "tool_call event")
+            self.assertIn("block: true", ext,
+                          "the Pi extension never returns "
+                          "{block: true}")
+        with self.subTest(check="no_pi_md_no_rules"):
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, "PI.md")),
+                "PI.md exists but Pi reads AGENTS.md natively — "
+                "generating one would drift from the constitution")
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, ".pi", "rules")),
+                ".pi/rules exists but Pi has no native rules dir "
+                "— rules reach it only as the AGENTS.md roster")
+            self.assertFalse(
+                os.path.exists(os.path.join(
+                    ROOT, ".pi", "hooks", "devpeak.json")),
+                ".pi/hooks/devpeak.json exists but Pi has no JSON "
+                "hook file — the hook is a TypeScript extension")
 
     def test_trae_marker_matches_evals(self):
         # eval_matrix.py: yaml_marker_expected must produce exactly

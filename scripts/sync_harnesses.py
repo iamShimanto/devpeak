@@ -16,8 +16,9 @@ directory is on sys.path, so plain sibling imports work):
                               Zed views (the blocks of main(), verbatim)
   scripts/sync_views_wave2.py VS Code, Qwen, Trae, Kiro, root-file views
                               (the blocks of main(), verbatim)
-  scripts/sync_views_wave3.py CodeBuddy view + settings and Grok
-                              view + hooks (the blocks
+  scripts/sync_views_wave3.py CodeBuddy view + settings, Grok
+                              view + hooks, OpenClaw view and Pi
+                              view + settings (the blocks
                               of main(), verbatim); later Wave 3
                               harnesses land here in landing order
 All public helpers are re-exported here, so `import sync_harnesses`
@@ -118,6 +119,30 @@ Reads:
                               the hook runs as a git pre-commit check;
                               model: binding VERIFIED at config level,
                               see the file)
+  adapters/pi/models.yaml    Pi model names by tier (checked
+                              2026-12-02 from Pi's own catalog
+                              pi.dev/models — Anthropic refs
+                              provider/modelId: strong
+                              anthropic/claude-opus-5.5, default
+                              anthropic/claude-sonnet-5.5, fast
+                              anthropic/claude-haiku-5.5, see the
+                              file)
+  adapters/pi/adapter.yaml   Pi adapter notes (docs links, no
+                              rules dir — Pi has no native rules
+                              mechanism, rules reach it only as
+                              the AGENTS.md roster; commands are
+                              prompt templates in .pi/prompts/;
+                              settings file YES (.pi/settings.json,
+                              defaultModel + defaultProvider);
+                              hook = a TypeScript extension
+                              .pi/extensions/devpeak-secret-scan.ts
+                              on tool_call, model: binding
+                              VERIFIED from the shipped subagent
+                              example's source, see the file)
+  adapters/pi/devpeak-secret-scan.ts.tmpl
+                              template for the generated
+                              .pi/extensions/devpeak-secret-scan.ts
+                              (copied verbatim by sync)
 
 Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   .claude/skills/<name>/SKILL.md
@@ -436,10 +461,68 @@ Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   per-agent `model:` binding is VERIFIED at config level,
   but there is no agent file to write it into, so sync
   writes no model: line anywhere.)
+  .pi/skills/<name>/SKILL.md  same marker rule as .gemini/, .qoder/,
+                              .kimi-code/, .zed/, .qwen/, .trae/,
+                              .kiro/, .codebuddy/ and .grok/ — Pi's
+                              skills doc shows SKILL.md starting
+                              with `---` frontmatter carrying
+                              name: + description: (description is
+                              REQUIRED — files without it are not
+                              loaded), so the shared .agents/ copy
+                              (leading HTML comment) would fail the
+                              frontmatter parse and be silently
+                              undiscovered. The .pi copy carries
+                              the same YAML-comment marker.
+  .pi/agents/<name>.md        same marker rule, frontmatter
+                              model_tier replaced by the resolved
+                              Pi model from adapters/pi/models.yaml.
+                              The model: line BINDS here — verified
+                              from the shipped subagent example's
+                              source (index.ts passes the agent
+                              file's model: as --model to the child
+                              `pi` process; see
+                              adapters/pi/adapter.yaml). No
+                              skills: injection: no such field is
+                              documented for Pi agent files. The
+                              view is only live when the subagent
+                              example extension (or an equivalent)
+                              is installed and the dispatch passes
+                              agentScope "project" / "both" — Pi
+                              core has no built-in subagent tool.
+  .pi/prompts/<name>.md       core command file with the marker as a
+                              YAML comment inside the frontmatter —
+                              prompt templates (Pi's command
+                              mechanism; filename is the command
+                              name). The core frontmatter fields
+                              ride along verbatim — whether the
+                              template loader ignores extra keys is
+                              NOT documented (see
+                              adapters/pi/adapter.yaml).
+  (no .pi/rules/ — Pi has no native rules mechanism; rules
+  reach it only as the AGENTS.md roster, exactly like
+  OpenClaw. No PI.md — Pi reads AGENTS.md natively.)
+  .pi/settings.json            defaultModel + defaultProvider from
+                              adapters/pi/models.yaml (default tier
+                              — anthropic/claude-sonnet-5.5). The
+                              extension is NOT listed in settings
+                              (auto-discovered from .pi/extensions/).
+  .pi/extensions/devpeak-secret-scan.ts
+                              the secret-scan hook as a TypeScript
+                              extension (copied verbatim from
+                              adapters/pi/devpeak-secret-scan.ts.tmpl):
+                              pi.on("tool_call") for write / edit,
+                              spawning scripts/pi_hook_translate.py
+                              (exit 2 blocks, 25 s timeout). The
+                              extension never throws — Pi's
+                              fail-safe blocks the tool on a handler
+                              error, so the extension is fail-open
+                              by design. Project extensions need
+                              trust on first open.
   AGENTS.md                    shared constitution; also the Qoder,
                               Kimi, Zed, VS Code / Copilot, Qwen Code,
-                              Trae, Kiro, CodeBuddy, Grok and OpenClaw
-                              main file (all ten read it natively)
+                              Trae, Kiro, CodeBuddy, Grok, OpenClaw
+                              and Pi main file (all eleven read it
+                              natively)
   core/commands/INDEX.md       grouped index of all commands, from core/
   docs/COMMANDS.md             one-page quick reference: all commands, one line each
   AGENTS.md                    shared constitution, rosters from core
@@ -556,6 +639,8 @@ from sync_views_wave3 import (
     view_grok,
     view_grok_hooks,
     view_openclaw,
+    view_pi,
+    view_pi_settings,
 )
 
 __all__ = [
@@ -615,6 +700,8 @@ __all__ = [
     "view_kiro",
     "view_kiro_hooks",
     "view_openclaw",
+    "view_pi",
+    "view_pi_settings",
     "view_qoder",
     "view_qoder_settings",
     "view_qwen",
@@ -679,12 +766,14 @@ def main():
     view_grok(agents, skills, rules, commands)
     view_grok_hooks()
     view_openclaw(agents, skills, rules, commands)
+    pi_models = view_pi(agents, skills, rules, commands)
+    view_pi_settings(pi_models)
     view_root_files(agents, skills, rules, commands, core_empty)
 
     print("sync: done — %d agents, %d skills, %d rules, %d commands "
           "from core/ into .claude/, .agents/, .codex-plugin/, .gemini/, "
           ".qoder/, .kimi-code/, .zed/, .github/, .qwen/, .trae/, .kiro/, "
-          ".codebuddy/, .grok/ and skills/ (OpenClaw)"
+          ".codebuddy/, .grok/, .pi/ and skills/ (OpenClaw)"
           % (len(agents), len(skills), len(rules), len(commands)))
     return 0
 

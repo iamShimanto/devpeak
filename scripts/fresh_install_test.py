@@ -424,6 +424,55 @@ HARNESSES = (
         "hook_mode": "openclaw-precommit",
         "hook_wiring": "AGENTS.md",
     },
+    {
+        "name": "Pi",
+        "copies": [(".pi", ".pi"), ("AGENTS.md", "AGENTS.md")],
+        "counts": [(".pi/skills", "SKILL.md"),
+                   (".pi/agents", ".md"),
+                   (".pi/prompts", ".md")],
+        # .pi/extensions/devpeak-secret-scan.ts is the hook — a
+        # TypeScript extension (hook_mode pi-extension), NOT a
+        # JSON hook file: Pi loads TS extensions via jiti from
+        # .pi/extensions/ (project, trusted), and pi.on(
+        # "tool_call") fires before a tool executes. The
+        # extension covers write / edit only and spawns
+        # scripts/pi_hook_translate.py with the event as JSON on
+        # stdin (toolName / toolInput / cwd — Pi's own event
+        # shape, built by the extension from event.toolName /
+        # event.input), passing the exit code through (2 blocks
+        # with the reason on stderr, 0 allows). The translator
+        # maps Pi's write / edit onto the hook's --qoder-hook
+        # event: Write content from `content` with `text` as a
+        # fallback, Edit from the {path, edits: [{oldText,
+        # newText}]} array (one engine call per entry — the
+        # engine verifies each Edit's old text against the file)
+        # plus the flat old/new spellings under all five forms
+        # the translator accepts. The translator test below
+        # proves the wiring this harness actually uses, fed with
+        # Pi-shaped events (write secret / clean, write-text
+        # secret, edit via the edits array incl. a secret in the
+        # second entry, edit flat under all five spellings, plus
+        # read and bash, which must allow without invoking the
+        # hook). Pi reads AGENTS.md natively, so there is no
+        # PI.md to copy. Pi HAS a project-file command
+        # mechanism — prompt templates in .pi/prompts/
+        # (filename is the command name) — so the view carries
+        # a prompts count (not a commands count). Pi has NO
+        # native rules dir (dirs.rules is null), so there is no
+        # rules count. .pi/settings.json carries defaultModel
+        # (default tier, anthropic/claude-sonnet-5.5) +
+        # defaultProvider (anthropic); the extension is NOT
+        # listed in settings (auto-discovered). The subagent
+        # view is only live when the subagent example extension
+        # (or an equivalent) is installed and the dispatch
+        # passes agentScope "project" / "both" — Pi core has no
+        # built-in subagent tool — but the agent files carry
+        # their model: line either way, and the binding IS
+        # verified from the example's source (see
+        # adapters/pi/adapter.yaml).
+        "hook_mode": "pi-extension",
+        "hook_wiring": ".pi/extensions/devpeak-secret-scan.ts",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -440,7 +489,7 @@ GATE_STEPS = (
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
                     ".kimi-code", ".zed", ".github", ".qwen", ".trae",
-                    ".kiro", ".codebuddy", ".grok", "skills",
+                    ".kiro", ".codebuddy", ".grok", ".pi", "skills",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
@@ -542,6 +591,7 @@ def check_harness(clone, project, harness, core):
                 ".kiro/skills": core["skills"],
                 ".codebuddy/skills": core["skills"],
                 ".grok/skills": core["skills"],
+                ".pi/skills": core["skills"],
                 "skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
@@ -553,6 +603,7 @@ def check_harness(clone, project, harness, core):
                 ".kiro/agents": core["agents"],
                 ".codebuddy/agents": core["agents"],
                 ".grok/agents": core["agents"],
+                ".pi/agents": core["agents"],
                 ".claude/commands": core["commands"],
                 ".agents/commands": core["commands"],
                 ".gemini/commands": core["commands"],
@@ -560,6 +611,7 @@ def check_harness(clone, project, harness, core):
                 ".qwen/commands": core["commands"],
                 ".codebuddy/commands": core["commands"],
                 ".grok/commands": core["commands"],
+                ".pi/prompts": core["commands"],
                 ".agents/rules": core["rules"],
                 ".qoder/rules": core["rules"],
                 ".kimi-code/rules": core["rules"],
@@ -1969,6 +2021,158 @@ def check_harness(clone, project, harness, core):
                 # (a reason belongs on stderr, only when blocking);
                 # anything on the merged output is a stray print.
                 failures.append("Grok translator printed output for "
+                                "the allowed %s event" % label)
+
+    elif harness["hook_mode"] == "pi-extension":
+        # The hook is a TypeScript extension, not JSON: read it as
+        # text and check it names the translator, the tool_call
+        # event and the block shape.
+        with open(wiring, encoding="utf-8") as handle:
+            extension_text = handle.read()
+        checks["hook_wiring"] = harness["hook_wiring"]
+        if "scripts/pi_hook_translate.py" not in extension_text:
+            failures.append(".pi/extensions/devpeak-secret-scan.ts "
+                            "does not name scripts/pi_hook_translate.py")
+        if '"tool_call"' not in extension_text \
+                and "'tool_call'" not in extension_text:
+            failures.append(".pi/extensions/devpeak-secret-scan.ts "
+                            "does not hook the tool_call event")
+        if "block: true" not in extension_text:
+            failures.append(".pi/extensions/devpeak-secret-scan.ts "
+                            "never returns {block: true}")
+        # .pi/settings.json carries the startup model, not a hook
+        # entry (the extension is auto-discovered).
+        settings_path = os.path.join(project, ".pi", "settings.json")
+        try:
+            with open(settings_path, encoding="utf-8") as handle:
+                pi_settings = json.load(handle)
+        except (OSError, ValueError) as exc:
+            failures.append(".pi/settings.json is missing or not "
+                            "valid JSON: %s" % exc)
+            pi_settings = None
+        if pi_settings is not None:
+            checks["hook_settings"] = ".pi/settings.json"
+            if pi_settings.get("defaultModel") != \
+                    "anthropic/claude-sonnet-5.5":
+                failures.append(".pi/settings.json defaultModel is "
+                                "%r, not "
+                                "'anthropic/claude-sonnet-5.5'"
+                                % pi_settings.get("defaultModel"))
+            if pi_settings.get("defaultProvider") != "anthropic":
+                failures.append(".pi/settings.json defaultProvider "
+                                "is %r, not 'anthropic'"
+                                % pi_settings.get("defaultProvider"))
+        if os.path.exists(os.path.join(project, "PI.md")):
+            failures.append("PI.md exists but Pi reads AGENTS.md "
+                            "natively — generating one would drift from "
+                            "the constitution")
+        if os.path.exists(os.path.join(project, ".pi", "rules")):
+            failures.append(".pi/rules exists but Pi has no native "
+                            "rules dir — rules reach it only as the "
+                            "AGENTS.md roster")
+        translator = os.path.join(clone, "scripts",
+                                  "pi_hook_translate.py")
+        planted = os.path.join(project, "planted-secret.py")
+        # The Edit events apply old -> new to the on-disk file in
+        # memory, so the file must exist with the old content for
+        # the Edit cases to reach the check — both lines, because
+        # the edits-array case edits the second line too.
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write('print("hello devpeak")\n'
+                         'print("goodbye devpeak")\n')
+        secret = ('api_key = "sk-live-%s"\n' % secrets.token_hex(24))
+        old = 'print("hello devpeak")\n'
+        old2 = 'print("goodbye devpeak")\n'
+        # Pi-shaped events are {toolName, toolInput, cwd} (the
+        # extension builds them from event.toolName /
+        # event.input); tool names are Pi's lowercase built-ins.
+        cases = (
+            ({"toolName": "write",
+              "toolInput": {"path": planted, "content": secret},
+              "cwd": project},
+             2, "write-secret"),
+            ({"toolName": "write",
+              "toolInput": {"path": planted,
+                            "content": 'print("hello devpeak")\n'},
+              "cwd": project},
+             0, "write-clean"),
+            ({"toolName": "write",
+              "toolInput": {"path": planted, "text": secret},
+              "cwd": project},
+             2, "write-text-secret"),
+            ({"toolName": "edit",
+              "toolInput": {"path": planted,
+                            "edits": [{"oldText": old,
+                                       "newText": secret}]},
+              "cwd": project},
+             2, "edit-edits-array-secret"),
+            ({"toolName": "edit",
+              "toolInput": {"path": planted,
+                            "edits": [{"oldText": old,
+                                       "newText":
+                                           'print("hello pi")\n'}]},
+              "cwd": project},
+             0, "edit-edits-array-clean"),
+            ({"toolName": "edit",
+              "toolInput": {"path": planted,
+                            "edits": [{"oldText": old,
+                                       "newText":
+                                           'print("hello pi")\n'},
+                                      {"oldText": old2,
+                                       "newText": secret}]},
+              "cwd": project},
+             2, "edit-edits-array-second-secret"),
+            ({"toolName": "edit",
+              "toolInput": {"path": planted, "old_string": old,
+                            "new_string": secret},
+              "cwd": project},
+             2, "edit-old-string"),
+            ({"toolName": "edit",
+              "toolInput": {"path": planted, "old_str": old,
+                            "new_str": secret},
+              "cwd": project},
+             2, "edit-old-str"),
+            ({"toolName": "edit",
+              "toolInput": {"path": planted, "old_text": old,
+                            "new_text": secret},
+              "cwd": project},
+             2, "edit-old-text"),
+            ({"toolName": "edit",
+              "toolInput": {"path": planted, "oldStr": old,
+                            "newStr": secret},
+              "cwd": project},
+             2, "edit-oldStr"),
+            ({"toolName": "edit",
+              "toolInput": {"path": planted, "oldText": old,
+                            "newText": secret},
+              "cwd": project},
+             2, "edit-oldText"),
+            ({"toolName": "read",
+              "toolInput": {"path": planted},
+              "cwd": project},
+             0, "read"),
+            ({"toolName": "bash",
+              "toolInput": {"command": "ls"},
+              "cwd": project},
+             0, "bash"),
+        )
+        for event, want, label in cases:
+            code, _secs, tail = run(
+                ["python3", translator], project,
+                stdin_text=json.dumps(event))
+            checks["hook_pi_%s" % label] = code
+            if code != want:
+                failures.append("Pi translator exited %d for the "
+                                "%s event, want %d"
+                                % (code, label, want))
+            if want == 2 and "generic-secret-assignment" not in tail:
+                failures.append("Pi translator blocked the %s "
+                                "event but did not name the check" % label)
+            if want == 0 and code == 0 and tail.strip():
+                # The translator prints nothing on stdout on allow
+                # (a reason belongs on stderr, only when blocking);
+                # anything on the merged output is a stray print.
+                failures.append("Pi translator printed output for "
                                 "the allowed %s event" % label)
 
     elif harness["hook_mode"] == "precommit":

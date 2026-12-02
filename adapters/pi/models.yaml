@@ -1,0 +1,58 @@
+# Pi models by tier (Wave 3, fourth harness).
+#
+# Checked 2026-12-02. Pi is Earendil Inc.'s open-source
+# terminal coding agent (the `pi` CLI, npm
+# @earendil-works/pi-coding-agent 1.7.0, Node 22.19+).
+# Model refs are provider/modelId (docs.pi.dev/latest/
+# settings — defaultModel is a model id string, and
+# modelThinkingLevels is keyed by exact provider/modelId;
+# the catalog on pi.dev/models lists provider/model refs).
+# The bundled catalog + overlay comes from pi.dev; the
+# picker is /model. The three tiers below are the current
+# Anthropic flagship family on Pi's own catalog, checked
+# 2026-12-02:
+#
+#   strong  -> anthropic/claude-opus-5.5
+#   default -> anthropic/claude-sonnet-5.5
+#   fast    -> anthropic/claude-haiku-5.5
+#
+# strong: anthropic/claude-opus-5.5 — the flagship:
+# 1,000,000-token context, $4.00 / 1M input tokens,
+# $20.00 / 1M output (pi.dev/models, checked 2026-12-02).
+# The most capable model in the catalog, for the strong
+# tier's judgement calls.
+#
+# default: anthropic/claude-sonnet-5.5 — the standard:
+# 1,000,000-token context, $2.00 / 1M input, $10.00 / 1M
+# output (pi.dev/models, checked 2026-12-02). The session
+# default — the default tier's model and the startup model
+# sync writes into .pi/settings.json.
+#
+# fast: anthropic/claude-haiku-5.5 — the fast tier:
+# 1,000,000-token context, $0.10 / 1M input, $0.50 / 1M
+# output (pi.dev/models, checked 2026-12-02). High-volume,
+# low-risk output at a fraction of the other tiers.
+#
+# All three tiers are distinct models on the same provider
+# family — unlike Grok, where strong and default share one
+# id. The provider is Anthropic in every tier, so
+# defaultProvider in .pi/settings.json is "anthropic".
+#
+# VERIFY AT BUILD TIME with `pi /model` (or the catalog at
+# pi.dev/models): Pi's bundled catalog is fetched from
+# pi.dev and model ids change with the Anthropic releases
+# (the 5.5 family is the current one as of 2026-12-02).
+# Change a tier mapping HERE and re-run
+# scripts/sync_harnesses.py — never in .pi/agents/*.md or
+# .pi/settings.json by hand.
+#
+# Also recorded, not used: Pi's catalog lists many other
+# providers (OpenAI, Google, xAI, Z.ai and more) — the
+# Anthropic family is the tier choice, not the only option.
+# A custom OpenAI-compatible endpoint can be added via
+# models.json (baseUrl, api openai-completions, apiKey,
+# models list) — that is the UNVERIFIED LLMSwitch candidate
+# in adapters/pi/adapter.yaml, not a tier mapping.
+strong: anthropic/claude-opus-5.5
+default: anthropic/claude-sonnet-5.5
+fast: anthropic/claude-haiku-5.5

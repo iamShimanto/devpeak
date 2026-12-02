@@ -28,6 +28,7 @@ generated views live in — one row per harness, one folder per view.
 | CodeBuddy (Wave 3, first) | `.codebuddy/skills/` | `.codebuddy/agents/` | `AGENTS.md` (read natively) | claude-opus-5.5 / claude-sonnet-5.5 / deepseek-v4.1-flash | `.codebuddy/settings.json`, PreToolUse Write\|Edit |
 | Grok (Wave 3, second) | `.grok/skills/` | `.grok/agents/` | `AGENTS.md` (read natively) | grok-4.7 / grok-4.7 / grok-build-0.1 | `.grok/hooks/devpeak.json`, PreToolUse Write\|Edit\|write\|search_replace |
 | OpenClaw (Wave 3, third) | `skills/` | — (agents are config roster entries, not files) | `AGENTS.md` (read natively) | anthropic/claude-opus-5-5 / anthropic/claude-sonnet-5-5 / anthropic/claude-haiku-5-5 | git pre-commit check (no tool-call hook mechanism) |
+| Pi (Wave 3, fourth) | `.pi/skills/` | `.pi/agents/` | `AGENTS.md` (read natively) | anthropic/claude-opus-5.5 / anthropic/claude-sonnet-5.5 / anthropic/claude-haiku-5.5 | `.pi/extensions/devpeak-secret-scan.ts`, `tool_call` write/edit |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -62,6 +63,7 @@ generated views live in — one row per harness, one folder per view.
 | `adapters/codebuddy/` | `.codebuddy/` mapping, CodeBuddy model names, rule generation with `alwaysApply: true`, command generation (CodeBuddy HAS a project-file command mechanism), `hooks-settings.json.tmpl` (PreToolUse Write\|Edit → `scripts/codebuddy_hook_translate.py`, exit 2 blocks; model as a plain string) (no main-file template — CodeBuddy reads `AGENTS.md` natively when no CODEBUDDY.md exists) |
 | `adapters/grok/` | `.grok/` mapping, Grok model names, `hooks.json.tmpl` (PreToolUse Write\|Edit\|write\|search_replace → `scripts/grok_hook_translate.py`, exit 2 blocks; `failClosed` deliberately NOT set — the studio's translators are fail-open by design) (no main-file template — Grok reads `AGENTS.md` natively; no settings file — Grok has no project settings file; commands dir YES per three third-party references — xAI's own docs do not document a project `.grok/commands/` dir, see the file; `model:` binding UNVERIFIED) |
 | `adapters/openclaw/` | `skills/` mapping (top-level workspace skill root, highest precedence), OpenClaw model names (Anthropic `provider/model` refs — strong `anthropic/claude-opus-5-5`, default `anthropic/claude-sonnet-5-5`, fast `anthropic/claude-haiku-5-5`; per-agent `model:` binding VERIFIED at config level) (no agents/commands/rules/settings/hook file — OpenClaw has none of those surfaces; skills ARE the slash commands, the hook runs as a git pre-commit check; no `.openclaw/` dir, no `OPENCLAW.md` — OpenClaw reads `AGENTS.md` natively) |
+| `adapters/pi/` | `.pi/` mapping, Pi model names (Anthropic `provider/modelId` refs — strong `anthropic/claude-opus-5.5`, default `anthropic/claude-sonnet-5.5`, fast `anthropic/claude-haiku-5.5`; per-agent `model:` binding VERIFIED from the shipped subagent example's source), prompt-template generation (commands are `.pi/prompts/*.md`), `settings.json` generation (defaultModel + defaultProvider, no hook entry — the extension is auto-discovered), `devpeak-secret-scan.ts.tmpl` (the `tool_call` extension, copied verbatim) (no rules dir — Pi has no native rules mechanism, rules reach it only as the `AGENTS.md` roster; no main-file template — Pi reads `AGENTS.md` natively; the subagent view is only live when the subagent example extension is installed and the dispatch passes `agentScope` "project" / "both") |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -679,11 +681,93 @@ documented skill root (only one third-party article claims
 it), so no view is written there — the copies live in the
 documented highest-precedence root, `<workspace>/skills`.
 
+### Pi — why it gets its own copies
+
+Pi gets its own skill, agent, prompt-template and settings
+copies — no rules dir, because Pi has no native rules
+mechanism — on the same treatment Gemini CLI, Qoder CLI,
+Kimi Code CLI, Qwen Code CLI, Trae, Kiro, CodeBuddy, Grok
+and OpenClaw need: the shared `.agents/` copies start with
+the HTML generated header, and Pi's skills doc shows SKILL.md
+starting with `---` frontmatter carrying `name:` +
+`description:` (description is REQUIRED — files without it
+are not loaded; descriptions are capped at 1024 chars), so
+the shared copy would fail the frontmatter parse and be
+silently undiscovered. The copies carry the generated marker
+as a YAML comment inside the frontmatter (the file still
+starts with `---`), exactly like the Gemini, Qoder, Kimi,
+Qwen, Trae, Kiro, CodeBuddy and Grok copies. **Golden run
+BLOCKED, honestly recorded** — Pi is not installed on the
+build machine and needs Sir's go naming the exact file to
+install, plus a `/login` sign-in or provider env vars, and
+no third-party-model path has been proved on this machine
+(Pi supports custom OpenAI-compatible endpoints via
+`models.json` — unverified here), so no loop has run; what
+is proved is the view (sync drift zero, 4,740/4,740
+simulated cells), every skill, agent and prompt template
+parsing under Pi's frontmatter shape (316/316 + 123/123 +
+110/110), every agent carrying its `model:` line with all
+three tiers used, the settings file naming the default
+model + provider, the extension file wiring the translator,
+and the hook translator proof (planted secret blocked on
+write content / `text` and on edit via the `edits` array
+incl. a secret in the second entry and flat under all five
+spellings, clean writes and reads allowed). Pi reads
+`AGENTS.md` natively, so there is no `PI.md`, and there is
+no `.pi/rules/` — rules reach Pi only as the `AGENTS.md`
+roster (all 35 names + one-liners under `## Rules`), NOT as
+full text — a recorded gap, not a hidden one; the full text
+lives in `core/rules/` and the shared `.agents/rules/` view,
+read on demand. Its models are Pi's own catalog, checked
+2026-12-02: strong `anthropic/claude-opus-5.5`, default
+`anthropic/claude-sonnet-5.5`, fast
+`anthropic/claude-haiku-5.5` — all three 1M context,
+$4/$20, $2/$10, $0.10/$0.50 per 1M in/out; refs are always
+`provider/modelId`. Unlike Grok, CodeBuddy, Kiro and Qwen,
+Pi's per-agent `model:` binding IS verified — the shipped
+subagent example's `index.ts` passes the agent file's
+`model:` as `--model` to the child `pi` process — so sync
+writes the line AND the binding is claimed. But the agent
+view has a dependency no other harness has: Pi core has NO
+built-in subagent tool, so the `.pi/agents/` files are only
+live when the subagent example extension (or an
+equivalent) is installed AND the dispatching prompt passes
+`agentScope` `"project"` or `"both"` (a per-call tool
+parameter, default `"user"`; project agents need trust + a
+confirm dialog unless the project dir is trusted). Pi HAS a
+project-file command mechanism: prompt templates in
+`.pi/prompts/*.md` (filename is the command name), and the
+loop runs by invoking the template of the same name, or by
+following the chain in `AGENTS.md` — every core command is
+a chain (`agent:<name>` + `skill:<name>` steps) and every
+skill a chain names exists in `.pi/skills/`. Command names
+do NOT match skill names 1:1 (measured: 85 of the 110
+command names are not skill dir names), so the chain — not
+a name match — is what the test proves. Whether the
+prompt-template loader ignores extra frontmatter keys
+(`name:`/`cost:`/`model_tier:`/`group:` carried verbatim
+from core commands) is NOT documented — if the real CLI
+rejects them, the view must be rebuilt with
+description-only frontmatter (recorded as an open item in
+`adapters/pi/adapter.yaml`). The hook is a REAL mechanism
+here, unlike Trae: a TypeScript extension,
+`.pi/extensions/devpeak-secret-scan.ts`, registering
+`pi.on("tool_call", ...)` for `write` / `edit`, spawning
+`scripts/pi_hook_translate.py` (exit 2 blocks, 25 s spawn
+cap, 20 s engine cap). Pi's fail-safe is that a `tool_call`
+handler error BLOCKS the tool, so the extension never
+throws — it is fail-open by design, unlike Pi's default.
+The extension is copied verbatim from
+`adapters/pi/devpeak-secret-scan.ts.tmpl` and is NOT
+listed in `.pi/settings.json` (auto-discovered). Every
+skill description is under Pi's 1024-char cap (longest 227
+chars, pentest-run, 0 over — measured during landing).
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
-`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `.grok/`, `skills/` (OpenClaw), `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `.grok/`, `.pi/`, `skills/` (OpenClaw), `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 

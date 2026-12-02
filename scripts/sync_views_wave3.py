@@ -8,7 +8,11 @@ its settings block needs). Later Wave 3 harnesses (Grok,
 OpenClaw, Pi, Adal, Hermes) land here the same way, one function
 per harness, in landing order — Grok landed second, OpenClaw
 third (skills only: OpenClaw has no agent, command, rule or
-settings file surface — see adapters/openclaw/adapter.yaml).
+settings file surface — see adapters/openclaw/adapter.yaml),
+Pi fourth (skills, agents, prompt templates, settings.json and
+a TypeScript extension; no rules dir — Pi has no native rules
+mechanism, rules reach it only as the AGENTS.md roster — see
+adapters/pi/adapter.yaml).
 
 Stdlib only.
 """
@@ -20,6 +24,7 @@ from sync_io import (
     load_json_template,
     load_simple_yaml,
     prune_dir,
+    read_text,
     with_generated_key,
     write_json,
     write_text,
@@ -328,3 +333,116 @@ def view_openclaw(agents, skills, rules, commands):
         print("sync: WARNING — adapters/openclaw/models.yaml missing "
               "or does not map all three tiers; the roster setup "
               "in docs/INSTALL-OPENCLAW.md has no tier resolution.")
+
+
+def view_pi(agents, skills, rules, commands):
+    # --- skills + agents + commands: Pi view (.pi/) ---
+    # Same marker rule as .gemini/, .qoder/, .kimi-code/, .zed/,
+    # .qwen/, .trae/, .kiro/, .codebuddy/ and .grok/ (see
+    # with_yaml_comment_marker): Pi's skills doc shows
+    # .pi/skills/<name>/SKILL.md starting with `---`
+    # frontmatter carrying name: + description: (description
+    # is REQUIRED — files without it are not loaded), and the
+    # shipped subagent example reads agent files as "Markdown
+    # with YAML frontmatter" (.pi/agents/<name>.md — name: +
+    # description: required, files missing either are skipped),
+    # so the shared .agents/ copies (leading HTML comment)
+    # would fail the frontmatter parse and be silently
+    # undiscovered. Skills and agents get the YAML-comment
+    # marker; commands too — Pi commands are prompt templates
+    # (.pi/prompts/<name>.md, filename is the command name),
+    # and the core command files start with frontmatter, so
+    # the extra core frontmatter fields name:/cost:/
+    # model_tier:/group: ride along verbatim (see
+    # adapters/pi/adapter.yaml — whether the template loader
+    # ignores extra keys is NOT documented; if the real CLI
+    # rejects them, the view must be rebuilt with
+    # description-only frontmatter). There is NO rules dir:
+    # Pi has no native rules mechanism (dirs.rules is null in
+    # the adapter) — AGENTS.md / CLAUDE.md context files are
+    # loaded from the agent dir, working dir and parents, so
+    # the `rules` argument is accepted for the common
+    # signature and deliberately unused; the rules reach Pi
+    # only as the AGENTS.md roster, exactly like OpenClaw.
+    # Pi reads AGENTS.md natively, so there is no PI.md —
+    # generating one would drift from the constitution.
+    # Agents do NOT get a skills: injection: no such field is
+    # documented for Pi agent files; the subagent inherits
+    # the session's skills. The model: line IS written
+    # (replace_model_tier) — and unlike Grok, the binding IS
+    # verified from the official source: the shipped subagent
+    # example's index.ts passes the agent file's model: as
+    # --model to the child `pi` process (see
+    # adapters/pi/adapter.yaml). The extension file is copied
+    # verbatim from adapters/pi/devpeak-secret-scan.ts.tmpl
+    # (the template carries the // DO NOT EDIT header); the
+    # subagent example extension itself is NOT copied here —
+    # Pi core has no built-in subagent tool, so the .pi/agents/
+    # files are only live when that extension (or an
+    # equivalent) is installed and the dispatch passes
+    # agentScope "project" / "both" (recorded in the adapter).
+    for skill in skills:
+        path = os.path.join(ROOT, ".pi", "skills", skill["name"],
+                            "SKILL.md")
+        write_text(path, with_yaml_comment_marker(skill["text"]))
+    prune_dir(os.path.join(ROOT, ".pi", "skills"),
+              {s["name"] for s in skills})
+    pi_models = load_simple_yaml(
+        os.path.join(ADAPTERS, "pi", "models.yaml"))
+    if agents and not pi_models:
+        print("sync: WARNING — adapters/pi/models.yaml missing or "
+              "empty; no .pi/agents files written.")
+    for agent in agents:
+        model = pi_models.get(agent["tier"])
+        if not model:
+            print("sync: WARNING — no Pi model for tier %r (agent "
+                  "%s); skipped .pi/agents/%s"
+                  % (agent["tier"], agent["name"], agent["file"]))
+            continue
+        path = os.path.join(ROOT, ".pi", "agents", agent["file"])
+        write_text(path, with_yaml_comment_marker(
+            replace_model_tier(agent["text"], model)))
+    prune_dir(os.path.join(ROOT, ".pi", "agents"),
+              {a["file"] for a in agents if a["tier"] in pi_models})
+    for command in commands:
+        path = os.path.join(ROOT, ".pi", "prompts",
+                            command["file"])
+        write_text(path, with_yaml_comment_marker(command["text"]))
+    prune_dir(os.path.join(ROOT, ".pi", "prompts"),
+              {c["file"] for c in commands})
+    extension_path = os.path.join(ROOT, ".pi", "extensions",
+                                  "devpeak-secret-scan.ts")
+    write_text(extension_path, read_text(os.path.join(
+        ADAPTERS, "pi", "devpeak-secret-scan.ts.tmpl")))
+    prune_dir(os.path.join(ROOT, ".pi", "extensions"),
+              {"devpeak-secret-scan.ts"})
+    return pi_models
+
+
+def view_pi_settings(pi_models):
+    # --- Pi settings.json from its adapter models ---
+    # Shape follows Pi's settings doc: defaultModel is the
+    # startup model id (a provider/modelId string) and
+    # defaultProvider the provider it belongs to, both derived
+    # from adapters/pi/models.yaml — the default tier's model
+    # is the session default, so the two cannot drift apart.
+    # The extension is NOT listed here: Pi auto-discovers
+    # extensions from .pi/extensions/ (project, trusted), and
+    # listing it risks a double load. There is no hook entry
+    # in this file: the hook IS the extension (see view_pi).
+    # Returns nothing: the models table is loaded by view_pi
+    # and passed in, and no caller needs it back (the
+    # dead-return lesson — the coordinator removed a dead
+    # `return grok_models` on the Grok landing).
+    pi_settings = {
+        "defaultModel": "anthropic/claude-sonnet-5.5",
+        "defaultProvider": "anthropic",
+    }
+    if pi_models:
+        default_model = pi_models.get("default")
+        if default_model:
+            pi_settings["defaultModel"] = default_model
+            pi_settings["defaultProvider"] = default_model.split(
+                "/", 1)[0]
+    write_json(os.path.join(ROOT, ".pi", "settings.json"),
+               with_generated_key(pi_settings))

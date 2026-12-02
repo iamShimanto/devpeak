@@ -1375,5 +1375,175 @@ class TestGrokTranslator(unittest.TestCase):
                                  % out)
 
 
+class TestPiTranslator(unittest.TestCase):
+    """scripts/pi_hook_translate.py: Pi tool_call
+    -> --qoder-hook.
+
+    Pi calls the extension's `pi.on("tool_call", ...)` handler
+    before a tool executes (docs.pi.dev/latest/extensions), and
+    the DevPeak extension forwards the event to this translator
+    as one JSON object on stdin (toolName, toolInput, cwd —
+    built by the extension from event.toolName / event.input).
+    The translator maps Pi's lowercase `write` / `edit` tools
+    onto the hook's Write / Edit and passes the hook engine's
+    exit code straight through (exit 2 blocks, 0 allows), with
+    the reason on stderr and nothing on stdout. Write content
+    is read from `content` with `text` as a fallback. Edit's
+    current input is {path, edits: [{oldText, newText}]} — the
+    translator runs one engine call per edits entry (the engine
+    verifies each Edit's old text against the target file, so
+    joining entries would make the joined old text match no
+    file and the check would be skipped) — and the flat
+    old/new spellings under all five forms are accepted too,
+    for the older {path, oldText, newText} shape. The live Pi
+    tool_input shape is unprobed (no Pi install on this
+    machine), so every spelling is covered. Only write/edit
+    reach the translator; read, bash, grep and the rest allow
+    without invoking it. The translator is fail-open by
+    design: malformed input, a missing hook file, a timeout or
+    a crash exits 0. The planted secret is built from fragments
+    at runtime, so no trigger appears literally in this file.
+    """
+
+    TRANSLATOR = os.path.join(ROOT, "scripts",
+                              "pi_hook_translate.py")
+
+    def _run_translator(self, event_text, tmp):
+        proc = subprocess.run(
+            [python(), self.TRANSLATOR], cwd=tmp,
+            input=event_text, capture_output=True, text=True,
+            timeout=60)
+        return proc.returncode, proc.stdout, proc.stderr
+
+    @staticmethod
+    def _event(tool_name, tool_input, tmp):
+        return {
+            "toolName": tool_name,
+            "toolInput": tool_input,
+            "cwd": tmp,
+        }
+
+    def test_pi_translator(self):
+        planted = ("api_" + "key" + " = \"sk-live-"
+                   + secrets.token_hex(24) + "\"\n")
+        with tempfile.TemporaryDirectory(
+                prefix="devpeak-hook-pi-") as tmp:
+            target = os.path.join(tmp, "config.py")
+            with open(target, "w", encoding="utf-8") as handle:
+                # Both lines: the edits-array case edits the
+                # second line too, and each entry's old text
+                # must be in the file for the engine to check it.
+                handle.write('print("hello devpeak")\n'
+                             'print("goodbye devpeak")\n')
+            new_file = os.path.join(tmp, "new.py")
+            old = 'print("hello devpeak")\n'
+            old2 = 'print("goodbye devpeak")\n'
+            cases = (
+                ("write-content-secret-blocks", "write",
+                 {"path": new_file, "content": planted}, 2),
+                ("write-content-clean-allows", "write",
+                 {"path": new_file,
+                  "content": 'print("hello devpeak")\n'}, 0),
+                # The `text` spelling is the translator's
+                # fallback, probed the same way.
+                ("write-text-secret-blocks", "write",
+                 {"path": new_file, "text": planted}, 2),
+                ("write-text-clean-allows", "write",
+                 {"path": new_file,
+                  "text": 'print("hello devpeak")\n'}, 0),
+                # Edit's current input is the edits array — one
+                # engine call per entry, so a secret in the
+                # second entry must block too.
+                ("edit-edits-array-secret-blocks", "edit",
+                 {"path": target,
+                  "edits": [{"oldText": old, "newText": planted}]},
+                 2),
+                ("edit-edits-array-clean-allows", "edit",
+                 {"path": target,
+                  "edits": [{"oldText": old,
+                             "newText": 'print("hello pi")\n'}]},
+                 0),
+                ("edit-edits-array-second-secret-blocks", "edit",
+                 {"path": target,
+                  "edits": [{"oldText": old,
+                             "newText": 'print("hello pi")\n'},
+                            {"oldText": old2, "newText": planted}]},
+                 2),
+                # The flat shape (older docs) under all five
+                # spellings the translator accepts — a secret in
+                # any of them must block.
+                ("edit-old-string-secret-blocks", "edit",
+                 {"path": target, "old_string": old,
+                  "new_string": planted}, 2),
+                ("edit-old-str-secret-blocks", "edit",
+                 {"path": target, "old_str": old,
+                  "new_str": planted}, 2),
+                ("edit-old-text-secret-blocks", "edit",
+                 {"path": target, "old_text": old,
+                  "new_text": planted}, 2),
+                ("edit-oldStr-secret-blocks", "edit",
+                 {"path": target, "oldStr": old,
+                  "newStr": planted}, 2),
+                ("edit-oldText-secret-blocks", "edit",
+                 {"path": target, "oldText": old,
+                  "newText": planted}, 2),
+                # Non-write tools allow without invoking the hook.
+                ("read-allows", "read",
+                 {"path": target}, 0),
+                ("bash-allows", "bash",
+                 {"command": "ls"}, 0),
+                ("grep-allows", "grep",
+                 {"pattern": "x"}, 0),
+                # A write with no checkable content, and an edit
+                # with no new text, allow rather than blocking
+                # on a guess.
+                ("write-no-content-allows", "write",
+                 {"path": new_file}, 0),
+                ("edit-no-new-allows", "edit",
+                 {"path": target,
+                  "edits": [{"oldText": old}]}, 0),
+            )
+            for name, tool, tool_input, want in cases:
+                with self.subTest(case=name):
+                    event = self._event(tool, tool_input, tmp)
+                    code, out, err = self._run_translator(
+                        json.dumps(event), tmp)
+                    self.assertEqual(code, want,
+                                     "%s exited %d, expected %d:\n%s"
+                                     % (name, code, want, err))
+                    self.assertEqual(out, "",
+                                     "%s printed on stdout:\n%s"
+                                     % (name, out))
+                    if want == 2:
+                        self.assertIn("generic-secret-assignment", err,
+                                      "%s blocked but stderr did not name "
+                                      "the check:\n%s" % (name, err))
+                    if want == 0:
+                        self.assertEqual(err, "",
+                                         "%s allowed but printed on "
+                                         "stderr:\n%s" % (name, err))
+            with self.subTest(case="malformed-json-allows"):
+                code, out, _err = self._run_translator("not json {", tmp)
+                self.assertEqual(code, 0,
+                                 "malformed event exited %d, expected 0"
+                                 % code)
+                self.assertEqual(out, "",
+                                 "malformed event printed on stdout:\n%s"
+                                 % out)
+            with self.subTest(case="non-string-content-allows"):
+                # A Write event whose content is not a string
+                # must not crash the translator — allow, exit 0.
+                event = self._event(
+                    "write", {"path": new_file, "content": 42}, tmp)
+                code, out, _err = self._run_translator(
+                    json.dumps(event), tmp)
+                self.assertEqual(code, 0,
+                                 "non-string content exited %d, expected 0"
+                                 % code)
+                self.assertEqual(out, "",
+                                 "non-string content printed on stdout:\n%s"
+                                 % out)
+
+
 if __name__ == "__main__":
     unittest.main()

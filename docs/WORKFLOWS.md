@@ -1704,6 +1704,136 @@ shape (316/316), every `skill:` ref in every command chain
 resolves to a dir in `skills/`, and the pre-commit hook
 blocks a staged secret and passes a clean file.
 
+### Pi (Wave 3, fourth)
+
+Pi is Earendil Inc.'s open-source terminal coding agent
+(the `pi` CLI, MIT, github.com/earendil-works/pi — moved
+from `badlogic/pi-mono` in May 2026 — npm
+`@earendil-works/pi-coding-agent` 1.7.0, Node 22.19+; also
+a shell installer and a Nix flake). The adapter
+(`adapters/pi/`) maps the three tiers to Pi's own catalog
+(pi.dev/models) — strong to
+`anthropic/claude-opus-5.5`, default to
+`anthropic/claude-sonnet-5.5`, fast to
+`anthropic/claude-haiku-5.5` — checked 2026-12-02; refs
+are always `provider/modelId`, all three 1M context,
+$4/$20, $2/$10, $0.10/$0.50 per 1M in/out. Sync generates
+a `.pi/` view: 316 skills, 123 agents, 110 prompt
+templates, `.pi/settings.json` and the
+`.pi/extensions/devpeak-secret-scan.ts` extension — and NO
+rules dir, because Pi has no native rules mechanism (rules
+reach it only as the `AGENTS.md` roster). Pi reads
+`AGENTS.md` natively, so there is no `PI.md`. Pi HAS a
+project-file command mechanism — prompt templates in
+`.pi/prompts/<name>.md`, invoked `/<name>` — so the view
+carries a prompts count, and the loop runs by invoking the
+template of the same name, or by following the chain in
+`AGENTS.md` where a command's Chain table names skills
+(measured 2026-12-02: 85 of the 110 command names are not
+skill dir names, so there is no same-name skill fallback
+for those).
+
+Pi gets its own copies on the same treatment Gemini CLI,
+Qoder CLI, Kimi Code CLI, Qwen Code CLI, Trae, Kiro,
+CodeBuddy, Grok and OpenClaw need: the skills doc shows
+SKILL.md starting with `---` frontmatter carrying `name:` +
+`description:` (description is REQUIRED — files without it
+are not loaded; descriptions are capped at 1024 chars), so
+the shared `.agents/` copies (leading HTML comment) would
+fail the frontmatter parse. The copies carry the generated
+marker as a YAML comment inside the frontmatter (the file
+still starts with `---`). The subagent example reads agent
+files the same way (Markdown with YAML frontmatter,
+`name:` + `description:` required — files missing either
+are skipped). Rules are NOT copied at all — there is no
+`.pi/rules/` to copy into. Unlike Grok, Pi's per-agent
+`model:` binding IS verified from the official source: the
+shipped subagent example's `index.ts` passes the agent
+file's `model:` as `--model` to the child `pi` process
+(L531–535), and `tools:` as `--tools <csv>` — so the test
+pins the line AND the binding. But the agent view has a
+dependency no other harness has: Pi core has NO built-in
+subagent tool, so the `.pi/agents/` files are only live
+when the subagent example extension (or an equivalent) is
+installed AND the dispatching prompt passes `agentScope`
+`"project"` or `"both"` (a per-call tool parameter,
+default `"user"`; project agents need trust + a confirm
+dialog unless the project dir is trusted). Sync does NOT
+inject a `skills:` list into the generated agents — no such
+field is documented for Pi agent files, and the subagent
+inherits the session's skills. The eval matrix grows with
+it: 316 skills × 15 harnesses, 4,740 simulated parity
+cells, and `eval_matrix.py` checks the Pi copy against
+exactly what sync writes, with a studio test asserting the
+two agree — the test also proves every agent's `model:` is
+one of the three mapped values with all three tiers used,
+every prompt-template file parses, every skill description
+is under the 1024-char cap (longest 227 chars, 0 over —
+measured during landing), the settings file names the
+default model + provider, the extension file wires the
+translator on `tool_call`, and the view carries no `PI.md`
+and no `.pi/rules/`.
+
+The hook is a REAL mechanism here, unlike Trae: Pi's
+`.pi/extensions/devpeak-secret-scan.ts` is a TypeScript
+extension, auto-discovered from `.pi/extensions/`
+(project, trusted), registering `pi.on("tool_call", ...)`
+for `write` / `edit` and spawning
+`scripts/pi_hook_translate.py` with the event as JSON on
+stdin (exit 2 blocks, 25 s spawn cap, 20 s engine cap).
+Pi's fail-safe is that a `tool_call` handler error BLOCKS
+the tool ("tool_call errors block the tool" — extensions
+doc), so the extension never throws: every failure path
+returns undefined (allow), preserving the studio's
+fail-open translator design. The translator maps Pi's
+`write` / `edit` onto the studio-check `--qoder-hook`
+event: Write content from `content` with `text` as a
+fallback, Edit from the `{path, edits: [{oldText,
+newText}]}` array (one engine call per entry — the engine
+verifies each Edit's old text against the target file, so
+joining entries would make the joined old text match no
+file and the check would be skipped) plus the flat old/new
+spellings under all five forms the translator accepts.
+The extension is NOT listed in `.pi/settings.json`
+(auto-discovered — listing it risks a double load). The
+fresh-install test proves the wiring the harness actually
+uses: the extension file names the translator, the
+`tool_call` event and the block shape, the settings file
+names the default model + provider, the view carries no
+`PI.md` and no `.pi/rules/`, and Pi-shaped events are
+blocked or allowed exactly like Grok's — planted-secret
+write exits 2 (content and `text` spellings), clean write
+exits 0, edit via the `edits` array secret exits 2
+(including a secret in the second entry), edit flat secret
+exits 2 under all five spellings, and `read`, `bash` and
+`grep` exit 0 without invoking the hook — plus the
+assertions that the view carries no `PI.md` and no
+`.pi/rules/`.
+
+The golden run is BLOCKED 2026-12-02: the Pi CLI is not
+installed on the build machine (`which pi` empty, no
+`~/.pi/`, the global npm list is empty) and sign-in via
+`/login` (subscription or API key) or provider env vars
+does not exist; installing needs Sir's explicit go naming
+the exact file, and no third-party-model path has been
+proved on this machine (Pi supports custom
+OpenAI-compatible endpoints via `models.json` —
+unverified here), so a run through LLMSwitch would prove
+harness mechanics, NOT the Pi model. The headless path
+itself is documented and real — `pi -p "prompt"` with
+`--model`, `--continue`, `/model`, `/thinking`, `/reload`
+— so once the install + auth exist, the run is a normal
+headless run, not a GUI drive. What was provable without
+a run IS proved in
+`workspace/devpeak-live-tests-proof/wave3-pi/`
+(PROOF-LOG.md): the view generates from core/ (sync drift
+zero), every skill, agent and prompt-template file parses
+under Pi's frontmatter shape, every agent carries its
+`model:` line with all three tiers used, the settings file
+names the default model + provider, the extension file
+wires the translator, and the hook translator blocks a
+planted secret and passes clean writes and reads.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +

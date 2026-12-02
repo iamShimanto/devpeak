@@ -1,0 +1,239 @@
+# Pi adapter (Wave 3, fourth harness).
+#
+# Pi is Earendil Inc.'s open-source terminal coding agent
+# (MIT, created by Mario Zechner; repo github.com/
+# earendil-works/pi — moved from badlogic/pi-mono in May
+# 2026; site pi.dev, docs docs.pi.dev/latest; npm package
+# @earendil-works/pi-coding-agent, latest 1.7.0 checked
+# 2026-12-02 via `npm view`; Node.js 22.19+ required).
+# Install with the shell installer from pi.dev, or the npm
+# package above, or the Nix flake (github:earendil-works/
+# pi/stable). Sign-in is `/login` (subscription or API key,
+# stored in ~/.pi/agent/auth.json) or provider env vars.
+# It runs interactively (`pi`), in print mode (`pi -p`),
+# JSON mode and RPC mode; `pi update` updates it. The docs
+# cited below are the official docs pages (docs.pi.dev),
+# all checked 2026-12-02.
+# Sources: docs.pi.dev/latest/skills, /latest/extensions,
+# /latest/prompt-templates, /latest/settings,
+# /latest/configuration, /latest/models; pi.dev/models;
+# github.com/earendil-works/pi (packages/coding-agent/
+# examples/extensions/subagent/ — the shipped subagent
+# example; packages/coding-agent/src/core/agents/agents.ts).
+harness: pi
+display_name: Pi
+home_page: https://pi.dev
+docs:
+  overview: https://docs.pi.dev/latest
+  skills: https://docs.pi.dev/latest/skills
+  extensions: https://docs.pi.dev/latest/extensions
+  prompt-templates: https://docs.pi.dev/latest/prompt-templates
+  settings: https://docs.pi.dev/latest/settings
+  configuration: https://docs.pi.dev/latest/configuration
+  models: https://docs.pi.dev/latest/models
+  model-catalog: https://pi.dev/models
+  install: https://pi.dev
+  source: https://github.com/earendil-works/pi
+dirs:
+  # Skills: .pi/skills/<name>/SKILL.md, frontmatter name: +
+  # description: (docs.pi.dev/latest/skills — the Agent
+  # Skills spec; description is REQUIRED, "files without it
+  # are not loaded"; names at most 64 chars, descriptions
+  # at most 1024 chars). Roots: ~/.pi/agent/skills/,
+  # ~/.agents/skills/, .pi/skills/ (cwd only, trusted),
+  # .agents/skills/ (walked up to the repo root, trusted),
+  # the settings.json `skills` list, packages, and
+  # `pi --skill <path>`. Invoked /skill:<name>. The model
+  # reads SKILL.md via the `read` tool when a task matches;
+  # startup adds name/description/path to the system prompt.
+  # `disable-model-invocation: true` is supported. The shared
+  # .agents/ copies carry the HTML generated header, so Pi
+  # needs its own copies with the marker as a YAML comment
+  # inside the frontmatter — exactly the Gemini/Qoder/Kimi/
+  # Zed/Qwen/Trae/Kiro/CodeBuddy/Grok shape. The file must
+  # start with `---`.
+  # NOTE: whether any core skill description exceeds the
+  # 1024-char limit was measured during landing — none does:
+  # longest is 227 chars (pentest-run), 0 of 316 over 1024.
+  # Recorded with the number, not assumed.
+  skills: .pi/skills
+  # Agents (subagents): .pi/agents/<name>.md, Markdown with
+  # YAML frontmatter — Pi has NO built-in subagent tool in
+  # core. The shipped example extension `subagent/`
+  # (packages/coding-agent/examples/extensions/subagent/,
+  # Pi >= 1.5.2) registers a `subagent` tool that spawns a
+  # separate `pi` process (`--mode json -p --no-session`) and
+  # reads agent files from ~/.pi/agent/agents/*.md (user,
+  # default scope) and .pi/agents/*.md (project — found by
+  # walking up from cwd; only with agentScope "project" or
+  # "both"; project overrides user on a name clash). Frontmatter
+  # fields: name: + description: are REQUIRED — files missing
+  # either are skipped (packages/coding-agent/src/core/
+  # agents/agents.ts L134); tools: (CSV string or YAML array)
+  # and model: (string) are optional. model: BINDING IS
+  # VERIFIED — subagent/index.ts L531-535: `const model =
+  # agent.model ?? dispatchDefaults.model; if (model)
+  # args.push("--model", model);` — the agent file's model:
+  # is passed as `--model` to the child `pi` process, and
+  # tools: as `--tools <csv>`. When `model` is omitted, the
+  # subagent inherits the dispatching session's active model
+  # and thinking level (example README). The agentScope is a
+  # PER-CALL tool parameter, default "user" — a project agent
+  # is only reached when the caller passes agentScope
+  # "project" or "both", and project agents need trust + a
+  # confirm dialog unless the project dir is trusted. The
+  # .pi/agents/ view therefore carries all 123 agents with
+  # their model: line — and the view is only live when the
+  # subagent example extension (or an equivalent) is installed
+  # AND the dispatching prompt asks for project scope; record
+  # that dependency here, not hidden. Agents do NOT get a
+  # skills: injection: no such field is documented for Pi
+  # agent files; the subagent inherits the session's skills.
+  # The example ships workflow prompts (prompts/implement.md
+  # — scout -> planner -> worker — plus /scout-and-plan and
+  # /implement-and-review).
+  agents: .pi/agents
+  # Rules: NO native rules dir. Context files AGENTS.md (also
+  # CLAUDE.md) are loaded from the agent dir, the working dir
+  # and parents — no trust needed (docs.pi.dev/latest/
+  # configuration) — so the studio's rules reach Pi only as
+  # the AGENTS.md roster, exactly like OpenClaw. The shipped
+  # claude-rules.ts example loads .claude/rules/ into the
+  # system prompt, but that is an extension, not a native dir,
+  # so dirs.rules is null and no .pi/rules/ is generated.
+  # (The full rule text lives in core/rules/ and the shared
+  # .agents/rules/ view, read on demand — a recorded gap,
+  # not a hidden one.)
+  rules: null
+  # Commands: .pi/prompts/<name>.md, prompt templates
+  # (docs.pi.dev/latest/prompt-templates) — filename is the
+  # command name, invoked /<name>; frontmatter
+  # description: + argument-hint:; substitutions $1,
+  # $@ / $ARGUMENTS, ${1:-default}. Conventional prompt dirs
+  # load direct .md children only; user templates live in
+  # ~/.pi/agent/prompts/ and project ones in .pi/prompts/
+  # (project templates load after trust). The core command
+  # files' extra frontmatter (name:, cost:, model_tier:,
+  # group:) rides along verbatim — the prompt-templates doc
+  # does not say whether extra keys are ignored or rejected;
+  # if the real CLI rejects them, the view must be rebuilt
+  # with description-only frontmatter (recorded as an open
+  # item; same caveat as Grok).
+  commands: .pi/prompts
+  # Settings: .pi/settings.json (project, trusted) +
+  # ~/.pi/agent/settings.json (docs.pi.dev/latest/settings).
+  # defaultModel (string, the startup model id),
+  # defaultProvider, defaultThinkingLevel (off / minimal /
+  # low / medium / high / xhigh / max, default medium),
+  # enabledModels patterns, modelThinkingLevels keyed by
+  # exact provider/modelId. Model refs are provider/modelId
+  # (e.g. anthropic/claude-opus-5.5). Resource lists
+  # (packages, extensions, skills, prompts, themes) combine
+  # user + project. Sync writes .pi/settings.json with
+  # defaultModel + defaultProvider derived from the default
+  # tier; the extension is NOT listed in settings (it is
+  # auto-discovered — listing it risks a double load).
+  settings: .pi/settings.json
+  # Hooks: .pi/extensions/devpeak-secret-scan.ts — a REAL
+  # mechanism, but a TypeScript extension, NOT a JSON hook
+  # file (docs.pi.dev/latest/extensions). Extensions are TS
+  # modules loaded via jiti into the Pi process, auto-
+  # discovered from ~/.pi/agent/extensions/ (global) and
+  # .pi/extensions/ (project, trusted), or `pi -e./path.ts`.
+  # `pi.on("tool_call", ...)` fires before a tool executes;
+  # event.toolName ("bash", "read", "write", "edit", ...),
+  # event.input is mutable; return { block: true, reason?:
+  # string, terminate?: boolean } to block. FAIL-SAFE:
+  # "tool_call errors block the tool" (extensions doc) — a
+  # handler that throws BLOCKS the write, so the DevPeak
+  # extension must catch its own errors and return undefined
+  # (allow) to preserve the studio's fail-open translator
+  # design. Tool inputs: write {path, content}, edit {path,
+  # edits: [{oldText, newText}]} (current; older docs show
+  # flat {path, oldText, newText} — the translator accepts
+  # both), bash {command, timeout?}, read {path, offset?,
+  # limit?}. Built-in tools: read, bash, powershell, edit,
+  # write, grep, find, ls; default startup set read/bash/
+  # edit/write. Extensions run with full OS permissions, no
+  # sandbox. The shipped examples include protected-paths.ts
+  # (blocks writes via on("tool_call")) and
+  # permission-gate.ts. The extension spawns
+  # scripts/pi_hook_translate.py with the event as JSON on
+  # stdin; exit 2 blocks with the reason on stderr, 0 allows.
+  hooks: .pi/extensions/devpeak-secret-scan.ts
+# Hooks: .pi/extensions/devpeak-secret-scan.ts, a TypeScript
+# extension (hook_mode pi-extension). `pi.on("tool_call")`
+# for `write` / `edit` only, spawning
+# scripts/pi_hook_translate.py (found by walking up from the
+# session cwd), JSON on stdin, 25 s timeout inside Pi's own
+# call; exit 2 blocks with the reason on stderr, 0 allows.
+# The extension never throws (fail-open by design, unlike
+# Pi's fail-safe default where a handler error blocks the
+# tool). The translator maps Pi's write / edit onto the
+# studio-check --qoder-hook event and passes the exit code
+# straight through, exactly like the Grok/CodeBuddy/Kiro
+# translators. The extension file is copied verbatim from
+# adapters/pi/devpeak-secret-scan.ts.tmpl by sync; the
+# template carries the // DO NOT EDIT header.
+hook_mode: pi-extension
+hook_wiring: .pi/extensions/devpeak-secret-scan.ts
+# Pi reads AGENTS.md natively (configuration doc — AGENTS.md
+# / CLAUDE.md loaded from the agent dir, working dir and
+# parents). No PI.md is generated — the repo's AGENTS.md IS
+# the memory file, and generating a second copy would make
+# the two drift.
+main_file: AGENTS.md
+models_file: adapters/pi/models.yaml
+install_doc: docs/INSTALL-PI.md
+# Notes / open items (recorded, not solved here):
+# - Pi is NOT installed on the build machine (checked
+#   2026-12-02: no `pi` on PATH, no ~/.pi/, the global npm
+#   list is empty) and installing it needs Sir's go naming
+#   the exact file — the shell installer (pi.dev/install.sh),
+#   npm @earendil-works/pi-coding-agent 1.7.0 (Node 22.19+),
+#   or the Nix flake. Sign-in is /login (subscription or API
+#   key) or provider env vars. Golden run BLOCKED on Sir's
+#   install + sign-in; see docs/INSTALL-PI.md "Golden run".
+# - A third-party-model path is NOT the same here as for
+#   other harnesses: Pi supports custom OpenAI-compatible
+#   endpoints via models.json (baseUrl, api openai-
+#   completions, apiKey, models list), so LLMSwitch COULD
+#   serve the CLI through it — but that path is UNVERIFIED on
+#   this machine (no CLI to test it against), so LLMSwitch
+#   serving Pi is a candidate, NOT a claim. Do not record it
+#   as proved until a real CLI run answers through it — and
+#   even then it proves harness mechanics, NOT the Pi model.
+# - The subagent view depends on the subagent example
+#   extension (or an equivalent) being installed AND the
+#   dispatching prompt passing agentScope "project" or
+#   "both": Pi core has no built-in subagent tool. The
+#   .pi/agents/ files are written regardless — the tier
+#   resolution is recorded in the file either way — but the
+#   agent files do nothing until the extension exists.
+#   Re-probe with the real CLI and correct this note.
+# - Whether the prompt-template loader ignores extra
+#   frontmatter keys (name:, cost:, model_tier:, group:
+#   carried verbatim from core commands) is NOT documented
+#   — re-probe with the real CLI; if it rejects them, the
+#   view must be rebuilt with description-only frontmatter.
+# - Pi's `edit` tool input is {path, edits: [...]} in the
+#   current docs; older docs show flat {path, oldText,
+#   newText}. The translator accepts both; the live shape is
+#   unprobed — re-probe with the real CLI.
+# - The TS extension file itself is uncompiled and unrun
+#   (no Pi install, no resolvable @earendil-works/
+#   pi-coding-agent types on this machine); the translator
+#   logic is proved by probes, not by the in-process
+#   `tool_call` path. Recorded, not hidden.
+# - The studio-help skill is far over the 5k-word
+#   progressive-disclosure note other harnesses carry
+#   (14,774 tokens, the context-budget exception); whether
+#   Pi truncates it is unverified here; no Pi-side trim
+#   is made.
+# - No documented catalog-size cap for skills and no per-file
+#   limit stated beyond the 1024-char description cap; the
+#   longest core description was measured under it during
+#   landing (see the proof log); nothing is trimmed for Pi.
+# - Project extensions need trust on first open — the
+#   install doc's step 6 covers it; without trust the
+#   extension file is present but never runs, silently.

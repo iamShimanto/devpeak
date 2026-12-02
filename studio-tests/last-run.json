@@ -1,6 +1,11 @@
 {
-  "failed": 0,
-  "failures": [],
+  "failed": 1,
+  "failures": [
+    {
+      "error": "Traceback (most recent call last):\n  File \"/home/hatch/workspace/devpeak/studio-tests/test_fresh_install.py\", line 63, in test_record_exists_and_passed\n    self.assertEqual(len(results.get(\"harnesses\", [])), 16,\nAssertionError: 15 != 16 : the record must cover all 16 harness installs\n",
+      "test": "test_fresh_install.TestFreshInstallRecord.test_record_exists_and_passed"
+    }
+  ],
   "files": {
     "test_commands": {
       "failed": 0,
@@ -23,8 +28,8 @@
       "total": 268
     },
     "test_fresh_install": {
-      "failed": 0,
-      "passed": 28,
+      "failed": 1,
+      "passed": 27,
       "total": 28
     },
     "test_golden": {
@@ -34,8 +39,8 @@
     },
     "test_hooks": {
       "failed": 0,
-      "passed": 139,
-      "total": 139
+      "passed": 158,
+      "total": 158
     },
     "test_memory": {
       "failed": 0,
@@ -49,13 +54,13 @@
     },
     "test_sync": {
       "failed": 0,
-      "passed": 1675,
-      "total": 1675
+      "passed": 2239,
+      "total": 2239
     }
   },
-  "generated_at": "2026-12-02T11:29:13.002901Z",
+  "generated_at": "2026-12-02T11:50:24.205646Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "df85b28",
-  "passed": 3029,
-  "total": 3029
+  "git_head": "2d33e7b",
+  "passed": 3611,
+  "total": 3612
 }
