@@ -1,0 +1,34 @@
+# Trae models by tier (Wave 2, third harness).
+#
+# Checked 2026-12-02 from Trae's own subagents doc
+# (docs.trae.ai/ide/subagents — "Trae Built-in Models" table,
+# crawled 2026-12-01, verified live the same day): the subagents
+# doc names gpt-5.4, Dola-Seed-2.0-Code, minimax-m3, minimax-m2.7,
+# kimi-k2.5, deepseek-v3.2, gemini-3.1-pro, gemini-3-flash-solo and
+# gemini_2.5_flash as Trae Built-in Models. Only gpt-5.4, minimax-m3
+# and gemini-3.1-pro are also named in the Models page's model list
+# (docs.trae.ai/ide/models — "Trae Built-in Models" — that page
+# lists fewer models and is the weaker source); the subagents table
+# is the source for all three tiers below.
+#
+# VERIFY AT BUILD TIME: Trae's model table changes — the same page
+# lists models that are no longer supported under "Deprecated
+# Models", and Trae retires models regularly. Re-check the
+# subagents doc's model table before a launch and change the
+# mapping here, never in .trae/agents/*.md by hand.
+#
+# The three picks: gpt-5.4 (GPT-5.4, the flagship in the table),
+# Dola-Seed-2.0-Code (the second-highest-tier built-in coding
+# model in the table — Trae's own flagship coding model), and
+# gemini-3-flash-solo (the lightweight model in the table).
+# Alternatives from the same table: minimax-m3, kimi-k2.5,
+# deepseek-v3.2, gemini-3.1-pro.
+#
+# There is no context-window or price table for Trae's built-in
+# models in the official docs — no context or price column is
+# claimed here (unlike Zed, whose hosted-models page publishes
+# both). Trae's built-in models are billed through the Trae plan,
+# not an API key.
+strong: gpt-5.4
+default: Dola-Seed-2.0-Code
+fast: gemini-3-flash-solo

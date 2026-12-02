@@ -1,0 +1,88 @@
+# Trae adapter (Wave 2, third harness).
+#
+# Trae is ByteDance's VS Code-based AI IDE (macOS / Windows /
+# Linux .deb / .rpm), with its own skills, subagents and rules
+# system. It is an IDE, not a CLI — there is no individual-plan
+# headless path (see "Golden run" in docs/INSTALL-TRAE.md).
+# Sources: docs.trae.ai/ide/skills, /ide/subagents, /ide/rules,
+# /ide/models, /ide/faq, /ide/commands, /ide/settings (all checked
+# 2026-12-02).
+harness: trae
+display_name: Trae
+home_page: https://www.trae.ai/
+docs:
+  skills: https://docs.trae.ai/ide/skills
+  subagents: https://docs.trae.ai/ide/subagents
+  rules: https://docs.trae.ai/ide/rules
+  models: https://docs.trae.ai/ide/models
+  faq: https://docs.trae.ai/ide/faq
+  commands: https://docs.trae.ai/ide/commands
+  settings: https://docs.trae.ai/ide/settings
+dirs:
+  # Skills: .trae/skills/<name>/SKILL.md, frontmatter name: +
+  # description: (docs.trae.ai/ide/skills). Trae ALSO reads
+  # .agents/skills/ when the "Read skills from .agents" toggle is
+  # on, but .trae/ wins on clash and the shared .agents/ copies
+  # carry the HTML generated header, so Trae needs its own copies
+  # with the marker as a YAML comment inside the frontmatter —
+  # exactly the Gemini/Qoder/Kimi/Zed/Qwen shape.
+  skills: .trae/skills
+  # Subagents: .trae/agents/<name>.md, frontmatter name: +
+  # description: + model: + tools: + disallowedTools: + mcpServers:
+  # (docs.trae.ai/ide/subagents). model: BINDS the model — the
+  # tier resolution sync writes is a real binding here, like Qwen.
+  # Needs the Beta "Enable Subagents Directory" toggle.
+  agents: .trae/agents
+  # Rules: .trae/rules/<name>.md, frontmatter alwaysApply: /
+  # description: / globs: (docs.trae.ai/ide/rules, 4 application
+  # modes, nesting at most 3 levels). alwaysApply: true on every
+  # rule — the studio's rules are always on.
+  rules: .trae/rules
+  # Commands: NONE. Trae commands are created in IDE Settings >
+  # Commands and stored in the IDE, not in a project file
+  # (docs.trae.ai/ide/commands — no project-file mechanism).
+  # The loop runs by asking Trae to follow .agents/commands/<name>.md.
+  commands: null
+  # Settings: NONE. Trae has no project settings file with a hook
+  # or model slot; model choice is in IDE Settings, per the models
+  # doc. The settings template below is therefore absent by
+  # design, not by omission.
+  settings: null
+# Hooks: Trae has NO documented hook mechanism (no PreToolUse /
+# BeforeTool hook event, no hook section in docs.trae.ai/ide/
+# settings or the FAQ). The secret-scan hook therefore runs as a
+# git pre-commit check (hook_mode trae-precommit in
+# scripts/fresh_install_test.py), the same shape as Zed and
+# Codex — the hook's precommit branch fires when git runs it
+# with no arguments and stdin from /dev/null.
+hook_mode: trae-precommit
+hook_wiring: AGENTS.md
+# Trae reads AGENTS.md natively (docs.trae.ai/ide/rules — the
+# rules page says "Trae automatically reads AGENTS.md" and an
+# Import Settings toggle imports it as a rule). No TRAE.md is
+# generated. Import Settings also lets a .trae/rules/ rule file
+# reference AGENTS.md; the rules files sync writes carry the
+# alwaysApply frontmatter, so the toggle is a convenience, not
+# a requirement.
+main_file: AGENTS.md
+models_file: adapters/trae/models.yaml
+install_doc: docs/INSTALL-TRAE.md
+# Notes / open items (recorded, not solved here):
+# - The subagents Beta toggle ("Enable Subagents Directory") must
+#   be on for .trae/agents/ to load; the skills toggle
+#   ("Read skills from .agents") is irrelevant — .trae/skills/
+#   is read directly.
+# - The models doc lists fewer built-in models than the subagents
+#   doc's table; models.yaml follows the subagents table and
+#   flags the discrepancy. Re-check both before a launch.
+# - No documented catalog-size cap for skills (unlike Zed's
+#   50KB) and no per-file limit stated; nothing is trimmed for
+#   Trae.
+# - Golden run: BLOCKED. Trae has no individual-plan headless
+#   CLI (Enterprise-only traecli, installed by piping a download
+#   into a shell — needs Sir's go; Solo CLI claim unverified and
+#   contradicted). The separate
+#   open-source trae-agent CLI (MIT, github.com/bytedance/
+#   trae-agent) is a candidate only — it needs uv + a provider
+#   key, and whether it reads .trae/skills/ or AGENTS.md is
+#   unverified. See docs/INSTALL-TRAE.md "Golden run".

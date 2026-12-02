@@ -23,6 +23,7 @@ generated views live in — one row per harness, one folder per view.
 | VS Code / GitHub Copilot (Wave 2, first) | `.github/skills/` | `.github/agents/` | `AGENTS.md` (read natively) | GPT-5.3-Codex / GPT-6.1 Terra / GPT-5.6 Luna | `.github/hooks/devpeak.json`, PreToolUse Write/Edit |
 
 | Qwen Code CLI (Wave 2, second) | `.qwen/skills/` | `.qwen/agents/` | `AGENTS.md` (read natively) | qwen3-coder-plus / qwen3-coder-plus / qwen3-coder-flash | `.qwen/settings.json`, PreToolUse write_file/edit/replace |
+| Trae (Wave 2, third) | `.trae/skills/` | `.trae/agents/` | `AGENTS.md` (read natively) | gpt-5.4 / Dola-Seed-2.0-Code / gemini-3-flash-solo | git pre-commit check (no hook mechanism) |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -52,6 +53,7 @@ generated views live in — one row per harness, one folder per view.
 | `adapters/vscode/` | `.github/` mapping, VS Code / Copilot model names, `hooks.json.tmpl` (flat PreToolUse entry), prompt-file + targeted-instruction generation (no main-file template — Copilot reads `AGENTS.md` natively) |
 
 | `adapters/qwen/` | `.qwen/` mapping, Qwen Code model names, `settings.json` template (commands are Markdown; no main-file template — Qwen reads `AGENTS.md` natively) |
+| `adapters/trae/` | `.trae/` mapping, Trae model names, rule generation with `alwaysApply: true` (no commands dir, no settings file, no main-file template — Trae reads `AGENTS.md` natively; the hook runs as a git pre-commit check) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -385,13 +387,50 @@ hook's live deny is NOT proved — the model refuses secret writes
 before the tool call, twice (same split as Codex) — while the
 script-level 8/8 probe and the fresh-install hook checks stand.
 
+### Trae — why it gets its own copies
+
+Trae gets its own skill and subagent copies on the same
+treatment Gemini CLI, Qoder CLI, Kimi Code CLI and Qwen Code
+CLI need: the shared `.agents/` copies start with the HTML
+generated header, and Trae's skills doc shows SKILL.md starting
+with `---` frontmatter carrying `name:` + `description:`, so
+the shared copy would fail the frontmatter parse and be
+silently undiscovered. The copies carry the generated marker as
+a YAML comment inside the frontmatter (the file still starts
+with `---`), exactly like the Gemini, Qoder, Kimi and Qwen
+copies. **Golden run BLOCKED, honestly recorded** — Trae is not
+installed on the build machine and has no individual-plan
+headless path (the only documented CLI is Enterprise-only
+`traecli`, installed by piping a download into a shell), so no
+loop has run; what is proved is the view (sync drift zero,
+3,160/3,160 simulated cells), every skill and agent parsing
+under Trae's frontmatter shape, every rule carrying
+`alwaysApply: true`, and the pre-commit hook proof (installed
+hook blocks a staged secret, passes a clean file). A candidate
+path, NOT proved: the separate open-source `trae-agent` CLI
+(MIT) — it needs `uv` + a provider key, and whether it reads
+`.trae/skills/` or `AGENTS.md` is unverified; proof in
+`workspace/devpeak-live-tests-proof/wave2-trae/`. Trae reads
+`AGENTS.md` natively from the project root, so there is no
+`TRAE.md`. Its models are the subagents doc's "Trae Built-in
+Models" table: strong `gpt-5.4`, default `Dola-Seed-2.0-Code`,
+fast `gemini-3-flash-solo` — re-check the table before a launch,
+Trae retires models regularly. Unlike Kimi, Trae **binds** a
+model from an agent's `model:` frontmatter field, so the
+`model:` line sync writes is a real binding here — and the
+subagents Beta toggle ("Enable Subagents Directory") must be on
+for `.trae/agents/` to load. Trae has no custom slash-command
+mechanism (commands are IDE-managed in Settings > Commands)
+and no project settings file, so there is no `.trae/commands/`
+and no `.trae/settings.json` — the loop runs by asking Trae to
+follow `.agents/commands/<name>.md`, and the hook runs as a git
+pre-commit check.
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
-`.kimi-code/`, `.zed/`, `.github/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
-
-`.kimi-code/`, `.qwen/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 

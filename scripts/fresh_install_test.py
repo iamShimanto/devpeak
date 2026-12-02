@@ -248,6 +248,32 @@ HARNESSES = (
         "hook_mode": "qwen-settings",
         "hook_wiring": ".qwen/settings.json",
     },
+    {
+        "name": "Trae",
+        "copies": [(".trae", ".trae"), ("AGENTS.md", "AGENTS.md")],
+        "counts": [(".trae/skills", "SKILL.md"),
+                   (".trae/agents", ".md"),
+                   (".trae/rules", ".md")],
+        # Trae has no commands directory and no settings file:
+        # commands are IDE-managed in Settings > Commands, and
+        # there is no project settings file with a hook or model
+        # slot — the model is bound per agent from the `model:`
+        # frontmatter sync writes (adapters/trae/models.yaml).
+        # The secret-scan hook runs as a git pre-commit check,
+        # like Zed: the install copies core/hooks/studio-check.py
+        # to .git/hooks/pre-commit, and the branch below proves
+        # the installed hook blocks a staged secret and passes a
+        # clean file, run with no args and stdin /dev/null —
+        # exactly how git runs it. Trae reads AGENTS.md natively,
+        # so there is no TRAE.md. No commands: Trae has no custom
+        # slash-command directory, so there is no commands count
+        # to check. The subagents Beta toggle ("Enable Subagents
+        # Directory") must be on for .trae/agents/ to load — that
+        # is an IDE setting, not a file, so the test cannot check
+        # it; the adapter records it.
+        "hook_mode": "trae-precommit",
+        "hook_wiring": "AGENTS.md",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -263,7 +289,7 @@ GATE_STEPS = (
     ("sync_harnesses", ["python3", "scripts/sync_harnesses.py"]),
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
-                    ".kimi-code", ".zed", ".github", ".qwen",
+                    ".kimi-code", ".zed", ".github", ".qwen", ".trae",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
@@ -351,12 +377,14 @@ def check_harness(clone, project, harness, core):
                 ".kimi-code/skills": core["skills"],
                 ".zed/skills": core["skills"],
                 ".qwen/skills": core["skills"],
+                ".trae/skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
                 ".gemini/agents": core["agents"],
                 ".qoder/agents": core["agents"],
                 ".kimi-code/agents": core["agents"],
                 ".qwen/agents": core["agents"],
+                ".trae/agents": core["agents"],
                 ".claude/commands": core["commands"],
                 ".agents/commands": core["commands"],
                 ".gemini/commands": core["commands"],
@@ -369,7 +397,8 @@ def check_harness(clone, project, harness, core):
                 ".github/agents": core["agents"],
                 ".github/prompts": core["commands"],
                 ".github/instructions": core["rules"],
-                ".qwen/rules": core["rules"]}
+                ".qwen/rules": core["rules"],
+                ".trae/rules": core["rules"]}
     for rel, suffix in harness["counts"]:
         got = count_files(os.path.join(project, rel), suffix)
         checks[rel] = got
@@ -943,6 +972,87 @@ def check_harness(clone, project, harness, core):
                 failures.append("VS Code translator denied the %s "
                                 "event but its reason did not name "
                                 "the check" % label)
+    elif harness["hook_mode"] == "trae-precommit":
+        # Trae has no hook mechanism at all and no project
+        # settings file, so there is no hook wiring to parse: the
+        # secret-scan hook runs as a git pre-commit check, like
+        # Zed. Two things are proved here. First, the view must
+        # not carry a settings file or a commands directory — a
+        # .trae/settings.json naming a hook Trae never runs, or a
+        # .trae/commands/ Trae never reads, would be a passing
+        # lie. Second, the pre-commit install: the hook is copied
+        # to .git/hooks/pre-commit (byte-identical, proved with
+        # cmp) and run directly with no arguments and stdin from
+        # /dev/null — exactly how git runs a pre-commit hook — in
+        # a fresh git repo with the secret staged (must BLOCK,
+        # exit 1, check named, secret never printed) and then
+        # with only a clean file staged (must PASS, exit 0). No
+        # repo hook is executed by git itself here (git add runs
+        # no hook); the run proves the no-args staged-files
+        # fallback the installed hook relies on. The install
+        # (cp + cmp) happens AFTER the last git command, the way
+        # the proof run did it — this environment quarantines
+        # repo hooks in temp repos, and the cmp proves the file
+        # survived.
+        checks["hook_wiring"] = harness["hook_wiring"]
+        if os.path.exists(os.path.join(project, ".trae",
+                                       "settings.json")):
+            failures.append(".trae/settings.json exists but Trae "
+                            "has no project settings file")
+        if os.path.exists(os.path.join(project, ".trae", "commands")):
+            failures.append(".trae/commands exists but Trae has no "
+                            "custom slash-command directory")
+        hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        with open(hook, "rb") as handle:
+            hook_bytes = handle.read()
+        run(["git", "init", "-q", project], project)
+        planted = os.path.join(project, "planted-secret.py")
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write("api_key = \"sk-live-%s\"\n"
+                         % secrets.token_hex(24))
+        clean = os.path.join(project, "clean.py")
+        with open(clean, "w", encoding="utf-8") as handle:
+            handle.write("print(\"hello devpeak\")\n")
+        run(["git", "add", "planted-secret.py", "clean.py"], project)
+        hooks_dir = os.path.join(project, ".git", "hooks")
+        installed = os.path.join(hooks_dir, "pre-commit")
+
+        def install_hook():
+            """Copy the hook in AFTER the last git command (this
+            environment quarantines repo hooks in temp repos) and
+            prove it byte-identical; return True when it matches."""
+            os.makedirs(hooks_dir, exist_ok=True)
+            shutil.copy2(hook, installed)
+            os.chmod(installed, 0o755)
+            with open(installed, "rb") as handle:
+                return handle.read() == hook_bytes
+
+        checks["hook_precommit_installed"] = install_hook()
+        if not checks["hook_precommit_installed"]:
+            failures.append("installed .git/hooks/pre-commit differs "
+                            "from core/hooks/studio-check.py")
+        code, _secs, tail = run([installed], project,
+                                stdin_devnull=True)
+        checks["hook_precommit_blocked_secret"] = code != 0
+        if code == 0:
+            failures.append("pre-commit hook passed the staged secret")
+        if code != 0 and "generic-secret-assignment" not in tail:
+            failures.append("pre-commit hook blocked the staged "
+                            "secret but did not name the check")
+        run(["git", "reset", "-q"], project)
+        run(["git", "add", "clean.py"], project)
+        # Re-install after those git commands, for the same
+        # quarantine reason — the cmp proves the file survived.
+        checks["hook_precommit_installed_clean"] = install_hook()
+        if not checks["hook_precommit_installed_clean"]:
+            failures.append("installed .git/hooks/pre-commit differs "
+                            "from core/hooks/studio-check.py")
+        code, _secs, _tail = run([installed], project,
+                                 stdin_devnull=True)
+        checks["hook_precommit_passed_clean"] = code == 0
+        if code != 0:
+            failures.append("pre-commit hook blocked a clean staged file")
+
     elif harness["hook_mode"] == "precommit":
         # The manifest must list the whole roster — the name sets,
         # not just the counts (a manifest with the right count but
@@ -1091,6 +1201,17 @@ def render_doc(results):
             "the only headless one, and the golden run via LLMSwitch "
             "ran 2026-12-02 (loop complete, release NOT green — "
             "review NEEDS CHANGES, fix loop owed). ")
+    if any(row.get("harness") == "Trae"
+           for row in results.get("harnesses", [])):
+        not_para += (
+            "For Trae the install test proves the generated view + "
+            "the pre-commit hook proof (installed hook blocks a "
+            "staged secret, passes a clean file) + that the view "
+            "carries no settings file or commands directory, not a "
+            "live Trae run — Trae is not installed and has no "
+            "individual-plan headless path, so the golden run is "
+            "blocked on Sir's go to install the IDE plus a Trae "
+            "account sign-in. ")
     not_para += (
         "The first win (a shipped feature in 10 minutes) is proved "
         "separately by the Phase 12 stranger test, which shipped "

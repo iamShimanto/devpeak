@@ -1102,6 +1102,7 @@ tree, and it lands first in the queue.
 
 Wave 2 adds four more harnesses, one at a time, in the order
 VS Code/Copilot, Qwen, Trae, Kiro. Qwen Code CLI is the second.
+Trae is the third.
 
 Qwen Code CLI is the second Wave 2 harness. The adapter
 (`adapters/qwen/`) maps the three tiers to fixed model names
@@ -1166,6 +1167,64 @@ GOLDEN RUN section + `golden-run/` prompts, transcripts, relay
 log, run tooling, loans repo). A run on a real Qwen model
 still needs a Coding Plan subscription or a Qwen/DashScope API
 key, which Sir has not ordered.
+
+Trae is the third Wave 2 harness. The adapter
+(`adapters/trae/`) maps the three tiers to Trae Built-in Models
+from the subagents doc's model table — strong to `gpt-5.4`,
+default to `Dola-Seed-2.0-Code`, fast to `gemini-3-flash-solo`
+— checked 2026-12-02 (the models doc lists fewer models and is
+the weaker source; re-check the table before a launch, Trae
+retires models regularly). Sync generates a `.trae/` view: 316
+skills, 123 agents, 35 rules — and no commands directory and no
+settings file: Trae commands are IDE-managed in Settings >
+Commands, and Trae has no project settings file. Trae reads
+`AGENTS.md` natively from the project root, so there is no
+`TRAE.md`.
+
+Trae gets its own copies on the same treatment Gemini CLI,
+Qoder CLI, Kimi Code CLI and Qwen Code CLI need: the skills doc
+shows SKILL.md starting with `---` frontmatter carrying `name:`
++ `description:`, so the shared `.agents/` copies (leading HTML
+comment) would fail the frontmatter parse. The copies carry the
+generated marker as a YAML comment inside the frontmatter (the
+file still starts with `---`). Rules get `alwaysApply: true`
+frontmatter (built by `build_trae_rule` in sync) with the marker
+on line 2 and the rule text unchanged. Like Qwen, Trae **binds**
+a model from an agent's `model:` frontmatter field — the
+subagents Beta toggle ("Enable Subagents Directory") must be on
+for `.trae/agents/` to load. The eval matrix grows with it: 316
+skills × 10 harnesses, 3,160 simulated parity cells, and
+`eval_matrix.py` checks the Trae copy against exactly what sync
+writes, with a studio test asserting the two agree — the test
+also proves every agent's model is one of the three mapped
+values and every rule carries `alwaysApply: true`.
+
+The hook runs as a git pre-commit check — Trae has no hook
+mechanism at all, so there is no setting to write: the
+fresh-install test proves the installed hook blocks a staged
+secret and passes a clean file (the `trae-precommit` branch,
+modelled on Zed's, minus the settings checks) and that the view
+carries no settings file or commands directory. No hook-engine
+growth: `core/hooks/studio-check.py` gains zero lines for Trae
+(stays 1,064 lines, still self-WARNing `file-over-1000-lines`).
+
+The golden run is BLOCKED, honestly recorded: Trae is not
+installed on the build machine and has no individual-plan
+headless path — the only documented CLI is Enterprise-only
+`traecli`, and a third-party blog's "Solo CLI" claim is
+unverified and contradicted by the official docs. The IDE also
+requires a Trae account sign-in before the agent runs. What was
+provable without a run IS proved in
+`workspace/devpeak-live-tests-proof/wave2-trae/` (PROOF-LOG.md
++ `trae-agent-source-check.txt`, `hook-trae-runs.log`,
+`models-check.txt`): the view generates from core/ (sync drift
+zero), every skill and agent parses under Trae's frontmatter
+shape, every rule carries `alwaysApply: true`, and the
+pre-commit hook blocks a staged secret and passes a clean file.
+A candidate path, NOT proved: the separate open-source
+`trae-agent` CLI (MIT) — it needs `uv` + a provider key, and
+whether it reads `.trae/skills/` or `AGENTS.md` is unverified
+(its README does not mention skills discovery).
 
 ## Working rules
 

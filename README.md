@@ -11,7 +11,7 @@ tests, reviews and ships real development work.
 You describe a goal in plain language. The studio breaks it into a plan,
 writes the code, tests it, reviews it and prepares the release — following
 your rules at every step. It works in Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Zed, VS Code / GitHub Copilot, Qwen Code CLI,
+Antigravity, Gemini CLI, Qoder, Kimi Code CLI, Zed, VS Code / GitHub Copilot, Qwen Code CLI, Trae,
 Cursor and OpenCode, from one shared core: agents and skills
 are written once in `core/` and adapted per harness, never rewritten per harness.
 
@@ -82,6 +82,12 @@ Full steps, install, auth (`/login` or API key) and the model tiers (k3 / kimi-f
 Copy `.qwen/` and `AGENTS.md` into your project root, then open the project in Qwen Code CLI. Skills live in `.qwen/skills/`, agents in `.qwen/agents/`, commands as Markdown in `.qwen/commands/`, rules in `.qwen/rules/`, and the secret-scan hook is already wired in `.qwen/settings.json` (PreToolUse on `write_file|edit|replace`, exit 2 blocks). Qwen reads `AGENTS.md` natively, so there is no separate main file. Unlike Kimi, Qwen binds a model from an agent's `model:` frontmatter field, so the `model:` line sync writes is a real binding here.
 Full steps, install, auth (Coding Plan or `--auth-type openai` — the free OAuth tier was discontinued 2026-04-15) and the model tiers (qwen3-coder-plus / qwen3-coder-plus / qwen3-coder-flash): [docs/INSTALL-QWEN-CODE.md](docs/INSTALL-QWEN-CODE.md).
 **Golden run LOOP COMPLETE, RELEASE NOT GREEN 2026-12-01–02** (full loop, loans feature, 82/82 tests) — through LLMSwitch + Step-5-Preview, so it proves harness mechanics, not the Qwen model; the review returned NEEDS CHANGES (1 blocking schema bug, reproduced twice) and the changelog records the review gate as NOT green — a fix loop is owed. Proof in `workspace/devpeak-live-tests-proof/wave2-qwen/`.
+
+### Trae
+
+Copy `.trae/` and `AGENTS.md` into your project root, then open the project in Trae. Skills live in `.trae/skills/`, subagents in `.trae/agents/`, rules in `.trae/rules/`, and there is no commands directory and no settings file — Trae commands are IDE-managed in Settings → Commands, and Trae has no project settings file, so the secret-scan hook runs as a git pre-commit check (copy `core/hooks/studio-check.py` to `.git/hooks/pre-commit`). Trae reads `AGENTS.md` natively, so there is no separate main file. Like Qwen, Trae binds a model from an agent's `model:` frontmatter field, so the `model:` line sync writes is a real binding here — and the subagents Beta toggle ("Enable Subagents Directory") must be on for `.trae/agents/` to load.
+Full steps, install, sign-in (a Trae account is required) and the model tiers (gpt-5.4 / Dola-Seed-2.0-Code / gemini-3-flash-solo): [docs/INSTALL-TRAE.md](docs/INSTALL-TRAE.md).
+**Golden run BLOCKED, honestly recorded** — Trae is not installed on the studio's build machine and has no individual-plan headless path (the only documented CLI is Enterprise-only), so no loop has run; what is proved is the view (sync drift zero, 3,160/3,160 simulated cells), the frontmatter + model binding, and the pre-commit hook proof. Proof in `workspace/devpeak-live-tests-proof/wave2-trae/`.
 
 ### Cursor / OpenCode
 

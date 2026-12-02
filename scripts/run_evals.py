@@ -27,7 +27,7 @@ exactly the commands on disk.
 It also runs, as subprocesses, scripts/validate_core.py,
 scripts/sync_harnesses.py twice (comparing md5 hashes of the
 generated views .claude/, .agents/, .codex-plugin/, .gemini/,
-.qoder/, .kimi-code/, .zed/, .github/ and .qwen/ to prove zero drift), core/hooks/studio-check.py over the repo, and
+.qoder/, .kimi-code/, .zed/, .github/, .qwen/ and .trae/ to prove zero drift), core/hooks/studio-check.py over the repo, and
 scripts/peak_shield.py (without --write-provenance), plus the Shield
 fixture suite (--test-fixtures), the provenance check
 (--check-provenance), a per-skill provenance coverage check, the
@@ -57,7 +57,8 @@ Codex (`.agents/skills/` + a listing in
 `.codex-plugin/plugin.json`), Antigravity (`.agents/skills/`),
 Gemini CLI (`.gemini/skills/`), Qoder CLI (`.qoder/skills/`),
 Kimi Code CLI (`.kimi-code/skills/`), Zed (`.zed/skills/`), VS Code / Copilot
-(`.github/skills/`) and Qwen Code CLI (`.qwen/skills/`, the last six carrying
+(`.github/skills/`), Qwen Code CLI (`.qwen/skills/`) and Trae
+(`.trae/skills/`, the last seven carrying
 the marker as a YAML comment inside the
 frontmatter) — proving the skill reaches that harness's view intact (the generated view file is the core file with the
 generated header prepended).
@@ -131,7 +132,8 @@ CHAIN_SECTION_RE = re.compile(r"(?m)^#{1,6}\s+chain\b.*$",
 HEADING_RE = re.compile(r"(?m)^#{1,6}\s+\S")
 
 GENERATED_VIEWS = [".claude", ".agents", ".codex-plugin", ".gemini",
-                   ".qoder", ".kimi-code", ".zed", ".github", ".qwen"]
+                   ".qoder", ".kimi-code", ".zed", ".github", ".qwen",
+                   ".trae"]
 
 # Generated single files at the repo root, also covered by the drift
 # check (the sync writes them from core/, so a hand edit must show).
