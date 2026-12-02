@@ -44,8 +44,8 @@
     },
     "test_shield": {
       "failed": 0,
-      "passed": 20,
-      "total": 20
+      "passed": 24,
+      "total": 24
     },
     "test_sync": {
       "failed": 0,
@@ -53,9 +53,9 @@
       "total": 126
     }
   },
-  "generated_at": "2026-12-02T00:53:12.885853Z",
+  "generated_at": "2026-12-02T00:56:18.814841Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "30a0080",
-  "passed": 1420,
-  "total": 1420
+  "git_head": "4b2df18",
+  "passed": 1424,
+  "total": 1424
 }
