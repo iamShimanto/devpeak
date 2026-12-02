@@ -1,0 +1,111 @@
+# Hermes models by tier (Wave 3, sixth harness).
+#
+# Checked 2026-12-02. Hermes Agent is Nous Research's
+# open-source agent framework (the `hermes` CLI; docs
+# hermes-agent.nousresearch.com/docs/). Model refs are
+# Hermes's own `provider/model` slugs with a slash — the
+# form the official docs use everywhere (`hermes config
+# set model anthropic/claude-opus-4`, `hermes chat
+# --model anthropic/claude-sonnet-4`, `/model
+# anthropic/claude-sonnet-4.6`): the three tiers below
+# are the explicit `/model` picks from the official
+# run-with-Nous-Portal guide (docs/.../guides/
+# run-hermes-with-nous-portal, §5 "Pick the model you
+# actually want", checked 2026-12-02):
+#
+#   strong  -> anthropic/claude-opus-4.6
+#   default -> anthropic/claude-sonnet-4.6
+#   fast    -> deepseek/deepseek-v3.2
+#
+# strong: anthropic/claude-opus-4.6 — Claude Opus 4.6,
+# the heavyweight: the guide's pick "for hard problems"
+# (`/model anthropic/claude-opus-4.6 # heavyweight for
+# hard problems"). The most capable model in the
+# recommended set, for the strong tier's judgement calls.
+#
+# default: anthropic/claude-sonnet-4.6 — Claude Sonnet
+# 4.6, the standard: the guide calls it the "best
+# general-purpose agentic" model and the Portal setup
+# picks it (or similar) as the default agentic model
+# (`hermes setup --portal` "Picks a default agentic
+# model (`anthropic/claude-sonnet-4.6` or similar)"). The
+# session default — the default tier's model, picked
+# with `/model`, `hermes model`, or `hermes config set
+# model.default`.
+#
+# fast: deepseek/deepseek-v3.2 — DeepSeek V3.2, the fast
+# tier: the guide's pick ("`/model deepseek/deepseek-v3.2
+# # cost-effective coder"). High-volume, low-risk output
+# at the lowest cost in the recommended set — and the
+# documented example use for `delegation.model` ("use a
+# cheap/fast model for narrowly-scoped subtasks while
+# your primary agent runs an expensive [model]").
+#
+# No context sizes and no per-model prices are claimed
+# here: the Portal pages name no per-model context or
+# price table (checked 2026-12-02), so none are
+# invented. Do NOT read context or price numbers into
+# this file from another harness's models page.
+#
+# SLUG DISCREPANCIES — read this before citing a model
+# id. Two official pages name DIFFERENT DeepSeek fast
+# picks, and the Portal catalog table names a NEWER
+# Opus than the run guide's pick:
+# - The Nous Portal integration page (docs/.../
+#   integrations/nous-portal) lists, under "for agent
+#   work", `deepseek/deepseek-v4-pro # cost-effective
+#   coder` — while the run guide lists
+#   `deepseek/deepseek-v3.2 # cost-effective coder`.
+#   The tier below uses v3.2 (the run guide's explicit
+#   `/model` example); v4-pro is the recorded
+#   alternative — re-probe with the real CLI (`hermes
+#   model` / `/model`) before switching the fast tier.
+# - The same integration page's catalog table lists
+#   "Opus 4.7, Opus 4.6, Sonnet 4.6, Haiku 4.5" for the
+#   Claude family — a NEWER Opus 4.7 exists — while the
+#   run guide's explicit heavyweight pick is
+#   `anthropic/claude-opus-4.6`. The tier below uses
+#   4.6 (the verbatim slug from the guide); the slug
+#   `anthropic/claude-opus-4.7` is INFERRED from the
+#   table's family name, never quoted in the docs, so it
+#   is NOT used here — re-probe with the real CLI
+#   before treating it as a tier mapping.
+# - The same pages also name `openai/gpt-5.4` and
+#   `openai/gpt-5.5-pro` (strong reasoning + tool
+#   calling), `google/gemini-3-pro-preview` (huge context)
+#   and `google/gemini-2.5-pro` as agent-work picks —
+#   recorded as alternatives, not tier mappings.
+#
+# NOT a tier mapping: Hermes-4 (Hermes-4-70B,
+# Hermes-4-405B). Nous Research's own models, available
+# on the Portal at deep discounts — but the official
+# docs warn they are "chat/reasoning models, not
+# tool-call-tuned" and "not recommended for use inside
+# Hermes Agent" ("For Hermes Agent itself, stick to the
+# frontier agentic models above"). The harness is named
+# Hermes; its model is NOT a Hermes model. Never map a
+# tier to a Hermes-4 id.
+#
+# HOW THE TIERS ARE USED (see adapters/hermes/
+# adapter.yaml — there is no per-agent file to write a
+# `model:` line into): the session model is ONE value,
+# `model.default` in ~/.hermes/config.yaml — point it at
+# the DEFAULT tier; the subagent route is ONE value,
+# `delegation.model` — point it at the FAST tier (the
+# documented cheap-worker example); the STRONG tier is
+# picked per session with `/model` when the work needs
+# it. Change a tier mapping HERE and re-run
+# scripts/sync_harnesses.py — never in .hermes/skills/
+# *.md or ~/.hermes/config.yaml by hand.
+#
+# VERIFY AT BUILD TIME with `hermes model` (or `/model`
+# in-session, or the Portal pages above): the catalog
+# moves with provider releases (the 4.6 family is
+# current as of 2026-12-02, with 4.7 already in the
+# Portal table). A custom OpenAI-compatible endpoint can
+# be added via `custom_providers` in config.yaml — that
+# is the UNVERIFIED LLMSwitch candidate in
+# adapters/hermes/adapter.yaml, not a tier mapping.
+strong: anthropic/claude-opus-4.6
+default: anthropic/claude-sonnet-4.6
+fast: deepseek/deepseek-v3.2

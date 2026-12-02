@@ -3,18 +3,18 @@ Wave 2 VS Code / Copilot).
 
 The generated views agree with core/:
 - sync is idempotent: two runs hash identically (1 check);
-- every skill reaches all fifteen skill views (15 checks);
+- every skill reaches all sixteen skill views (16 checks);
 - every agent reaches all twelve agent views (12 checks);
 - every command reaches all seven markdown command views (7 checks);
 - every rule reaches the shared rules views (6 checks);
-- the adapters exist and resolve every tier (16 checks);
+- the adapters exist and resolve every tier (17 checks);
 - .codex-plugin/plugin.json lists exactly the skills, agents and
   commands on disk (3 checks);
 - the generated root files match regeneration (3 checks);
 - the template groups on disk match the plan targets (14 checks:
   total + one per group);
 - a clean-checkout simulation: core/ + scripts/ copied to a temp
-  dir, sync run there, views identical to the repo's (44 checks:
+  dir, sync run there, views identical to the repo's (45 checks:
   one per view × subdir — .kimi-code has no commands dir, .zed
   has skills only, .trae has skills + agents + rules (no commands
   dir), .kiro has skills + agents + steering + hooks (no commands
@@ -34,13 +34,18 @@ The generated views agree with core/:
   dir, no rules dir and no project settings file are
   documented for AdaL — the hook is a snippet for the user's
   ~/.adal/settings.json, not a generated file),
+  .hermes has skills only (no agent file dir, no custom-command
+  dir, no rules dir and no project settings file are
+  documented for Hermes — the hook is a snippet for the user's
+  ~/.hermes/config.yaml, not a generated file),
   .github has prompts + instructions instead of
   commands + rules);
 - the hook wiring files exist in every view that needs them
-  (13 checks: .claude settings, .agents hooks, Antigravity hooks,
+  (14 checks: .claude settings, .agents hooks, Antigravity hooks,
   Gemini settings, Qoder settings, Kimi hooks template, VS Code
   hooks file, Qwen settings, Kiro hooks file, CodeBuddy settings,
-  Grok hooks file, Pi extension file, Adal hooks template);
+  Grok hooks file, Pi extension file, Adal hooks template, Hermes
+  hooks template);
 - sync refuses nothing and warns about nothing on a clean tree
   (1 check: no WARNING on stdout);
 - the view counts match disk (6 checks: one per subdir — skills,
@@ -139,8 +144,21 @@ The generated views agree with core/:
   and no .adal/tools.py, and every skill: ref in every
   command chain resolves to a dir in .adal/skills/
   (321 checks).
+- the Hermes marker in eval_matrix.py matches sync's
+  with_yaml_comment_marker and every .hermes/skills file parses,
+  carries the marker, the tier table in
+  adapters/hermes/models.yaml maps three tiers to three
+  distinct provider/model slugs (a slash — Hermes refs are
+  `provider/model`, not `provider-model`), the hook template
+  is a YAML pre_tool_call snippet wiring the translator
+  (checked by structure — the repo is stdlib-only, no PyYAML),
+  the view carries no HERMES.md, no .hermes.md, no
+  .hermes/agents/, no .hermes/commands/, no .hermes/rules/, no
+  .hermes/settings.json and no .hermes/config.yaml, and every
+  skill: ref in every command chain resolves to a dir in
+  .hermes/skills/ (321 checks).
 
-  Total: 1404 checks.
+  Total: 1729 checks.
 """
 import hashlib
 import json
@@ -288,13 +306,30 @@ PI_FRONTMATTER = re.compile(
 ADAL_FRONTMATTER = re.compile(
     r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
 
+# Hermes parses SKILL.md frontmatter the same way: Hermes
+# skills are SKILL.md files starting with `---` frontmatter
+# carrying name: + description: (skills doc:
+# hermes-agent.nousresearch.com/docs/user-guide/features/
+# skills, "SKILL.md Format" — name: + description: are the
+# only two required fields), and the loader's validator
+# (tools/skill_manager_tool.py::_validate_frontmatter)
+# requires `---` as the first bytes. No BOM or CRLF handling
+# is documented, so the pattern is Qwen's own (anchored at the
+# start of the file, no BOM allowance) — a leading HTML comment
+# would fail the parse the same way. Hermes has no agent,
+# command or rule file surface — only skills — so this pattern
+# is checked against .hermes/skills/ only, in
+# test_hermes_marker_matches_evals.
+HERMES_FRONTMATTER = re.compile(
+    r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
+
 
 def hash_views(base):
     digest = hashlib.sha256()
     for view in (".claude", ".agents", ".codex-plugin", ".gemini",
                  ".qoder", ".kimi-code", ".zed", ".github", ".qwen",
                  ".trae", ".kiro", ".codebuddy", ".grok", ".pi",
-                 ".adal", "skills"):
+                 ".adal", ".hermes", "skills"):
         for dirpath, _dirnames, filenames in os.walk(
                 os.path.join(base, view)):
             for filename in sorted(filenames):
@@ -329,7 +364,7 @@ class TestSync(unittest.TestCase):
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code", ".zed",
                               ".github", ".qwen", ".trae", ".kiro",
                               ".codebuddy", ".grok", ".pi", ".adal",
-                              "skills"):
+                              ".hermes", "skills"):
             with self.subTest(view=view):
                 # OpenClaw's view IS the top-level skills/ dir —
                 # there is no skills/skills.
@@ -398,7 +433,7 @@ class TestSync(unittest.TestCase):
         for harness in ("claude", "codex", "antigravity", "gemini",
                           "qoder", "kimi", "zed", "vscode", "qwen",
                           "trae", "kiro", "codebuddy", "grok", "openclaw",
-                          "pi", "adal"):
+                          "pi", "adal", "hermes"):
             with self.subTest(harness=harness):
                 path = os.path.join(ROOT, "adapters", harness,
                                     "models.yaml")
@@ -466,7 +501,7 @@ class TestSync(unittest.TestCase):
             for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
                                   ".zed", ".github", ".qwen", ".trae",
                                   ".kiro", ".codebuddy", ".grok", ".pi",
-                                  ".adal", "skills"):
+                                  ".adal", ".hermes", "skills"):
                 # .kimi-code has no commands directory (Kimi Code
                 # has no custom slash-command mechanism).
                 # .zed has skills only (Zed has no agents, commands
@@ -502,6 +537,11 @@ class TestSync(unittest.TestCase):
                 # settings file are documented for AdaL — the hook
                 # is a snippet for the user's
                 # ~/.adal/settings.json, not a generated file.
+                # .hermes has skills only: no agent file dir, no
+                # custom-command dir, no rules dir and no project
+                # settings file are documented for Hermes — the
+                # hook is a snippet for the user's
+                # ~/.hermes/config.yaml, not a generated file.
                 # .github has prompts + instructions instead of commands +
                 # rules (prompt files and targeted instructions are
                 # the VS Code shapes).
@@ -525,6 +565,8 @@ class TestSync(unittest.TestCase):
                     subdirs = ("skills", "agents", "prompts",
                                "extensions")
                 elif view == ".adal":
+                    subdirs = ("skills",)
+                elif view == ".hermes":
                     subdirs = ("skills",)
                 elif view == "skills":
                     subdirs = ("skills",)
@@ -583,6 +625,13 @@ class TestSync(unittest.TestCase):
           # ~/.adal/settings.json — Adal loads hooks from user
           # settings only, so there is no generated hook file —
           # see test_adal_marker_matches_evals for the shape
+          # assertions), and the Hermes hooks template
+          # (adapters/hermes/hooks-config.yaml.tmpl, a YAML
+          # pre_tool_call snippet for the user's
+          # ~/.hermes/config.yaml — Hermes loads shell hooks
+          # from the profile config.yaml only, so there is no
+          # generated hook file — see
+          # test_hermes_marker_matches_evals for the shape
           # assertions).
         for path, label in (
                 (os.path.join(ROOT, ".claude", "settings.json"),
@@ -614,7 +663,10 @@ class TestSync(unittest.TestCase):
                    "Pi extension file"),
                   (os.path.join(ROOT, "adapters", "adal",
                                 "hooks-settings.json.tmpl"),
-                   "Adal hooks template")):
+                   "Adal hooks template"),
+                  (os.path.join(ROOT, "adapters", "hermes",
+                                "hooks-config.yaml.tmpl"),
+                   "Hermes hooks template")):
             with self.subTest(wiring=label):
                 self.assertTrue(os.path.isfile(path),
                                 "%s is missing (%s)" % (label, path))
@@ -652,11 +704,15 @@ class TestSync(unittest.TestCase):
                 # custom-command dir, no rules dir and no project
                 # settings file are documented for AdaL), so it
                 # counts in the skills check only.
+                # .hermes has skills only (no agent file dir, no
+                # custom-command dir, no rules dir and no project
+                # settings file are documented for Hermes), so it
+                # counts in the skills check only.
                 if subdir == "skills":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
                                      ".zed", ".github", ".qwen", ".trae",
                                      ".kiro", ".codebuddy", ".grok", ".pi",
-                                     ".adal")
+                                     ".adal", ".hermes")
                 elif subdir == "agents":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
                                      ".github", ".qwen", ".trae", ".kiro",
@@ -781,15 +837,15 @@ class TestSync(unittest.TestCase):
         # agents are <name>.agent.md, its commands are prompt
         # files and its rules are targeted instructions.
         bad = []
-        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro", ".codebuddy", ".grok", ".adal", "skills"):
+        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro", ".codebuddy", ".grok", ".adal", ".hermes", "skills"):
             if view == ".github":
                 shapes = (("skills", list_skill_names(), "SKILL.md"),
                           ("agents", list_agent_names(), ".agent.md"),
                           ("prompts", list_command_names(), ".prompt.md"),
                           ("instructions", list_rule_names(),
                            ".instructions.md"))
-            elif view in (".zed", ".adal", "skills"):
-                # .zed, .adal and OpenClaw's skills/ are
+            elif view in (".zed", ".adal", ".hermes", "skills"):
+                # .zed, .adal, .hermes and OpenClaw's skills/ are
                 # skills-only views.
                 shapes = (("skills", list_skill_names(), "SKILL.md"),)
             else:
@@ -2400,6 +2456,225 @@ class TestSync(unittest.TestCase):
                         "core/commands/%s.md names skill:%s, which "
                         "has no dir in .adal/skills/ — the Adal loop "
                         "cannot run it" % (name, ref))
+                    self.assertIn(
+                        ref, core_skills,
+                        "core/commands/%s.md names skill:%s, which "
+                        "has no dir in core/skills/" % (name, ref))
+
+    def test_hermes_marker_matches_evals(self):
+        # Hermes carries the same marker as the other views
+        # (with_yaml_comment_marker). The marker is the only thing
+        # that distinguishes a generated Hermes file from a
+        # hand-written one, and evals compares the same expected
+        # string: if they drift, a generated file looks hand-edited
+        # (or vice versa) and the parity table lies. The marker
+        # string is defined ONCE in scripts/sync_markers.py; the
+        # evals module keeps its own expected value, and this test
+        # pins them together — and then checks the view carries it.
+        # Hermes's own docs describe the shape the test pins:
+        # SKILL.md carries `---` frontmatter with name: +
+        # description: (skills doc: hermes-agent.nousresearch.com/
+        # docs/user-guide/features/skills, "SKILL.md Format" —
+        # name: + description: are the only two required fields),
+        # and the loader's validator requires `---` as the first
+        # bytes (tools/skill_manager_tool.py::_validate_frontmatter),
+        # so the test pins the `---` + marker shape (line 2). The
+        # view is FLAT (.hermes/skills/<name>/SKILL.md) — the
+        # skills doc's "Project-Local Skills" lists the project
+        # dirs with NO required category level (skills are
+        # addressed by relative path; a category folder is
+        # optional nesting) and the core skills carry no category
+        # field, so none is invented. Description ceiling is 1024
+        # chars (the ≤60-char rule is the house authoring
+        # standard, NOT the loader cap — the /learn section calls
+        # it "the house authoring standards"); the longest core
+        # description was measured at 227 chars during landing
+        # (pentest-run), 0 of 316 over 1024, and the largest core
+        # skill file at 60,379 bytes (studio-help), 0 of 316 over
+        # the 100,000-char SKILL.md cap — so no cap is asserted
+        # here beyond the parse. Hermes has no agent, command or
+        # rule file surface — only skills — so the test pins
+        # skills only, and then pins what the view must NOT
+        # carry: no HERMES.md (it reads AGENTS.md natively, at
+        # session start), no .hermes.md (it would OUTRANK
+        # AGENTS.md and shadow the constitution — never generate
+        # one), no .hermes/agents/ (no project agent-file dir is
+        # documented — subagents are anonymous delegate_task
+        # children routed by ONE global delegation.model), no
+        # .hermes/commands/ (no custom slash-command dir is
+        # documented — custom slash commands come from plugins;
+        # every installed skill IS a slash command), no
+        # .hermes/rules/ (Hermes has no native rules mechanism —
+        # AGENTS.md is read at session start), no
+        # .hermes/settings.json and no .hermes/config.yaml (no
+        # project settings file — settings live in the user's
+        # ~/.hermes/config.yaml). The tier table must map three
+        # tiers to three DISTINCT provider/model slugs — Hermes
+        # refs are `provider/model` with a slash — and the test
+        # pins the exact values from the official run-with-Nous-
+        # Portal guide §5 (checked 2026-12-02). There is no agent
+        # file to write a model: line into, so whether a
+        # per-agent model can be pinned is UNVERIFIED — the test
+        # pins the TABLE, not a binding claim. The hook template
+        # is a YAML pre_tool_call snippet for the user's
+        # ~/.hermes/config.yaml (Hermes loads shell hooks from
+        # the profile config.yaml only), wiring the translator on
+        # write_file|patch with timeout 30 and NO fail_closed
+        # (deliberately not set — the studio's translators are
+        # fail-open by design); the repo is stdlib-only (no
+        # PyYAML anywhere in scripts/ or studio-tests/), so the
+        # template is checked by structure, not by a YAML parse.
+        # And the loop runs without a commands dir: every skill:
+        # ref in every core command's Chain table must resolve
+        # to a dir in .hermes/skills/ (command names do NOT
+        # match skill names 1:1 — measured 94 of 110 differ
+        # with the repo's own helpers, 2026-12-02 — so the test
+        # pins the chain refs, not a name match, and the
+        # measured 94).
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import eval_matrix
+        import sync_harnesses
+        core_text = read_text(os.path.join(
+            ROOT, "core", "skills", "start", "SKILL.md"))
+        with self.subTest(check="marker_matches_evals"):
+            self.assertEqual(
+                eval_matrix.yaml_marker_expected(core_text),
+                sync_harnesses.with_yaml_comment_marker(core_text),
+                "eval_matrix.yaml_marker_expected disagrees with "
+                "sync_harnesses.with_yaml_comment_marker for Hermes")
+        for name in list_skill_names():
+            with self.subTest(kind="skill", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".hermes", "skills", name, "SKILL.md"))
+                match = HERMES_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".hermes/skills/%s/SKILL.md does not "
+                    "parse as a Hermes skill" % name)
+                front = match.group(1)
+                self.assertIn("name: %s" % name, front,
+                              "Hermes skill %s is missing name:" % name)
+                self.assertIn("description:", front,
+                              "Hermes skill %s is missing "
+                              "description:" % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    "Hermes skill %s does not carry the marker "
+                    "on line 2" % name)
+        with self.subTest(check="tier_models"):
+            models = {}
+            for line in read_text(os.path.join(
+                    ROOT, "adapters", "hermes", "models.yaml")).split(
+                    "\n"):
+                line = line.strip()
+                if not line or line.startswith("#") or ":" not in line:
+                    continue
+                key, value = line.split(":", 1)
+                models[key.strip()] = value.strip().strip('"').strip("'")
+            by_tier = {k: v for k, v in models.items()
+                       if k in ("strong", "default", "fast")}
+            self.assertEqual(len(by_tier), 3,
+                             "adapters/hermes/models.yaml must map 3 "
+                             "tiers to 3 models, got %r" % by_tier)
+            self.assertEqual(len(set(by_tier.values())), 3,
+                             "adapters/hermes/models.yaml tiers are "
+                             "not distinct: %r" % by_tier)
+            for tier, model in sorted(by_tier.items()):
+                self.assertIn(
+                    "/", model,
+                    "adapters/hermes/models.yaml tier %r maps to "
+                    "%r — Hermes refs are provider/model slugs, "
+                    "not provider-model" % (tier, model))
+            self.assertEqual(
+                by_tier,
+                {"strong": "anthropic/claude-opus-4.6",
+                 "default": "anthropic/claude-sonnet-4.6",
+                 "fast": "deepseek/deepseek-v3.2"},
+                "adapters/hermes/models.yaml tiers are %r, not the "
+                "run-with-Nous-Portal guide §5 picks (checked "
+                "2026-12-02)" % by_tier)
+        with self.subTest(check="hook_template"):
+            # YAML by structure (stdlib-only — no PyYAML): the
+            # comment/blank lines stripped, the remaining lines
+            # must be exactly the five-line hooks block.
+            structural = [
+                line for line in read_text(os.path.join(
+                    ROOT, "adapters", "hermes",
+                    "hooks-config.yaml.tmpl")).splitlines()
+                if line.strip()
+                and not line.strip().startswith("#")]
+            self.assertEqual(
+                structural,
+                ["hooks:",
+                 "  pre_tool_call:",
+                 '    - matcher: "write_file|patch"',
+                 '      command: "python3 '
+                 "scripts/hermes_hook_translate.py\"",
+                 "      timeout: 30"],
+                "adapters/hermes/hooks-config.yaml.tmpl is not the "
+                "expected five-line hooks block: %r" % (structural,))
+            self.assertFalse(
+                any(line.strip().startswith("fail_closed")
+                    for line in structural),
+                "adapters/hermes/hooks-config.yaml.tmpl sets "
+                "fail_closed — the studio's translators are "
+                "fail-open by design")
+        with self.subTest(check="no_file_surface_beyond_skills"):
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, "HERMES.md")),
+                "HERMES.md exists but Hermes reads AGENTS.md "
+                "natively — generating one would drift from the "
+                "constitution")
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, ".hermes.md")),
+                ".hermes.md exists but it outranks AGENTS.md and "
+                "would shadow the constitution — never generate one")
+            for surface, why in (
+                    (".hermes/agents",
+                     "no project agent-file dir is documented for "
+                     "Hermes — subagents are anonymous "
+                     "delegate_task children"),
+                    (".hermes/commands",
+                     "no custom slash-command dir is documented "
+                     "for Hermes — custom slash commands come "
+                     "from plugins"),
+                    (".hermes/rules",
+                     "Hermes has no native rules dir — AGENTS.md "
+                     "is read at session start"),
+                    (".hermes/settings.json",
+                     "there is no project settings file for "
+                     "Hermes — settings live in "
+                     "~/.hermes/config.yaml"),
+                    (".hermes/config.yaml",
+                     "there is no project settings file for "
+                     "Hermes — settings live in "
+                     "~/.hermes/config.yaml")):
+                self.assertFalse(
+                    os.path.exists(os.path.join(ROOT, surface)),
+                    "%s exists but %s" % (surface, why))
+        with self.subTest(check="commands_run_through_skills"):
+            # Every skill: ref in every core command's Chain table
+            # must resolve to a dir in .hermes/skills/ — the loop
+            # runs by following the chain, not by matching command
+            # names to skill names (94 of 110 command names are
+            # not skill dir names, measured 2026-12-02).
+            skill_dirs = {d for d in os.listdir(
+                os.path.join(ROOT, ".hermes", "skills"))}
+            core_skills = {d for d in os.listdir(
+                os.path.join(ROOT, "core", "skills"))}
+            for name in list_command_names():
+                text = read_text(os.path.join(
+                    ROOT, "core", "commands", name + ".md"))
+                refs = re.findall(r"skill:([a-z0-9-]+)", text)
+                self.assertTrue(
+                    refs,
+                    "core/commands/%s.md names no skill: — every "
+                    "command is a chain of skill steps" % name)
+                for ref in refs:
+                    self.assertIn(
+                        ref, skill_dirs,
+                        "core/commands/%s.md names skill:%s, which "
+                        "has no dir in .hermes/skills/ — the Hermes "
+                        "loop cannot run it" % (name, ref))
                     self.assertIn(
                         ref, core_skills,
                         "core/commands/%s.md names skill:%s, which "

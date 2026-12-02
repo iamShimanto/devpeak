@@ -170,6 +170,36 @@ Reads:
                               hook in ~/.adal/settings.json
                               (merged by the user by hand — sync
                               writes NO hook file for Adal)
+  adapters/hermes/models.yaml
+                              Hermes model names by tier (checked
+                              2026-12-02 from Hermes's own
+                              run-with-Nous-Portal guide
+                              hermes-agent.nousresearch.com/docs/
+                              guides/run-hermes-with-nous-portal
+                              §5 — refs are provider/model slugs
+                              with a slash: strong
+                              anthropic/claude-opus-4.6, default
+                              anthropic/claude-sonnet-4.6, fast
+                              deepseek/deepseek-v3.2, see the file)
+  adapters/hermes/adapter.yaml
+                              Hermes adapter notes (docs links, no
+                              agent file dir, no custom-command
+                              dir, no rules dir and no project
+                              settings file are documented —
+                              skills only in .hermes/skills/;
+                              AGENTS.md read at session start;
+                              hook = a pre_tool_call entry in the
+                              USER's ~/.hermes/config.yaml
+                              (template adapters/hermes/
+                              hooks-config.yaml.tmpl, merged by
+                              hand, NOT generated); model: binding
+                              UNVERIFIED — no agent-file surface
+                              is documented at all, see the file)
+  adapters/hermes/hooks-config.yaml.tmpl
+                              template for the Hermes pre_tool_call
+                              hook in ~/.hermes/config.yaml
+                              (merged by the user by hand — sync
+                              writes NO hook file for Hermes)
 
 Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   .claude/skills/<name>/SKILL.md
@@ -575,11 +605,62 @@ Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   loads hooks from ~/.adal/settings.json only, so the hook
   ships as adapters/adal/hooks-settings.json.tmpl, merged
   by hand. No ADAL.md — Adal reads AGENTS.md natively.)
+  .hermes/skills/<name>/SKILL.md
+                              same marker rule as .gemini/, .qoder/,
+                              .kimi-code/, .zed/, .qwen/, .trae/,
+                              .kiro/, .codebuddy/, .grok/, .pi/ and
+                              .adal/ — Hermes skills are SKILL.md
+                              files starting with `---`
+                              frontmatter carrying name: +
+                              description: (skills doc:
+                              hermes-agent.nousresearch.com/docs/
+                              user-guide/features/skills, "SKILL.md
+                              Format"), and the loader's validator
+                              requires `---` as the first bytes,
+                              so the shared .agents/ copy (leading
+                              HTML comment) would fail the
+                              frontmatter parse and be silently
+                              undiscovered. The .hermes copy
+                              carries the same YAML-comment marker.
+                              The view is FLAT
+                              (.hermes/skills/<name>/SKILL.md) —
+                              the skills doc's "Project-Local
+                              Skills" lists the project dirs with
+                              NO required category level (skills
+                              are addressed by relative path; a
+                              category folder is optional nesting)
+                              and the core skills carry no
+                              category field, so none is invented.
+                              OPEN ITEM: project skills need one
+                              `hermes skills trust` in the repo
+                              before they load (see
+                              adapters/hermes/adapter.yaml).
+  (no .hermes/agents/ — no project agent-file dir is
+  documented for Hermes; subagents are ANONYMOUS
+  delegate_task children routed by ONE global setting,
+  `delegation.provider` / `delegation.model` in
+  ~/.hermes/config.yaml, so sync writes no agent files
+  and no model: line anywhere (model: binding
+  UNVERIFIED — there is no file to bind in). No
+  .hermes/commands/ — no custom slash-command dir is
+  documented (custom slash commands come from plugins);
+  every installed skill IS a slash command, and the loop
+  runs by following the chain in AGENTS.md. No
+  .hermes/rules/ — Hermes has no native rules mechanism;
+  AGENTS.md at the workspace root is read at session
+  start. No .hermes/settings.json — all settings live in
+  the user's ~/.hermes/config.yaml. No hook file —
+  Hermes loads shell hooks from the `hooks:` block in
+  ~/.hermes/config.yaml only, so the hook ships as
+  adapters/hermes/hooks-config.yaml.tmpl, merged by hand.
+  No HERMES.md — Hermes reads AGENTS.md natively, and a
+  `.hermes.md` would OUTRANK it and shadow the
+  constitution, so one is never generated.)
   AGENTS.md                    shared constitution; also the Qoder,
                               Kimi, Zed, VS Code / Copilot, Qwen Code,
                               Trae, Kiro, CodeBuddy, Grok, OpenClaw,
-                              Pi and Adal main file (all twelve read
-                              it natively)
+                              Pi, Adal and Hermes main file (all
+                              thirteen read it natively)
   core/commands/INDEX.md       grouped index of all commands, from core/
   docs/COMMANDS.md             one-page quick reference: all commands, one line each
   AGENTS.md                    shared constitution, rosters from core
@@ -696,6 +777,7 @@ from sync_views_wave3 import (
     view_codebuddy_settings,
     view_grok,
     view_grok_hooks,
+    view_hermes,
     view_openclaw,
     view_pi,
     view_pi_settings,
@@ -755,6 +837,7 @@ __all__ = [
     "view_gemini_settings",
     "view_grok",
     "view_grok_hooks",
+    "view_hermes",
     "view_kimi",
     "view_kiro",
     "view_kiro_hooks",
@@ -828,12 +911,13 @@ def main():
     pi_models = view_pi(agents, skills, rules, commands)
     view_pi_settings(pi_models)
     view_adal(agents, skills, rules, commands)
+    view_hermes(agents, skills, rules, commands)
     view_root_files(agents, skills, rules, commands, core_empty)
 
     print("sync: done — %d agents, %d skills, %d rules, %d commands "
           "from core/ into .claude/, .agents/, .codex-plugin/, .gemini/, "
           ".qoder/, .kimi-code/, .zed/, .github/, .qwen/, .trae/, .kiro/, "
-          ".codebuddy/, .grok/, .pi/, .adal/ and skills/ (OpenClaw)"
+          ".codebuddy/, .grok/, .pi/, .adal/, .hermes/ and skills/ (OpenClaw)"
           % (len(agents), len(skills), len(rules), len(commands)))
     return 0
 

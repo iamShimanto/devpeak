@@ -1,0 +1,441 @@
+# Hermes adapter (Wave 3, sixth harness).
+#
+# Hermes Agent is Nous Research's open-source AI agent
+# framework: the `hermes` CLI (plus TUI, desktop app and
+# messaging gateway), MIT-licensed, site
+# hermes-agent.nousresearch.com, docs
+# hermes-agent.nousresearch.com/docs/, repo
+# github.com/NousResearch/hermes-agent. Install with the
+# POSIX source installer from the Hermes site (Linux /
+# macOS / WSL2 shell installer; Windows PowerShell
+# installer; Desktop packages for macOS / Windows /
+# Linux AppImage; Docker image
+# nousresearch/hermes-agent:stable; Termux APT on
+# aarch64 Android). The installer clones the source to
+# ~/.hermes/hermes-agent/, puts the launcher at
+# ~/.local/bin/hermes, and lands on the latest stable
+# release — v0.23.5 (27 Nov 2026), checked 2026-12-02.
+# First run is `hermes setup --portal` (one Nous Portal
+# OAuth covers a model plus all four Tool Gateway tools)
+# or provider API keys in ~/.hermes/.env. It runs
+# interactively (`hermes`), headless (`hermes chat -q
+# "prompt"` / --query, -m/--model, --provider,
+# --toolsets, -s/--skills; `hermes -z <prompt>` is the
+# scripted one-shot), and as a legacy single-query runner
+# (`hermes-agent --query ...`). The docs cited below are
+# the official docs pages (hermes-agent.nousresearch.com/
+# docs/), all checked 2026-12-02.
+# Sources: docs/ (Install), /getting-started/installation,
+# /user-guide/features/skills, /user-guide/configuration,
+# /user-guide/features/context-files,
+# /user-guide/features/hooks, /developer-guide/
+# observer-hooks, /user-guide/features/plugins,
+# /developer-guide/plugins, /user-guide/bot-mode,
+# /guides/run-hermes-with-nous-portal, /integrations/
+# nous-portal, /user-guide/features/fallback-providers,
+# /reference/cli-commands, /user-guide/cli;
+# github.com/NousResearch/hermes-agent (repo, releases).
+#
+# NAME — read this before assuming which "Hermes" this is.
+# The name is shared and three different things carry it:
+# (1) THIS harness — Nous Research's Hermes Agent, the
+# agent framework above (docs hermes-agent.nousresearch.com,
+# `hermes` CLI, repo NousResearch/hermes-agent). (2)
+# Hermes-4 — Nous Research's own model family
+# (Hermes-4-70B, Hermes-4-405B), served through the Nous
+# Portal — the SAME org's chat/reasoning models, but the
+# official docs warn they are NOT recommended for use
+# inside Hermes Agent ("chat/reasoning models, not
+# tool-call-tuned ... for agent work, pick a frontier
+# agentic model") — so no tier below maps to a Hermes-4
+# model, and a Hermes model must never be assumed to be
+# the harness's model. (3) Meta's Hermes — the JavaScript
+# engine for React Native — unrelated, no agent, no CLI.
+# The Wave 3 plan names "Hermes" last in the harness
+# sequence, and the matching terminal agent is (1) Nous
+# Research's Hermes Agent, so this adapter targets (1).
+# (hermesagent.org.cn is a CN mirror of the same docs;
+# hermes-agent.ai / hermesagents.net are third-party blogs
+# about the same agent — cited only where they quote the
+# official docs, never as the source of a claim.)
+harness: hermes
+display_name: Hermes
+home_page: https://hermes-agent.nousresearch.com
+docs:
+  overview: https://hermes-agent.nousresearch.com/docs/
+  skills: https://hermes-agent.nousresearch.com/docs/user-guide/features/skills
+  creating-skills: https://hermes-agent.nousresearch.com/docs/developer-guide/creating-skills
+  configuration: https://hermes-agent.nousresearch.com/docs/user-guide/configuration
+  context-files: https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files
+  hooks: https://hermes-agent.nousresearch.com/docs/user-guide/features/hooks
+  observer-hooks: https://hermes-agent.nousresearch.com/docs/developer-guide/observer-hooks
+  plugins: https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins
+  build-plugin: https://hermes-agent.nousresearch.com/docs/developer-guide/plugins
+  bot-mode: https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode
+  install: https://hermes-agent.nousresearch.com/docs/getting-started/installation
+  portal-guide: https://hermes-agent.nousresearch.com/docs/guides/run-hermes-with-nous-portal
+  portal: https://hermes-agent.nousresearch.com/docs/integrations/nous-portal
+  fallback: https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers
+  cli-commands: https://hermes-agent.nousresearch.com/docs/reference/cli-commands
+  cli: https://hermes-agent.nousresearch.com/docs/user-guide/cli
+  source: https://github.com/NousResearch/hermes-agent
+dirs:
+  # Skills: .hermes/skills/<category>/<name>/SKILL.md,
+  # frontmatter name: + description: + version: (+
+  # author: + license: + platforms: + metadata.hermes:
+  # tags/category/requires_toolsets/fallback_for_toolsets
+  # — the skills doc's SKILL.md format (docs .../features/
+  # skills, "SKILL.md Format") and the creating-skills
+  # doc's directory structure (bundled skills live in
+  # skills/<category>/<name>/SKILL.md; official optional
+  # skills the same shape in optional-skills/). The
+  # frontmatter MUST start with `---` as the first bytes
+  # (validator: tools/skill_manager_tool.py::
+  # _validate_frontmatter — "Starts with `---` as the
+  # first bytes (no leading blank line)", closes with
+  # `\n---\n`, parses as a YAML mapping, `name` +
+  # `description` present, non-empty body). The shared
+  # .agents/ copies carry the HTML generated header, so
+  # Hermes's validator would reject every one of the 316
+  # — the .hermes copies carry the marker as a YAML
+  # comment inside the frontmatter, exactly the Gemini /
+  # Qoder / Kimi / Zed / Qwen / Trae / Kiro / CodeBuddy /
+  # Grok / Pi / Adal shape. Project-local skills are a
+  # DOCUMENTED surface, not a guess: the skills doc's
+  # "Project-Local Skills" — "Repos can carry their own
+  # skills, active only for sessions started inside that
+  # project ... <project-root>/.hermes/skills/ (Hermes-
+  # native location)" (plus the cross-tool
+  # <project-root>/.agents/skills/, which Hermes does NOT
+  # read from here — it reads its own .hermes path, and
+  # the .agents path is the shared view, not a Hermes
+  # view). Precedence is project > local
+  # (~/.hermes/skills/) > skills.create_dir >
+  # external_dirs, and project skills are tagged
+  # [project] in the index. One gate, recorded not
+  # hidden: project skills do NOT auto-load from an
+  # arbitrary cloned repo — the first run in a repo with
+  # project skills shows "run `hermes skills trust` to
+  # enable them", trust is stored in
+  # skills.trusted_project_dirs in ~/.hermes/config.yaml,
+  # and cron / API / ACP surfaces never auto-trust — so
+  # the view is only live after one `hermes skills trust`
+  # in the repo (INSTALL-HERMES.md step 5). Description
+  # cap: the validator ceiling is 1024 chars (the
+  # skill-authoring standard — the repo hardline of 60
+  # chars is the in-repo authoring standard, NOT the
+  # loader cap); the longest core description was
+  # measured during landing — 227 chars (pentest-run),
+  # 0 of 316 over 1024. Full SKILL.md size cap is
+  # 100,000 chars enforced (MAX_SKILL_CONTENT_CHARS);
+  # the largest core skill file was measured during
+  # landing — 60,379 bytes (studio-help) — 0 of 316 over
+  # the cap. Every installed skill is automatically a
+  # slash command (`/skill-name`, up to 5 chained) — see
+  # dirs.commands below.
+  skills: .hermes/skills
+  # Agents (subagents): NO documented project agent-file
+  # dir — dirs.agents is null. What the docs DO document:
+  # (a) subagents are ANONYMOUS delegation — the
+  # `delegate_task` tool spawns a child with a task, not
+  # a named agent file: "delegate_task has no `role`
+  # parameter" (config doc, Delegation), and the child
+  # route is ONE global setting, `delegation.provider` /
+  # `delegation.model` ("By default, subagents inherit
+  # the parent agent's provider and model. Set
+  # `delegation.provider` and `delegation.model` to route
+  # subagents to a different provider:model pair — e.g.,
+  # use a cheap/fast model for narrowly-scoped subtasks"),
+  # with `delegation.base_url` / `api_key` / `model` as a
+  # direct-endpoint override and plugin strategies
+  # (`model_map`, `profile_routes`) for per-task routes.
+  # There is no `.hermes/agents/` dir, no agent
+  # frontmatter, and no file for sync to write a `model:`
+  # line into — so whether a per-agent `model:` binds is
+  # UNVERIFIED (nothing to verify a binding against; the
+  # Grok lesson: never write "does NOT bind" when the
+  # docs are silent), and the tier resolution lives only
+  # in adapters/hermes/models.yaml for `model.default`
+  # (session) and `delegation.model` (subagents). (b)
+  # Bots ARE the named-agent surface — Bot Mode: "A Bot
+  # is a Hermes profile — isolated config, memory,
+  # skills, credentials, and chat history under
+  # ~/.hermes/profiles/<name>/", created in the Desktop
+  # New Agent dialog (name, title, description; Advanced
+  # opens the "Model & provider pin — give the Bot its
+  # own model. Any provider/model pair Hermes knows
+  # about works, and different Bots can run on different
+  # models side by side"). A per-bot model pin IS
+  # therefore documented and real — but it lives in a
+  # USER profile dir created through the Desktop/CLI,
+  # not in a project file sync can generate, so sync
+  # writes no bot profiles and the 123 core agents are
+  # NOT lost: the loop reaches them through the skills +
+  # the chain in AGENTS.md (every command's Chain table
+  # names the agent + skill steps), and the main agent
+  # delegates to its anonymous subagents as it sees fit.
+  # If a later docs version (or a real-CLI probe) reveals
+  # a project agent file, add the dir then — do not
+  # invent one now.
+  agents: null
+  # Rules: NO rules dir — dirs.rules is null. Hermes has
+  # NO native rules mechanism (no per-rule file dir is
+  # documented anywhere in the official docs — three
+  # searches of hermes-agent.nousresearch.com on
+  # 2026-12-02 found no rules dir; the context-files doc
+  # lists only project context files). What it DOES read
+  # is ONE project context file per session, first match
+  # wins: `.hermes.md` -> `AGENTS.override.md` ->
+  # `AGENTS.md` -> `CLAUDE.md` -> `.cursorrules` (plus
+  # SOUL.md from HERMES_HOME only, always loaded
+  # independently as slot #1). The repo's AGENTS.md IS
+  # the project instructions file — loaded at startup
+  # (git-root chain + progressive subdirectory discovery)
+  # — so the studio's rules reach Hermes only as the
+  # AGENTS.md roster, exactly like OpenClaw, Pi and
+  # Adal. (The full rule text lives in core/rules/ and
+  # the shared .agents/rules/ view, read on demand — a
+  # recorded gap, not a hidden one.) Do NOT generate a
+  # `.hermes.md`: it outranks AGENTS.md and would shadow
+  # the constitution.
+  rules: null
+  # Commands: NO documented project custom-command dir —
+  # dirs.commands is null. The slash-commands reference
+  # lists built-ins only (`/model`, `/new`, `/compact`,
+  # `/resume`, `/plan`, `/learn`, `/reload`, `/yolo`,
+  # `/delegation`, `/bundles`, … — the full list is on
+  # the reference page), and custom slash commands come
+  # from PLUGINS (`ctx.register_command(name, handler,
+  # description)`), not from a project dir. What the docs
+  # DO say: "Every installed skill is automatically
+  # available as a slash command" (`/skill-name`, up to
+  # 5 chained at the start of a message) — so the
+  # commands surface for Hermes IS the skills dir, and
+  # the loop runs by following the chain in AGENTS.md:
+  # every core command is a chain (`agent:<name>` +
+  # `skill:<name>` steps) and every skill a chain names
+  # exists in .hermes/skills/ — command names do NOT
+  # match skill names 1:1 (measured 2026-12-02 with the
+  # repo's own helpers: 94 of the 110 command names are
+  # not skill dir names — the corrected number, see the
+  # proof log §7), so the test pins the chain refs, not
+  # a name match.
+  commands: null
+  # Settings: NO project settings file — dirs.settings
+  # is null. All settings live in the USER profile:
+  # ~/.hermes/config.yaml (model, terminal, TTS,
+  # compression, skills, hooks, delegation, …) + ~/.hermes/
+  # .env (secrets). The session model is `model.provider`
+  # + `model.default` (`hermes config set model.default
+  # anthropic/claude-sonnet-4.6`; `hermes model` opens the
+  # picker; `/model <slug>` switches mid-session), and
+  # subagents take `delegation.provider` /
+  # `delegation.model` (see dirs.agents above). There is
+  # no `.hermes/settings.json` or `.hermes/config.yaml`
+  # to generate; the tier mapping in
+  # adapters/hermes/models.yaml is what `model.default`
+  # and `delegation.model` are pointed at at build time.
+  settings: null
+  # Hooks: ~/.hermes/config.yaml (USER / profile scope
+  # only) — the Event Hooks doc's Shell Hooks section:
+  # "Declare shell-script hooks in your profile's
+  # `config.yaml` ... `hooks:` block in profile
+  # `config.yaml` pointing at shell scripts", event
+  # `pre_tool_call`, matcher a REGEX over tool names
+  # (used for pre/post_tool_call only), `command`
+  # (required; runs via shlex.split, shell=False),
+  # `timeout` (optional; default 60, capped at 300),
+  # `fail_closed` (optional; default false,
+  # pre_tool_call only — `failClosed` also accepted).
+  # There is NO project hook file to generate, so sync
+  # writes none — the hook ships as
+  # adapters/hermes/hooks-config.yaml.tmpl, a snippet
+  # the user merges into ~/.hermes/config.yaml (the
+  # Kimi/Adal precedent: a user-config template, not a
+  # generated file). First use of each (event, command)
+  # pair prompts for consent, recorded in
+  # ~/.hermes/shell-hooks-allowlist.json (or
+  # `hooks_auto_accept: true` / `--accept-hooks` /
+  # HERMES_ACCEPT_HOOKS=1); verify with `hermes hooks
+  # test pre_tool_call --for-tool write_file` and
+  # `hermes hooks doctor`.
+  hooks: ~/.hermes/config.yaml
+# Hooks: the `hooks:` block in ~/.hermes/config.yaml
+# (user scope only — see dirs.hooks above), event
+# `pre_tool_call`, matcher "write_file|patch" (a regex
+# over tool names — the hooks doc's own worked example
+# uses "terminal|write_file|patch"; `terminal` is NOT in
+# the matcher here: a terminal call carries a shell
+# command, not file content, and the studio's hook
+# checks write/edit content only, like the Grok /
+# CodeBuddy / Kiro matchers). Action: a shell command
+# running scripts/hermes_hook_translate.py (the hook
+# command runs from the session's project directory, so
+# the relative path resolves when the project is the
+# DevPeak repo — see the open item in the adapter notes
+# below: the subprocess cwd is NOT stated in the docs,
+# so if the relative path does not fire, use the
+# absolute path to the checkout and re-prove with
+# `hermes hooks test`), timeout 30 s (the hooks doc
+# default is 60 s; 30 is set explicitly, matching
+# Claude Code, Qoder, Qwen, Kiro, CodeBuddy, Grok and
+# Adal). Input is one JSON event on stdin
+# (hook_event_name, tool_name, tool_input, session_id,
+# cwd, profile, extra — snake_case per the hooks doc's
+# JSON wire protocol; `tool_name` / `tool_input` are
+# null for non-tool events). A pre_tool_call hook
+# decides by exit code AND/OR stdout JSON: exit 2
+# blocks even with no JSON (stderr, first 400 chars,
+# becomes the reason; stdout block JSON wins when
+# present); the translator prints nothing on stdout
+# and lets the exit code do the blocking, exactly like
+# the Grok / CodeBuddy / Kiro / Adal translators.
+# Any other exit, timeout, malformed JSON or launch
+# failure is FAIL-OPEN by Hermes ("malformed JSON,
+# ordinary non-zero exit codes, and timeouts fail open
+# by default") — the studio's translators are fail-open
+# by design, and the translator caps its engine call at
+# 25 s inside the 30 s hook timeout. `fail_closed: true`
+# is deliberately NOT set in the template (Hermes HAS
+# the option, unlike Adal — but the studio's translators
+# are fail-open by design, and setting it would turn a
+# crashed checker into a blocked agent; the user can opt
+# in by adding the one line — see INSTALL-HERMES.md).
+# The translator maps Hermes's write_file / patch onto
+# the studio-check --qoder-hook event and passes the
+# exit code straight through, exactly like the
+# Grok/CodeBuddy/Kiro/Adal translators. `patch` in
+# replace mode carries path + old_string + new_string
+# (optional replace_all, mode: replace — the tool
+# reference); `write_file` carries path + content.
+# A deletion carries no new content, so no secret can
+# be introduced by it — and Hermes has no delete tool
+# in the matcher at all.
+hook_mode: hermes-settings
+hook_wiring: adapters/hermes/hooks-config.yaml.tmpl
+# Hermes reads AGENTS.md natively (one project
+# instructions file per session — first match wins over
+# CLAUDE.md / .cursorrules; see dirs.rules above). No
+# HERMES.md is generated — the repo's AGENTS.md IS the
+# memory file, and generating a second copy would make
+# the two drift (and a `.hermes.md` would OUTRANK
+# AGENTS.md and shadow it — never create one).
+main_file: AGENTS.md
+models_file: adapters/hermes/models.yaml
+install_doc: docs/INSTALL-HERMES.md
+# Notes / open items (recorded, not solved here):
+# - Hermes CLI is NOT installed on the build machine
+#   (checked 2026-12-02: no `hermes` on PATH, no
+#   ~/.hermes/) and installing it needs Sir's go naming
+#   the exact file — the POSIX source installer from the
+#   Hermes site (the shell installer; there is no npm
+#   package and no PyPI route in the official install
+#   guide — do NOT invent one). Sign-in is `hermes setup
+#   --portal` (Nous Portal OAuth) or provider API keys
+#   in ~/.hermes/.env. Golden run BLOCKED on Sir's
+#   install + sign-in; see docs/INSTALL-HERMES.md
+#   "Golden run".
+# - The hook command's subprocess cwd is NOT stated in
+#   the official docs (the hooks doc says the subprocess
+#   runs with the profile's HERMES_HOME, which is env,
+#   not cwd) — the template's relative
+#   `python3 scripts/hermes_hook_translate.py` assumes
+#   the hook runs from the session's project directory
+#   (the Adal precedent). If the real CLI runs hooks
+#   from another cwd, the relative path fails and the
+#   hook fails open (warn, proceed) — SILENTLY never
+#   running. Re-probe with the real CLI (`hermes hooks
+#   test pre_tool_call --for-tool write_file` names the
+#   failure; `hermes hooks doctor` checks exec bit +
+#   allowlist + timing); until then the install doc
+#   carries the absolute-path fallback. The translator
+#   itself resolves the engine from its own location, so
+#   only the hook command path is at stake.
+# - A third-party-model path is NOT the same here as for
+#   other harnesses: Hermes has a documented custom-
+#   endpoint route (`custom_providers` in config.yaml;
+#   `delegation.base_url` / `api_key` / `model` sends
+#   subagents directly to an OpenAI-compatible endpoint;
+#   `hermes proxy` is a local OpenAI-compatible proxy
+#   that attaches OAuth credentials) — so LLMSwitch
+#   COULD serve the CLI through it — but that path is
+#   UNVERIFIED on this machine (no CLI to test it
+#   against), so LLMSwitch serving Hermes is a
+#   candidate, NOT a claim. Do not record it as proved
+#   until a real CLI run answers through it — and even
+#   then it proves harness mechanics, NOT the Hermes
+#   model.
+# - The write/edit tools' tool_input field names ARE
+#   documented for Hermes (unlike Adal): write_file
+#   carries `path` + `content`, patch carries `path` +
+#   `old_string` + `new_string` (+ `mode`, `replace_all`)
+#   — the hooks doc's auto-format example reads
+#   `.tool_input.path`, and the tool references list
+#   `write_file(path, content)` / `patch(mode, path,
+#   old_string?, new_string?)`. The translator still
+#   accepts the fallbacks (`file_path` / `filePath`, `text`, all six
+#   old/new spellings, the `edits` array — one engine
+#   call per entry, the Pi lesson) because patch also
+#   has multi-file / V4A forms whose exact arg shape is
+#   NOT documented — the live shape is unprobed;
+#   re-probe with the real CLI. The translator checks a
+#   tool only when it carries checkable content, and
+#   allows it otherwise (recorded, not hidden) — the
+#   CodeBuddy precedent.
+# - Whether the skills loader accepts the `---`
+#   frontmatter + YAML-comment marker shape is VERIFIED
+#   as far as the docs go (the validator requires `---`
+#   as the first bytes and a YAML mapping with name: +
+#   description: — a `#` comment line inside the
+#   frontmatter is valid YAML and the file still starts
+#   with `---`), but the LIVE loader is unprobed — the
+#   marker line is the only addition to the doc's own
+#   SKILL.md shape. Re-probe with the real CLI.
+# - No subagent file format is documented (see
+#   dirs.agents above) — if one exists, it lives outside
+#   the official docs; re-probe with the real CLI
+#   (`delegate_task` in-session) before inventing a dir.
+#   The same re-probe note covers a custom slash-command
+#   dir (plugins own slash commands, not project files).
+# - The per-bot model pin (Bot Mode) is documented but
+#   profile-scoped: a bot's model lives in its profile
+#   dir under ~/.hermes/profiles/<name>/, created via
+#   the Desktop New Agent dialog — sync writes no bot
+#   profiles, and no tier is bound per bot here. If Sir
+#   wants named DevPeak bots, that is a profile-creation
+#   step (Desktop/CLI), not a sync view.
+# - The studio-help skill is far over the 5k-word
+#   progressive-disclosure note other harnesses carry
+#   (14,774 tokens, the context-budget exception); the
+#   file itself is 60,379 bytes, under Hermes's 100,000-
+#   char SKILL.md cap — whether Hermes truncates or
+#   loads it whole is unverified here; no Hermes-side
+#   trim is made.
+# - No documented catalog-size cap for skills and no
+#   per-model prices on the models pages (the Portal
+#   pages name no per-model table), so nothing is
+#   trimmed for Hermes and no prices are claimed in
+#   models.yaml.
+# - Hermes reads AGENTS.md at session start (plus
+#   progressive subdirectory discovery) — the rules
+#   roster is therefore in front of it from the first
+#   turn; the full rule text is still a recorded gap
+#   (see dirs.rules).
+# - The hook template is a USER-settings snippet, not a
+#   generated project file: sync writes no hook file,
+#   and the template is only live once the user merges
+#   it into ~/.hermes/config.yaml, approves the
+#   first-use consent prompt (or pre-approves it), and
+#   restarts / re-opens a session. The install doc's
+#   step 6 covers the merge; without it the hook never
+#   runs, silently. The project-skills trust step
+#   (`hermes skills trust`) is the same kind of gate:
+#   without it the skills never load, silently.
+# - Project skills are scanned before they enter the
+#   index (scan-time quarantine: a skill whose scan
+#   verdict is "dangerous" is quarantined and refuses to
+#   load by name). The generated skill copies carry only
+#   the studio's own vetted content, but a quarantine
+#   hit on any of the 316 would show up at load time —
+#   re-probe with the real CLI after `hermes skills
+#   trust`.

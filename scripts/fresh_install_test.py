@@ -539,6 +539,82 @@ HARNESSES = (
         "hook_mode": "adal-settings",
         "hook_wiring": "hooks-settings.json.tmpl",
     },
+    {
+        "name": "Hermes",
+        "copies": [(".hermes", ".hermes"), ("AGENTS.md", "AGENTS.md"),
+                   ("adapters/hermes/hooks-config.yaml.tmpl",
+                    "hooks-config.yaml.tmpl")],
+        "counts": [(".hermes/skills", "SKILL.md")],
+        # Hermes loads shell hooks from the `hooks:` block in
+        # ~/.hermes/config.yaml ONLY (user / profile scope —
+        # there is no project hook file; hooks doc:
+        # hermes-agent.nousresearch.com/docs/user-guide/
+        # features/hooks, "Shell Hooks"), so there is NO
+        # generated hook file in the view: the hook ships as
+        # the adapters/hermes/hooks-config.yaml.tmpl snippet,
+        # which the user merges into ~/.hermes/config.yaml and
+        # which the install copies to the project as
+        # hooks-config.yaml.tmpl (hook_mode hermes-settings).
+        # The pre_tool_call hook matches write_file|patch (a
+        # regex over tool names — the hooks doc's own worked
+        # example uses "terminal|write_file|patch"; `terminal`
+        # is NOT in the matcher here: a terminal call carries
+        # a shell command, not file content, and the studio's
+        # hook checks write/edit content only) and runs
+        # scripts/hermes_hook_translate.py with the event as
+        # JSON on stdin (hook_event_name, tool_name,
+        # tool_input, session_id, cwd, profile, extra —
+        # Hermes's own snake_case wire protocol), passing the
+        # exit code through (2 blocks with the reason on
+        # stderr, 0 allows; any other exit, timeout or launch
+        # failure is fail-open by Hermes). The translator maps
+        # Hermes's write_file / patch onto the hook's
+        # --qoder-hook event: Write content from `content`
+        # with `text` as a fallback, Edit from the {edits:
+        # [{oldText, newText}]} array (one engine call per
+        # entry — the engine verifies each Edit's old text
+        # against the file) plus the flat old/new spellings
+        # under all six forms the translator accepts. The
+        # translator test below proves the wiring this
+        # harness actually uses, fed with Hermes-shaped events
+        # (write_file secret / clean, write_file-text secret,
+        # patch secret under all six spellings, patch via the
+        # edits array incl. a secret in the second entry, a
+        # camelCase-envelope write secret, plus read_file and
+        # terminal, which must allow without invoking the
+        # hook). Hermes reads AGENTS.md natively at session
+        # start (first match wins: .hermes.md ->
+        # AGENTS.override.md -> AGENTS.md -> CLAUDE.md ->
+        # .cursorrules), so there is no HERMES.md to copy —
+        # and a `.hermes.md` must NEVER be generated: it
+        # outranks AGENTS.md and would shadow the
+        # constitution. Hermes has NO documented project
+        # agent-file dir (subagents are anonymous
+        # delegate_task children routed by ONE global
+        # `delegation.provider` / `delegation.model`), NO
+        # custom-command dir (custom slash commands come
+        # from plugins; every installed skill IS a slash
+        # command) and NO rules dir (AGENTS.md is read at
+        # session start), so there are no agents / commands /
+        # rules counts — skills only. The tier resolution
+        # lives in adapters/hermes/models.yaml (strong
+        # anthropic/claude-opus-4.6, default
+        # anthropic/claude-sonnet-4.6, fast
+        # deepseek/deepseek-v3.2 — the run-with-Nous-Portal
+        # guide's explicit /model picks, checked 2026-12-02;
+        # the Opus 4.7 slug is inferred, not quoted, and the
+        # DeepSeek v4-pro alternative is recorded in the file
+        # — re-probe with the real CLI before switching a
+        # tier). The hook template is a user-settings
+        # snippet, NOT a generated project file: sync writes
+        # no hook file, and the template is only live once
+        # merged into ~/.hermes/config.yaml, the first-use
+        # consent is approved, and the session is restarted.
+        # Project skills need one `hermes skills trust` in
+        # the repo before they load — same kind of gate.
+        "hook_mode": "hermes-settings",
+        "hook_wiring": "hooks-config.yaml.tmpl",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -556,6 +632,7 @@ GATE_STEPS = (
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
                     ".kimi-code", ".zed", ".github", ".qwen", ".trae",
                     ".kiro", ".codebuddy", ".grok", ".pi", ".adal",
+                    ".hermes",
                     "skills",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
@@ -660,6 +737,7 @@ def check_harness(clone, project, harness, core):
                 ".grok/skills": core["skills"],
                 ".pi/skills": core["skills"],
                 ".adal/skills": core["skills"],
+                ".hermes/skills": core["skills"],
                 "skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
@@ -2459,6 +2537,222 @@ def check_harness(clone, project, harness, core):
                 # (a reason belongs on stderr, only when blocking);
                 # anything on the merged output is a stray print.
                 failures.append("Adal translator printed output for "
+                                "the allowed %s event" % label)
+
+    elif harness["hook_mode"] == "hermes-settings":
+        # The Hermes hook wiring is a YAML snippet, not a
+        # settings file: the user merges it into
+        # ~/.hermes/config.yaml (Hermes loads shell hooks
+        # from the `hooks:` block in the profile config.yaml
+        # only; hooks doc: hermes-agent.nousresearch.com/
+        # docs/user-guide/features/hooks, "Shell Hooks"). The
+        # repo is stdlib-only (no PyYAML anywhere in
+        # scripts/ or studio-tests/), so the template is
+        # checked by structure, not by a YAML parse: the
+        # comment/blank lines stripped, the remaining lines
+        # must be exactly the five-line hooks block — one
+        # pre_tool_call entry, matcher "write_file|patch",
+        # command python3 scripts/hermes_hook_translate.py,
+        # timeout 30 — and `fail_closed` must be ABSENT
+        # (deliberately not set: Hermes HAS the option, but
+        # the studio's translators are fail-open by design).
+        # The translator test below feeds Hermes-shaped events
+        # (hook_event_name, tool_name, tool_input, session_id,
+        # cwd, profile — Hermes's own snake_case wire
+        # protocol): a write_file carrying a planted secret
+        # must exit 2, a clean write_file exit 0, a
+        # write_file secret in `text` exit 2, a patch secret
+        # exit 2 under all six old/new spellings, a patch via
+        # the edits array with the secret in the second entry
+        # exit 2 (one engine call per entry — the Pi lesson),
+        # a camelCase-envelope write secret exit 2, and
+        # read_file and terminal exit 0 without invoking the
+        # hook (terminal carries a shell command, not file
+        # content, and is not in the matcher).
+        try:
+            with open(wiring, "r", encoding="utf-8") as handle:
+                template_text = handle.read()
+        except OSError as exc:
+            failures.append("hook template %s unreadable: %s"
+                            % (harness["hook_wiring"], exc))
+            template_text = None
+        if template_text is not None:
+            checks["hook_wiring"] = harness["hook_wiring"]
+            structural = [line for line in template_text.splitlines()
+                          if line.strip()
+                          and not line.strip().startswith("#")]
+            if structural != [
+                    "hooks:",
+                    "  pre_tool_call:",
+                    '    - matcher: "write_file|patch"',
+                    '      command: "python3 '
+                    "scripts/hermes_hook_translate.py\"",
+                    "      timeout: 30"]:
+                failures.append("hook template %s is not the expected "
+                                "five-line hooks block (hooks: / "
+                                "pre_tool_call: / matcher "
+                                "write_file|patch / command "
+                                "scripts/hermes_hook_translate.py / "
+                                "timeout 30): %r"
+                                % (harness["hook_wiring"], structural))
+            if any(line.strip().startswith("fail_closed")
+                   for line in structural):
+                failures.append("hook template %s sets fail_closed — "
+                                "the studio's translators are fail-open "
+                                "by design"
+                                % harness["hook_wiring"])
+        for name in ("HERMES.md", ".hermes.md"):
+            if os.path.exists(os.path.join(project, name)):
+                failures.append("%s exists but Hermes reads AGENTS.md "
+                                "natively — %s would drift from the "
+                                "constitution"
+                                % (name, name))
+                if name == ".hermes.md":
+                    failures.append(".hermes.md outranks AGENTS.md and "
+                                    "would shadow it — never generate one")
+        for surface, why in (
+                (".hermes/agents",
+                 "no project agent-file dir is documented for Hermes"),
+                (".hermes/commands",
+                 "no custom slash-command dir is documented for "
+                 "Hermes"),
+                (".hermes/rules",
+                 "Hermes has no native rules dir — AGENTS.md is read "
+                 "at session start"),
+                (".hermes/settings.json",
+                 "there is no project settings file for Hermes — "
+                 "settings live in ~/.hermes/config.yaml"),
+                (".hermes/config.yaml",
+                 "there is no project settings file for Hermes — "
+                 "settings live in ~/.hermes/config.yaml")):
+            if os.path.exists(os.path.join(project, surface)):
+                failures.append("%s exists but %s"
+                                % (surface, why))
+        translator = os.path.join(clone, "scripts",
+                                  "hermes_hook_translate.py")
+        planted = os.path.join(project, "planted-secret.py")
+        # The Edit events apply old -> new to the on-disk file in
+        # memory, so the file must exist with the old content for
+        # the Edit cases to reach the check — both lines, because
+        # the edits-array case edits the second line too.
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write('print("hello devpeak")\n'
+                         'print("goodbye devpeak")\n')
+        secret = ('api_key = "sk-live-%s"\n' % secrets.token_hex(24))
+        old = 'print("hello devpeak")\n'
+        old2 = 'print("goodbye devpeak")\n'
+        # Hermes-shaped events are snake_case (hook_event_name,
+        # tool_name, tool_input, session_id, cwd, profile);
+        # tool names are Hermes's write_file / patch.
+        cases = (
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "write_file",
+              "tool_input": {"path": planted, "content": secret}},
+             2, "write-file-secret"),
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "write_file",
+              "tool_input": {"path": planted,
+                             "content": 'print("hello devpeak")\n'}},
+             0, "write-file-clean"),
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "write_file",
+              "tool_input": {"path": planted, "text": secret}},
+             2, "write-file-text-secret"),
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "patch",
+              "tool_input": {"path": planted, "old_string": old,
+                             "new_string": secret}},
+             2, "patch-old-string"),
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "patch",
+              "tool_input": {"path": planted, "old_str": old,
+                             "new_str": secret}},
+             2, "patch-old-str"),
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "patch",
+              "tool_input": {"path": planted, "old_text": old,
+                             "new_text": secret}},
+             2, "patch-old-text"),
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "patch",
+              "tool_input": {"path": planted, "oldStr": old,
+                             "newStr": secret}},
+             2, "patch-oldStr"),
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "patch",
+              "tool_input": {"path": planted, "oldText": old,
+                             "newText": secret}},
+             2, "patch-oldText"),
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "patch",
+              "tool_input": {"path": planted, "oldString": old,
+                             "newString": secret}},
+             2, "patch-oldString"),
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "patch",
+              "tool_input": {"path": planted,
+                             "edits": [{"oldText": old,
+                                        "newText":
+                                            'print("hello hermes")\n'},
+                                       {"oldText": old2,
+                                        "newText": secret}]}},
+             2, "patch-edits-array-second-secret"),
+            ({"hookEventName": "pre_tool_call",
+              "sessionId": "fresh-install-test",
+              "cwd": project,
+              "toolName": "write_file",
+              "toolInput": {"filePath": planted, "text": secret}},
+             2, "camel-case-write-secret"),
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "read_file",
+              "tool_input": {"path": planted}},
+             0, "read-file"),
+            ({"hook_event_name": "pre_tool_call",
+              "session_id": "fresh-install-test",
+              "cwd": project,
+              "tool_name": "terminal",
+              "tool_input": {"command": "ls"}},
+             0, "terminal"),
+        )
+        for event, want, label in cases:
+            code, _secs, tail = run(
+                ["python3", translator], project,
+                stdin_text=json.dumps(event))
+            checks["hook_hermes_%s" % label] = code
+            if code != want:
+                failures.append("Hermes translator exited %d for the "
+                                "%s event, want %d"
+                                % (code, label, want))
+            if want == 2 and "generic-secret-assignment" not in tail:
+                failures.append("Hermes translator blocked the %s "
+                                "event but did not name the check" % label)
+            if want == 0 and code == 0 and tail.strip():
+                # The translator prints nothing on stdout on allow
+                # (a reason belongs on stderr, only when blocking);
+                # anything on the merged output is a stray print.
+                failures.append("Hermes translator printed output for "
                                 "the allowed %s event" % label)
 
     elif harness["hook_mode"] == "precommit":

@@ -16,7 +16,11 @@ adapters/pi/adapter.yaml), Adal fifth (skills only: no agent
 file dir, no custom-command dir, no rules dir and no project
 settings file are documented for AdaL — see
 adapters/adal/adapter.yaml; the hook lives in the user's
-~/.adal/settings.json, not in a generated file).
+~/.adal/settings.json, not in a generated file), Hermes sixth
+(skills only: no agent file dir, no custom-command dir, no
+rules dir and no project settings file are documented for
+Hermes — see adapters/hermes/adapter.yaml; the hook lives in
+the user's ~/.hermes/config.yaml, not in a generated file).
 
 Stdlib only.
 """
@@ -526,4 +530,121 @@ def view_adal(agents, skills, rules, commands):
                                              "fast")):
         print("sync: WARNING — adapters/adal/models.yaml missing "
               "or tier-incomplete; the .adal/skills view was "
+              "still written (skills carry no model refs).")
+
+
+def view_hermes(agents, skills, rules, commands):
+    # --- skills: Hermes view (.hermes/) ---
+    # Skills only. Same marker rule as .gemini/, .qoder/,
+    # .kimi-code/, .zed/, .qwen/, .trae/, .kiro/, .codebuddy/,
+    # .grok/, .pi/ and .adal/ (see with_yaml_comment_marker):
+    # Hermes skills are SKILL.md files starting with `---`
+    # frontmatter carrying name: + description: (skills doc:
+    # hermes-agent.nousresearch.com/docs/user-guide/features/
+    # skills, "SKILL.md Format" — name: + description: are
+    # the only two required fields), and the loader's
+    # validator (tools/skill_manager_tool.py::
+    # _validate_frontmatter) requires `---` as the first
+    # bytes — so the shared .agents/ copies (leading HTML
+    # comment) would fail the frontmatter parse and the
+    # skills would be silently undiscovered. The skills get
+    # the YAML-comment marker.
+    # FLAT, not category-nested: the skills doc's
+    # "Project-Local Skills" lists the project dirs as
+    # <project-root>/.hermes/skills/ and
+    # <project-root>/.agents/skills/ with NO required
+    # category level — skills are addressed by relative
+    # path inside the skills dir (the duplicate-name
+    # section: `a/one` vs `b/two`, `productivity/xdup`),
+    # and a category folder is OPTIONAL nesting (the
+    # bundled catalog groups by category; the core skills
+    # carry no category field, so none is invented here).
+    # Hermes loads project skills from .hermes/skills/
+    # (Hermes-native, highest precedence: project > local
+    # ~/.hermes/skills/ > skills.create_dir >
+    # external_dirs) — NOT from .agents/skills/ as a
+    # Hermes view (that path is the shared cross-tool view,
+    # which Hermes also scans, but its own copies are
+    # required, not optional). One gate, recorded not
+    # hidden: project skills do NOT auto-load from an
+    # arbitrary cloned repo — the first run shows "run
+    # `hermes skills trust` to enable them", trust is
+    # stored in skills.trusted_project_dirs in
+    # ~/.hermes/config.yaml, and cron / API / ACP never
+    # auto-trust — so the view is only live after one
+    # `hermes skills trust` in the repo (INSTALL-HERMES.md
+    # step 5). Description cap: the validator ceiling is
+    # 1024 chars (the ≤60-char rule is the house
+    # authoring standard, NOT the loader cap — the /learn
+    # section calls it "the house authoring standards");
+    # the longest core description was measured during
+    # landing — 227 chars (pentest-run), 0 of 316 over
+    # 1024. Full SKILL.md size cap is 100,000 chars
+    # enforced (MAX_SKILL_CONTENT_CHARS); the largest
+    # core skill file was measured during landing —
+    # 60,379 bytes (studio-help) — 0 of 316 over the cap.
+    # Every installed skill is automatically a slash
+    # command (`/skill-name`, up to 5 chained).
+    # There is NO agents dir: no project agent-file dir
+    # is documented for Hermes — subagents are ANONYMOUS
+    # `delegate_task` children (no `role` parameter) routed
+    # by ONE global setting, `delegation.provider` /
+    # `delegation.model` in ~/.hermes/config.yaml — so the
+    # `agents` argument is accepted for the common
+    # signature and deliberately unused, and no `model:`
+    # line is written anywhere — whether a per-agent
+    # `model:` binds is UNVERIFIED (there is no file to
+    # bind in), and the tier resolution lives only in
+    # adapters/hermes/models.yaml for `model.default`
+    # (session) and `delegation.model` (subagents). Bots
+    # ARE the named-agent surface, but their model pin
+    # lives in a user profile dir under
+    # ~/.hermes/profiles/<name>/, created via the Desktop
+    # New Agent dialog — sync writes no bot profiles.
+    # There is NO commands dir: no custom slash-command
+    # dir is documented for Hermes (custom slash commands
+    # come from plugins, `ctx.register_command`), so the
+    # `commands` argument is accepted and deliberately
+    # unused — the commands surface IS the skills dir
+    # (every installed skill is a slash command), and the
+    # loop runs by following the chain in AGENTS.md.
+    # There is NO rules dir: Hermes has no native rules
+    # mechanism (no per-rule file dir is documented — the
+    # context-files doc lists only project context files),
+    # so the `rules` argument is accepted and deliberately
+    # unused — the rules reach Hermes only as the
+    # AGENTS.md roster, exactly like OpenClaw, Pi and
+    # Adal. Hermes reads AGENTS.md natively (one project
+    # instructions file per session — first match wins:
+    # .hermes.md -> AGENTS.override.md -> AGENTS.md ->
+    # CLAUDE.md -> .cursorrules), so there is no
+    # HERMES.md — and do NOT generate a `.hermes.md`: it
+    # outranks AGENTS.md and would shadow the
+    # constitution. There is NO settings file: all
+    # settings live in the user profile
+    # (~/.hermes/config.yaml + ~/.hermes/.env), so there
+    # is nothing to generate — and there is NO hook file
+    # either: Hermes loads shell hooks from the `hooks:`
+    # block in ~/.hermes/config.yaml only, so the hook
+    # ships as the adapters/hermes/hooks-config.yaml.tmpl
+    # snippet the user merges into ~/.hermes/config.yaml
+    # and NOT as a generated file.
+    # The models table is loaded only to guard the adapter —
+    # a missing or tier-incomplete models.yaml warns, the
+    # OpenClaw precedent — and nothing is returned: no
+    # settings function consumes the table and no caller
+    # needs it back (the dead-return lesson).
+    for skill in skills:
+        path = os.path.join(ROOT, ".hermes", "skills", skill["name"],
+                            "SKILL.md")
+        write_text(path, with_yaml_comment_marker(skill["text"]))
+    prune_dir(os.path.join(ROOT, ".hermes", "skills"),
+              {s["name"] for s in skills})
+    hermes_models = load_simple_yaml(
+        os.path.join(ADAPTERS, "hermes", "models.yaml"))
+    if not hermes_models or not all(
+            tier in hermes_models for tier in ("strong", "default",
+                                               "fast")):
+        print("sync: WARNING — adapters/hermes/models.yaml missing "
+              "or tier-incomplete; the .hermes/skills view was "
               "still written (skills carry no model refs).")

@@ -1,0 +1,54 @@
+# DevPeak secret-scan shell hook for Hermes Agent — merge into
+# ~/.hermes/config.yaml (see docs/INSTALL-HERMES.md step 6).
+# This file is a FRAGMENT, not a full config.yaml: copy the
+# `hooks:` block below into your profile's config.yaml (do not
+# paste the whole file over your settings). Hermes loads shell
+# hooks from the profile config.yaml only — there is no project
+# hook file (Event Hooks doc: docs/.../user-guide/features/hooks,
+# "Shell Hooks", checked 2026-12-02).
+#
+# One pre_tool_call entry, matcher "write_file|patch" (a regex
+# over tool names — the hooks doc's own worked example uses
+# "terminal|write_file|patch"; `terminal` is NOT in the matcher
+# here: a terminal call carries a shell command, not file
+# content, and the studio's hook checks write/edit content
+# only, like the Grok / CodeBuddy / Kiro matchers). The command
+# runs via shlex.split, shell=False; timeout 30 s (the hooks doc
+# default is 60 s, capped at 300; 30 is set explicitly, matching
+# Claude Code, Qoder, Qwen, Kiro, CodeBuddy, Grok and Adal).
+# The hook command runs from the session's project directory, so
+# the relative path resolves when the project is the DevPeak repo
+# — if it does not fire, use the absolute path to your checkout
+# and re-prove with `hermes hooks test pre_tool_call
+# --for-tool write_file` (see INSTALL-HERMES.md — the hook
+# subprocess cwd is NOT stated in the docs, recorded in
+# adapters/hermes/adapter.yaml).
+#
+# The translator (scripts/hermes_hook_translate.py) reads one
+# JSON event on stdin (hook_event_name, tool_name, tool_input,
+# session_id, cwd, profile, extra — snake_case per the hooks
+# doc's JSON wire protocol) and passes the studio-check exit
+# code straight through: exit 2 blocks the write/edit (stderr
+# becomes the reason), exit 0 allows it, stdout stays silent.
+# Any other exit, timeout, malformed JSON or launch failure is
+# FAIL-OPEN by Hermes — the studio's translators are fail-open
+# by design, and the translator caps its engine call at 25 s
+# inside the 30 s hook timeout.
+#
+# `fail_closed: true` is deliberately NOT set here: Hermes HAS
+# the option (pre_tool_call only — it turns a crashed / timed-out
+# hook into a block), but the studio's translators are fail-open
+# by design, and setting it would turn a crashed checker into a
+# blocked agent. Opt in by adding `fail_closed: true` under the
+# entry if you want that policy.
+#
+# First use of this (event, command) pair prompts for consent,
+# recorded in ~/.hermes/shell-hooks-allowlist.json (or pre-approve
+# with `hooks_auto_accept: true`, `--accept-hooks`, or
+# HERMES_ACCEPT_HOOKS=1). Without the merge + consent the hook
+# never runs, silently. Restart / re-open a session after merging.
+hooks:
+  pre_tool_call:
+    - matcher: "write_file|patch"
+      command: "python3 scripts/hermes_hook_translate.py"
+      timeout: 30

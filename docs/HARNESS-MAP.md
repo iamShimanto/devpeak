@@ -30,6 +30,7 @@ generated views live in — one row per harness, one folder per view.
 | OpenClaw (Wave 3, third) | `skills/` | — (agents are config roster entries, not files) | `AGENTS.md` (read natively) | anthropic/claude-opus-5-5 / anthropic/claude-sonnet-5-5 / anthropic/claude-haiku-5-5 | git pre-commit check (no tool-call hook mechanism) |
 | Pi (Wave 3, fourth) | `.pi/skills/` | `.pi/agents/` | `AGENTS.md` (read natively) | anthropic/claude-opus-5.5 / anthropic/claude-sonnet-5.5 / anthropic/claude-haiku-5.5 | `.pi/extensions/devpeak-secret-scan.ts`, `tool_call` write/edit |
 | Adal (Wave 3, fifth) | `.adal/skills/` | — (no project agent-file dir is documented — subagents are built-in delegation, configured with `/subagent`) | `AGENTS.md` (read natively, every turn) | anthropic-claude-opus-5-5 / anthropic-claude-sonnet-5-5 / openai-gpt-6-luna | PreToolUse entry in the user's `~/.adal/settings.json` (template `adapters/adal/hooks-settings.json.tmpl`, merged by hand), `create_file` / `replace_by_string` / `rewrite_file` / `edit_file` |
+| Hermes (Wave 3, sixth) | `.hermes/skills/` | — (no project agent-file dir is documented — subagents are anonymous `delegate_task` children, routed by one global `delegation.model`) | `AGENTS.md` (read natively, at session start) | anthropic/claude-opus-4.6 / anthropic/claude-sonnet-4.6 / deepseek/deepseek-v3.2 | `pre_tool_call` entry in the user's `~/.hermes/config.yaml` (template `adapters/hermes/hooks-config.yaml.tmpl`, merged by hand), `write_file` / `patch` |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -66,6 +67,7 @@ generated views live in — one row per harness, one folder per view.
 | `adapters/openclaw/` | `skills/` mapping (top-level workspace skill root, highest precedence), OpenClaw model names (Anthropic `provider/model` refs — strong `anthropic/claude-opus-5-5`, default `anthropic/claude-sonnet-5-5`, fast `anthropic/claude-haiku-5-5`; per-agent `model:` binding VERIFIED at config level) (no agents/commands/rules/settings/hook file — OpenClaw has none of those surfaces; skills ARE the slash commands, the hook runs as a git pre-commit check; no `.openclaw/` dir, no `OPENCLAW.md` — OpenClaw reads `AGENTS.md` natively) |
 | `adapters/pi/` | `.pi/` mapping, Pi model names (Anthropic `provider/modelId` refs — strong `anthropic/claude-opus-5.5`, default `anthropic/claude-sonnet-5.5`, fast `anthropic/claude-haiku-5.5`; per-agent `model:` binding VERIFIED from the shipped subagent example's source), prompt-template generation (commands are `.pi/prompts/*.md`), `settings.json` generation (defaultModel + defaultProvider, no hook entry — the extension is auto-discovered), `devpeak-secret-scan.ts.tmpl` (the `tool_call` extension, copied verbatim) (no rules dir — Pi has no native rules mechanism, rules reach it only as the `AGENTS.md` roster; no main-file template — Pi reads `AGENTS.md` natively; the subagent view is only live when the subagent example extension is installed and the dispatch passes `agentScope` "project" / "both") |
 | `adapters/adal/` | `.adal/` mapping, Adal model names (AdaL `provider-model` slugs with a hyphen, NOT `provider/model` — strong `anthropic-claude-opus-5-5`, default `anthropic-claude-sonnet-5-5`, fast `openai-gpt-6-luna`; per-agent `model:` binding UNVERIFIED — no agent-file surface is documented at all, so sync writes no `model:` line anywhere), `hooks-settings.json.tmpl` (the PreToolUse snippet for the user's `~/.adal/settings.json`, merged by hand — sync writes NO hook file) (no agents/commands/rules/settings file surface — no project agent-file dir, no custom-command dir, no rules dir and no project settings file are documented; skills only in `.adal/skills/`; no main-file template — Adal reads `AGENTS.md` natively, on every turn) |
+| `adapters/hermes/` | `.hermes/` mapping, Hermes model names (Hermes `provider/model` slugs with a slash — strong `anthropic/claude-opus-4.6`, default `anthropic/claude-sonnet-4.6`, fast `deepseek/deepseek-v3.2`; per-agent `model:` binding UNVERIFIED — no agent-file surface is documented at all, so sync writes no `model:` line anywhere), `hooks-config.yaml.tmpl` (the pre_tool_call snippet for the user's `~/.hermes/config.yaml`, merged by hand — sync writes NO hook file; `fail_closed` deliberately NOT set — the studio's translators are fail-open by design) (no agents/commands/rules/settings file surface — no project agent-file dir, no custom-command dir, no rules dir and no project settings file are documented; skills only in `.hermes/skills/`, flat — no required category level; no main-file template — Hermes reads `AGENTS.md` natively, at session start; a `.hermes.md` must NEVER be generated, it outranks `AGENTS.md`) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -856,11 +858,125 @@ is restarted. Every skill description was measured (longest
 227 chars, pentest-run — no AdaL cap is documented, so
 none is asserted).
 
+### Hermes — why it gets its own copies
+
+Hermes gets its own skill copies only — no agent, command,
+rule, settings or hook file, because Hermes has none of
+those surfaces documented — on the same treatment Gemini
+CLI, Qoder CLI, Kimi Code CLI, Qwen Code CLI, Trae, Kiro,
+CodeBuddy, Grok, OpenClaw, Pi and Adal need: the shared
+`.agents/` copies start with the HTML generated header,
+and Hermes skills are SKILL.md files starting with `---`
+frontmatter carrying `name:` + `description:` (skills doc:
+hermes-agent.nousresearch.com/docs/user-guide/features/
+skills, "SKILL.md Format" — name: + description: are the
+only two required fields), and the loader's validator
+requires `---` as the first bytes
+(tools/skill_manager_tool.py::_validate_frontmatter), so
+the shared copy would fail the frontmatter parse and be
+silently undiscovered. The copies carry the generated
+marker as a YAML comment inside the frontmatter (the file
+still starts with `---`), exactly like the Gemini, Qoder,
+Kimi, Qwen, Trae, Kiro, CodeBuddy, Grok, Pi and Adal
+copies. The view is FLAT (`.hermes/skills/<name>/SKILL.md`)
+— the skills doc's "Project-Local Skills" lists the project
+dirs with NO required category level (skills are addressed
+by relative path; a category folder is optional nesting)
+and the core skills carry no category field, so none is
+invented. Hermes loads project skills from
+`.hermes/skills/` (highest precedence) and
+`.agents/skills/` — NOT from `.agents/skills/` as a Hermes
+view — so its own copies are required, not optional. One
+gate: project skills need one `hermes skills trust` in the
+repo before they load (trust is stored in
+`skills.trusted_project_dirs`; cron / API / ACP never
+auto-trust) — without it the skills never load, silently.
+**Golden run BLOCKED, honestly recorded** — Hermes is not
+installed on the build machine and needs Sir's go naming
+the exact file to install (the POSIX source installer from
+the Hermes site — there is no npm package and no PyPI route
+in the official install guide), plus a Nous Portal sign-in
+(`hermes setup --portal`) or provider API keys in
+`~/.hermes/.env`, and no third-party-model path has been
+proved on this machine (Hermes supports custom
+OpenAI-compatible endpoints via `custom_providers` in
+config.yaml and `delegation.base_url` / `api_key` / `model`
+— unverified here), so no loop has run; what is proved is
+the view (sync drift zero, 5,372/5,372 simulated cells),
+every skill parsing under Hermes's frontmatter shape
+(316/316), the tier table mapping three tiers to three
+distinct `provider/model` slugs, the hook template wiring
+the translator on pre_tool_call, and the hook translator
+proof (planted secret blocked on write_file content /
+`text`, patch under all six spellings, and patch via the
+`edits` array incl. a secret in the second entry, clean
+writes and reads allowed). Hermes reads `AGENTS.md`
+natively, at session start, so there is no `HERMES.md` —
+and a `.hermes.md` must NEVER be generated: it outranks
+`AGENTS.md` and would shadow the constitution — and there
+is no `.hermes/agents/`, no `.hermes/commands/`, no
+`.hermes/rules/`, no `.hermes/settings.json` and no
+`.hermes/config.yaml` — rules reach Hermes only as the
+`AGENTS.md` roster (all 35 names + one-liners under
+`## Rules`), NOT as full text — a recorded gap, not a
+hidden one; the full text lives in `core/rules/` and the
+shared `.agents/rules/` view, read on demand. Its models
+are the official run-with-Nous-Portal guide §5, checked
+2026-12-02: strong `anthropic/claude-opus-4.6`, default
+`anthropic/claude-sonnet-4.6`, fast `deepseek/deepseek-v3.2`
+— refs are `provider/model` slugs with a slash; no context
+sizes and no per-model prices are claimed (the Portal pages
+name no per-model table). Unlike Pi, CodeBuddy, Kiro and
+Qwen, Hermes's per-agent `model:` binding is UNVERIFIED —
+there is no agent-file surface to verify a binding against,
+so sync writes no `model:` line anywhere and the tier
+resolution lives only in `adapters/hermes/models.yaml` for
+`model.default` (session) and `delegation.model`
+(subagents). Hermes has NO documented project agent-file
+dir (subagents are anonymous `delegate_task` children) and
+NO documented custom slash-command dir (custom slash
+commands come from plugins; every installed skill IS a
+slash command), so the loop runs by following the chain in
+`AGENTS.md` — every core command is a chain
+(`agent:<name>` + `skill:<name>` steps) and every skill a
+chain names exists in `.hermes/skills/`. Command names do
+NOT match skill names 1:1 (measured: 94 of the 110 command
+names are not skill dir names, with the repo's own helpers,
+2026-12-02 — the OpenClaw/Pi landings recorded 85, which
+does not reproduce under any of the three matching
+definitions tried; see the Adal proof log §7), so the chain
+— not a name match — is what the test proves. The hook is
+a REAL mechanism here, unlike Trae: a pre_tool_call entry
+in the USER's `~/.hermes/config.yaml`, matcher
+`write_file|patch`, spawning
+`scripts/hermes_hook_translate.py` (exit 2 blocks, 25 s
+engine cap inside the 30 s hook timeout). Hermes's
+fail-safe is that a hook failure is fail-open ("malformed
+JSON, ordinary non-zero exit codes, and timeouts fail open
+by default"), so the translator never throws — it is
+fail-open by design — and `fail_closed: true` is
+deliberately NOT set in the template (Hermes HAS the
+option, unlike Adal, but the studio's translators are
+fail-open by design). The template is
+`adapters/hermes/hooks-config.yaml.tmpl`, merged by the
+user by hand — sync writes NO hook file, and the template
+is only live once merged into `~/.hermes/config.yaml`, the
+first-use consent is approved, and the session is
+restarted. Every skill description was measured (longest
+227 chars, pentest-run — 0 of 316 over Hermes's 1024-char
+validator ceiling; largest skill file 60,379 bytes, 0 of
+316 over the 100,000-char cap). The name is ambiguous,
+recorded plainly: Hermes here is Nous Research's Hermes
+Agent, NOT the Hermes-4 model family (whose models the
+official docs warn are NOT for agent work) and NOT Meta's
+Hermes JavaScript engine — see
+`adapters/hermes/adapter.yaml`.
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
-`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `.grok/`, `.pi/`, `.adal/`, `skills/` (OpenClaw), `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `.grok/`, `.pi/`, `.adal/`, `.hermes/`, `skills/` (OpenClaw), `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 

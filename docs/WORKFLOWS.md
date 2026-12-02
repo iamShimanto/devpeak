@@ -1974,6 +1974,181 @@ provider-model slugs, the hook template wires the
 translator, and the hook translator blocks a planted secret
 and passes clean writes and reads.
 
+### Hermes (Wave 3, sixth)
+
+Hermes is Nous Research's Hermes Agent (the `hermes` CLI,
+open-source, MIT — site hermes-agent.nousresearch.com,
+docs hermes-agent.nousresearch.com/docs/, repo
+github.com/NousResearch/hermes-agent). The name is
+ambiguous and three different things share it: this harness
+is (1) Nous Research's Hermes Agent; (2) Hermes-4 — Nous
+Research's own model family (Hermes-4-70B, Hermes-4-405B),
+served through the Nous Portal — the SAME org's
+chat/reasoning models, but the official docs warn they are
+NOT recommended for use inside Hermes Agent
+("chat/reasoning models, not tool-call-tuned ... for agent
+work, pick a frontier agentic model") — so no tier maps to
+a Hermes-4 model; (3) Meta's Hermes — the JavaScript engine
+for React Native — unrelated, no agent, no CLI. The adapter
+(`adapters/hermes/`) maps the three tiers to the official
+run-with-Nous-Portal guide §5 ("Pick the model you
+actually want") — strong to
+`anthropic/claude-opus-4.6`, default to
+`anthropic/claude-sonnet-4.6`, fast to
+`deepseek/deepseek-v3.2` — checked 2026-12-02; refs are
+`provider/model` slugs with a slash. No context sizes and
+no per-model prices are claimed (the Portal pages name no
+per-model table). Sync generates a `.hermes/` view: 316
+skills — and NO agents dir, NO commands dir, NO rules dir
+and NO settings file, because none of those surfaces is
+documented for Hermes (see
+`adapters/hermes/adapter.yaml`). Hermes reads `AGENTS.md`
+natively, at session start (first match wins: `.hermes.md`
+-> `AGENTS.override.md` -> `AGENTS.md` -> `CLAUDE.md` ->
+`.cursorrules`), so there is no `HERMES.md` — and a
+`.hermes.md` must NEVER be generated: it outranks
+`AGENTS.md` and would shadow the constitution. Hermes has
+NO documented project agent-file dir — subagents are
+anonymous `delegate_task` children (no `role` parameter),
+routed by ONE global setting, `delegation.provider` /
+`delegation.model` in `~/.hermes/config.yaml` — so sync
+writes no agent files and no `model:` line anywhere, and
+whether a per-agent model can be pinned is UNVERIFIED: the
+tier resolution lives only in
+`adapters/hermes/models.yaml` for `model.default` (session)
+and `delegation.model` (subagents). Bots ARE the
+named-agent surface, but their model pin lives in a user
+profile dir under `~/.hermes/profiles/<name>/`, created via
+the Desktop New Agent dialog — sync writes no bot
+profiles. Hermes has NO documented custom slash-command dir
+(custom slash commands come from plugins; every installed
+skill IS a slash command, up to 5 chained), so the loop
+runs by following the chain in `AGENTS.md` — every core
+command is a chain (`agent:<name>` + `skill:<name>` steps)
+and every skill a chain names exists in `.hermes/skills/`
+(measured 2026-12-02: 94 of the 110 command names are not
+skill dir names, so there is no same-name skill fallback
+for those — and the OpenClaw/Pi landings' recorded 85 does
+not reproduce under any of the three matching definitions
+tried; see the Adal proof log §7). Skills load on demand
+when a task matches, or are triggered directly as slash
+commands (`/skill-name`).
+
+Hermes gets its own copies on the same treatment Gemini CLI,
+Qoder CLI, Kimi Code CLI, Qwen Code CLI, Trae, Kiro,
+CodeBuddy, Grok, OpenClaw, Pi and Adal need: Hermes skills
+are SKILL.md files starting with `---` frontmatter carrying
+`name:` + `description:` (the only two required fields),
+and the loader's validator requires `---` as the first
+bytes, so the shared `.agents/` copies (leading HTML
+comment) would fail the frontmatter parse. The copies carry
+the generated marker as a YAML comment inside the
+frontmatter (the file still starts with `---`). The view is
+FLAT (`.hermes/skills/<name>/SKILL.md`) — the skills doc's
+"Project-Local Skills" lists the project dirs with NO
+required category level (skills are addressed by relative
+path; a category folder is optional nesting) and the core
+skills carry no category field, so none is invented. Rules
+are NOT copied at all — there is no `.hermes/rules/` to
+copy into. One gate: project skills need one `hermes skills
+trust` in the repo before they load (trust is stored in
+`skills.trusted_project_dirs`; cron / API / ACP never
+auto-trust) — without it the skills never load, silently.
+The eval matrix grows with it: 316 skills × 17 harnesses,
+5,372 simulated parity cells, and `eval_matrix.py` checks
+the Hermes copy against exactly what sync writes, with a
+studio test asserting the two agree — the test also proves
+the tier table maps three tiers to three distinct
+`provider/model` slugs (a slash), the hook template is the
+expected five-line YAML pre_tool_call snippet wiring the
+translator with timeout 30 and NO `fail_closed`, the view
+carries no `HERMES.md`, no `.hermes.md`, no
+`.hermes/agents/`, `.hermes/commands/`, `.hermes/rules/`,
+`.hermes/settings.json` or `.hermes/config.yaml`, and every
+`skill:` ref in every command chain resolves to a dir in
+`.hermes/skills/` — 107 distinct refs, 110 commands.
+
+The hook is a REAL mechanism here, unlike Trae: a
+`pre_tool_call` entry in the USER's `~/.hermes/config.yaml`
+(matcher `write_file|patch`, timeout 30 s), running
+`scripts/hermes_hook_translate.py` with the event as JSON on
+stdin (exit 2 blocks, 25 s engine cap). Hermes loads shell
+hooks from the profile config.yaml only — there is no
+project hook file — so the hook ships as
+`adapters/hermes/hooks-config.yaml.tmpl`, a snippet the user
+merges into `~/.hermes/config.yaml` and NOT as a generated
+file; sync writes no hook file, and the template is only
+live once merged, the first-use consent is approved
+(recorded in `~/.hermes/shell-hooks-allowlist.json`), and
+the session is restarted. Hermes itself is fail-open on
+hook failure ("malformed JSON, ordinary non-zero exit codes,
+and timeouts fail open by default"), so the translator never
+throws: every failure path allows, preserving the studio's
+fail-open translator design — and `fail_closed: true` is
+deliberately NOT set in the template (Hermes HAS the
+option, unlike Adal, but the studio's translators are
+fail-open by design). The translator maps Hermes's
+`write_file` / `patch` onto the studio-check `--qoder-hook`
+event: Write content from `content` with `text` as a
+fallback, Edit from the `{edits: [{oldText, newText}]}`
+array (one engine call per entry — the engine verifies each
+Edit's old text against the target file, so joining entries
+would make the joined old text match no file and the check
+would be skipped) plus the flat old/new spellings under all
+six forms the translator accepts. `terminal` is deliberately
+NOT in the matcher (a terminal call carries a shell command,
+not file content, and the studio's hook checks write/edit
+content only). The fresh-install test proves the wiring the
+harness actually uses: the template is the expected
+five-line hooks block and names the matcher, the translator
+and the timeout, the view carries no `HERMES.md`, no
+`.hermes.md` and no `.hermes/agents/`, `.hermes/commands/`,
+`.hermes/rules/`, `.hermes/settings.json` or
+`.hermes/config.yaml`, and Hermes-shaped events are blocked
+or allowed exactly like Grok's, Pi's and Adal's —
+planted-secret write_file exits 2 (content and `text`
+spellings), clean write_file exits 0, patch secret exits 2
+under all six spellings, patch via the `edits` array secret
+exits 2 (including a secret in the second entry), a
+camelCase-envelope write secret exits 2, and `read_file`
+and `terminal` exit 0 without invoking the hook. One open
+item, recorded in `adapters/hermes/adapter.yaml`: the hook
+command's subprocess cwd is NOT stated in the docs — the
+template's relative path assumes the hook runs from the
+session's project directory; if the real CLI runs hooks
+from another cwd, use the absolute path to the checkout and
+re-prove with `hermes hooks test pre_tool_call
+--for-tool write_file`.
+
+The golden run is BLOCKED 2026-12-02: the Hermes CLI is not
+installed on the build machine (`which hermes` empty, no
+`~/.hermes/`) and sign-in via Nous Portal OAuth (`hermes
+setup --portal`) or provider API keys in `~/.hermes/.env`
+does not exist; installing needs Sir's explicit go naming
+the exact file (the POSIX source installer from the Hermes
+site — there is no npm package and no PyPI route in the
+official install guide), and no third-party-model path has
+been proved on this machine (Hermes supports custom
+OpenAI-compatible endpoints via `custom_providers` in
+config.yaml and `delegation.base_url` / `api_key` / `model`
+— unverified here), so a run through LLMSwitch would prove
+harness mechanics, NOT the Hermes model. The headless path
+itself is documented and real — `hermes chat -q "prompt"` /
+`--query` with `-m`/`--model`, `--provider`, `--toolsets`,
+`-s`/`--skills`, and `hermes -z <prompt>` as the scripted
+one-shot — so once the install + auth exist, the run is a
+normal headless run, not a GUI drive. What was provable
+without a run IS proved in
+`workspace/devpeak-live-tests-proof/wave3-hermes/`
+(PROOF-LOG.md): the view generates from core/ (sync drift
+zero), every skill file parses under Hermes's frontmatter
+shape, the tier table maps three tiers to three distinct
+`provider/model` slugs, the hook template wires the
+translator, and the hook translator blocks a planted secret
+and passes clean writes and reads. Wave 3 is complete with
+Hermes: six harnesses, one at a time, in the order
+CodeBuddy, Grok, OpenClaw, Pi, Adal, Hermes.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +

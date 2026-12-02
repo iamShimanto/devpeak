@@ -15,9 +15,9 @@ adds a fourth harness, Gemini CLI, a fifth, Qoder, a sixth,
 Kimi Code CLI, and a seventh, Zed; Wave 2 adds an eighth,
 VS Code / GitHub Copilot, a ninth, Qwen Code CLI, a tenth,
 Trae, and an eleventh, Kiro; Wave 3 adds a twelfth,
-CodeBuddy, a thirteenth, Grok, a fourteenth, OpenClaw, a fifteenth, Pi, and a sixteenth, Adal: the matrix is now 316 skills
-× 16 harnesses (5,056 simulated parity cells), and the Gemini,
-Qoder, Kimi, Zed, VS Code, Qwen, Trae, Kiro, CodeBuddy, Grok, OpenClaw, Pi and Adal copies are checked against exactly what sync
+CodeBuddy, a thirteenth, Grok, a fourteenth, OpenClaw, a fifteenth, Pi, and a sixteenth, Adal, and a seventeenth, Hermes: the matrix is now 316 skills
+× 17 harnesses (5,372 simulated parity cells), and the Gemini,
+Qoder, Kimi, Zed, VS Code, Qwen, Trae, Kiro, CodeBuddy, Grok, OpenClaw, Pi, Adal and Hermes copies are checked against exactly what sync
 writes.
 
 The honest scope: the repo has 316 skills, and the plan's 320 are
@@ -169,9 +169,9 @@ file:
 | `test_core.py` | 268 | Every agent (frontmatter + Role/Inputs/Outputs/Handoff), every command (frontmatter + chain resolves), every rule (non-empty, titled) |
 | `test_golden.py` | 316 | Every skill's golden run carries all five markers |
 | `test_consistency.py` | 133 | AGENTS.md lists every agent; no phase/step names in file names; no harness model names in core/; README and COVERAGE.md state the true counts; the generated indexes list everything |
-| `test_sync.py` | 1404 | Sync idempotent, views match core/, adapters resolve every tier, plugin lists match disk, clean-checkout simulation, every harness marker matches the eval matrix (incl. Kiro's resources: block and hook file, CodeBuddy's settings wiring and no CODEBUDDY.md, Grok's hook file, no GROK.md and no settings file, OpenClaw's skills-only view, no .openclaw/ and no translator script, Pi's settings wiring, extension file, no PI.md and no .pi/rules/, Adal's skills-only view, no ADAL.md, no .adal/agents/, no .adal/commands/, no .adal/rules/, no .adal/settings.json and no .adal/tools.py, and every command chain resolving to skills/) |
-| `test_hooks.py` | 139 | Every hook check (1–25): a planted file trips it, a clean file does not — triggers built from fragments so the test file itself never matches — plus the staged fallback: no files and nothing on stdin checks the staged files — plus the VS Code, Kiro, CodeBuddy and Grok translators (exit codes, spellings, fail-open) |
-| `test_fresh_install.py` | 29 | The fresh-install record exists and passed, the gate steps all exit 0, the sixteen harness installs are within budget, the doc matches the render, a missing view dir is a FAIL row not a crash |
+| `test_sync.py` | 1729 | Sync idempotent, views match core/, adapters resolve every tier, plugin lists match disk, clean-checkout simulation, every harness marker matches the eval matrix (incl. Kiro's resources: block and hook file, CodeBuddy's settings wiring and no CODEBUDDY.md, Grok's hook file, no GROK.md and no settings file, OpenClaw's skills-only view, no .openclaw/ and no translator script, Pi's settings wiring, extension file, no PI.md and no .pi/rules/, Adal's skills-only view, no ADAL.md, no .adal/agents/, no .adal/commands/, no .adal/rules/, no .adal/settings.json and no .adal/tools.py, Hermes's skills-only view, no HERMES.md, no .hermes.md, no .hermes/agents/, no .hermes/commands/, no .hermes/rules/, no .hermes/settings.json and no .hermes/config.yaml, and every command chain resolving to skills/) |
+| `test_hooks.py` | 199 | Every hook check (1–25): a planted file trips it, a clean file does not — triggers built from fragments so the test file itself never matches — plus the staged fallback: no files and nothing on stdin checks the staged files — plus the VS Code, Qwen, Kiro, CodeBuddy, Grok, Pi, Adal and Hermes translators (exit codes, spellings, fail-open) |
+| `test_fresh_install.py` | 30 | The fresh-install record exists and passed, the gate steps all exit 0, the eighteen harness installs are within budget, the doc matches the render, a missing view dir is a FAIL row not a crash |
 | `test_shield.py` | 25 | Every Shield fixture flagged with its expected finding (mcp-unsafe.json is a WARN), clean fixtures pass (incl. ordinary prose with "disregarded"/"nowadays"), runtime secret blocked, generic-key secret blocked, placeholders pass, three concurrent fixture-suite runs pass, self-scan clean, an empty project exits 0 saying nothing to scan |
 | `test_memory.py` | 11 | Peak Memory flows in a fresh temp dir (pending instincts are never searchable) |
 | `test_context.py` | 323 | The budget gate per skill (316) + pack/prune/retrieve/record/report flows |
