@@ -1,8 +1,8 @@
 {
   "budget_tokens": 2000,
-  "generated_at": "2026-12-02T01:55:30.814738Z",
+  "generated_at": "2026-12-02T02:10:52.735431Z",
   "generated_by": "scripts/run_evals.py",
-  "git_head": "99a17da",
+  "git_head": "3feee17",
   "harnesses": [
     "claude-code",
     "codex",
@@ -21,8 +21,8 @@
   "skills": [
     {
       "cost": "low",
-      "description_tokens": 61,
-      "full_tokens": 1959,
+      "description_tokens": 51,
+      "full_tokens": 1949,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -83,12 +83,12 @@
       "name": "a11y-check",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0015
+      "static_eval_seconds": 0.001
     },
     {
       "cost": "medium",
-      "description_tokens": 50,
-      "full_tokens": 1750,
+      "description_tokens": 40,
+      "full_tokens": 1740,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -127,7 +127,7 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "trae": {
@@ -149,12 +149,12 @@
       "name": "acceptance-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0007
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
-      "description_tokens": 50,
-      "full_tokens": 1696,
+      "description_tokens": 42,
+      "full_tokens": 1688,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -215,12 +215,12 @@
       "name": "accessibility-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0006
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 879,
+      "description_tokens": 44,
+      "full_tokens": 873,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -281,12 +281,12 @@
       "name": "activation-metric",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 843,
+      "description_tokens": 43,
+      "full_tokens": 836,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -347,12 +347,12 @@
       "name": "adr-writer",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "high",
-      "description_tokens": 43,
-      "full_tokens": 954,
+      "description_tokens": 36,
+      "full_tokens": 946,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -413,12 +413,12 @@
       "name": "agent-build",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 916,
+      "description_tokens": 37,
+      "full_tokens": 906,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -483,8 +483,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 41,
-      "full_tokens": 897,
+      "description_tokens": 31,
+      "full_tokens": 887,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -549,8 +549,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 949,
+      "description_tokens": 33,
+      "full_tokens": 940,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -615,8 +615,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 38,
-      "full_tokens": 964,
+      "description_tokens": 34,
+      "full_tokens": 959,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -677,12 +677,12 @@
       "name": "ai-privacy",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 44,
-      "full_tokens": 945,
+      "description_tokens": 35,
+      "full_tokens": 936,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -743,12 +743,12 @@
       "name": "ai-telemetry",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 52,
-      "full_tokens": 873,
+      "description_tokens": 38,
+      "full_tokens": 859,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -809,12 +809,12 @@
       "name": "analytics-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
-      "description_tokens": 56,
-      "full_tokens": 1907,
+      "description_tokens": 48,
+      "full_tokens": 1899,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -875,12 +875,12 @@
       "name": "animation-pass",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0007
     },
     {
       "cost": "medium",
-      "description_tokens": 54,
-      "full_tokens": 891,
+      "description_tokens": 42,
+      "full_tokens": 880,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -941,12 +941,12 @@
       "name": "api-client-gen",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 907,
+      "description_tokens": 37,
+      "full_tokens": 900,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1007,12 +1007,12 @@
       "name": "api-docs",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
-      "description_tokens": 62,
-      "full_tokens": 1115,
+      "description_tokens": 47,
+      "full_tokens": 1101,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1073,12 +1073,12 @@
       "name": "api-explore",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
-      "description_tokens": 48,
-      "full_tokens": 1999,
+      "description_tokens": 41,
+      "full_tokens": 1993,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1139,12 +1139,12 @@
       "name": "api-gateway",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "medium",
-      "description_tokens": 40,
-      "full_tokens": 1596,
+      "description_tokens": 34,
+      "full_tokens": 1589,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1205,12 +1205,12 @@
       "name": "api-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "medium",
-      "description_tokens": 54,
-      "full_tokens": 1730,
+      "description_tokens": 44,
+      "full_tokens": 1720,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1229,7 +1229,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -1275,8 +1275,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 1700,
+      "description_tokens": 35,
+      "full_tokens": 1690,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1341,8 +1341,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 35,
-      "full_tokens": 993,
+      "description_tokens": 29,
+      "full_tokens": 988,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1403,12 +1403,12 @@
       "name": "app-release",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
-      "description_tokens": 46,
-      "full_tokens": 1194,
+      "description_tokens": 37,
+      "full_tokens": 1185,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1473,8 +1473,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 49,
-      "full_tokens": 1714,
+      "description_tokens": 40,
+      "full_tokens": 1706,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1508,7 +1508,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -1539,8 +1539,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 43,
-      "full_tokens": 877,
+      "description_tokens": 32,
+      "full_tokens": 866,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1601,12 +1601,12 @@
       "name": "auth-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 53,
-      "full_tokens": 1759,
+      "description_tokens": 45,
+      "full_tokens": 1750,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1667,12 +1667,12 @@
       "name": "auth-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "medium",
-      "description_tokens": 48,
-      "full_tokens": 1969,
+      "description_tokens": 43,
+      "full_tokens": 1963,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1733,12 +1733,12 @@
       "name": "background-worker",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0007
     },
     {
       "cost": "low",
-      "description_tokens": 48,
-      "full_tokens": 1242,
+      "description_tokens": 39,
+      "full_tokens": 1233,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1799,12 +1799,12 @@
       "name": "backlog-groom",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
-      "description_tokens": 43,
-      "full_tokens": 1105,
+      "description_tokens": 35,
+      "full_tokens": 1096,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1865,12 +1865,12 @@
       "name": "backup-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
-      "description_tokens": 53,
-      "full_tokens": 1146,
+      "description_tokens": 43,
+      "full_tokens": 1136,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1899,7 +1899,7 @@
         },
         "kiro": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -1931,12 +1931,12 @@
       "name": "benchmark-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 1926,
+      "description_tokens": 36,
+      "full_tokens": 1918,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -1997,12 +1997,12 @@
       "name": "billing-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "low",
-      "description_tokens": 51,
-      "full_tokens": 1220,
+      "description_tokens": 43,
+      "full_tokens": 1211,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2067,8 +2067,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 41,
-      "full_tokens": 998,
+      "description_tokens": 33,
+      "full_tokens": 989,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2129,12 +2129,12 @@
       "name": "bug-fix",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 61,
-      "full_tokens": 1792,
+      "description_tokens": 51,
+      "full_tokens": 1782,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2199,8 +2199,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 40,
-      "full_tokens": 1844,
+      "description_tokens": 36,
+      "full_tokens": 1839,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2265,8 +2265,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 37,
-      "full_tokens": 964,
+      "description_tokens": 32,
+      "full_tokens": 960,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2327,12 +2327,12 @@
       "name": "build-fix",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 40,
-      "full_tokens": 1979,
+      "description_tokens": 34,
+      "full_tokens": 1972,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2397,8 +2397,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 43,
-      "full_tokens": 1771,
+      "description_tokens": 36,
+      "full_tokens": 1764,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2459,12 +2459,12 @@
       "name": "build-page",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "medium",
-      "description_tokens": 51,
-      "full_tokens": 1998,
+      "description_tokens": 38,
+      "full_tokens": 1985,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2525,12 +2525,12 @@
       "name": "cache-layer",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 1814,
+      "description_tokens": 31,
+      "full_tokens": 1803,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2595,8 +2595,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 62,
-      "full_tokens": 1813,
+      "description_tokens": 49,
+      "full_tokens": 1800,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2661,8 +2661,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 50,
-      "full_tokens": 1257,
+      "description_tokens": 43,
+      "full_tokens": 1250,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2727,8 +2727,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 39,
-      "full_tokens": 879,
+      "description_tokens": 24,
+      "full_tokens": 864,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2793,8 +2793,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 53,
-      "full_tokens": 1056,
+      "description_tokens": 42,
+      "full_tokens": 1045,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2838,7 +2838,7 @@
         },
         "trae": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "vscode": {
@@ -2859,8 +2859,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 60,
-      "full_tokens": 1745,
+      "description_tokens": 50,
+      "full_tokens": 1736,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2921,12 +2921,12 @@
       "name": "chaos-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 55,
-      "full_tokens": 1828,
+      "description_tokens": 40,
+      "full_tokens": 1813,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -2991,8 +2991,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 60,
-      "full_tokens": 1321,
+      "description_tokens": 44,
+      "full_tokens": 1305,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3057,8 +3057,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 1097,
+      "description_tokens": 44,
+      "full_tokens": 1092,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3097,7 +3097,7 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0005,
           "status": "PASS"
         },
         "trae": {
@@ -3123,8 +3123,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 46,
-      "full_tokens": 1991,
+      "description_tokens": 38,
+      "full_tokens": 1983,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3189,8 +3189,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 51,
-      "full_tokens": 1866,
+      "description_tokens": 40,
+      "full_tokens": 1855,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3255,8 +3255,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 57,
-      "full_tokens": 1019,
+      "description_tokens": 44,
+      "full_tokens": 1007,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3317,12 +3317,12 @@
       "name": "compare-options",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
-      "description_tokens": 56,
-      "full_tokens": 1164,
+      "description_tokens": 46,
+      "full_tokens": 1153,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3387,8 +3387,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 48,
-      "full_tokens": 834,
+      "description_tokens": 42,
+      "full_tokens": 829,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3453,8 +3453,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 42,
-      "full_tokens": 914,
+      "description_tokens": 34,
+      "full_tokens": 905,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3519,8 +3519,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 65,
-      "full_tokens": 1876,
+      "description_tokens": 51,
+      "full_tokens": 1862,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3581,12 +3581,12 @@
       "name": "component-library",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 54,
-      "full_tokens": 1626,
+      "description_tokens": 41,
+      "full_tokens": 1614,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3651,8 +3651,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 2000,
+      "description_tokens": 43,
+      "full_tokens": 1994,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3717,8 +3717,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 46,
-      "full_tokens": 1172,
+      "description_tokens": 38,
+      "full_tokens": 1164,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3783,8 +3783,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 55,
-      "full_tokens": 1224,
+      "description_tokens": 44,
+      "full_tokens": 1213,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3849,8 +3849,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 47,
-      "full_tokens": 1034,
+      "description_tokens": 38,
+      "full_tokens": 1025,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3915,8 +3915,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 49,
-      "full_tokens": 1149,
+      "description_tokens": 42,
+      "full_tokens": 1143,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -3981,8 +3981,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 51,
-      "full_tokens": 990,
+      "description_tokens": 39,
+      "full_tokens": 978,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4047,8 +4047,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 39,
-      "full_tokens": 1033,
+      "description_tokens": 33,
+      "full_tokens": 1027,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4113,8 +4113,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 44,
-      "full_tokens": 792,
+      "description_tokens": 38,
+      "full_tokens": 786,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4179,8 +4179,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 43,
-      "full_tokens": 933,
+      "description_tokens": 37,
+      "full_tokens": 927,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4245,8 +4245,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 43,
-      "full_tokens": 1100,
+      "description_tokens": 37,
+      "full_tokens": 1095,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4307,12 +4307,12 @@
       "name": "cost-monitor",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
-      "description_tokens": 54,
-      "full_tokens": 1066,
+      "description_tokens": 43,
+      "full_tokens": 1055,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4377,8 +4377,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 55,
-      "full_tokens": 1694,
+      "description_tokens": 40,
+      "full_tokens": 1679,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4443,8 +4443,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 1939,
+      "description_tokens": 36,
+      "full_tokens": 1932,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4509,8 +4509,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 1938,
+      "description_tokens": 39,
+      "full_tokens": 1932,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4575,8 +4575,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 59,
-      "full_tokens": 1928,
+      "description_tokens": 46,
+      "full_tokens": 1915,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4641,8 +4641,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 46,
-      "full_tokens": 1004,
+      "description_tokens": 36,
+      "full_tokens": 994,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4686,7 +4686,7 @@
         },
         "trae": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "vscode": {
@@ -4707,8 +4707,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 46,
-      "full_tokens": 1970,
+      "description_tokens": 39,
+      "full_tokens": 1964,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4773,8 +4773,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 56,
-      "full_tokens": 1799,
+      "description_tokens": 50,
+      "full_tokens": 1792,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4839,8 +4839,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 51,
-      "full_tokens": 1646,
+      "description_tokens": 41,
+      "full_tokens": 1636,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4905,8 +4905,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 41,
-      "full_tokens": 1560,
+      "description_tokens": 35,
+      "full_tokens": 1554,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -4971,8 +4971,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 1996,
+      "description_tokens": 42,
+      "full_tokens": 1988,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5037,8 +5037,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 41,
-      "full_tokens": 1604,
+      "description_tokens": 34,
+      "full_tokens": 1597,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5103,8 +5103,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 54,
-      "full_tokens": 1678,
+      "description_tokens": 47,
+      "full_tokens": 1670,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5169,8 +5169,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 53,
-      "full_tokens": 1611,
+      "description_tokens": 43,
+      "full_tokens": 1602,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5235,8 +5235,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 49,
-      "full_tokens": 1731,
+      "description_tokens": 42,
+      "full_tokens": 1724,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5270,7 +5270,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qwen-code": {
@@ -5301,8 +5301,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 51,
-      "full_tokens": 1979,
+      "description_tokens": 43,
+      "full_tokens": 1971,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5367,8 +5367,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 1780,
+      "description_tokens": 42,
+      "full_tokens": 1773,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5402,7 +5402,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -5433,8 +5433,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 50,
-      "full_tokens": 1566,
+      "description_tokens": 42,
+      "full_tokens": 1558,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5499,8 +5499,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 48,
-      "full_tokens": 975,
+      "description_tokens": 40,
+      "full_tokens": 967,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5565,8 +5565,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 57,
-      "full_tokens": 1028,
+      "description_tokens": 43,
+      "full_tokens": 1014,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5631,8 +5631,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 38,
-      "full_tokens": 814,
+      "description_tokens": 32,
+      "full_tokens": 807,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5697,12 +5697,12 @@
     },
     {
       "cost": "low",
-      "description_tokens": 57,
-      "full_tokens": 1234,
+      "description_tokens": 47,
+      "full_tokens": 1224,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "claude-code": {
@@ -5712,7 +5712,7 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -5759,12 +5759,12 @@
       "name": "dependency-map",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
-      "description_tokens": 48,
-      "full_tokens": 1680,
+      "description_tokens": 39,
+      "full_tokens": 1670,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5829,8 +5829,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 50,
-      "full_tokens": 1064,
+      "description_tokens": 43,
+      "full_tokens": 1056,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5874,7 +5874,7 @@
         },
         "trae": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "vscode": {
@@ -5895,8 +5895,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 1324,
+      "description_tokens": 39,
+      "full_tokens": 1317,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -5925,7 +5925,7 @@
         },
         "kiro": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -5961,12 +5961,12 @@
     },
     {
       "cost": "low",
-      "description_tokens": 45,
-      "full_tokens": 1108,
+      "description_tokens": 33,
+      "full_tokens": 1095,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "claude-code": {
@@ -6023,12 +6023,12 @@
       "name": "deploy-checklist",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 43,
-      "full_tokens": 1186,
+      "description_tokens": 38,
+      "full_tokens": 1180,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6057,7 +6057,7 @@
         },
         "kiro": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -6093,8 +6093,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 52,
-      "full_tokens": 1671,
+      "description_tokens": 43,
+      "full_tokens": 1662,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6113,7 +6113,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -6128,7 +6128,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -6159,8 +6159,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 64,
-      "full_tokens": 1888,
+      "description_tokens": 53,
+      "full_tokens": 1877,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6225,8 +6225,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 55,
-      "full_tokens": 1925,
+      "description_tokens": 44,
+      "full_tokens": 1914,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6280,19 +6280,19 @@
         },
         "zed": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
       "name": "design-to-code",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "high",
-      "description_tokens": 46,
-      "full_tokens": 1211,
+      "description_tokens": 38,
+      "full_tokens": 1203,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6357,8 +6357,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 62,
-      "full_tokens": 1249,
+      "description_tokens": 48,
+      "full_tokens": 1235,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6419,12 +6419,12 @@
       "name": "discovery",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 72,
-      "full_tokens": 1860,
+      "description_tokens": 47,
+      "full_tokens": 1835,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6489,8 +6489,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 813,
+      "description_tokens": 42,
+      "full_tokens": 806,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6555,8 +6555,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 54,
-      "full_tokens": 858,
+      "description_tokens": 41,
+      "full_tokens": 845,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6621,8 +6621,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 44,
-      "full_tokens": 836,
+      "description_tokens": 38,
+      "full_tokens": 830,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6687,8 +6687,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 50,
-      "full_tokens": 1390,
+      "description_tokens": 40,
+      "full_tokens": 1380,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6753,8 +6753,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 58,
-      "full_tokens": 1069,
+      "description_tokens": 49,
+      "full_tokens": 1059,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6815,12 +6815,12 @@
       "name": "docs-check",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
-      "description_tokens": 53,
-      "full_tokens": 1076,
+      "description_tokens": 43,
+      "full_tokens": 1066,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6864,7 +6864,7 @@
         },
         "trae": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "vscode": {
@@ -6885,8 +6885,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 1998,
+      "description_tokens": 36,
+      "full_tokens": 1988,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -6951,8 +6951,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 43,
-      "full_tokens": 971,
+      "description_tokens": 38,
+      "full_tokens": 965,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7017,8 +7017,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 899,
+      "description_tokens": 38,
+      "full_tokens": 890,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7083,8 +7083,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 52,
-      "full_tokens": 1862,
+      "description_tokens": 43,
+      "full_tokens": 1852,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7149,8 +7149,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 29,
-      "full_tokens": 765,
+      "description_tokens": 25,
+      "full_tokens": 761,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7215,8 +7215,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 50,
-      "full_tokens": 1168,
+      "description_tokens": 42,
+      "full_tokens": 1160,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7281,8 +7281,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 1770,
+      "description_tokens": 36,
+      "full_tokens": 1764,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7347,8 +7347,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 1630,
+      "description_tokens": 42,
+      "full_tokens": 1625,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7409,12 +7409,12 @@
       "name": "error-handling-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
-      "description_tokens": 62,
-      "full_tokens": 1999,
+      "description_tokens": 49,
+      "full_tokens": 1987,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7479,8 +7479,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 1171,
+      "description_tokens": 41,
+      "full_tokens": 1165,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7545,8 +7545,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 43,
-      "full_tokens": 1696,
+      "description_tokens": 39,
+      "full_tokens": 1692,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7611,8 +7611,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 1014,
+      "description_tokens": 43,
+      "full_tokens": 1008,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7673,12 +7673,12 @@
       "name": "eval-set",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 48,
-      "full_tokens": 1961,
+      "description_tokens": 43,
+      "full_tokens": 1955,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7743,8 +7743,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 55,
-      "full_tokens": 1238,
+      "description_tokens": 44,
+      "full_tokens": 1228,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7809,8 +7809,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 54,
-      "full_tokens": 1030,
+      "description_tokens": 46,
+      "full_tokens": 1022,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7871,12 +7871,12 @@
       "name": "example-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 48,
-      "full_tokens": 960,
+      "description_tokens": 42,
+      "full_tokens": 953,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -7941,8 +7941,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 880,
+      "description_tokens": 32,
+      "full_tokens": 870,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8007,8 +8007,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 60,
-      "full_tokens": 1847,
+      "description_tokens": 45,
+      "full_tokens": 1832,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8073,8 +8073,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 56,
-      "full_tokens": 1249,
+      "description_tokens": 48,
+      "full_tokens": 1242,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8139,8 +8139,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 54,
-      "full_tokens": 1654,
+      "description_tokens": 45,
+      "full_tokens": 1644,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8201,12 +8201,12 @@
       "name": "feature-flag",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 837,
+      "description_tokens": 35,
+      "full_tokens": 826,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8267,12 +8267,12 @@
       "name": "feedback-loop",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 46,
-      "full_tokens": 1621,
+      "description_tokens": 39,
+      "full_tokens": 1614,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8333,12 +8333,12 @@
       "name": "file-upload",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
-      "description_tokens": 53,
-      "full_tokens": 1730,
+      "description_tokens": 42,
+      "full_tokens": 1720,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8377,7 +8377,7 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "trae": {
@@ -8399,12 +8399,12 @@
       "name": "flaky-fix",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
-      "description_tokens": 39,
-      "full_tokens": 1430,
+      "description_tokens": 30,
+      "full_tokens": 1421,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8469,8 +8469,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 60,
-      "full_tokens": 1900,
+      "description_tokens": 49,
+      "full_tokens": 1889,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8535,8 +8535,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 62,
-      "full_tokens": 1995,
+      "description_tokens": 52,
+      "full_tokens": 1984,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8585,7 +8585,7 @@
         },
         "vscode": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "zed": {
@@ -8601,8 +8601,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 835,
+      "description_tokens": 34,
+      "full_tokens": 827,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8667,8 +8667,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 41,
-      "full_tokens": 807,
+      "description_tokens": 34,
+      "full_tokens": 800,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8729,12 +8729,12 @@
       "name": "glossary-writer",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 38,
-      "full_tokens": 1480,
+      "description_tokens": 29,
+      "full_tokens": 1471,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8799,8 +8799,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 54,
-      "full_tokens": 1827,
+      "description_tokens": 44,
+      "full_tokens": 1817,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8865,8 +8865,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 56,
-      "full_tokens": 1833,
+      "description_tokens": 48,
+      "full_tokens": 1824,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8900,7 +8900,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -8931,8 +8931,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 44,
-      "full_tokens": 1969,
+      "description_tokens": 36,
+      "full_tokens": 1961,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -8997,8 +8997,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 49,
-      "full_tokens": 1017,
+      "description_tokens": 37,
+      "full_tokens": 1005,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9059,12 +9059,12 @@
       "name": "guardrails",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 53,
-      "full_tokens": 907,
+      "description_tokens": 43,
+      "full_tokens": 896,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9129,8 +9129,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 45,
-      "full_tokens": 1173,
+      "description_tokens": 37,
+      "full_tokens": 1165,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9195,12 +9195,12 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 59,
-      "full_tokens": 1942,
+      "description_tokens": 48,
+      "full_tokens": 1931,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "claude-code": {
@@ -9215,7 +9215,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -9261,8 +9261,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 55,
-      "full_tokens": 1913,
+      "description_tokens": 47,
+      "full_tokens": 1904,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9327,8 +9327,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 34,
-      "full_tokens": 1195,
+      "description_tokens": 27,
+      "full_tokens": 1188,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9357,7 +9357,7 @@
         },
         "kiro": {
           "detail": "view matches core",
-          "seconds": 0.0005,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -9393,8 +9393,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 835,
+      "description_tokens": 35,
+      "full_tokens": 827,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9459,8 +9459,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 34,
-      "full_tokens": 888,
+      "description_tokens": 25,
+      "full_tokens": 879,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9499,7 +9499,7 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "trae": {
@@ -9525,8 +9525,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 42,
-      "full_tokens": 1604,
+      "description_tokens": 36,
+      "full_tokens": 1598,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9587,12 +9587,12 @@
       "name": "index-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "high",
-      "description_tokens": 34,
-      "full_tokens": 784,
+      "description_tokens": 30,
+      "full_tokens": 779,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9657,8 +9657,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 48,
-      "full_tokens": 1292,
+      "description_tokens": 43,
+      "full_tokens": 1286,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9723,8 +9723,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 1258,
+      "description_tokens": 37,
+      "full_tokens": 1248,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9789,8 +9789,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 53,
-      "full_tokens": 1294,
+      "description_tokens": 42,
+      "full_tokens": 1282,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9855,8 +9855,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 41,
-      "full_tokens": 978,
+      "description_tokens": 32,
+      "full_tokens": 970,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9875,7 +9875,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -9921,8 +9921,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 62,
-      "full_tokens": 1996,
+      "description_tokens": 49,
+      "full_tokens": 1982,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -9987,8 +9987,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 40,
-      "full_tokens": 1247,
+      "description_tokens": 30,
+      "full_tokens": 1237,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10017,7 +10017,7 @@
         },
         "kiro": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0006,
           "status": "PASS"
         },
         "qoder": {
@@ -10049,12 +10049,12 @@
       "name": "kickoff",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
-      "description_tokens": 57,
-      "full_tokens": 1327,
+      "description_tokens": 46,
+      "full_tokens": 1316,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10083,7 +10083,7 @@
         },
         "kiro": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -10103,7 +10103,7 @@
         },
         "vscode": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0007,
           "status": "PASS"
         },
         "zed": {
@@ -10119,12 +10119,12 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 41,
-      "full_tokens": 862,
+      "description_tokens": 32,
+      "full_tokens": 853,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0008,
           "status": "PASS"
         },
         "claude-code": {
@@ -10134,7 +10134,7 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -10159,7 +10159,7 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0005,
           "status": "PASS"
         },
         "trae": {
@@ -10185,8 +10185,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 1335,
+      "description_tokens": 39,
+      "full_tokens": 1331,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10251,8 +10251,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 41,
-      "full_tokens": 1386,
+      "description_tokens": 31,
+      "full_tokens": 1377,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10317,8 +10317,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 42,
-      "full_tokens": 812,
+      "description_tokens": 33,
+      "full_tokens": 803,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10383,8 +10383,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 35,
-      "full_tokens": 815,
+      "description_tokens": 25,
+      "full_tokens": 804,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10449,8 +10449,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 55,
-      "full_tokens": 1212,
+      "description_tokens": 44,
+      "full_tokens": 1201,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10515,8 +10515,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 43,
-      "full_tokens": 1003,
+      "description_tokens": 36,
+      "full_tokens": 996,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10581,8 +10581,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 1017,
+      "description_tokens": 38,
+      "full_tokens": 1010,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10647,8 +10647,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 42,
-      "full_tokens": 1011,
+      "description_tokens": 30,
+      "full_tokens": 999,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10709,16 +10709,16 @@
       "name": "llm-feature",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 1000,
+      "description_tokens": 38,
+      "full_tokens": 989,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "claude-code": {
@@ -10779,8 +10779,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 47,
-      "full_tokens": 1207,
+      "description_tokens": 36,
+      "full_tokens": 1195,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10841,12 +10841,12 @@
       "name": "load-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
-      "description_tokens": 64,
-      "full_tokens": 1934,
+      "description_tokens": 52,
+      "full_tokens": 1922,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10911,8 +10911,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 1643,
+      "description_tokens": 35,
+      "full_tokens": 1637,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -10977,8 +10977,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 1254,
+      "description_tokens": 36,
+      "full_tokens": 1245,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11043,8 +11043,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 44,
-      "full_tokens": 852,
+      "description_tokens": 38,
+      "full_tokens": 846,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11109,8 +11109,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 813,
+      "description_tokens": 34,
+      "full_tokens": 805,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11175,8 +11175,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 55,
-      "full_tokens": 1274,
+      "description_tokens": 45,
+      "full_tokens": 1264,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11241,8 +11241,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 1964,
+      "description_tokens": 38,
+      "full_tokens": 1956,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11307,8 +11307,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 49,
-      "full_tokens": 1544,
+      "description_tokens": 43,
+      "full_tokens": 1537,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11373,8 +11373,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 57,
-      "full_tokens": 878,
+      "description_tokens": 42,
+      "full_tokens": 863,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11435,12 +11435,12 @@
       "name": "migration-guide",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 55,
-      "full_tokens": 1726,
+      "description_tokens": 46,
+      "full_tokens": 1716,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11505,8 +11505,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 46,
-      "full_tokens": 1119,
+      "description_tokens": 36,
+      "full_tokens": 1108,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11567,12 +11567,12 @@
       "name": "milestone-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 44,
-      "full_tokens": 975,
+      "description_tokens": 34,
+      "full_tokens": 964,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11606,7 +11606,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -11637,8 +11637,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 39,
-      "full_tokens": 970,
+      "description_tokens": 33,
+      "full_tokens": 964,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11703,8 +11703,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 43,
-      "full_tokens": 945,
+      "description_tokens": 37,
+      "full_tokens": 939,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11769,8 +11769,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 38,
-      "full_tokens": 948,
+      "description_tokens": 30,
+      "full_tokens": 940,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11835,8 +11835,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 37,
-      "full_tokens": 961,
+      "description_tokens": 28,
+      "full_tokens": 953,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11901,8 +11901,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 49,
-      "full_tokens": 939,
+      "description_tokens": 40,
+      "full_tokens": 929,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -11967,8 +11967,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 41,
-      "full_tokens": 964,
+      "description_tokens": 35,
+      "full_tokens": 958,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12033,8 +12033,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 1029,
+      "description_tokens": 30,
+      "full_tokens": 1018,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12099,8 +12099,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 40,
-      "full_tokens": 978,
+      "description_tokens": 34,
+      "full_tokens": 973,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12165,8 +12165,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 46,
-      "full_tokens": 974,
+      "description_tokens": 34,
+      "full_tokens": 962,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12231,8 +12231,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 42,
-      "full_tokens": 890,
+      "description_tokens": 37,
+      "full_tokens": 885,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12297,8 +12297,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 43,
-      "full_tokens": 1779,
+      "description_tokens": 37,
+      "full_tokens": 1773,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12363,8 +12363,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 51,
-      "full_tokens": 1993,
+      "description_tokens": 43,
+      "full_tokens": 1985,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12418,7 +12418,7 @@
         },
         "zed": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
@@ -12429,8 +12429,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 48,
-      "full_tokens": 949,
+      "description_tokens": 43,
+      "full_tokens": 944,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12495,8 +12495,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 46,
-      "full_tokens": 980,
+      "description_tokens": 38,
+      "full_tokens": 973,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12561,8 +12561,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 33,
-      "full_tokens": 1226,
+      "description_tokens": 29,
+      "full_tokens": 1222,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12581,7 +12581,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -12596,7 +12596,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -12627,8 +12627,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 49,
-      "full_tokens": 1714,
+      "description_tokens": 36,
+      "full_tokens": 1701,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12652,7 +12652,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kiro": {
@@ -12662,7 +12662,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -12693,8 +12693,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 53,
-      "full_tokens": 1584,
+      "description_tokens": 44,
+      "full_tokens": 1575,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12755,12 +12755,12 @@
       "name": "mutation-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
-      "description_tokens": 38,
-      "full_tokens": 1007,
+      "description_tokens": 31,
+      "full_tokens": 999,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12821,12 +12821,12 @@
       "name": "mvp-scope",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 1994,
+      "description_tokens": 41,
+      "full_tokens": 1987,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12845,7 +12845,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -12855,7 +12855,7 @@
         },
         "kiro": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -12870,7 +12870,7 @@
         },
         "trae": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "vscode": {
@@ -12891,8 +12891,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 69,
-      "full_tokens": 1963,
+      "description_tokens": 49,
+      "full_tokens": 1944,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -12916,7 +12916,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kiro": {
@@ -12926,7 +12926,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -12957,206 +12957,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 59,
-      "full_tokens": 1862,
-      "harness": {
-        "antigravity": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "claude-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "codex": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "gemini-cli": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "kimi-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "kiro": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "qoder": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "qwen-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "trae": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "vscode": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "zed": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        }
-      },
-      "name": "nextjs-testing",
-      "over_budget": false,
-      "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
-    },
-    {
-      "cost": "medium",
-      "description_tokens": 69,
-      "full_tokens": 1822,
-      "harness": {
-        "antigravity": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "claude-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "codex": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "gemini-cli": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "kimi-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "kiro": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "qoder": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "qwen-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "trae": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "vscode": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "zed": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        }
-      },
-      "name": "nextjs-upgrade",
-      "over_budget": false,
-      "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
-    },
-    {
-      "cost": "medium",
-      "description_tokens": 64,
-      "full_tokens": 1782,
-      "harness": {
-        "antigravity": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "claude-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "codex": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "gemini-cli": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "kimi-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "kiro": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "qoder": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "qwen-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "trae": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "vscode": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "zed": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        }
-      },
-      "name": "node-api-patterns",
-      "over_budget": false,
-      "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
-    },
-    {
-      "cost": "medium",
-      "description_tokens": 54,
-      "full_tokens": 1828,
+      "description_tokens": 48,
+      "full_tokens": 1851,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -13205,6 +13007,204 @@
         },
         "vscode": {
           "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        }
+      },
+      "name": "nextjs-testing",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 52,
+      "full_tokens": 1804,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "gemini-cli": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "kimi-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "kiro": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "qoder": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "trae": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        }
+      },
+      "name": "nextjs-upgrade",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 50,
+      "full_tokens": 1768,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "gemini-cli": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "kimi-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "kiro": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "qoder": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "trae": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
+      "name": "node-api-patterns",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0004
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 42,
+      "full_tokens": 1816,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "gemini-cli": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "kimi-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "kiro": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "qoder": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "trae": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
         },
@@ -13221,8 +13221,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 44,
-      "full_tokens": 946,
+      "description_tokens": 39,
+      "full_tokens": 942,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -13287,8 +13287,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 39,
-      "full_tokens": 1096,
+      "description_tokens": 33,
+      "full_tokens": 1090,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -13342,7 +13342,7 @@
         },
         "zed": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
@@ -13353,8 +13353,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 40,
-      "full_tokens": 1234,
+      "description_tokens": 31,
+      "full_tokens": 1224,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -13393,7 +13393,7 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "trae": {
@@ -13403,7 +13403,7 @@
         },
         "vscode": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "zed": {
@@ -13419,8 +13419,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 43,
-      "full_tokens": 859,
+      "description_tokens": 38,
+      "full_tokens": 854,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -13429,7 +13429,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -13485,8 +13485,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 54,
-      "full_tokens": 1798,
+      "description_tokens": 45,
+      "full_tokens": 1788,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -13525,7 +13525,7 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "trae": {
@@ -13551,8 +13551,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 51,
-      "full_tokens": 1099,
+      "description_tokens": 40,
+      "full_tokens": 1088,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -13613,12 +13613,12 @@
       "name": "pattern-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
-      "description_tokens": 47,
-      "full_tokens": 927,
+      "description_tokens": 42,
+      "full_tokens": 922,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -13683,8 +13683,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 34,
-      "full_tokens": 943,
+      "description_tokens": 28,
+      "full_tokens": 937,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -13693,7 +13693,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -13749,8 +13749,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 66,
-      "full_tokens": 1155,
+      "description_tokens": 56,
+      "full_tokens": 1144,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -13769,7 +13769,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -13779,73 +13779,7 @@
         },
         "kiro": {
           "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "qoder": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "qwen-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "trae": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "vscode": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "zed": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        }
-      },
-      "name": "pentest-run",
-      "over_budget": false,
-      "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
-    },
-    {
-      "cost": "medium",
-      "description_tokens": 39,
-      "full_tokens": 991,
-      "harness": {
-        "antigravity": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "claude-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "codex": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "gemini-cli": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "kimi-code": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
-          "status": "PASS"
-        },
-        "kiro": {
-          "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -13874,6 +13808,72 @@
           "status": "PASS"
         }
       },
+      "name": "pentest-run",
+      "over_budget": false,
+      "static_eval": "PASS",
+      "static_eval_seconds": 0.0002
+    },
+    {
+      "cost": "medium",
+      "description_tokens": 33,
+      "full_tokens": 985,
+      "harness": {
+        "antigravity": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "claude-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "codex": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "gemini-cli": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "kimi-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "kiro": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "qoder": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "trae": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        }
+      },
       "name": "performance-review",
       "over_budget": false,
       "static_eval": "PASS",
@@ -13881,8 +13881,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 52,
-      "full_tokens": 1690,
+      "description_tokens": 43,
+      "full_tokens": 1681,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -13906,7 +13906,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kiro": {
@@ -13916,7 +13916,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -13947,8 +13947,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 44,
-      "full_tokens": 756,
+      "description_tokens": 36,
+      "full_tokens": 747,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14009,12 +14009,12 @@
       "name": "permission-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "high",
-      "description_tokens": 30,
-      "full_tokens": 958,
+      "description_tokens": 26,
+      "full_tokens": 954,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14079,8 +14079,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 40,
-      "full_tokens": 1177,
+      "description_tokens": 33,
+      "full_tokens": 1171,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14114,7 +14114,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -14141,12 +14141,12 @@
       "name": "postmortem",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 860,
+      "description_tokens": 41,
+      "full_tokens": 852,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14211,8 +14211,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 31,
-      "full_tokens": 775,
+      "description_tokens": 26,
+      "full_tokens": 770,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14256,7 +14256,7 @@
         },
         "trae": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "vscode": {
@@ -14277,8 +14277,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 48,
-      "full_tokens": 1758,
+      "description_tokens": 37,
+      "full_tokens": 1748,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14339,12 +14339,12 @@
       "name": "project-brief",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
-      "description_tokens": 47,
-      "full_tokens": 1264,
+      "description_tokens": 43,
+      "full_tokens": 1259,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14409,8 +14409,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 41,
-      "full_tokens": 930,
+      "description_tokens": 30,
+      "full_tokens": 919,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14475,8 +14475,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 47,
-      "full_tokens": 893,
+      "description_tokens": 39,
+      "full_tokens": 885,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14541,8 +14541,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 43,
-      "full_tokens": 913,
+      "description_tokens": 37,
+      "full_tokens": 907,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14607,8 +14607,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 55,
-      "full_tokens": 1781,
+      "description_tokens": 43,
+      "full_tokens": 1770,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14669,12 +14669,12 @@
       "name": "property-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 872,
+      "description_tokens": 38,
+      "full_tokens": 863,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14735,12 +14735,12 @@
       "name": "prototype",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 66,
-      "full_tokens": 1073,
+      "description_tokens": 51,
+      "full_tokens": 1059,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14801,12 +14801,12 @@
       "name": "prototype-measure",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 61,
-      "full_tokens": 1095,
+      "description_tokens": 50,
+      "full_tokens": 1083,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14871,8 +14871,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 48,
-      "full_tokens": 998,
+      "description_tokens": 41,
+      "full_tokens": 991,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -14937,8 +14937,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 40,
-      "full_tokens": 1549,
+      "description_tokens": 35,
+      "full_tokens": 1543,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15003,8 +15003,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 53,
-      "full_tokens": 1640,
+      "description_tokens": 45,
+      "full_tokens": 1631,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15069,8 +15069,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 52,
-      "full_tokens": 1754,
+      "description_tokens": 40,
+      "full_tokens": 1742,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15131,12 +15131,12 @@
       "name": "queue-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 46,
-      "full_tokens": 928,
+      "description_tokens": 39,
+      "full_tokens": 922,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15201,8 +15201,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 46,
-      "full_tokens": 945,
+      "description_tokens": 37,
+      "full_tokens": 935,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15267,8 +15267,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 58,
-      "full_tokens": 1004,
+      "description_tokens": 47,
+      "full_tokens": 994,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15333,8 +15333,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 44,
-      "full_tokens": 1822,
+      "description_tokens": 39,
+      "full_tokens": 1817,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15353,7 +15353,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "kimi-code": {
@@ -15368,7 +15368,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -15399,8 +15399,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 57,
-      "full_tokens": 1884,
+      "description_tokens": 43,
+      "full_tokens": 1870,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15465,8 +15465,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 41,
-      "full_tokens": 1529,
+      "description_tokens": 32,
+      "full_tokens": 1520,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15531,8 +15531,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 38,
-      "full_tokens": 1578,
+      "description_tokens": 29,
+      "full_tokens": 1569,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15566,7 +15566,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
@@ -15593,12 +15593,12 @@
       "name": "react-patterns",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
-      "description_tokens": 49,
-      "full_tokens": 865,
+      "description_tokens": 39,
+      "full_tokens": 856,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15659,12 +15659,12 @@
       "name": "readme",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 41,
-      "full_tokens": 1852,
+      "description_tokens": 30,
+      "full_tokens": 1841,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15729,8 +15729,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 39,
-      "full_tokens": 1012,
+      "description_tokens": 34,
+      "full_tokens": 1008,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15795,8 +15795,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 41,
-      "full_tokens": 1725,
+      "description_tokens": 36,
+      "full_tokens": 1721,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15825,7 +15825,7 @@
         },
         "kiro": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "qoder": {
@@ -15857,12 +15857,12 @@
       "name": "regression-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
-      "description_tokens": 49,
-      "full_tokens": 1886,
+      "description_tokens": 41,
+      "full_tokens": 1878,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15886,7 +15886,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0025,
           "status": "PASS"
         },
         "kiro": {
@@ -15916,7 +15916,7 @@
         },
         "zed": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
@@ -15927,8 +15927,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 35,
-      "full_tokens": 756,
+      "description_tokens": 26,
+      "full_tokens": 747,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -15993,8 +15993,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 52,
-      "full_tokens": 1190,
+      "description_tokens": 36,
+      "full_tokens": 1174,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16059,8 +16059,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 49,
-      "full_tokens": 1151,
+      "description_tokens": 40,
+      "full_tokens": 1143,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16094,7 +16094,7 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0022,
           "status": "PASS"
         },
         "qwen-code": {
@@ -16125,8 +16125,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 51,
-      "full_tokens": 1675,
+      "description_tokens": 40,
+      "full_tokens": 1663,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16187,12 +16187,12 @@
       "name": "replication-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 1985,
+      "description_tokens": 35,
+      "full_tokens": 1978,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16257,8 +16257,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 37,
-      "full_tokens": 1719,
+      "description_tokens": 29,
+      "full_tokens": 1710,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16319,12 +16319,12 @@
       "name": "request-validation",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 63,
-      "full_tokens": 1276,
+      "description_tokens": 47,
+      "full_tokens": 1260,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16389,8 +16389,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 60,
-      "full_tokens": 1915,
+      "description_tokens": 47,
+      "full_tokens": 1902,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16455,8 +16455,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 1180,
+      "description_tokens": 39,
+      "full_tokens": 1172,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16521,8 +16521,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 836,
+      "description_tokens": 31,
+      "full_tokens": 825,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16531,7 +16531,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -16587,8 +16587,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 43,
-      "full_tokens": 1668,
+      "description_tokens": 36,
+      "full_tokens": 1662,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16612,7 +16612,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "kiro": {
@@ -16632,7 +16632,7 @@
         },
         "trae": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0021,
           "status": "PASS"
         },
         "vscode": {
@@ -16649,12 +16649,12 @@
       "name": "review-response",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
-      "description_tokens": 52,
-      "full_tokens": 1189,
+      "description_tokens": 42,
+      "full_tokens": 1179,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16715,12 +16715,12 @@
       "name": "risk-register",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 1163,
+      "description_tokens": 40,
+      "full_tokens": 1156,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16781,12 +16781,12 @@
       "name": "roadmap",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 1188,
+      "description_tokens": 41,
+      "full_tokens": 1181,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16847,12 +16847,12 @@
       "name": "rollback-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 935,
+      "description_tokens": 35,
+      "full_tokens": 928,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16917,8 +16917,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 901,
+      "description_tokens": 39,
+      "full_tokens": 895,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -16979,12 +16979,12 @@
       "name": "runbook",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 40,
-      "full_tokens": 1519,
+      "description_tokens": 31,
+      "full_tokens": 1510,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17049,8 +17049,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 45,
-      "full_tokens": 1585,
+      "description_tokens": 35,
+      "full_tokens": 1575,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17059,12 +17059,12 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0022,
           "status": "PASS"
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0022,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -17115,8 +17115,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 55,
-      "full_tokens": 1757,
+      "description_tokens": 48,
+      "full_tokens": 1750,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17181,8 +17181,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 52,
-      "full_tokens": 916,
+      "description_tokens": 43,
+      "full_tokens": 908,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17243,12 +17243,12 @@
       "name": "search-integrate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 1860,
+      "description_tokens": 42,
+      "full_tokens": 1855,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17313,8 +17313,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 38,
-      "full_tokens": 852,
+      "description_tokens": 35,
+      "full_tokens": 848,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17379,8 +17379,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 40,
-      "full_tokens": 1187,
+      "description_tokens": 35,
+      "full_tokens": 1182,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17445,8 +17445,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 44,
-      "full_tokens": 1098,
+      "description_tokens": 39,
+      "full_tokens": 1093,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17511,8 +17511,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 46,
-      "full_tokens": 1573,
+      "description_tokens": 39,
+      "full_tokens": 1566,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17573,12 +17573,12 @@
       "name": "seed-data",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
-      "description_tokens": 44,
-      "full_tokens": 842,
+      "description_tokens": 39,
+      "full_tokens": 837,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17639,12 +17639,12 @@
       "name": "seo-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
-      "description_tokens": 52,
-      "full_tokens": 1877,
+      "description_tokens": 41,
+      "full_tokens": 1866,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17709,8 +17709,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 54,
-      "full_tokens": 1800,
+      "description_tokens": 43,
+      "full_tokens": 1789,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17775,8 +17775,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 32,
-      "full_tokens": 773,
+      "description_tokens": 28,
+      "full_tokens": 769,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17841,8 +17841,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 51,
-      "full_tokens": 1215,
+      "description_tokens": 39,
+      "full_tokens": 1203,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17907,8 +17907,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 50,
-      "full_tokens": 1221,
+      "description_tokens": 42,
+      "full_tokens": 1212,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17973,8 +17973,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 46,
-      "full_tokens": 861,
+      "description_tokens": 39,
+      "full_tokens": 854,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -17983,7 +17983,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0053,
           "status": "PASS"
         },
         "codex": {
@@ -18039,8 +18039,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 41,
-      "full_tokens": 971,
+      "description_tokens": 34,
+      "full_tokens": 964,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18079,7 +18079,7 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0013,
           "status": "PASS"
         },
         "trae": {
@@ -18105,8 +18105,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 57,
-      "full_tokens": 1710,
+      "description_tokens": 47,
+      "full_tokens": 1700,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18171,8 +18171,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 53,
-      "full_tokens": 1740,
+      "description_tokens": 43,
+      "full_tokens": 1730,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18181,7 +18181,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0022,
           "status": "PASS"
         },
         "codex": {
@@ -18237,8 +18237,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 60,
-      "full_tokens": 1008,
+      "description_tokens": 44,
+      "full_tokens": 992,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18299,12 +18299,12 @@
       "name": "source-verify",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 43,
-      "full_tokens": 1716,
+      "description_tokens": 36,
+      "full_tokens": 1709,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18369,8 +18369,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 40,
-      "full_tokens": 922,
+      "description_tokens": 35,
+      "full_tokens": 916,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18419,7 +18419,7 @@
         },
         "vscode": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0021,
           "status": "PASS"
         },
         "zed": {
@@ -18431,12 +18431,12 @@
       "name": "spike",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
-      "description_tokens": 51,
-      "full_tokens": 1161,
+      "description_tokens": 36,
+      "full_tokens": 1146,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18501,8 +18501,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 44,
-      "full_tokens": 1215,
+      "description_tokens": 38,
+      "full_tokens": 1210,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18567,8 +18567,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 53,
-      "full_tokens": 1120,
+      "description_tokens": 43,
+      "full_tokens": 1110,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18629,12 +18629,12 @@
       "name": "sprint-status",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
-      "description_tokens": 44,
-      "full_tokens": 1130,
+      "description_tokens": 39,
+      "full_tokens": 1125,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18695,12 +18695,12 @@
       "name": "stakeholder-map",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
-      "description_tokens": 45,
-      "full_tokens": 1733,
+      "description_tokens": 39,
+      "full_tokens": 1727,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18714,7 +18714,7 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -18729,7 +18729,7 @@
         },
         "kiro": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.002,
           "status": "PASS"
         },
         "qoder": {
@@ -18765,8 +18765,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 49,
-      "full_tokens": 1988,
+      "description_tokens": 37,
+      "full_tokens": 1976,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18831,8 +18831,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 877,
+      "description_tokens": 38,
+      "full_tokens": 870,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18897,8 +18897,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 44,
-      "full_tokens": 965,
+      "description_tokens": 40,
+      "full_tokens": 961,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18963,8 +18963,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 64,
-      "full_tokens": 1018,
+      "description_tokens": 53,
+      "full_tokens": 1006,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -18983,7 +18983,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0022,
           "status": "PASS"
         },
         "kimi-code": {
@@ -19029,12 +19029,12 @@
     },
     {
       "cost": "low",
-      "description_tokens": 42,
-      "full_tokens": 14781,
+      "description_tokens": 35,
+      "full_tokens": 14774,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "claude-code": {
@@ -19044,7 +19044,7 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -19064,22 +19064,22 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0005,
+          "seconds": 0.0026,
           "status": "PASS"
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0004,
+          "seconds": 0.0025,
           "status": "PASS"
         },
         "trae": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0004,
           "status": "PASS"
         },
         "vscode": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0004,
           "status": "PASS"
         },
         "zed": {
@@ -19091,12 +19091,12 @@
       "name": "studio-help",
       "over_budget": true,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0036
+      "static_eval_seconds": 0.0037
     },
     {
       "cost": "medium",
-      "description_tokens": 45,
-      "full_tokens": 1174,
+      "description_tokens": 36,
+      "full_tokens": 1166,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19161,8 +19161,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 35,
-      "full_tokens": 978,
+      "description_tokens": 29,
+      "full_tokens": 972,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19223,12 +19223,12 @@
       "name": "supply-chain-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
-      "description_tokens": 53,
-      "full_tokens": 1075,
+      "description_tokens": 41,
+      "full_tokens": 1063,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19247,7 +19247,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0022,
           "status": "PASS"
         },
         "kimi-code": {
@@ -19293,8 +19293,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 41,
-      "full_tokens": 877,
+      "description_tokens": 34,
+      "full_tokens": 869,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19359,8 +19359,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 1135,
+      "description_tokens": 35,
+      "full_tokens": 1128,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19425,8 +19425,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 40,
-      "full_tokens": 976,
+      "description_tokens": 34,
+      "full_tokens": 970,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19487,12 +19487,12 @@
       "name": "tdd",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 46,
-      "full_tokens": 1620,
+      "description_tokens": 39,
+      "full_tokens": 1612,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19557,8 +19557,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 57,
-      "full_tokens": 1740,
+      "description_tokens": 43,
+      "full_tokens": 1726,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19623,8 +19623,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 49,
-      "full_tokens": 1797,
+      "description_tokens": 39,
+      "full_tokens": 1787,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19648,7 +19648,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0022,
           "status": "PASS"
         },
         "kiro": {
@@ -19689,8 +19689,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 1774,
+      "description_tokens": 37,
+      "full_tokens": 1769,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19755,8 +19755,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 63,
-      "full_tokens": 1823,
+      "description_tokens": 46,
+      "full_tokens": 1805,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19821,8 +19821,8 @@
     },
     {
       "cost": "high",
-      "description_tokens": 46,
-      "full_tokens": 1098,
+      "description_tokens": 38,
+      "full_tokens": 1090,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19887,8 +19887,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 61,
-      "full_tokens": 1905,
+      "description_tokens": 49,
+      "full_tokens": 1894,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -19953,8 +19953,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 840,
+      "description_tokens": 38,
+      "full_tokens": 831,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20019,8 +20019,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 50,
-      "full_tokens": 1546,
+      "description_tokens": 41,
+      "full_tokens": 1537,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20044,7 +20044,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0022,
           "status": "PASS"
         },
         "kiro": {
@@ -20085,8 +20085,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 41,
-      "full_tokens": 972,
+      "description_tokens": 38,
+      "full_tokens": 968,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20151,8 +20151,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 48,
-      "full_tokens": 1101,
+      "description_tokens": 42,
+      "full_tokens": 1095,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20217,8 +20217,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 1184,
+      "description_tokens": 36,
+      "full_tokens": 1173,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20283,8 +20283,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 49,
-      "full_tokens": 839,
+      "description_tokens": 41,
+      "full_tokens": 831,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20293,7 +20293,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0022,
           "status": "PASS"
         },
         "codex": {
@@ -20349,8 +20349,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 42,
-      "full_tokens": 1108,
+      "description_tokens": 32,
+      "full_tokens": 1098,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20369,7 +20369,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -20415,8 +20415,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 61,
-      "full_tokens": 1714,
+      "description_tokens": 49,
+      "full_tokens": 1702,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20481,8 +20481,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 1602,
+      "description_tokens": 32,
+      "full_tokens": 1593,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20547,8 +20547,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 44,
-      "full_tokens": 917,
+      "description_tokens": 37,
+      "full_tokens": 910,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20609,12 +20609,12 @@
       "name": "webhook-consume",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
-      "description_tokens": 42,
-      "full_tokens": 1884,
+      "description_tokens": 32,
+      "full_tokens": 1875,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20679,8 +20679,8 @@
     },
     {
       "cost": "medium",
-      "description_tokens": 43,
-      "full_tokens": 1946,
+      "description_tokens": 37,
+      "full_tokens": 1940,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20745,8 +20745,8 @@
     },
     {
       "cost": "low",
-      "description_tokens": 44,
-      "full_tokens": 1047,
+      "description_tokens": 37,
+      "full_tokens": 1039,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20807,12 +20807,12 @@
       "name": "wireframe",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
-      "description_tokens": 47,
-      "full_tokens": 1437,
+      "description_tokens": 34,
+      "full_tokens": 1424,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
@@ -20884,6 +20884,6 @@
     ],
     "skills": 316,
     "static_pass": 316,
-    "total_seconds": 0.452
+    "total_seconds": 0.497
   }
 }
