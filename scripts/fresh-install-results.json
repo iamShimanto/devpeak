@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-02T09:59:36Z",
-  "commit": "53c17b137c55d89e8a33d13c6af055eeab6dbc31",
+  "generated_at": "2026-12-02T10:10:13Z",
+  "commit": "cdfc6c8065326b2d890ba69ee722d619e46cf2d5",
   "dirty": false,
-  "clone_seconds": 6.3,
+  "clone_seconds": 11.0,
   "gate": [
     {
       "step": "validate_core",
-      "seconds": 0.9,
+      "seconds": 2.0,
       "exit": 0
     },
     {
       "step": "sync_harnesses",
-      "seconds": 8.6,
+      "seconds": 5.5,
       "exit": 0
     },
     {
       "step": "sync_drift",
-      "seconds": 0.8,
+      "seconds": 0.2,
       "exit": 0
     },
     {
       "step": "studio_tests",
-      "seconds": 68.0,
+      "seconds": 60.7,
       "exit": 0
     },
     {
       "step": "run_evals",
-      "seconds": 45.7,
+      "seconds": 36.0,
       "exit": 0
     },
     {
       "step": "eval_report_check",
-      "seconds": 0.0,
+      "seconds": 0.1,
       "exit": 0
     },
     {
@@ -45,11 +45,11 @@
       "exit": 0
     }
   ],
-  "gate_seconds": 125.9,
+  "gate_seconds": 106.4,
   "harnesses": [
     {
       "harness": "Claude Code",
-      "install_seconds": 0.3,
+      "install_seconds": 0.2,
       "within_budget": true,
       "checks": {
         ".claude/skills": 316,
@@ -79,7 +79,7 @@
     },
     {
       "harness": "Google Antigravity",
-      "install_seconds": 5.7,
+      "install_seconds": 0.6,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -93,7 +93,7 @@
     },
     {
       "harness": "Cursor / OpenCode",
-      "install_seconds": 0.3,
+      "install_seconds": 0.2,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -106,7 +106,7 @@
     },
     {
       "harness": "Gemini CLI",
-      "install_seconds": 0.8,
+      "install_seconds": 0.7,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -123,7 +123,7 @@
     },
     {
       "harness": "Qoder CLI",
-      "install_seconds": 1.3,
+      "install_seconds": 0.3,
       "within_budget": true,
       "checks": {
         ".qoder/skills": 316,
@@ -141,7 +141,7 @@
     },
     {
       "harness": "Kimi Code CLI",
-      "install_seconds": 0.6,
+      "install_seconds": 0.4,
       "within_budget": true,
       "checks": {
         ".kimi-code/skills": 316,
@@ -158,7 +158,7 @@
     },
     {
       "harness": "Zed",
-      "install_seconds": 0.6,
+      "install_seconds": 0.4,
       "within_budget": true,
       "checks": {
         ".zed/skills": 316,
@@ -176,7 +176,7 @@
     },
     {
       "harness": "VS Code / Copilot",
-      "install_seconds": 0.8,
+      "install_seconds": 1.1,
       "within_budget": true,
       "checks": {
         ".github/skills": 316,
@@ -215,7 +215,7 @@
     },
     {
       "harness": "Trae",
-      "install_seconds": 0.7,
+      "install_seconds": 0.5,
       "within_budget": true,
       "checks": {
         ".trae/skills": 316,
@@ -235,7 +235,7 @@
     },
     {
       "harness": "Kiro",
-      "install_seconds": 1.5,
+      "install_seconds": 1.1,
       "within_budget": true,
       "checks": {
         ".kiro/skills": 316,
@@ -258,7 +258,7 @@
       "failures": []
     }
   ],
-  "install_seconds_max": 5.7,
+  "install_seconds_max": 1.1,
   "install_budget_s": 300,
   "pass": true
 }
