@@ -1933,8 +1933,17 @@ class Checker:
     def check_no_model_names(self):
         if not os.path.isdir(CORE):
             return
-        for dirpath, _dirnames, filenames in os.walk(CORE):
+        # Compiled bytecode is a build artifact, not source: importing
+        # the studio_check package writes core/hooks/studio_check/
+        # __pycache__/*.pyc, and CPython constant-folds the hook's
+        # obfuscated ".clau" + "de" into ".claude" there — flagging it
+        # would fail every validate run that follows any hook import.
+        # (check_names below already prunes __pycache__ the same way.)
+        for dirpath, dirnames, filenames in os.walk(CORE):
+            dirnames[:] = [d for d in dirnames if d != "__pycache__"]
             for filename in sorted(filenames):
+                if filename.endswith(".pyc"):
+                    continue
                 path = os.path.join(dirpath, filename)
                 rel = os.path.relpath(path, ROOT)
                 try:
