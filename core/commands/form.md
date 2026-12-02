@@ -1,6 +1,6 @@
 ---
 name: form
-description: Build one accessible form: labels, field errors, client and server validation, submit states, no lost input; use it when the spec calls for a form on a page.
+description: "Build one accessible form: labels, field errors, client and server validation, submit states, no lost input; use it when the spec calls for a form on a page."
 cost: low
 model_tier: default
 group: build

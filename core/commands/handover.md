@@ -1,6 +1,6 @@
 ---
 name: handover
-description: Write a handover: what was done, what is in flight, what is blocked, and what the next person must know; use it when work changes hands or a session ends mid-flight.
+description: "Write a handover: what was done, what is in flight, what is blocked, and what the next person must know; use it when work changes hands or a session ends mid-flight."
 cost: low
 model_tier: default
 group: memory-docs

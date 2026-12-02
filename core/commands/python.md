@@ -1,6 +1,6 @@
 ---
 name: python
-description: Set up one FastAPI service the standard way: layout, routers, Pydantic schemas, dependencies, error shape, health endpoint and a test; use it when the spec calls for a new FastAPI service or a new feature in one.
+description: "Set up one FastAPI service the standard way: layout, routers, Pydantic schemas, dependencies, error shape, health endpoint and a test; use it when the spec calls for a new FastAPI service or a new feature in one."
 cost: medium
 model_tier: default
 group: build

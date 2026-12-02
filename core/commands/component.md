@@ -1,6 +1,6 @@
 ---
 name: component
-description: Build one reusable component: clear props, one job, tests and a usage note; use it when a page or the component plan calls for a new shared piece.
+description: "Build one reusable component: clear props, one job, tests and a usage note; use it when a page or the component plan calls for a new shared piece."
 cost: low
 model_tier: default
 group: build

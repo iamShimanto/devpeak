@@ -1,6 +1,6 @@
 ---
 name: team-review
-description: Run the review crew for a change: the code reviewer checks it, the quality director makes the final call; use it when a change claims to be done.
+description: "Run the review crew for a change: the code reviewer checks it, the quality director makes the final call; use it when a change claims to be done."
 cost: medium
 model_tier: strong
 group: team

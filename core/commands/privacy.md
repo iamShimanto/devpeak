@@ -1,6 +1,6 @@
 ---
 name: privacy
-description: Review one feature for privacy: what personal data it collects, where it goes, how it is deleted; use it when a feature touches personal data in any form.
+description: "Review one feature for privacy: what personal data it collects, where it goes, how it is deleted; use it when a feature touches personal data in any form."
 cost: low
 model_tier: strong
 group: security

@@ -1,6 +1,6 @@
 ---
 name: team-fullstack
-description: Run the full-stack crew for one feature: both leads own their sides, the developers build end to end, review closes the loop; use it when a feature spans the whole stack.
+description: "Run the full-stack crew for one feature: both leads own their sides, the developers build end to end, review closes the loop; use it when a feature spans the whole stack."
 cost: high
 model_tier: default
 group: team

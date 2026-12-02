@@ -1,6 +1,6 @@
 ---
 name: auth
-description: Add session-cookie authentication: login, logout, hashed passwords, protected routes and session expiry; use it when the spec calls for users signing in.
+description: "Add session-cookie authentication: login, logout, hashed passwords, protected routes and session expiry; use it when the spec calls for users signing in."
 cost: medium
 model_tier: default
 group: build

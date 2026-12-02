@@ -1,6 +1,6 @@
 ---
 name: module
-description: Build one module of any shape: route, service, repository, schema and test, in template order; use it when a feature needs a module that is not plain CRUD.
+description: "Build one module of any shape: route, service, repository, schema and test, in template order; use it when a feature needs a module that is not plain CRUD."
 cost: medium
 model_tier: default
 group: build

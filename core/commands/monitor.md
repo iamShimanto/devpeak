@@ -1,6 +1,6 @@
 ---
 name: monitor
-description: Set up monitoring for a service: what is measured, what alerts, and who is woken; use it when a service ships and before it matters.
+description: "Set up monitoring for a service: what is measured, what alerts, and who is woken; use it when a service ships and before it matters."
 cost: low
 model_tier: default
 group: ship

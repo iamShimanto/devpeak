@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build one feature from its spec section: the developers build it task by task, one module at a time, then hand it to review; use it when the spec is approved and building starts.
+description: "Build one feature from its spec section: the developers build it task by task, one module at a time, then hand it to review; use it when the spec is approved and building starts."
 cost: medium
 model_tier: default
 group: build

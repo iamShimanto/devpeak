@@ -1,6 +1,6 @@
 ---
 name: compare
-description: Compare two or more approaches for one decision — stack, library, or shape — on the same criteria; use it when a choice is contested or expensive to reverse.
+description: "Compare two or more approaches for one decision — stack, library, or shape — on the same criteria; use it when a choice is contested or expensive to reverse."
 cost: low
 model_tier: default
 group: start-plan

@@ -1,6 +1,6 @@
 ---
 name: roadmap
-description: Sketch the roadmap beyond the current milestone: what follows, in what order, and what would change it; use it when the next milestone is clear but the ones after it are not.
+description: "Sketch the roadmap beyond the current milestone: what follows, in what order, and what would change it; use it when the next milestone is clear but the ones after it are not."
 cost: medium
 model_tier: default
 group: start-plan

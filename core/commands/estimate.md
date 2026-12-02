@@ -1,6 +1,6 @@
 ---
 name: estimate
-description: Estimate a spec in writing: size per milestone and what could move it; use it when someone asks how big a job is before committing to it.
+description: "Estimate a spec in writing: size per milestone and what could move it; use it when someone asks how big a job is before committing to it."
 cost: low
 model_tier: default
 group: start-plan

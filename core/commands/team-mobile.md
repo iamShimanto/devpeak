@@ -1,6 +1,6 @@
 ---
 name: team-mobile
-description: Run the mobile crew for one screen: the specialists for the project's mobile stack build it, navigation and offline included; use it when a feature ships in the mobile app.
+description: "Run the mobile crew for one screen: the specialists for the project's mobile stack build it, navigation and offline included; use it when a feature ships in the mobile app."
 cost: medium
 model_tier: default
 group: team

@@ -1,6 +1,6 @@
 ---
 name: version
-description: Bump the project's version the semantic way and record what the bump means; use it with every release.
+description: "Bump the project's version the semantic way and record what the bump means; use it with every release."
 cost: low
 model_tier: fast
 group: ship

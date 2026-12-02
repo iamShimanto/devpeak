@@ -1,6 +1,6 @@
 ---
 name: summary
-description: Write the end-of-session summary: goal, decisions, files changed, tests, open risks; use it at the end of every session.
+description: "Write the end-of-session summary: goal, decisions, files changed, tests, open risks; use it at the end of every session."
 cost: low
 model_tier: fast
 group: memory-docs

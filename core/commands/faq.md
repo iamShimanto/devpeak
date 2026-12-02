@@ -1,6 +1,6 @@
 ---
 name: faq
-description: Write the frequently-asked-questions page for a project: real questions, short answers, links to the detail; use it when the same question has been asked more than once.
+description: "Write the frequently-asked-questions page for a project: real questions, short answers, links to the detail; use it when the same question has been asked more than once."
 cost: low
 model_tier: fast
 group: memory-docs

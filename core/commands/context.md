@@ -1,6 +1,6 @@
 ---
 name: context
-description: Pack the context a run needs: decisions, contracts and test results pinned, exploration filed for retrieval on demand; use it when a run is drowning in context or about to start a long job.
+description: "Pack the context a run needs: decisions, contracts and test results pinned, exploration filed for retrieval on demand; use it when a run is drowning in context or about to start a long job."
 cost: low
 model_tier: default
 group: memory-docs

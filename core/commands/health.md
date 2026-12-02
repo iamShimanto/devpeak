@@ -1,6 +1,6 @@
 ---
 name: health
-description: Check the health of a running service: its health endpoint, its dependencies and its recent errors; use it when a deploy lands and whenever something feels wrong.
+description: "Check the health of a running service: its health endpoint, its dependencies and its recent errors; use it when a deploy lands and whenever something feels wrong."
 cost: low
 model_tier: fast
 group: ship

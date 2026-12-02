@@ -1,6 +1,6 @@
 ---
 name: backup
-description: Back up a project's data: take a copy, prove the copy restores, and record where it lives; use it on a schedule and before any risky change.
+description: "Back up a project's data: take a copy, prove the copy restores, and record where it lives; use it on a schedule and before any risky change."
 cost: low
 model_tier: default
 group: ship

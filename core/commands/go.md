@@ -1,6 +1,6 @@
 ---
 name: go
-description: Build one Go HTTP service the standard-library-first way: module layout, handler, middleware, config, graceful shutdown, health endpoint and test; use it when the spec calls for a new Go service or a new feature inside one.
+description: "Build one Go HTTP service the standard-library-first way: module layout, handler, middleware, config, graceful shutdown, health endpoint and test; use it when the spec calls for a new Go service or a new feature inside one."
 cost: medium
 model_tier: default
 group: build

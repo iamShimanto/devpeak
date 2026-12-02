@@ -1,6 +1,6 @@
 ---
 name: license
-description: Check the licences of the project's dependencies and the project's own licence: what is used, what it allows, and what is missing; use it before a release and when a dependency is added.
+description: "Check the licences of the project's dependencies and the project's own licence: what is used, what it allows, and what is missing; use it before a release and when a dependency is added."
 cost: low
 model_tier: default
 group: security

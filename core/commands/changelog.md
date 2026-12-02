@@ -1,6 +1,6 @@
 ---
 name: changelog
-description: Write the changelog entry for a change: what changed, why, and what it affects; use it with every release and every user-visible fix.
+description: "Write the changelog entry for a change: what changed, why, and what it affects; use it with every release and every user-visible fix."
 cost: low
 model_tier: fast
 group: ship

@@ -1,6 +1,6 @@
 ---
 name: wordpress
-description: Set up one WordPress feature the standard way: content model, templates, hooks and the theme-versus-plugin line; use it when the spec calls for a feature on a WordPress site.
+description: "Set up one WordPress feature the standard way: content model, templates, hooks and the theme-versus-plugin line; use it when the spec calls for a feature on a WordPress site."
 cost: medium
 model_tier: default
 group: build

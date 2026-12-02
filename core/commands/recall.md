@@ -1,6 +1,6 @@
 ---
 name: recall
-description: Recall what the studio already knows about a project before planning: decisions, conventions and past incidents, so the same mistake is not made twice; use it at the start of any plan or build.
+description: "Recall what the studio already knows about a project before planning: decisions, conventions and past incidents, so the same mistake is not made twice; use it at the start of any plan or build."
 cost: low
 model_tier: fast
 group: memory-docs

@@ -1,6 +1,6 @@
 ---
 name: restore
-description: Restore a project's data from a backup: pick the copy, restore it to a safe place first, prove it, then cut over; use it when data is lost or corrupted.
+description: "Restore a project's data from a backup: pick the copy, restore it to a safe place first, prove it, then cut over; use it when data is lost or corrupted."
 cost: medium
 model_tier: strong
 group: ship

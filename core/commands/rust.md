@@ -1,6 +1,6 @@
 ---
 name: rust
-description: Build one Rust service the standard way: modules, handlers, error shape and graceful shutdown; use it when the spec calls for a service in Rust.
+description: "Build one Rust service the standard way: modules, handlers, error shape and graceful shutdown; use it when the spec calls for a service in Rust."
 cost: medium
 model_tier: default
 group: build

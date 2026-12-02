@@ -1,6 +1,6 @@
 ---
 name: sprint
-description: Plan one sprint from the task list: what fits, what waits, and the done line; use it when the team works in fixed-length sprints.
+description: "Plan one sprint from the task list: what fits, what waits, and the done line; use it when the team works in fixed-length sprints."
 cost: low
 model_tier: default
 group: start-plan

@@ -1,6 +1,6 @@
 ---
 name: api
-description: Build one contract-first API endpoint that is not plain CRUD: contract, validation, service, route, error shape and test; use it when the spec calls for a search, a calculation, an action or a webhook endpoint.
+description: "Build one contract-first API endpoint that is not plain CRUD: contract, validation, service, route, error shape and test; use it when the spec calls for a search, a calculation, an action or a webhook endpoint."
 cost: medium
 model_tier: default
 group: build

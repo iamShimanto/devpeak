@@ -1,6 +1,6 @@
 ---
 name: react-native
-description: Build one React Native screen the standard way: screen, navigation, state and data fetching; use it when the spec calls for a screen in React Native.
+description: "Build one React Native screen the standard way: screen, navigation, state and data fetching; use it when the spec calls for a screen in React Native."
 cost: medium
 model_tier: default
 group: build

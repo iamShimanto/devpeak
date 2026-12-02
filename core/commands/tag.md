@@ -1,6 +1,6 @@
 ---
 name: tag
-description: Tag a release in version control so the exact shipped code can be found again; use it with every release.
+description: "Tag a release in version control so the exact shipped code can be found again; use it with every release."
 cost: low
 model_tier: fast
 group: ship

@@ -1,6 +1,6 @@
 ---
 name: nextjs
-description: Build one Next.js route or page group the right way: route, layout, loading and error states, Server Component data fetching, metadata and the caching choice; use it when the spec calls for a new route in Next.js.
+description: "Build one Next.js route or page group the right way: route, layout, loading and error states, Server Component data fetching, metadata and the caching choice; use it when the spec calls for a new route in Next.js."
 cost: medium
 model_tier: default
 group: build

@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: Write the onboarding guide for a new contributor: setup, first run, first task, who to ask; use it when a project gains contributors or the setup stops working first try.
+description: "Write the onboarding guide for a new contributor: setup, first run, first task, who to ask; use it when a project gains contributors or the setup stops working first try."
 cost: medium
 model_tier: default
 group: memory-docs

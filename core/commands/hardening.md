@@ -1,6 +1,6 @@
 ---
 name: hardening
-description: Harden one surface: tighten its defaults, remove what it does not need, and prove the tightening with a test; use it when a surface is about to face the internet.
+description: "Harden one surface: tighten its defaults, remove what it does not need, and prove the tightening with a test; use it when a surface is about to face the internet."
 cost: medium
 model_tier: strong
 group: security

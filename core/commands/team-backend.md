@@ -1,6 +1,6 @@
 ---
 name: team-backend
-description: Run the backend crew for one feature: the backend lead owns the boundaries, the developers build the modules, the API developer builds the endpoints; use it when a feature is mostly server-side.
+description: "Run the backend crew for one feature: the backend lead owns the boundaries, the developers build the modules, the API developer builds the endpoints; use it when a feature is mostly server-side."
 cost: medium
 model_tier: default
 group: team

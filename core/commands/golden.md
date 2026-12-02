@@ -1,6 +1,6 @@
 ---
 name: golden
-description: Run a skill's golden run and record the result: cost, context used and pass or fail; use it when a skill must be proven, or when a skill has already lost once.
+description: "Run a skill's golden run and record the result: cost, context used and pass or fail; use it when a skill must be proven, or when a skill has already lost once."
 cost: medium
 model_tier: default
 group: quality

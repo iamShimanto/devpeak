@@ -1,6 +1,6 @@
 ---
 name: regression
-description: Run the regression set for a change: the tests that guard what already worked; use it when a change touches shared code or a fix claims to be safe.
+description: "Run the regression set for a change: the tests that guard what already worked; use it when a change touches shared code or a fix claims to be safe."
 cost: medium
 model_tier: default
 group: quality

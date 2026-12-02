@@ -1,6 +1,6 @@
 ---
 name: team-oncall
-description: Run the on-call crew for an incident: the debugger owns the cause, the performance engineer owns the measurements, the fix is recorded; use it when production is broken and someone must own the response.
+description: "Run the on-call crew for an incident: the debugger owns the cause, the performance engineer owns the measurements, the fix is recorded; use it when production is broken and someone must own the response."
 cost: medium
 model_tier: strong
 group: team

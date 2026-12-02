@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a change before merge: scope, correctness, security basics, readability and test coverage, with findings by severity and an APPROVED or NEEDS CHANGES verdict; use it on every change before it merges.
+description: "Review a change before merge: scope, correctness, security basics, readability and test coverage, with findings by severity and an APPROVED or NEEDS CHANGES verdict; use it on every change before it merges."
 cost: medium
 model_tier: strong
 group: quality

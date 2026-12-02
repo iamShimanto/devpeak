@@ -1,6 +1,6 @@
 ---
 name: fix
-description: Fix one bug: reproduce it first, find the root cause, make the minimal fix, add a regression test, verify the original report is resolved; use it on every bug report.
+description: "Fix one bug: reproduce it first, find the root cause, make the minimal fix, add a regression test, verify the original report is resolved; use it on every bug report."
 cost: medium
 model_tier: default
 group: quality

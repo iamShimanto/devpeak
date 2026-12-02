@@ -1,6 +1,6 @@
 ---
 name: team-frontend
-description: Run the frontend crew for one feature: the frontend lead owns the architecture, the developers build it, the UI engineer builds the shared pieces; use it when a feature is mostly user-facing.
+description: "Run the frontend crew for one feature: the frontend lead owns the architecture, the developers build it, the UI engineer builds the shared pieces; use it when a feature is mostly user-facing."
 cost: medium
 model_tier: default
 group: team

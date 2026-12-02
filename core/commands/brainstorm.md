@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: Explore options for a goal before committing to one: approaches, trade-offs and a recommendation; use it when the goal is clear but the shape is not.
+description: "Explore options for a goal before committing to one: approaches, trade-offs and a recommendation; use it when the goal is clear but the shape is not."
 cost: low
 model_tier: default
 group: start-plan

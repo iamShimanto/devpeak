@@ -1,6 +1,6 @@
 ---
 name: team-devops
-description: Run the delivery crew for a release: the deploy specialists ship it, the smoke check proves it, the release skill records it; use it when a reviewed change is ready for production.
+description: "Run the delivery crew for a release: the deploy specialists ship it, the smoke check proves it, the release skill records it; use it when a reviewed change is ready for production."
 cost: medium
 model_tier: default
 group: team

@@ -1,6 +1,6 @@
 ---
 name: debug
-description: Find the cause of something broken when the cause is unknown: reproduce it, narrow it with evidence, fix the cause; use it when a failure has no clear owner yet.
+description: "Find the cause of something broken when the cause is unknown: reproduce it, narrow it with evidence, fix the cause; use it when a failure has no clear owner yet."
 cost: medium
 model_tier: default
 group: quality

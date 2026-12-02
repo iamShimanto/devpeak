@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: Review one change for security: auth, input validation, secrets, dependencies and error leakage, with blocking findings; use it on every change touching auth, secrets or user data.
+description: "Review one change for security: auth, input validation, secrets, dependencies and error leakage, with blocking findings; use it on every change touching auth, secrets or user data."
 cost: medium
 model_tier: strong
 group: quality

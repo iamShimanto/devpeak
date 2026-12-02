@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: Deploy one service with its stack's deploy specialist: production build, migrations, health check and the live check that proves it worked; use it when a reviewed change is ready for production.
+description: "Deploy one service with its stack's deploy specialist: production build, migrations, health check and the live check that proves it worked; use it when a reviewed change is ready for production."
 cost: medium
 model_tier: default
 group: ship

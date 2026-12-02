@@ -1,6 +1,6 @@
 ---
 name: adr
-description: Record one architecture decision: context, options, decision and consequences; use it whenever a technical decision is made that later readers will question.
+description: "Record one architecture decision: context, options, decision and consequences; use it whenever a technical decision is made that later readers will question."
 cost: low
 model_tier: default
 group: memory-docs

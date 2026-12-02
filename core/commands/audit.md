@@ -1,6 +1,6 @@
 ---
 name: audit
-description: Audit one area of a project end to end: code, config and process against the rules; use it when a release, a client or an incident demands proof, not a claim.
+description: "Audit one area of a project end to end: code, config and process against the rules; use it when a release, a client or an incident demands proof, not a claim."
 cost: medium
 model_tier: strong
 group: security

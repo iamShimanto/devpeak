@@ -1,6 +1,6 @@
 ---
 name: docker
-description: Containerise one service: write its image definition and compose file from the release checklist, then verify the image builds and the service answers health; use it when a service needs to ship as a container.
+description: "Containerise one service: write its image definition and compose file from the release checklist, then verify the image builds and the service answers health; use it when a service needs to ship as a container."
 cost: medium
 model_tier: default
 group: ship

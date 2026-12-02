@@ -1,6 +1,6 @@
 ---
 name: postmortem
-description: Write the postmortem for an incident: timeline, cause, what worked, what failed, and the fixes with owners; use it after every incident, while the facts are fresh.
+description: "Write the postmortem for an incident: timeline, cause, what worked, what failed, and the fixes with owners; use it after every incident, while the facts are fresh."
 cost: medium
 model_tier: default
 group: ship

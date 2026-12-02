@@ -1,6 +1,6 @@
 ---
 name: team-security
-description: Run the security crew for a change: the security lead owns the verdict, the reviewer checks it fresh; use it when a change touches auth, secrets, money or user data.
+description: "Run the security crew for a change: the security lead owns the verdict, the reviewer checks it fresh; use it when a change touches auth, secrets, money or user data."
 cost: medium
 model_tier: strong
 group: team

@@ -1,6 +1,6 @@
 ---
 name: team-docs
-description: Run the docs crew for a release: the technical director owns accuracy, the producer owns the shape; use it when docs must ship with the code.
+description: "Run the docs crew for a release: the technical director owns accuracy, the producer owns the shape; use it when docs must ship with the code."
 cost: low
 model_tier: default
 group: team

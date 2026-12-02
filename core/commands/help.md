@@ -1,6 +1,6 @@
 ---
 name: help
-description: Show what DevPeak can do: list every command, skill, agent and rule grouped by job, and say what to do next; use it when someone asks what the studio offers.
+description: "Show what DevPeak can do: list every command, skill, agent and rule grouped by job, and say what to do next; use it when someone asks what the studio offers."
 cost: low
 model_tier: fast
 group: start-plan

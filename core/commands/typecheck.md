@@ -1,6 +1,6 @@
 ---
 name: typecheck
-description: Run the type checker on the changed files and fix every error in the code, not by weakening the types; use it when a change is ready for review.
+description: "Run the type checker on the changed files and fix every error in the code, not by weakening the types; use it when a change is ready for review."
 cost: low
 model_tier: fast
 group: quality

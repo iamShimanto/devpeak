@@ -1,6 +1,6 @@
 ---
 name: react-vue
-description: Build one React or Vue feature the standard way: components, hooks or Composition API, state and data fetching, with a test; use it when the spec calls for a feature in React or Vue.
+description: "Build one React or Vue feature the standard way: components, hooks or Composition API, state and data fetching, with a test; use it when the spec calls for a feature in React or Vue."
 cost: medium
 model_tier: default
 group: build

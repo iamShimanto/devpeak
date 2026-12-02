@@ -1,6 +1,6 @@
 ---
 name: ai-feature
-description: Build one AI-powered feature the standard way: prompt, evals and guardrails first, then the endpoint; use it when the spec calls for a feature that uses a language model.
+description: "Build one AI-powered feature the standard way: prompt, evals and guardrails first, then the endpoint; use it when the spec calls for a feature that uses a language model."
 cost: medium
 model_tier: strong
 group: build

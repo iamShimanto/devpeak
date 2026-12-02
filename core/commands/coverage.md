@@ -1,6 +1,6 @@
 ---
 name: coverage
-description: Measure test coverage for a module and name what is untested: which behaviours have no test that can fail; use it when the team needs to know where the tests are thin.
+description: "Measure test coverage for a module and name what is untested: which behaviours have no test that can fail; use it when the team needs to know where the tests are thin."
 cost: low
 model_tier: default
 group: quality

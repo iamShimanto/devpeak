@@ -1,6 +1,6 @@
 ---
 name: crud
-description: Build one CRUD module module-wise: route, service, repository, schema and test; use it when the spec calls for a create/read/update/delete feature.
+description: "Build one CRUD module module-wise: route, service, repository, schema and test; use it when the spec calls for a create/read/update/delete feature."
 cost: medium
 model_tier: default
 group: build

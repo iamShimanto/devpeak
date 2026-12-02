@@ -1,6 +1,6 @@
 ---
 name: release
-description: Prepare a release: run the release checklist, write the changelog entry and PR description, bump the version, note rollout and rollback; use it when a reviewed, tested change is ready to ship.
+description: "Prepare a release: run the release checklist, write the changelog entry and PR description, bump the version, note rollout and rollback; use it when a reviewed, tested change is ready to ship."
 cost: medium
 model_tier: default
 group: ship

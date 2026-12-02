@@ -1,6 +1,6 @@
 ---
 name: ci
-description: Define the continuous-integration pipeline for a project: the steps every change must pass, then verify the same steps run green locally; use it when a project has no pipeline yet or the pipeline needs to change.
+description: "Define the continuous-integration pipeline for a project: the steps every change must pass, then verify the same steps run green locally; use it when a project has no pipeline yet or the pipeline needs to change."
 cost: medium
 model_tier: default
 group: ship

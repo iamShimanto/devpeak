@@ -1,6 +1,6 @@
 ---
 name: integrate
-description: Integrate one external service: client, contract, error handling and a test that does not hit the live service; use it when a feature needs a third-party API, queue or store.
+description: "Integrate one external service: client, contract, error handling and a test that does not hit the live service; use it when a feature needs a third-party API, queue or store."
 cost: medium
 model_tier: default
 group: build

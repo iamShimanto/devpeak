@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Verify a change end to end before it ships: tests, reviews, evals and golden runs weighed together into a shippable-or-not call; use it when a change claims to be done.
+description: "Verify a change end to end before it ships: tests, reviews, evals and golden runs weighed together into a shippable-or-not call; use it when a change claims to be done."
 cost: medium
 model_tier: strong
 group: quality

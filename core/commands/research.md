@@ -1,6 +1,6 @@
 ---
 name: research
-description: Research first, code second: check current official documentation for an unfamiliar library, API or pattern before the spec cites it; use it whenever the plan touches something the studio has not used before.
+description: "Research first, code second: check current official documentation for an unfamiliar library, API or pattern before the spec cites it; use it whenever the plan touches something the studio has not used before."
 cost: medium
 model_tier: default
 group: start-plan

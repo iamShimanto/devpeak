@@ -1,6 +1,6 @@
 ---
 name: php-laravel
-description: Set up one Laravel feature the standard way: routes, controller, service, models and migration; use it when the spec calls for a feature in Laravel.
+description: "Set up one Laravel feature the standard way: routes, controller, service, models and migration; use it when the spec calls for a feature in Laravel."
 cost: medium
 model_tier: default
 group: build

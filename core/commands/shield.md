@@ -1,6 +1,6 @@
 ---
 name: shield
-description: Scan a change or the studio itself with PeakShield: hidden instructions, unsafe tool requests, over-broad permissions, secrets and licence metadata; use it before a release and whenever a change touches trust.
+description: "Scan a change or the studio itself with PeakShield: hidden instructions, unsafe tool requests, over-broad permissions, secrets and licence metadata; use it before a release and whenever a change touches trust."
 cost: medium
 model_tier: strong
 group: security

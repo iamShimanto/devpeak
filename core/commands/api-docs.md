@@ -1,6 +1,6 @@
 ---
 name: api-docs
-description: Write the API documentation for a service: endpoints, request and response shapes, status codes and errors; use it when an API is added or changed.
+description: "Write the API documentation for a service: endpoints, request and response shapes, status codes and errors; use it when an API is added or changed."
 cost: low
 model_tier: default
 group: memory-docs

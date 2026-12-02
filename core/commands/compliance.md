@@ -1,6 +1,6 @@
 ---
 name: compliance
-description: Check a feature against the rules it must meet: privacy, data handling and the project's own baselines; use it when a feature touches personal data or a regulated flow.
+description: "Check a feature against the rules it must meet: privacy, data handling and the project's own baselines; use it when a feature touches personal data or a regulated flow."
 cost: medium
 model_tier: strong
 group: security

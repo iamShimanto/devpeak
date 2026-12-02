@@ -1,6 +1,6 @@
 ---
 name: publish
-description: Publish a release: make the version public, announce it where users look, and link the changelog; use it when the release is ready to be seen.
+description: "Publish a release: make the version public, announce it where users look, and link the changelog; use it when the release is ready to be seen."
 cost: medium
 model_tier: default
 group: ship

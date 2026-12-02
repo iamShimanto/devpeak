@@ -1,6 +1,6 @@
 ---
 name: team-design
-description: Run the design crew for a feature: the frontend lead owns the system, the UI engineer builds the shared pieces; use it when a feature needs new shared UI.
+description: "Run the design crew for a feature: the frontend lead owns the system, the UI engineer builds the shared pieces; use it when a feature needs new shared UI."
 cost: medium
 model_tier: default
 group: team

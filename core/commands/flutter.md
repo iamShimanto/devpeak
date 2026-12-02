@@ -1,6 +1,6 @@
 ---
 name: flutter
-description: Build one Flutter screen the standard way: widgets, state, navigation and data fetching; use it when the spec calls for a screen in Flutter.
+description: "Build one Flutter screen the standard way: widgets, state, navigation and data fetching; use it when the spec calls for a screen in Flutter."
 cost: medium
 model_tier: default
 group: build

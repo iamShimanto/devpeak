@@ -1,6 +1,6 @@
 ---
 name: deps
-description: Audit the project's dependencies: known vulnerable versions, unpinned versions and unused packages; use it when dependencies change and before every release.
+description: "Audit the project's dependencies: known vulnerable versions, unpinned versions and unused packages; use it when dependencies change and before every release."
 cost: low
 model_tier: default
 group: security

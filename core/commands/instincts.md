@@ -1,6 +1,6 @@
 ---
 name: instincts
-description: Propose one small behaviour rule learned from a correction — an instinct — for the user to approve, edit or delete; use it when the same correction has happened more than once.
+description: "Propose one small behaviour rule learned from a correction — an instinct — for the user to approve, edit or delete; use it when the same correction has happened more than once."
 cost: low
 model_tier: default
 group: memory-docs

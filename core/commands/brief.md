@@ -1,6 +1,6 @@
 ---
 name: brief
-description: Turn a goal into a one-page project brief: milestones and a task list; use it after start or whenever a goal needs pinning down before any spec work.
+description: "Turn a goal into a one-page project brief: milestones and a task list; use it after start or whenever a goal needs pinning down before any spec work."
 cost: low
 model_tier: default
 group: start-plan

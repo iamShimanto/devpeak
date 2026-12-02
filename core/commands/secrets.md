@@ -1,6 +1,6 @@
 ---
 name: secrets
-description: Sweep a change or a repo for secrets: keys, tokens and passwords in code, logs, tests and config; use it on every change and before every release.
+description: "Sweep a change or a repo for secrets: keys, tokens and passwords in code, logs, tests and config; use it on every change and before every release."
 cost: low
 model_tier: strong
 group: security

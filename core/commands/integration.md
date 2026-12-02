@@ -1,6 +1,6 @@
 ---
 name: integration
-description: Test across module boundaries: service plus repository plus route against a real test database; use it when layers must be proven to work together, not just alone.
+description: "Test across module boundaries: service plus repository plus route against a real test database; use it when layers must be proven to work together, not just alone."
 cost: medium
 model_tier: default
 group: quality

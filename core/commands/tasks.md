@@ -1,6 +1,6 @@
 ---
 name: tasks
-description: List the tasks for a milestone from the spec: one job per task, in build order; use it when the plan exists and the next run needs its task list.
+description: "List the tasks for a milestone from the spec: one job per task, in build order; use it when the plan exists and the next run needs its task list."
 cost: low
 model_tier: default
 group: start-plan

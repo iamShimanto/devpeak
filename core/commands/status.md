@@ -1,6 +1,6 @@
 ---
 name: status
-description: Report where the project stands: done, in flight, blocked, and next; use it when someone asks for a status update.
+description: "Report where the project stands: done, in flight, blocked, and next; use it when someone asks for a status update."
 cost: low
 model_tier: fast
 group: start-plan

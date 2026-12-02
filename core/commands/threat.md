@@ -1,6 +1,6 @@
 ---
 name: threat
-description: Model the threats for one feature: what can go wrong, who can do it, and what stops it; use it before building a feature that touches auth, money, secrets or user data.
+description: "Model the threats for one feature: what can go wrong, who can do it, and what stops it; use it before building a feature that touches auth, money, secrets or user data."
 cost: medium
 model_tier: strong
 group: security

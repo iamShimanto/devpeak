@@ -1,6 +1,6 @@
 ---
 name: docs
-description: Write or refresh the project's documentation: guides, references and examples that run; use it when docs drift from the code.
+description: "Write or refresh the project's documentation: guides, references and examples that run; use it when docs drift from the code."
 cost: medium
 model_tier: default
 group: memory-docs

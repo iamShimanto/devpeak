@@ -1,6 +1,6 @@
 ---
 name: smoke
-description: Smoke-check a change or a deploy at the surface: health endpoint, main pages load, login works, no console errors; use it after every change and every deploy.
+description: "Smoke-check a change or a deploy at the surface: health endpoint, main pages load, login works, no console errors; use it after every change and every deploy."
 cost: low
 model_tier: fast
 group: quality

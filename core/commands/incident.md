@@ -1,6 +1,6 @@
 ---
 name: incident
-description: Run an incident: stop the bleeding, restore service, record what happened, and hand the cause to the debugger; use it when production is broken.
+description: "Run an incident: stop the bleeding, restore service, record what happened, and hand the cause to the debugger; use it when production is broken."
 cost: medium
 model_tier: strong
 group: ship

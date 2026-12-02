@@ -1,6 +1,6 @@
 ---
 name: scope
-description: Fix the scope of a milestone: what is in, what is out, and what would expand it; use it when a milestone keeps growing.
+description: "Fix the scope of a milestone: what is in, what is out, and what would expand it; use it when a milestone keeps growing."
 cost: low
 model_tier: default
 group: start-plan

@@ -1,6 +1,6 @@
 ---
 name: page
-description: Build one page from the spec: layout, components, state and checks; use it when the spec calls for a new page or screen.
+description: "Build one page from the spec: layout, components, state and checks; use it when the spec calls for a new page or screen."
 cost: medium
 model_tier: default
 group: build

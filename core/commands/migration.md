@@ -1,6 +1,6 @@
 ---
 name: migration
-description: Write one safe database migration: forward-only, re-runnable where possible, with a rollback note and a test on a copy first; use it when an approved design needs to change the schema.
+description: "Write one safe database migration: forward-only, re-runnable where possible, with a rollback note and a test on a copy first; use it when an approved design needs to change the schema."
 cost: low
 model_tier: default
 group: build

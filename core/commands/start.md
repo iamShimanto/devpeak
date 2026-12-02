@@ -1,6 +1,6 @@
 ---
 name: start
-description: Guided onboarding for a new project: ask the goal, stack and constraints, then write the project brief; use it when starting anything new.
+description: "Guided onboarding for a new project: ask the goal, stack and constraints, then write the project brief; use it when starting anything new."
 cost: low
 model_tier: default
 group: start-plan

@@ -1,6 +1,6 @@
 ---
 name: readme
-description: Write or refresh the project's README: what it is, how to run it, how to test it; use it when a project starts and whenever the README stops being true.
+description: "Write or refresh the project's README: what it is, how to run it, how to test it; use it when a project starts and whenever the README stops being true."
 cost: low
 model_tier: fast
 group: memory-docs

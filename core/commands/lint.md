@@ -1,6 +1,6 @@
 ---
 name: lint
-description: Run the linter and formatter on the changed files and fix every warning: a warning the team ignores is a warning that will one day be the outage; use it when a change is ready for review.
+description: "Run the linter and formatter on the changed files and fix every warning: a warning the team ignores is a warning that will one day be the outage; use it when a change is ready for review."
 cost: low
 model_tier: fast
 group: quality

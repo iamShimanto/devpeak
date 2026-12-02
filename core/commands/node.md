@@ -1,6 +1,6 @@
 ---
 name: node
-description: Set up the recurring patterns for one Node API service: layout, router and middleware shape, shared error shape, request validation and a health endpoint; use it when a new Node service starts or an existing one needs its patterns made consistent.
+description: "Set up the recurring patterns for one Node API service: layout, router and middleware shape, shared error shape, request validation and a health endpoint; use it when a new Node service starts or an existing one needs its patterns made consistent."
 cost: medium
 model_tier: default
 group: build

@@ -1,6 +1,6 @@
 ---
 name: schema
-description: Design the data model for one feature: entities, fields, relations, indexes and what not to store; use it when a spec needs a data model before any table is created.
+description: "Design the data model for one feature: entities, fields, relations, indexes and what not to store; use it when a spec needs a data model before any table is created."
 cost: low
 model_tier: default
 group: build

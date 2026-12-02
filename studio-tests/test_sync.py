@@ -208,6 +208,51 @@ QWEN_FRONTMATTER = re.compile(
 TRAE_FRONTMATTER = re.compile(
     r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
 
+# Commands frontmatter: the shared (.agents/) and Claude (.claude/)
+# views prepend an HTML comment above the frontmatter, so the
+# anchored GEMINI_FRONTMATTER regex misses them. Search for the
+# first --- ... --- block instead of anchoring at the start.
+FRONTMATTER_SEARCH = re.compile(
+    r"---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*")
+
+
+def frontmatter_block(text):
+    """First YAML frontmatter block in text, or None.
+
+    Tolerant of a leading HTML comment (the .agents/ and .claude/
+    views) and of the generated marker on line 2 (every other
+    view). Only the block is returned, never the body.
+    """
+    match = FRONTMATTER_SEARCH.search(text)
+    return match.group(1) if match else None
+
+
+def strict_yaml_line_problems(rel, block):
+    """Line-level strict-YAML problems in a frontmatter block.
+
+    Stdlib only, same rule as the loop in
+    test_generated_frontmatter_is_strict_yaml: an unquoted value
+    containing ": " is invalid YAML, and a quoted value must close
+    on its own line. Returns a list of problem strings (empty when
+    the block is clean).
+    """
+    problems = []
+    for line in block.split("\n"):
+        if line.startswith("#") or ":" not in line:
+            continue
+        _key, value = line.split(":", 1)
+        value = value.strip()
+        if not value:
+            continue
+        if value[0] in "\"'":
+            if len(value) < 2 or value[-1] != value[0]:
+                problems.append("%s: unterminated quoted "
+                                "value: %r" % (rel, line))
+        elif ": " in value:
+            problems.append("%s: unquoted ': ' in "
+                            "frontmatter value: %r" % (rel, line))
+    return problems
+
 # Kiro parses SKILL.md / custom-agent / steering frontmatter the
 # same way: the skills doc (kiro.dev/docs/skills/) shows
 # SKILL.md starting with `---` frontmatter carrying name: +
@@ -881,8 +926,82 @@ class TestSync(unittest.TestCase):
                         elif ": " in value:
                             bad.append("%s: unquoted ': ' in "
                                      "frontmatter value: %r" % (rel, line))
+        # Commands were the gap this test missed: on 2026-12-03 the
+        # fix found 105/110 core/commands descriptions unquoted
+        # (": " inside the value), copied verbatim into every
+        # harness commands/prompts dir — and no commands dir was
+        # checked here, so it shipped. Every view that carries
+        # commands is checked, plus the core/ source itself, so an
+        # unquoted ": " cannot recur. The shared (.agents/) and
+        # Claude (.claude/) views lead with an HTML comment, so the
+        # anchored regex above would miss them — the tolerant
+        # extractor is used here. (.github/prompts is already
+        # covered by the loop above; .gemini/commands is TOML, not
+        # YAML — see test_gemini_command_toml_is_valid.)
+        for view_dir, suffix in (
+                ("core/commands", ".md"),
+                (".agents/commands", ".md"),
+                (".claude/commands", ".md"),
+                (".codebuddy/commands", ".md"),
+                (".grok/commands", ".md"),
+                (".pi/prompts", ".md"),
+                (".qoder/commands", ".md"),
+                (".qwen/commands", ".md")):
+            for name in list_command_names():
+                rel = os.path.join(view_dir, name + suffix)
+                block = frontmatter_block(
+                    read_text(os.path.join(ROOT, rel)))
+                if block is None:
+                    bad.append("%s: no frontmatter block" % rel)
+                    continue
+                bad.extend(strict_yaml_line_problems(rel, block))
+        # The shared (.agents/), Claude (.claude/) and Pi (.pi/)
+        # views were missing from this test entirely — their
+        # skills/agents frontmatter was never checked either
+        # (verified 0 bad on 2026-12-03, so this is coverage, not
+        # a fix-up).
+        for view in (".agents", ".claude", ".pi"):
+            for kind, names, suffix in (
+                    ("skills", list_skill_names(), "SKILL.md"),
+                    ("agents", list_agent_names(), ".md")):
+                for name in names:
+                    if suffix == "SKILL.md":
+                        rel = os.path.join(view, kind, name, suffix)
+                    else:
+                        rel = os.path.join(view, kind, name + suffix)
+                    block = frontmatter_block(
+                        read_text(os.path.join(ROOT, rel)))
+                    if block is None:
+                        bad.append("%s: no frontmatter block" % rel)
+                        continue
+                    bad.extend(strict_yaml_line_problems(rel, block))
         self.assertEqual(bad, [],
                          "frontmatter fails strict YAML:\n" + "\n".join(bad))
+
+    def test_gemini_command_toml_is_valid(self):
+        # Gemini CLI custom commands are TOML, not Markdown: one
+        # .gemini/commands/<name>.toml per core command, built by
+        # build_gemini_command_toml with json.dumps-quoted
+        # description + prompt. TOML has no unquoted-string
+        # problem, but a malformed file still breaks the CLI — so
+        # every file must parse and carry both keys.
+        bad = []
+        for name in list_command_names():
+            rel = os.path.join(".gemini", "commands", name + ".toml")
+            try:
+                with open(os.path.join(ROOT, rel), "rb") as handle:
+                    data = tomllib.load(handle)
+            except (tomllib.TOMLDecodeError, OSError) as exc:
+                bad.append("%s: %s" % (rel, exc))
+                continue
+            if not isinstance(data.get("description"), str) \
+                    or not data["description"]:
+                bad.append("%s: missing/empty description" % rel)
+            if not isinstance(data.get("prompt"), str) \
+                    or not data["prompt"]:
+                bad.append("%s: missing/empty prompt" % rel)
+        self.assertEqual(bad, [],
+                         "Gemini command TOML invalid:\n" + "\n".join(bad))
 
     def test_qoder_marker_matches_evals(self):
         # eval_matrix.py: yaml_marker_expected must produce exactly

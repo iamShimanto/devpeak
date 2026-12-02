@@ -1,6 +1,6 @@
 ---
 name: seed
-description: Seed a database with the data a feature needs to demo or test: realistic rows, repeatable, safe to re-run; use it when a feature needs data before it can be shown or tested.
+description: "Seed a database with the data a feature needs to demo or test: realistic rows, repeatable, safe to re-run; use it when a feature needs data before it can be shown or tested."
 cost: low
 model_tier: default
 group: build

@@ -1,6 +1,6 @@
 ---
 name: team-release
-description: Run the release crew for a version: the producer owns the release, the quality director owns the gate; use it when a version is ready to ship.
+description: "Run the release crew for a version: the producer owns the release, the quality director owns the gate; use it when a version is ready to ship."
 cost: medium
 model_tier: default
 group: team

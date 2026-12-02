@@ -1,6 +1,6 @@
 ---
 name: mobile
-description: Build one mobile screen the standard way, in the project's mobile stack: navigation, state and data fetching, with a test; use it when the spec calls for a screen in the mobile app.
+description: "Build one mobile screen the standard way, in the project's mobile stack: navigation, state and data fetching, with a test; use it when the spec calls for a screen in the mobile app."
 cost: medium
 model_tier: default
 group: build

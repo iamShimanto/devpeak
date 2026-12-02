@@ -1,6 +1,6 @@
 ---
 name: test
-description: Write tests for one module: unit tests for behaviour and edges, integration tests across boundaries; use it when a module needs tests or its tests are too weak.
+description: "Write tests for one module: unit tests for behaviour and edges, integration tests across boundaries; use it when a module needs tests or its tests are too weak."
 cost: medium
 model_tier: default
 group: quality

@@ -1,6 +1,6 @@
 ---
 name: team-ai
-description: Run the AI crew for one AI-powered feature: the technical director owns the prompt, evals and guardrails, the developers build the endpoint; use it when a feature uses a language model.
+description: "Run the AI crew for one AI-powered feature: the technical director owns the prompt, evals and guardrails, the developers build the endpoint; use it when a feature uses a language model."
 cost: medium
 model_tier: strong
 group: team

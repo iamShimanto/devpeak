@@ -1,6 +1,6 @@
 ---
 name: team-data
-description: Run the data crew for one feature: the data lead owns the model, the database engineer owns the schema and migrations; use it when a feature changes what is stored.
+description: "Run the data crew for one feature: the data lead owns the model, the database engineer owns the schema and migrations; use it when a feature changes what is stored."
 cost: medium
 model_tier: default
 group: team

@@ -1,6 +1,6 @@
 ---
 name: checklist
-description: Run the release checklist for a change: tests, reviews, changelog, version, rollback plan; use it before any deploy or release.
+description: "Run the release checklist for a change: tests, reviews, changelog, version, rollback plan; use it before any deploy or release."
 cost: low
 model_tier: default
 group: ship
