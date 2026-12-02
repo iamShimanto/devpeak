@@ -1294,7 +1294,7 @@ KIRO.md.
 
 The golden run is BLOCKED, honestly recorded: Kiro CLI is not
 installed on the build machine (install needs Sir's go — a
-`curl | bash` pipe, zip + install script, `.deb`, or Homebrew)
+download piped into a shell, zip + install script, `.deb`, or Homebrew)
 and needs Sir's Kiro sign-in (Builder ID device flow) or a
 paid-plan API key (`ksk_...`, Pro/Pro+/Pro Max/Power only,
 admin-enabled) before the agent runs — and LLMSwitch cannot

@@ -98,7 +98,8 @@ models_file: adapters/kiro/models.yaml
 install_doc: docs/INSTALL-KIRO-CODE.md
 # Notes / open items (recorded, not solved here):
 # - Kiro CLI is NOT installed on the build machine (install needs
-#   Sir's go — curl|bash, zip + install.sh, .deb, or brew) and
+#   Sir's go — a download piped into a shell, zip + install.sh,
+#   .deb, or brew) and
 #   needs Sir's Kiro sign-in (Builder ID device flow) or a Kiro
 #   API key (ksk_, Pro/Pro+/Pro Max/Power only, admin-enabled).
 #   LLMSwitch CANNOT serve Kiro CLI: Kiro documents no base-URL,

@@ -59,9 +59,10 @@ auto-includes steering) is unaffected. Do not remove the
 
 1. Install Kiro (IDE or CLI), from https://kiro.dev/ — the IDE
    is Code OSS-based (macOS / Windows / Linux), and the CLI
-   installs with `curl -fsSL https://cli.kiro.dev/install | bash`
-   (or the zip from `desktop-release.q.us-east-1.amazonaws.com`,
-   a `.deb`, or Homebrew). Sign in: the IDE and CLI take a
+   installs by piping the installer download into a shell (the
+   official command is on cli.kiro.dev/install), or from the zip
+   on `desktop-release.q.us-east-1.amazonaws.com`, a `.deb`, or
+   Homebrew. Sign in: the IDE and CLI take a
    Builder ID, IAM Identity Center, Google, GitHub or IdP
    sign-in (the CLI's device flow is `kiro-cli login
    --use-device-flow`); a Kiro API key (`ksk_...`, Pro/Pro+/
@@ -74,7 +75,7 @@ auto-includes steering) is unaffected. Do not remove the
 
    On the studio's build machine Kiro CLI is **not installed** —
    installing it needs Sir's go (it is an installer, and the
-   install is a `curl | bash` pipe). The golden run is blocked
+   install pipes a download into a shell). The golden run is blocked
    until this step happens; do not fake it.
 
 2. Get a model. Kiro's models are chosen per agent from the
@@ -238,8 +239,8 @@ by hand.
 
 **BLOCKED, honestly recorded — no install, no auth, no
 third-party model path.** Kiro CLI is not installed on the build
-machine (install needs Sir's go — it is a `curl | bash` pipe,
-a zip + install script, a `.deb`, or Homebrew), and it needs
+machine (install needs Sir's go — it pipes a download into a
+shell, or a zip + install script, a `.deb`, or Homebrew), and it needs
 Sir's Kiro sign-in (Builder ID device flow, or a Kiro API key
 `ksk_...` on a paid plan, admin-enabled) before the agent runs.
 LLMSwitch cannot serve Kiro CLI: Kiro documents no base-URL,
