@@ -20,6 +20,7 @@ clone to a shipped feature in about five minutes.
 - **Kiro** — see [INSTALL-KIRO-CODE.md](INSTALL-KIRO-CODE.md)
 - **CodeBuddy** — see [INSTALL-CODEBUDDY.md](INSTALL-CODEBUDDY.md)
 - **Grok** — see [INSTALL-GROK.md](INSTALL-GROK.md)
+- **OpenClaw** — see [INSTALL-OPENCLAW.md](INSTALL-OPENCLAW.md)
 - **Cursor / OpenCode** — see [INSTALL-CURSOR-OPENCODE.md](INSTALL-CURSOR-OPENCODE.md)
 
 Every harness reads the same shared core. Only the folder the files live

@@ -148,9 +148,12 @@ dirs:
   # renders as native command files under .grok/commands/).
   # The view therefore carries all 110 commands as Markdown
   # with the marker, like Qoder/Qwen/CodeBuddy — and if the real
-  # CLI ignores the dir, the loop still runs: every command name
-  # matches a skill (user-invocable skills ARE slash commands),
-  # so the commands are reachable as /<name> either way. The
+  # CLI ignores the dir, the loop still runs by following the
+  # chain in AGENTS.md: every command's Chain table names the
+  # skills it runs (measured 2026-12-02, OpenClaw landing: 85
+  # of the 110 command names are NOT skill dir names, so there
+  # is no same-name skill fallback for those — the commands are
+  # reachable as /<name> through the commands dir itself). The
   # core command files' extra frontmatter (name:, cost:,
   # model_tier:, group:) rides along verbatim — Grok's skills
   # doc says extra keys are ignored, and no command-file

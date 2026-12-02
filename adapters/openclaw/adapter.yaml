@@ -1,0 +1,295 @@
+# OpenClaw adapter (Wave 3, third harness).
+#
+# OpenClaw is a DIFFERENT KIND of harness from the CLI coding
+# agents: a self-hosted gateway, not a terminal loop. One
+# Gateway process (Node, MIT, github.com/openclaw/openclaw,
+# openclaw.ai) connects chat apps and channel surfaces —
+# Discord, Telegram, WhatsApp, Signal, Slack, iMessage,
+# Google Chat, Matrix, Teams, Zalo, WebChat — to AI coding
+# agents. Out of the box it runs the bundled Pi binary in RPC
+# mode with per-sender sessions; the Gateway is the single
+# source of truth for sessions, routing and channel
+# connections. The Control UI runs at http://127.0.0.1:18789/.
+# Install: the shell installer at openclaw.ai/install.sh
+# (a download piped into a shell — download, verify, then run;
+# adds Node if missing) or `npm install -g openclaw@latest`
+# (latest 2026.12.1, checked 2026-12-02 via `npm view`;
+# Node 24 recommended, 22.14+ LTS), then `openclaw onboard`
+# (+ `--install-daemon` for the background service). Config
+# lives at ~/.openclaw/openclaw.json (JSON5). Sign-in is a
+# provider API key (ANTHROPIC_API_KEY in ~/.openclaw/.env, or
+# models.providers.<id>.apiKey) or a Claude CLI login reuse.
+# Sources: docs.openclaw.ai/ (home — what OpenClaw is, Node
+# requirement, dashboard URL, config path), openclaw.cc/en/
+# (community mirror of the official docs — skills, hooks,
+# slash-commands, multi-agent routing, models, CLI agent
+# reference), clawdocs.org/ (same mirror — skill development,
+# multi-agent, agent runtime/tools), github.com/openclaw/
+# openclaw (source), all checked 2026-12-02.
+# Sources: docs.openclaw.ai/ (home), openclaw.cc/en/tools/
+# skills, /automation/hooks, /tools/slash-commands,
+# /concepts/multi-agent, /cli/agent; clawdocs.org/guides/
+# skill-development, /guides/multi-agent,
+# /architecture/brain-and-hands; github.com/openclaw/openclaw.
+harness: openclaw
+display_name: OpenClaw
+home_page: https://openclaw.ai
+docs:
+  overview: https://docs.openclaw.ai/
+  skills: https://openclaw.cc/en/tools/skills
+  skill-development: https://clawdocs.org/guides/skill-development
+  hooks: https://openclaw.cc/en/automation/hooks
+  slash-commands: https://openclaw.cc/en/tools/slash-commands
+  multi-agent: https://openclaw.cc/en/concepts/multi-agent
+  models: https://clawdocs.org/architecture/brain-and-hands
+  cli-agent: https://openclaw.cc/en/cli/agent
+  install: https://openclaw.ai/
+  source: https://github.com/openclaw/openclaw
+dirs:
+  # Skills: <workspace>/skills/<name>/SKILL.md — the
+  # highest-precedence skill root. OpenClaw loads
+  # AgentSkills-compatible skill folders (SKILL.md with YAML
+  # frontmatter + Markdown body; name: + description: required;
+  # the file must start with `---` on line 1 — no blank lines
+  # before it, any YAML error silently prevents loading; the
+  # parser supports single-line frontmatter keys only, and
+  # `metadata` must be a single-line JSON object). Roots,
+  # highest precedence first: <workspace>/skills,
+  # <workspace>/.agents/skills, ~/.agents/skills,
+  # ~/.openclaw/skills, bundled, skills.load.extraDirs (+
+  # plugin skills). The skill's visible name, slash command
+  # and allowlist key come from frontmatter `name` (or the
+  # directory name when `name` is missing); user-invocable
+  # (default true) exposes the skill as /<name>. Skills are
+  # snapshotted when a session starts (skills.load.watch
+  # refreshes the list on the next turn after a change).
+  # WHY ITS OWN COPIES: <workspace>/.agents/skills IS a native
+  # OpenClaw root (precedence 2) — but the shared .agents/
+  # copies start with the HTML generated header, and a file
+  # that does not start with `---` fails the frontmatter
+  # parse, so all 316 would be silently undiscovered there.
+  # The view therefore carries its own copies in the HIGHER
+  # precedence root, <workspace>/skills — i.e. repo-root
+  # skills/ when the repo is the agent's workspace — with the
+  # marker as a YAML comment inside the frontmatter (the file
+  # still starts with `---`), exactly the Gemini/Qoder/Kimi/
+  # Zed/Qwen/Trae/Kiro/CodeBuddy/Grok shape. On a name clash
+  # the workspace copy wins over .agents/skills anyway.
+  # NOTE: `.openclaw/skills/` is NOT a documented root — one
+  # third-party article claims it is project-scoped, but every
+  # docs mirror lists only the six roots above, so no view is
+  # written there. Extra frontmatter keys are ignored by
+  # OpenClaw (the core skill files carry none beyond name: +
+  # description: + the marker comment, so nothing is lost).
+  # `metadata.openclaw.requires.bins` gating is not set on any
+  # generated skill: the core skill files carry no metadata:,
+  # so nothing is lost; a skill that should be gated needs a
+  # core change, not a view edit.
+  skills: skills
+  # Agents: NONE — there is no agent file surface. OpenClaw
+  # agents are CONFIG roster entries in
+  # ~/.openclaw/openclaw.json, created with `openclaw agents
+  # add <id> --workspace <dir> --model <provider/model>`:
+  # agents.entries.<id> (model, workspace, tools, subagents)
+  # over agents.defaults, with ownership: "explicit" + a
+  # systemAgent for multi-agent rosters (the old agents.list
+  # array is retired and fails validation — `openclaw doctor
+  # --fix` migrates it). Each agent has its own workspace
+  # (AGENTS.md, SOUL.md, USER.md, IDENTITY.md, MEMORY.md,
+  # daily notes), state dir (~/.openclaw/agents/<agentId>/
+  # agent) and session store. Subagents are spawns via the
+  # sessions_spawn tool (a child spawned as another agent
+  # gets that agent's tool policy, workspace, model and
+  # sandbox; by default an agent can only spawn copies of
+  # itself — allowAgents lists the targets). Caps live under
+  # agents.defaults.subagents (maxSpawnDepth 1-5,
+  # maxChildrenPerAgent 1-20, maxConcurrent, runTimeoutSeconds,
+  # archiveAfterMinutes; model defaults to the parent's).
+  # Per-agent overrides: model, thinking, allowAgents,
+  # delegationMode, requireAgentId. The `model:` BINDING is
+  # VERIFIED here — at config level, not in a file: the
+  # multi-agent docs show per-agent models binding in config
+  # (alex -> anthropic/claude-opus-5-5, mia ->
+  # anthropic/claude-haiku-5-5), and sessions_spawn accepts a
+  # per-spawn `model` override. But there is no per-agent
+  # Markdown file to write a `model:` line into, so sync
+  # writes NO agent files at all: the tier resolution lives
+  # in adapters/openclaw/models.yaml and the install doc
+  # gives the exact `openclaw agents add` / config commands
+  # to build the 123-agent roster. Do NOT invent an agent
+  # file to carry it. The 123 core agents are roles the
+  # main agent delegates to by name (the loop's chain names
+  # agent:<name>); in OpenClaw that delegation is a
+  # sessions_spawn to a roster entry of the same id, or a
+  # same-agent spawn following the role in AGENTS.md.
+  agents: null
+  # Rules: NONE — there is no rules directory. OpenClaw reads
+  # AGENTS.md natively as the FIRST bootstrap file, injected
+  # in every session (main sessions AND subagents — subagents
+  # receive AGENTS.md and TOOLS.md only; SOUL.md, IDENTITY.md,
+  # USER.md, HEARTBEAT.md and BOOTSTRAP.md are filtered out),
+  # from the agent's workspace (default ~/.openclaw/
+  # workspace, or agents.defaults.workspace / the per-agent
+  # workspace). The generated repo AGENTS.md IS the
+  # constitution and carries the rules roster (## Rules: all
+  # 35 names + one-liners) plus the coordination flow, model
+  # tiers, agents roster and commands roster — so the rules
+  # reach the agent as the roster, NOT as full text. That is
+  # a real gap, recorded here, not hidden: the full rule text
+  # lives in core/rules/ (and the shared .agents/rules/ view)
+  # and the agent reads a rule file from the repo on demand
+  # when a task needs it. No second copy is generated —
+  # generating one (a RULES.md, a .openclaw/rules/) would be
+  # a file OpenClaw never reads, and the two would drift.
+  rules: null
+  # Commands: NONE — OpenClaw has NO project-file command
+  # mechanism. Commands come from three sources: the core
+  # built-in registry (src/auto-reply/commands-registry),
+  # generated dock commands, and plugin registerCommand()
+  # calls — plus SKILL commands: a user-invocable skill is
+  # exposed as /<name> (commands.nativeSkills: "auto"
+  # registers skills as native commands on Discord/Telegram).
+  # There is NO COMMANDS.md: the workspace-file list in the
+  # official docs (NemoClaw's sandbox-state reference) has
+  # SOUL.md, USER.md, IDENTITY.md, AGENTS.md, TOOLS.md,
+  # HEARTBEAT.md, POLICY.md, MEMORY.md and memory/ — no
+  # COMMANDS.md — and the slash-commands reference lists no
+  # file-based custom commands, so the one third-party
+  # workspace-structure article that lists a COMMANDS.md is
+  # unverified and no such file is generated. The loop
+  # survives WITHOUT a commands dir: every core command is a
+  # chain (agent:<name> + skill:<name> steps) recorded in
+  # the generated AGENTS.md ## Commands roster, and every
+  # skill a chain names exists in skills/ (the studio test
+  # proves every skill: ref in every command chain resolves
+  # to a dir in skills/). The agent follows the chain from
+  # AGENTS.md and invokes the skills by name. NOTE — measured,
+  # not assumed: command names do NOT match skill names 1:1
+  # (85 of the 110 command names are not skill dir names —
+  # e.g. /brief runs agent:producer + skill:project-brief),
+  # so the loop does NOT run by invoking a command of the
+  # same name as a skill; it runs by following the chain.
+  commands: null
+  # Settings: NONE — there is no project settings file.
+  # All configuration lives in ~/.openclaw/openclaw.json
+  # (JSON5; or OPENCLAW_CONFIG_PATH) — agents.defaults.model
+  # (a plain string, or {primary, fallbacks}), per-agent
+  # models, commands.{native,nativeSkills,text,bash,...},
+  # skills.load.extraDirs, hooks.internal.load.extraDirs.
+  # The session model can also be overridden per run
+  # (`openclaw agent --model <id>`) or in chat (/model).
+  # No .openclaw/ directory is generated in the repo: it
+  # would be a config dir OpenClaw never reads from a
+  # project (state lives in ~/.openclaw/), and generating
+  # one would mislead. No OPENCLAW.md either: OpenClaw reads
+  # AGENTS.md natively (see rules above), so there is no
+  # second main file.
+  settings: null
+# Hooks: OpenClaw has NO PreToolUse / tool-call hook
+# mechanism. Its internal hooks are directories with HOOK.md
+# + handler.ts under <workspace>/hooks/ (per-agent, highest
+# precedence), ~/.openclaw/hooks/ (managed) or the bundled
+# hooks, discovered by `openclaw hooks list` and enabled
+# explicitly (`openclaw hooks enable <name>` — workspace hooks
+# stay disabled until enabled; the Gateway loads internal
+# hooks only after hooks are enabled or at least one hook
+# entry is configured). They fire ONLY on gateway lifecycle
+# events: command:new, command:reset, command:stop, command,
+# session:compact:before/after, session:patch,
+# agent:bootstrap, gateway:startup, gateway:shutdown,
+# gateway:pre-restart, message:received, message:transcribed,
+# message:preprocessed, message:sent. There is NO tool-call
+# event in that list — no Write/Edit/write event to match
+# against, no exit-code blocking protocol for a tool call.
+# Blocking a tool call, rewriting a prompt or cancelling an
+# outbound message needs a TYPED PLUGIN hook (api.on(...) in
+# plugin code — explicit contracts, priorities, merge rules,
+# block/cancel semantics), which is a plugin to write and
+# install, not a generated config file. The secret-scan hook
+# therefore runs as a git pre-commit check (hook_mode
+# openclaw-precommit in scripts/fresh_install_test.py), the
+# same shape as Trae, Zed and Codex — the hook's precommit
+# branch fires when git runs it with no arguments and stdin
+# from /dev/null. There is NO translator script: nothing to
+# translate, because no OpenClaw event carries a tool call.
+# A future typed-plugin hook (an OpenClaw plugin that blocks
+# writes via api.on) is a separate build, flagged here for
+# the coordinator/Sir — not silently taken, and not faked as
+# a hook file OpenClaw would never fire.
+hook_mode: openclaw-precommit
+hook_wiring: AGENTS.md
+# OpenClaw reads AGENTS.md natively (the first bootstrap
+# file, in every session including subagents). No OPENCLAW.md
+# is generated — the repo's AGENTS.md IS the main file, and
+# generating a second copy would make the two drift. The
+# workspace must be the project root for the repo's AGENTS.md
+# and skills/ to be read (set agents.defaults.workspace /
+# the agent's workspace to the repo, or copy AGENTS.md +
+# skills/ into the agent workspace — see
+# docs/INSTALL-OPENCLAW.md step 4).
+main_file: AGENTS.md
+models_file: adapters/openclaw/models.yaml
+install_doc: docs/INSTALL-OPENCLAW.md
+# Notes / open items (recorded, not solved here):
+# - OpenClaw is NOT installed on the build machine (checked
+#   2026-12-02: no `openclaw` on PATH, no ~/.openclaw/, no
+#   openclaw in the global npm list — `npm ls -g` empty) and
+#   installing it needs Sir's go naming the exact file — the
+#   shell installer (openclaw.ai/install.sh), npm `openclaw`
+#   2026.12.1 (Node 24 recommended, 22.14+ LTS), or the
+#   Windows Hub app / PowerShell installer. Sign-in is a
+#   provider API key (ANTHROPIC_API_KEY) or a Claude CLI
+#   login reuse. Golden run BLOCKED on Sir's install +
+#   sign-in; see docs/INSTALL-OPENCLAW.md "Golden run".
+# - A third-party-model path is a CANDIDATE, not a claim:
+#   OpenClaw is provider-agnostic by design (any provider
+#   with a base URL + key — models.providers.<id> with an
+#   OpenAI-compatible endpoint), so LLMSwitch COULD serve
+#   it through an OpenAI-compatible endpoint — but that path
+#   is UNVERIFIED on this machine (no CLI to test it
+#   against), so LLMSwitch serving OpenClaw is a candidate,
+#   NOT a claim. Do not record it as proved until a real
+#   CLI run answers through it — and even then it proves
+#   harness mechanics, NOT the Claude model.
+# - Rules reach OpenClaw only as the AGENTS.md roster
+#   (name + one line), not as full text — see dirs.rules
+#   above. If Sir wants the full rule text in the agent's
+#   context, the fix is a core change to what build_agents_md
+#   puts in AGENTS.md, not a view edit.
+# - Commands have no file surface and command names do not
+#   match skill names 1:1 (measured: 85/110 differ) — the
+#   loop runs by following the AGENTS.md chains to the
+#   skills. If a command's chain ever names a skill that is
+#   not in skills/, the studio test fails (it proves every
+#   skill: ref resolves).
+# - 139 of the 316 core skill descriptions are over the 160
+#   characters the community skills reference notes as the
+#   description limit (longest: pentest-run, 227 chars; the
+#   AgentSkills spec allows up to 1,024) — whether OpenClaw
+#   truncates a long description is UNVERIFIED, and nothing
+#   is trimmed here; re-probe with the real CLI. All
+#   frontmatter is single-line keys (measured: 0
+#   continuation lines), which the single-line parser needs.
+# - The studio-help skill is 729 lines / 14,774 tokens —
+#   over the 500-line note in the OpenClaw skill-authoring
+#   guide and the context-budget exception the other
+#   harnesses already carry; whether OpenClaw truncates it
+#   is unverified here; no OpenClaw-side trim is made.
+# - The subagents cap default is disputed in third-party
+#   docs (maxSpawnDepth default 5 in one guide, 1 in the
+#   config reference — range 1-5 is agreed); verify with
+#   `openclaw config schema` on a real install and correct
+#   this note then.
+# - The typed-plugin hook path (api.on) that could block
+#   writes is plugin code, not a generated file — a
+#   separate build if Sir wants the secret scan fail-closed
+#   inside the Gateway instead of at pre-commit.
+# - The workspace must be the project root for skills/ +
+#   AGENTS.md to load (see main_file above); OpenClaw does
+#   not walk up from a subdirectory to find a project
+#   AGENTS.md the way Grok walks to the repo root — the
+#   agent's workspace IS the root it reads from.
+# - `.openclaw/skills/` is NOT a documented skill root
+#   (one third-party article claims it; the docs mirrors
+#   list only the six roots in dirs.skills) — do not add a
+#   view there without an official source.

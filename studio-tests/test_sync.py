@@ -3,18 +3,18 @@ Wave 2 VS Code / Copilot).
 
 The generated views agree with core/:
 - sync is idempotent: two runs hash identically (1 check);
-- every skill reaches all twelve skill views (12 checks);
+- every skill reaches all thirteen skill views (13 checks);
 - every agent reaches all eleven agent views (11 checks);
 - every command reaches all six markdown command views (6 checks);
 - every rule reaches the shared rules views (6 checks);
-- the adapters exist and resolve every tier (12 checks);
+- the adapters exist and resolve every tier (13 checks);
 - .codex-plugin/plugin.json lists exactly the skills, agents and
   commands on disk (3 checks);
 - the generated root files match regeneration (3 checks);
 - the template groups on disk match the plan targets (14 checks:
   total + one per group);
 - a clean-checkout simulation: core/ + scripts/ copied to a temp
-  dir, sync run there, views identical to the repo's (38 checks:
+  dir, sync run there, views identical to the repo's (39 checks:
   one per view × subdir — .kimi-code has no commands dir, .zed
   has skills only, .trae has skills + agents + rules (no commands
   dir), .kiro has skills + agents + steering + hooks (no commands
@@ -22,6 +22,9 @@ The generated views agree with core/:
   hooks dir — the hook lives in settings.json), .grok has skills +
   agents + commands + rules + hooks (the hook is a JSON file, not
   a settings file — Grok has no project settings file),
+  .openclaw has skills only (OpenClaw has no agents, commands,
+  rules, settings or hook file surface — skills ARE the slash
+  commands, the hook runs as a git pre-commit check),
   .github has prompts + instructions instead of
   commands + rules);
 - the hook wiring files exist in every view that needs them
@@ -31,9 +34,10 @@ The generated views agree with core/:
   Grok hooks file);
 - sync refuses nothing and warns about nothing on a clean tree
   (1 check: no WARNING on stdout);
-- the view counts match disk (4 checks: one per subdir — skills,
+- the view counts match disk (5 checks: one per subdir — skills,
   agents, commands — each checked across its views, plus one for
-  the .github prompt files);
+  the .github prompt files, plus one for the top-level skills/
+  OpenClaw view);
 - the Gemini TOML commands parse, carry prompt + description, and
   point at the canonical command file (3 checks);
 - the Gemini marker in run_evals.py matches sync's with_gemini_marker
@@ -95,8 +99,16 @@ The generated views agree with core/:
   file is plain Markdown with no frontmatter, every command
   file parses, the hook file wires the hook, and the view
   carries no GROK.md and no settings file (9 checks).
+- the OpenClaw marker in eval_matrix.py matches sync's
+  with_yaml_comment_marker and every skills/ file parses,
+  carries the marker, the tier table in
+  adapters/openclaw/models.yaml maps three tiers to three
+  distinct provider/model values, the view carries no
+  .openclaw/, no OPENCLAW.md, no openclaw.json and no
+  translator script, and every skill: ref in every command
+  chain resolves to a dir in skills/ (320 checks).
 
-  Total: 190 checks.
+  Total: 514 checks.
 """
 import hashlib
 import json
@@ -195,12 +207,26 @@ CODEBUDDY_FRONTMATTER = re.compile(
 GROK_FRONTMATTER = re.compile(
     r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
 
+# OpenClaw parses SKILL.md frontmatter the same way: the
+# skills doc (openclaw.cc/en/tools/skills and
+# clawdocs.org/guides/skill-development) shows SKILL.md
+# starting with `---` frontmatter carrying name: +
+# description:, on line 1 with no blank lines before it
+# (any YAML error silently prevents loading), and the
+# parser supports single-line frontmatter keys only
+# (src/skills/loading/frontmatter.ts). OpenClaw has no
+# agent, command or rule file surface — only skills — so
+# this pattern is checked against skills/ only, in
+# test_openclaw_marker_matches_evals.
+OPENCLAW_FRONTMATTER = re.compile(
+    r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
+
 
 def hash_views(base):
     digest = hashlib.sha256()
     for view in (".claude", ".agents", ".codex-plugin", ".gemini",
                  ".qoder", ".kimi-code", ".zed", ".github", ".qwen",
-                 ".trae", ".kiro", ".codebuddy", ".grok"):
+                 ".trae", ".kiro", ".codebuddy", ".grok", "skills"):
         for dirpath, _dirnames, filenames in os.walk(
                 os.path.join(base, view)):
             for filename in sorted(filenames):
@@ -234,13 +260,21 @@ class TestSync(unittest.TestCase):
         skills = set(list_skill_names())
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code", ".zed",
                               ".github", ".qwen", ".trae", ".kiro",
-                              ".codebuddy", ".grok"):
+                              ".codebuddy", ".grok", "skills"):
             with self.subTest(view=view):
-                on_disk = {d for d in os.listdir(
-                    os.path.join(ROOT, view, "skills"))}
+                # OpenClaw's view IS the top-level skills/ dir —
+                # there is no skills/skills.
+                if view == "skills":
+                    on_disk = {d for d in os.listdir(
+                        os.path.join(ROOT, "skills"))}
+                    label = "skills"
+                else:
+                    on_disk = {d for d in os.listdir(
+                        os.path.join(ROOT, view, "skills"))}
+                    label = "%s/skills" % view
                 self.assertEqual(on_disk, skills,
-                                 "%s/skills does not match core/skills/"
-                                 % view)
+                                 "%s does not match core/skills/"
+                                 % label)
 
     def test_agents_in_both_views(self):
         agents = set(list_agent_names())
@@ -291,7 +325,7 @@ class TestSync(unittest.TestCase):
     def test_adapters_resolve_every_tier(self):
         for harness in ("claude", "codex", "antigravity", "gemini",
                           "qoder", "kimi", "zed", "vscode", "qwen",
-                          "trae", "kiro", "codebuddy", "grok"):
+                          "trae", "kiro", "codebuddy", "grok", "openclaw"):
             with self.subTest(harness=harness):
                 path = os.path.join(ROOT, "adapters", harness,
                                     "models.yaml")
@@ -358,7 +392,7 @@ class TestSync(unittest.TestCase):
                              "%s" % out)
             for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
                                   ".zed", ".github", ".qwen", ".trae",
-                                  ".kiro", ".codebuddy", ".grok"):
+                                  ".kiro", ".codebuddy", ".grok", "skills"):
                 # .kimi-code has no commands directory (Kimi Code
                 # has no custom slash-command mechanism).
                 # .zed has skills only (Zed has no agents, commands
@@ -380,6 +414,10 @@ class TestSync(unittest.TestCase):
                 # and its hook is a JSON file under .grok/hooks/,
                 # not a settings file — Grok has no project
                 # settings file).
+                # skills/ (OpenClaw) has skills only: OpenClaw has
+                # no agents, commands, rules, settings or hook
+                # file surface — skills ARE the slash commands,
+                # and the hook runs as a git pre-commit check.
                 # .github has prompts + instructions instead of commands +
                 # rules (prompt files and targeted instructions are
                 # the VS Code shapes).
@@ -399,14 +437,24 @@ class TestSync(unittest.TestCase):
                 elif view == ".grok":
                     subdirs = ("skills", "agents", "commands", "rules",
                                "hooks")
+                elif view == "skills":
+                    subdirs = ("skills",)
                 else:
                     subdirs = ("skills", "agents", "commands")
                 for subdir in subdirs:
                     with self.subTest(view=view, subdir=subdir):
-                        fresh = {d for d in os.listdir(
-                            os.path.join(tmp, view, subdir))}
-                        repo = {d for d in os.listdir(
-                            os.path.join(ROOT, view, subdir))}
+                        # OpenClaw's view IS the top-level skills/
+                        # dir — the subdir IS the view, not a child.
+                        if view == "skills":
+                            fresh = {d for d in os.listdir(
+                                os.path.join(tmp, "skills"))}
+                            repo = {d for d in os.listdir(
+                                os.path.join(ROOT, "skills"))}
+                        else:
+                            fresh = {d for d in os.listdir(
+                                os.path.join(tmp, view, subdir))}
+                            repo = {d for d in os.listdir(
+                                os.path.join(ROOT, view, subdir))}
                         self.assertEqual(fresh, repo,
                                          "clean-checkout %s/%s differs "
                                          "from the repo view"
@@ -518,6 +566,13 @@ class TestSync(unittest.TestCase):
             self.assertEqual(count, len(list_command_names()),
                              ".github/prompts has %d entries, expected %d"
                              % (count, len(list_command_names())))
+        with self.subTest(subdir="skills", view="openclaw"):
+            # OpenClaw's view IS the top-level skills/ dir — the
+            # count is the dir itself, not a child of it.
+            count = len(os.listdir(os.path.join(ROOT, "skills")))
+            self.assertEqual(count, len(list_skill_names()),
+                             "skills/ has %d entries, expected %d"
+                             % (count, len(list_skill_names())))
 
     def test_gemini_command_toml_files(self):
         # Every command has a Gemini TOML twin: it must parse, carry
@@ -606,14 +661,15 @@ class TestSync(unittest.TestCase):
         # agents are <name>.agent.md, its commands are prompt
         # files and its rules are targeted instructions.
         bad = []
-        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro", ".codebuddy", ".grok"):
+        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro", ".codebuddy", ".grok", "skills"):
             if view == ".github":
                 shapes = (("skills", list_skill_names(), "SKILL.md"),
                           ("agents", list_agent_names(), ".agent.md"),
                           ("prompts", list_command_names(), ".prompt.md"),
                           ("instructions", list_rule_names(),
                            ".instructions.md"))
-            elif view == ".zed":
+            elif view in (".zed", "skills"):
+                # .zed and OpenClaw's skills/ are skills-only views.
                 shapes = (("skills", list_skill_names(), "SKILL.md"),)
             else:
                 shapes = (("skills", list_skill_names(), "SKILL.md"),
@@ -621,7 +677,12 @@ class TestSync(unittest.TestCase):
             for kind, names, suffix in shapes:
                 for name in names:
                     if suffix == "SKILL.md":
-                        rel = os.path.join(view, kind, name, suffix)
+                        # OpenClaw's view IS the top-level skills/
+                        # dir — the kind is the view, not a child.
+                        if view == "skills":
+                            rel = os.path.join("skills", name, suffix)
+                        else:
+                            rel = os.path.join(view, kind, name, suffix)
                     else:
                         rel = os.path.join(view, kind, name + suffix)
                     text = read_text(os.path.join(ROOT, rel))
@@ -1652,6 +1713,145 @@ class TestSync(unittest.TestCase):
                 "contributes only [mcp_servers], [plugins] and "
                 "[permission] — it carries no model or hook, so "
                 "sync must not generate one")
+
+    def test_openclaw_marker_matches_evals(self):
+        # OpenClaw carries the same marker as the other views
+        # (with_yaml_comment_marker). The marker is the only thing
+        # that distinguishes a generated OpenClaw file from a
+        # hand-written one, and evals compares the same expected
+        # string: if they drift, a generated file looks hand-edited
+        # (or vice versa) and the parity table lies. The marker
+        # string is defined ONCE in scripts/sync_markers.py; the
+        # evals module keeps its own expected value, and this test
+        # pins them together — and then checks the view carries it.
+        # OpenClaw's own docs describe the shape the test pins:
+        # SKILL.md starts with --- frontmatter carrying name: +
+        # description:, on line 1 with no blank lines before it
+        # (any YAML error silently prevents loading), and the
+        # parser supports single-line frontmatter keys only
+        # (openclaw.cc/en/tools/skills,
+        # clawdocs.org/guides/skill-development,
+        # src/skills/loading/frontmatter.ts). OpenClaw has no
+        # agent, command or rule file surface — only skills — so
+        # the test pins skills only, and then pins what the view
+        # must NOT carry: no .openclaw/ dir, no OPENCLAW.md (it
+        # reads AGENTS.md natively), no openclaw.json at the
+        # project root (config is global), and no translator
+        # script (no PreToolUse / tool-call event exists to
+        # translate). The tier table must map three tiers to
+        # three DISTINCT provider/model values — the per-agent
+        # model: binding IS verified at config level (the
+        # multi-agent docs show per-agent models binding in
+        # config), but there is no agent file to write it into,
+        # so the test pins the TABLE, not a file line. And the
+        # loop runs without a commands dir: every skill: ref in
+        # every core command's Chain table must resolve to a dir
+        # in skills/ (command names do NOT match skill names 1:1
+        # — measured 85 of 110 differ — so the test pins the
+        # chain refs, not a name match).
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import eval_matrix
+        import sync_harnesses
+        core_text = read_text(os.path.join(
+            ROOT, "core", "skills", "start", "SKILL.md"))
+        with self.subTest(check="marker_matches_evals"):
+            self.assertEqual(
+                eval_matrix.yaml_marker_expected(core_text),
+                sync_harnesses.with_yaml_comment_marker(core_text),
+                "eval_matrix.yaml_marker_expected disagrees with "
+                "sync_harnesses.with_yaml_comment_marker for OpenClaw")
+        for name in list_skill_names():
+            with self.subTest(kind="skill", name=name):
+                text = read_text(os.path.join(
+                    ROOT, "skills", name, "SKILL.md"))
+                match = OPENCLAW_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, "skills/%s/SKILL.md does not "
+                    "parse as an OpenClaw skill" % name)
+                front = match.group(1)
+                self.assertIn("name: %s" % name, front,
+                              "OpenClaw skill %s is missing name:" % name)
+                self.assertIn("description:", front,
+                              "OpenClaw skill %s is missing "
+                              "description:" % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    "OpenClaw skill %s does not carry the marker "
+                    "on line 2" % name)
+        with self.subTest(check="tier_models"):
+            models = {}
+            for line in read_text(os.path.join(
+                    ROOT, "adapters", "openclaw", "models.yaml")).split(
+                    "\n"):
+                line = line.strip()
+                if not line or line.startswith("#") or ":" not in line:
+                    continue
+                key, value = line.split(":", 1)
+                models[key.strip()] = value.strip().strip('"').strip("'")
+            by_tier = {k: v for k, v in models.items()
+                       if k in ("strong", "default", "fast")}
+            self.assertEqual(len(by_tier), 3,
+                             "adapters/openclaw/models.yaml must map 3 "
+                             "tiers to 3 models, got %r" % by_tier)
+            self.assertEqual(len(set(by_tier.values())), 3,
+                             "adapters/openclaw/models.yaml tiers are "
+                             "not distinct: %r" % by_tier)
+            for tier, model in sorted(by_tier.items()):
+                self.assertIn(
+                    "/", model,
+                    "adapters/openclaw/models.yaml tier %r maps to "
+                    "%r — OpenClaw refs are always provider/model"
+                    % (tier, model))
+        with self.subTest(check="no_file_surface_beyond_skills"):
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, ".openclaw")),
+                ".openclaw exists but OpenClaw has no project "
+                "config directory — config is global in "
+                "~/.openclaw/openclaw.json")
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, "OPENCLAW.md")),
+                "OPENCLAW.md exists but OpenClaw reads AGENTS.md "
+                "natively — generating one would drift from the "
+                "constitution")
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, "openclaw.json")),
+                "openclaw.json exists but OpenClaw has no project "
+                "settings file")
+            self.assertFalse(
+                os.path.exists(os.path.join(
+                    ROOT, "scripts", "openclaw_hook_translate.py")),
+                "scripts/openclaw_hook_translate.py exists but "
+                "OpenClaw has no PreToolUse event to translate — "
+                "nothing to translate, because no OpenClaw event "
+                "carries a tool call")
+        with self.subTest(check="commands_run_through_skills"):
+            # Every skill: ref in every core command's Chain table
+            # must resolve to a dir in skills/ — the loop runs by
+            # following the chain, not by matching command names
+            # to skill names (85 of 110 command names are not
+            # skill dir names).
+            skill_dirs = {d for d in os.listdir(
+                os.path.join(ROOT, "skills"))}
+            core_skills = {d for d in os.listdir(
+                os.path.join(ROOT, "core", "skills"))}
+            for name in list_command_names():
+                text = read_text(os.path.join(
+                    ROOT, "core", "commands", name + ".md"))
+                refs = re.findall(r"skill:([a-z0-9-]+)", text)
+                self.assertTrue(
+                    refs,
+                    "core/commands/%s.md names no skill: — every "
+                    "command is a chain of skill steps" % name)
+                for ref in refs:
+                    self.assertIn(
+                        ref, skill_dirs,
+                        "core/commands/%s.md names skill:%s, which "
+                        "has no dir in skills/ — the OpenClaw loop "
+                        "cannot run it" % (name, ref))
+                    self.assertIn(
+                        ref, core_skills,
+                        "core/commands/%s.md names skill:%s, which "
+                        "has no dir in core/skills/" % (name, ref))
 
     def test_trae_marker_matches_evals(self):
         # eval_matrix.py: yaml_marker_expected must produce exactly

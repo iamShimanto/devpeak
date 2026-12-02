@@ -15,7 +15,7 @@ def with_yaml_comment_marker(text):
     """Insert the generated marker as a YAML comment after the opening
     `---` line of a core file, for Gemini CLI, Qoder CLI, Kimi Code
     CLI, Zed, VS Code / Copilot, Qwen Code CLI, Trae, Kiro,
-    CodeBuddy and Grok views. See
+    CodeBuddy, Grok and OpenClaw views. See
     GENERATED_YAML_COMMENT: the file must still start with `---`."""
     lines = text.split("\n")
     if lines and lines[0].strip() == "---":
@@ -27,7 +27,8 @@ def with_yaml_comment_marker(text):
 def with_gemini_marker(text):
     """Backwards-compatible alias: the Gemini view was the first to
     need the YAML-comment marker; Qoder, Kimi Code, Zed, VS Code /
-    Copilot, Qwen Code, Trae, Kiro, CodeBuddy and Grok need the same one."""
+    Copilot, Qwen Code, Trae, Kiro, CodeBuddy, Grok and OpenClaw need
+    the same one."""
     return with_yaml_comment_marker(text)
 
 

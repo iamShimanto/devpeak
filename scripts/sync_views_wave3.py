@@ -6,7 +6,9 @@ module's shape (plain sibling imports, stdlib only, one function
 per view block, the settings function returning the models table
 its settings block needs). Later Wave 3 harnesses (Grok,
 OpenClaw, Pi, Adal, Hermes) land here the same way, one function
-per harness, in landing order.
+per harness, in landing order — Grok landed second, OpenClaw
+third (skills only: OpenClaw has no agent, command, rule or
+settings file surface — see adapters/openclaw/adapter.yaml).
 
 Stdlib only.
 """
@@ -260,3 +262,69 @@ def view_grok_hooks():
         grok_hook_default)
     write_json(os.path.join(ROOT, ".grok", "hooks", "devpeak.json"),
                with_generated_key(grok_hook))
+
+
+def view_openclaw(agents, skills, rules, commands):
+    # --- skills only: OpenClaw view (skills/) ---
+    # OpenClaw is a gateway, not a terminal loop, and its file
+    # surface is skills only. The view is the workspace skill
+    # root <workspace>/skills — repo-root skills/ when the repo
+    # is the agent's workspace — the HIGHEST-precedence root,
+    # above <workspace>/.agents/skills (precedence 2), so the
+    # copies win on clash with the shared view anyway. Same
+    # marker rule as .gemini/, .qoder/, .kimi-code/, .zed/,
+    # .qwen/, .trae/, .kiro/, .codebuddy/ and .grok/ (see
+    # with_yaml_comment_marker): OpenClaw's skill docs show
+    # SKILL.md starting with `---` frontmatter carrying name: +
+    # description:, the frontmatter must start on line 1 (no
+    # blank lines before the opening `---` — any YAML error
+    # silently prevents loading), and the parser supports
+    # single-line frontmatter keys only — so the shared .agents/
+    # copies (leading HTML comment) would fail the frontmatter
+    # parse and be silently undiscovered. Skills get the
+    # YAML-comment marker; the file still starts with `---`.
+    # There are NO agent files: OpenClaw agents are config
+    # roster entries (agents.entries.<id> in
+    # ~/.openclaw/openclaw.json, created with `openclaw agents
+    # add`), not Markdown — the `agents`, `rules` and
+    # `commands` arguments are accepted for the common
+    # signature and deliberately unused. There is NO commands
+    # dir (no project-file command mechanism — skills ARE the
+    # slash commands via user-invocable, and every core
+    # command's chain names the skills it runs, which the
+    # studio test proves resolve to dirs in skills/) and NO
+    # rules dir (no rules directory exists — OpenClaw reads
+    # AGENTS.md natively as the first bootstrap file, and the
+    # generated AGENTS.md carries the rules roster; the full
+    # rule text is a recorded gap, see
+    # adapters/openclaw/adapter.yaml). There is NO settings
+    # file and NO .openclaw/ dir (config is global, in
+    # ~/.openclaw/openclaw.json), and NO hook file or
+    # translator: OpenClaw has no PreToolUse / tool-call hook
+    # mechanism (internal hooks fire only on gateway lifecycle
+    # events; blocking a tool call needs a typed plugin hook,
+    # which is plugin code, not a generated file) — the
+    # secret-scan hook runs as a git pre-commit check
+    # (hook_mode openclaw-precommit). The models table is
+    # loaded only to guard the adapter: the tier resolution
+    # lives in adapters/openclaw/models.yaml for the roster
+    # setup (`openclaw agents add <id> --model <ref>`), and a
+    # missing or tier-less file warns here rather than failing
+    # silently. Returns nothing: there is no settings/hooks
+    # function that needs the table (the dead-return lesson —
+    # the coordinator removed a dead `return grok_models` on
+    # the Grok landing).
+    for skill in skills:
+        path = os.path.join(ROOT, "skills", skill["name"],
+                            "SKILL.md")
+        write_text(path, with_yaml_comment_marker(skill["text"]))
+    prune_dir(os.path.join(ROOT, "skills"),
+              {s["name"] for s in skills})
+    openclaw_models = load_simple_yaml(
+        os.path.join(ADAPTERS, "openclaw", "models.yaml"))
+    if not openclaw_models or not all(
+            tier in openclaw_models
+            for tier in ("strong", "default", "fast")):
+        print("sync: WARNING — adapters/openclaw/models.yaml missing "
+              "or does not map all three tiers; the roster setup "
+              "in docs/INSTALL-OPENCLAW.md has no tier resolution.")

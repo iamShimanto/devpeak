@@ -100,6 +100,24 @@ Reads:
   adapters/grok/hooks.json.tmpl
                               template for the generated
                               .grok/hooks/devpeak.json
+  adapters/openclaw/models.yaml
+                              OpenClaw model names by tier (checked
+                              2026-12-02 from the OpenClaw docs —
+                              Anthropic refs provider/model: strong
+                              anthropic/claude-opus-5-5, default
+                              anthropic/claude-sonnet-5-5, fast
+                              anthropic/claude-haiku-5-5, see the
+                              file)
+  adapters/openclaw/adapter.yaml
+                              OpenClaw adapter notes (docs links,
+                              skills dir ONLY — no agents, commands,
+                              rules, settings or hook file: agents
+                              are config roster entries, commands
+                              are skill slash commands, rules reach
+                              the agent only as the AGENTS.md roster,
+                              the hook runs as a git pre-commit check;
+                              model: binding VERIFIED at config level,
+                              see the file)
 
 Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   .claude/skills/<name>/SKILL.md
@@ -384,10 +402,44 @@ Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
                               /model, or GROK_DEFAULT_MODEL.
   (no GROK.md — Grok reads AGENTS.md natively; generating one
   would drift from the constitution)
+  skills/<name>/SKILL.md      OpenClaw workspace skill root
+                              (<workspace>/skills, highest precedence
+                              — above <workspace>/.agents/skills):
+                              same marker rule as .gemini/, .qoder/,
+                              .kimi-code/, .zed/, .qwen/, .trae/,
+                              .kiro/, .codebuddy/ and .grok/ —
+                              OpenClaw's skill docs show SKILL.md
+                              starting with `---` frontmatter
+                              carrying name: + description:, the
+                              frontmatter must start on line 1, and
+                              the parser supports single-line keys
+                              only, so the shared .agents/ copy
+                              (leading HTML comment) would fail the
+                              frontmatter parse and be silently
+                              undiscovered. The skills/ copy carries
+                              the same YAML-comment marker.
+  (no .openclaw/ dir, no agents/commands/rules dirs, no
+  OPENCLAW.md, no settings file, no hook file and no
+  translator — OpenClaw agents are config roster entries in
+  ~/.openclaw/openclaw.json, not files; it has no project-file
+  command mechanism (skills ARE the slash commands, and every
+  core command's chain names the skills it runs); it has no
+  rules directory (AGENTS.md is read natively as the first
+  bootstrap file, and the generated AGENTS.md carries the
+  rules roster — the full rule text is a recorded gap, see
+  adapters/openclaw/adapter.yaml); it has no project settings
+  file (config is global); it has no PreToolUse / tool-call
+  hook mechanism (internal hooks fire only on gateway
+  lifecycle events), so the secret-scan hook runs as a git
+  pre-commit check. The tier resolution lives in
+  adapters/openclaw/models.yaml for the roster setup — the
+  per-agent `model:` binding is VERIFIED at config level,
+  but there is no agent file to write it into, so sync
+  writes no model: line anywhere.)
   AGENTS.md                    shared constitution; also the Qoder,
                               Kimi, Zed, VS Code / Copilot, Qwen Code,
-                              Trae, Kiro, CodeBuddy and Grok main file (all
-                              nine read it natively)
+                              Trae, Kiro, CodeBuddy, Grok and OpenClaw
+                              main file (all ten read it natively)
   core/commands/INDEX.md       grouped index of all commands, from core/
   docs/COMMANDS.md             one-page quick reference: all commands, one line each
   AGENTS.md                    shared constitution, rosters from core
@@ -503,6 +555,7 @@ from sync_views_wave3 import (
     view_codebuddy_settings,
     view_grok,
     view_grok_hooks,
+    view_openclaw,
 )
 
 __all__ = [
@@ -561,6 +614,7 @@ __all__ = [
     "view_kimi",
     "view_kiro",
     "view_kiro_hooks",
+    "view_openclaw",
     "view_qoder",
     "view_qoder_settings",
     "view_qwen",
@@ -624,12 +678,13 @@ def main():
     view_codebuddy_settings(codebuddy_models)
     view_grok(agents, skills, rules, commands)
     view_grok_hooks()
+    view_openclaw(agents, skills, rules, commands)
     view_root_files(agents, skills, rules, commands, core_empty)
 
     print("sync: done — %d agents, %d skills, %d rules, %d commands "
           "from core/ into .claude/, .agents/, .codex-plugin/, .gemini/, "
           ".qoder/, .kimi-code/, .zed/, .github/, .qwen/, .trae/, .kiro/, "
-          ".codebuddy/ and .grok/"
+          ".codebuddy/, .grok/ and skills/ (OpenClaw)"
           % (len(agents), len(skills), len(rules), len(commands)))
     return 0
 

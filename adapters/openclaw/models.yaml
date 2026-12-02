@@ -1,0 +1,75 @@
+# OpenClaw models by tier (Wave 3, third harness).
+#
+# Checked 2026-12-02. OpenClaw is provider-agnostic: a model ref is
+# always `provider/model`, and the tiers below map to the DEFAULT
+# provider, Anthropic — the provider a fresh `openclaw onboard`
+# picks first, and the one whose models the OpenClaw docs use in
+# every roster example. The refs are current Anthropic refs in
+# OpenClaw's own docs (clawdocs.org/architecture/brain-and-hands,
+# crawled 2026-12-02: "Current Anthropic refs include
+# anthropic/claude-opus-5-5, anthropic/claude-sonnet-5-5,
+# anthropic/claude-haiku-5-5 and anthropic/claude-fable-5-1";
+# a fresh Anthropic setup picks anthropic/claude-opus-5-5, and
+# with no model configured at all the built-in fallback is
+# openai/gpt-6-astra). The same three refs appear in the
+# multi-agent roster examples (clawdocs.org/guides/multi-agent)
+# and in third-party OpenClaw setup guides (ofox.ai,
+# neura.market) — all three agree on the hyphenated form
+# (`claude-sonnet-5-5`, NOT `claude-sonnet-5.5` — one guide
+# uses the dotted form in a single example; the hyphenated
+# form is what the model picker and the config examples use).
+#
+#   strong  -> anthropic/claude-opus-5-5
+#   default -> anthropic/claude-sonnet-5-5
+#   fast    -> anthropic/claude-haiku-5-5
+#
+# strong: anthropic/claude-opus-5-5 — the flagship reasoning
+# model, and the one a fresh Anthropic onboard picks. Used by
+# the directors, architect, security lead and code reviewer.
+#
+# default: anthropic/claude-sonnet-5-5 — the standard model
+# for leads and most specialists.
+#
+# fast: anthropic/claude-haiku-5-5 — the cheap, fast model for
+# docs, changelog, formatting and scaffolding.
+#
+# Where the tier is actually picked: NOT in a generated file.
+# OpenClaw agents are config roster entries, not files — the
+# model is bound per agent in ~/.openclaw/openclaw.json
+# (`agents.defaults.model` for the baseline, or
+# `agents.entries.<id>.model` per agent; a plain string, or
+# `{primary, fallbacks}`), created with `openclaw agents add
+# <id> --model <provider/model>`, or overridden per run with
+# `openclaw agent --model <id>` / the /model directive. That
+# binding IS verified: the multi-agent docs show per-agent
+# models binding in config (alex -> anthropic/claude-opus-5-5,
+# mia -> anthropic/claude-haiku-5-5), and sessions_spawn
+# accepts a per-spawn `model` override. So this file records
+# the tier resolution the roster setup uses (see
+# docs/INSTALL-OPENCLAW.md for the exact commands) — there is
+# no `model:` frontmatter line for sync to write, because
+# there is no agent file to write it into. Do NOT invent an
+# agent file to carry it.
+#
+# Also recorded, not used: anthropic/claude-fable-5-1 (a
+# current Anthropic ref in OpenClaw's docs, no tier assigned
+# here — re-pick at build time if a fourth tier is ever
+# needed); openai/gpt-6-astra (the built-in fallback when no
+# model is configured at all — NOT a tier value); the
+# `claude-cli/*` route (reuses an existing Claude Code login
+# instead of an API key — same model ids under the
+# claude-cli/ prefix, billing through the Claude plan, not
+# the API). No prices are listed here: OpenClaw's own docs
+# say "Model prices change often, so this page does not list
+# them" — re-check at build time.
+#
+# VERIFY AT BUILD TIME with `openclaw models list --provider
+# anthropic` (or the model picker in the Control UI): the
+# catalog moves with the provider, and a plan may not include
+# every model. Change a tier mapping HERE and re-run
+# scripts/sync_harnesses.py — never in a generated file, and
+# never by hand-editing ~/.openclaw/openclaw.json entries that
+# sync does not own.
+strong: anthropic/claude-opus-5-5
+default: anthropic/claude-sonnet-5-5
+fast: anthropic/claude-haiku-5-5

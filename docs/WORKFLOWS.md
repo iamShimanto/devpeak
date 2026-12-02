@@ -1567,6 +1567,143 @@ under Grok's frontmatter shape, every subagent carries its
 frontmatter, and the hook translator blocks a planted secret
 and passes clean writes and reads.
 
+### OpenClaw (Wave 3, third)
+
+OpenClaw is the open-source AI agent gateway (Node, MIT,
+github.com/openclaw/openclaw, openclaw.ai — npm `openclaw`
+2026.12.1, Node 24 recommended, 22.14+ LTS; also a shell
+installer, a Windows Hub app and a PowerShell installer).
+It is a different KIND of harness from the CLI coding
+agents: one Gateway process connects chat apps (Discord,
+Telegram, WhatsApp, Signal, Slack, iMessage, Google Chat,
+Matrix, Teams, Zalo, WebChat) to AI coding agents, and out
+of the box it runs the bundled Pi binary in RPC mode. The
+Control UI is at http://127.0.0.1:18789/ and config lives
+at `~/.openclaw/openclaw.json` (JSON5). The adapter
+(`adapters/openclaw/`) maps the three tiers to the official
+docs — strong to `anthropic/claude-opus-5-5`, default to
+`anthropic/claude-sonnet-5-5`, fast to
+`anthropic/claude-haiku-5-5` — checked 2026-12-02; Anthropic
+is the default provider, refs are always `provider/model`,
+a fresh Anthropic onboard picks `anthropic/claude-opus-5-5`,
+and with no model configured at all the built-in fallback
+is `openai/gpt-6-astra`. `anthropic/claude-fable-5-1` is a
+current Anthropic ref in the docs with no tier assigned.
+No prices are listed anywhere — OpenClaw's own docs say
+"Model prices change often, so this page does not list
+them". Sync generates a `skills/` view only: 316 skills —
+no agent, command, rule, settings or hook file, because
+OpenClaw has none of those surfaces. Agents are config
+roster entries (`agents.entries.<id>`, created with
+`openclaw agents add <id> --workspace <dir> --model
+<provider/model>`; the old `agents.list` array is retired
+and fails validation), each with its own workspace,
+AGENTS.md, SOUL.md, USER.md, IDENTITY.md, MEMORY.md and
+daily notes; subagents are spawned with `sessions_spawn`
+(caps under `agents.defaults.subagents`: `maxSpawnDepth`
+1–5, `maxChildrenPerAgent` 1–20, `maxConcurrent`,
+`runTimeoutSeconds`, `archiveAfterMinutes`; `model`
+defaults to the parent's). The per-agent `model:` binding
+IS verified at config level — the multi-agent docs show
+per-agent models binding in config (alex →
+`anthropic/claude-opus-5-5`, mia →
+`anthropic/claude-haiku-5-5`), and `sessions_spawn`
+accepts a per-spawn `model` override — but there is no
+agent file to write it into, so sync writes NO agent files
+and NO `model:` line anywhere; the tier resolution lives in
+`adapters/openclaw/models.yaml` for the roster setup.
+OpenClaw reads `AGENTS.md` natively as the first bootstrap
+file, injected in every session including subagents, so
+there is no `OPENCLAW.md`, and there is no `.openclaw/`
+dir and no `openclaw.json` at the project root — config is
+global.
+
+OpenClaw gets its own copies on the same treatment Gemini
+CLI, Qoder CLI, Kimi Code CLI, Qwen Code CLI, Trae, Kiro,
+CodeBuddy and Grok need: the skills doc shows SKILL.md
+starting with `---` frontmatter carrying `name:` +
+`description:` (on line 1, no blank lines before it — any
+YAML error silently prevents loading), and the parser
+supports single-line frontmatter keys only, so the shared
+`.agents/` copies (leading HTML comment) would fail the
+frontmatter parse. The copies carry the generated marker
+as a YAML comment inside the frontmatter (the file still
+starts with `---`). They live in the HIGHEST-precedence
+skill root, `<workspace>/skills` — above
+`<workspace>/.agents/skills`, `~/.agents/skills`,
+`~/.openclaw/skills`, bundled skills and
+`skills.load.extraDirs` — so they win on a name clash with
+the shared view anyway. `.openclaw/skills/` is NOT a
+documented root (only one third-party article claims it),
+so no view is written there. Rules reach OpenClaw only as
+the `AGENTS.md` roster (all 35 names + one-liners under
+`## Rules`), NOT as full text — a recorded gap, not a
+hidden one; the full text lives in `core/rules/` and the
+shared `.agents/rules/` view, read on demand. Commands
+have no file surface either, and command names do NOT
+match skill names 1:1 (measured: 85 of the 110 command
+names are not skill dir names — e.g. `/brief` runs
+`agent:producer` + `skill:project-brief`), so the loop
+runs by following the chain in `AGENTS.md`: every core
+command is a chain (`agent:<name>` + `skill:<name>` steps)
+and every skill a chain names exists in `skills/`. The
+eval matrix grows with it: 316 skills × 14 harnesses,
+4,424 simulated parity cells, and `eval_matrix.py` checks
+the OpenClaw copy against exactly what sync writes, with
+a studio test asserting the two agree — the test also
+proves every skill parses under OpenClaw's frontmatter
+shape, the tier table maps three tiers to three distinct
+`provider/model` values, the view carries no `.openclaw/`,
+no `OPENCLAW.md`, no `openclaw.json` and no translator
+script, and every `skill:` ref in every command chain
+resolves to a dir in `skills/`.
+
+The hook is a git pre-commit check, like Trae, Zed and
+Codex — NOT a real hook mechanism. OpenClaw's internal
+hooks are directories with `HOOK.md` + `handler.ts` under
+`<workspace>/hooks/` (or `~/.openclaw/hooks/`, or the
+bundled hooks), enabled explicitly with `openclaw hooks
+enable <name>` — and they fire ONLY on gateway lifecycle
+events (`command:new`, `command:reset`, `command:stop`,
+`message:received`, `message:sent`,
+`session:compact:before/after`, `agent:bootstrap`,
+`gateway:startup/shutdown`, and the rest). There is NO
+tool-call event in that list — no Write/Edit event to
+match against, no exit-code blocking protocol for a tool
+call — so there is no hook file to copy and no translator
+to write. Blocking a tool call needs a typed plugin hook
+(`api.on(...)` in plugin code), which is a separate build,
+not a generated file. The fresh-install test proves the
+wiring the harness actually uses: the view carries no
+`.openclaw/`, no `openclaw.json`, no `OPENCLAW.md` and no
+translator script, and the pre-commit install (shim +
+package byte-identical) blocks a staged secret and passes
+a clean file.
+
+The golden run is BLOCKED 2026-12-02: OpenClaw is not
+installed on the build machine (`which openclaw` empty,
+`~/.local/bin` has no openclaw, `npm ls -g` empty, no
+`~/.openclaw/`) and sign-in via a provider API key
+(`ANTHROPIC_API_KEY`) or a Claude CLI login does not exist;
+installing needs Sir's explicit go naming the exact file,
+and no third-party-model path has been proved on this
+machine (OpenClaw is provider-agnostic by design, so an
+OpenAI-compatible endpoint could serve it — unverified
+here), so a run through LLMSwitch would prove harness
+mechanics, NOT the OpenClaw model. The headless path
+itself is documented and real — `openclaw agent --agent
+main --message "..."` with `--model`, `--thinking`,
+`--timeout`, `--json`, `--session-id`, `--local` for an
+embedded one-shot run — so once the install + auth exist,
+the run is a normal CLI run, not a GUI drive. What was
+provable without a run IS proved in
+`workspace/devpeak-live-tests-proof/wave3-openclaw/`
+(PROOF-LOG.md): the view generates from core/ (sync drift
+zero), every skill parses under OpenClaw's frontmatter
+shape (316/316), every `skill:` ref in every command chain
+resolves to a dir in `skills/`, and the pre-commit hook
+blocks a staged secret and passes a clean file.
+
 ## Working rules
 
 - **One module at a time.** A module is route + service + repository +

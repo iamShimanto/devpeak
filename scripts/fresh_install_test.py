@@ -388,6 +388,42 @@ HARNESSES = (
         "hook_mode": "grok-hooks",
         "hook_wiring": ".grok/hooks/devpeak.json",
     },
+    {
+        "name": "OpenClaw",
+        "copies": [("skills", "skills"), ("AGENTS.md", "AGENTS.md")],
+        "counts": [("skills", "SKILL.md")],
+        # OpenClaw has NO agent, command, rule, settings or hook
+        # file surface — only the skills view. Agents are config
+        # roster entries in ~/.openclaw/openclaw.json (created with
+        # `openclaw agents add <id> --model <provider/model>`), so
+        # there is no agents count to check; the tier resolution
+        # lives in adapters/openclaw/models.yaml and the per-agent
+        # `model:` binding is VERIFIED at config level (see the
+        # adapter), but there is no agent file to write it into.
+        # No commands: OpenClaw has no project-file command
+        # mechanism — skills ARE the slash commands (user-invocable
+        # skills appear as /<name>), and every core command's chain
+        # names the skills it runs, which the studio test proves
+        # resolve to dirs in skills/. No rules: OpenClaw reads
+        # AGENTS.md natively as the first bootstrap file, and the
+        # generated AGENTS.md carries the rules roster — the full
+        # rule text is a recorded gap (see the adapter). No
+        # settings file and no .openclaw/ dir: config is global
+        # (~/.openclaw/openclaw.json). The secret-scan hook runs
+        # as a git pre-commit check, like Trae, Zed and Codex:
+        # OpenClaw has no PreToolUse / tool-call hook mechanism
+        # (internal hooks fire only on gateway lifecycle events;
+        # blocking a tool call needs a typed plugin hook, which is
+        # plugin code, not a generated file), so there is no
+        # translator script either. The install copies the whole
+        # skills/ view (the workspace skill root, highest
+        # precedence — above <workspace>/.agents/skills) plus
+        # AGENTS.md into the project, which must be the agent's
+        # workspace for the files to load. OpenClaw reads
+        # AGENTS.md natively, so there is no OPENCLAW.md.
+        "hook_mode": "openclaw-precommit",
+        "hook_wiring": "AGENTS.md",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -404,7 +440,7 @@ GATE_STEPS = (
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
                     ".kimi-code", ".zed", ".github", ".qwen", ".trae",
-                    ".kiro", ".codebuddy", ".grok",
+                    ".kiro", ".codebuddy", ".grok", "skills",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
@@ -506,6 +542,7 @@ def check_harness(clone, project, harness, core):
                 ".kiro/skills": core["skills"],
                 ".codebuddy/skills": core["skills"],
                 ".grok/skills": core["skills"],
+                "skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
                 ".gemini/agents": core["agents"],
@@ -1189,6 +1226,146 @@ def check_harness(clone, project, harness, core):
         if os.path.exists(os.path.join(project, ".trae", "commands")):
             failures.append(".trae/commands exists but Trae has no "
                             "custom slash-command directory")
+        hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        package = os.path.join(clone, "core", "hooks", "studio_check")
+        with open(hook, "rb") as handle:
+            hook_bytes = handle.read()
+        package_bytes = {}
+        for name in sorted(os.listdir(package)):
+            if name.endswith(".py"):
+                with open(os.path.join(package, name), "rb") as handle:
+                    package_bytes[name] = handle.read()
+        run(["git", "init", "-q", project], project)
+        planted = os.path.join(project, "planted-secret.py")
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write("api_key = \"sk-live-%s\"\n"
+                         % secrets.token_hex(24))
+        clean = os.path.join(project, "clean.py")
+        with open(clean, "w", encoding="utf-8") as handle:
+            handle.write("print(\"hello devpeak\")\n")
+        run(["git", "add", "planted-secret.py", "clean.py"], project)
+        hooks_dir = os.path.join(project, ".git", "hooks")
+        installed = os.path.join(hooks_dir, "pre-commit")
+
+        def install_hook():
+            """Copy the hook in AFTER the last git command (this
+            environment quarantines repo hooks in temp repos) and
+            prove it byte-identical; return (shim_ok, package_ok).
+
+            Two copies: the shim (core/hooks/studio-check.py) to
+            .git/hooks/pre-commit and the package directory
+            (core/hooks/studio_check/) next to it — the shim
+            imports the package from its own directory, so a shim
+            alone cannot run. The shim is proved byte-identical
+            and every .py file in the copied package is proved
+            byte-identical to the repo's.
+            """
+            os.makedirs(hooks_dir, exist_ok=True)
+            shutil.copy2(hook, installed)
+            os.chmod(installed, 0o755)
+            installed_package = os.path.join(hooks_dir, "studio_check")
+            if os.path.isdir(installed_package):
+                shutil.rmtree(installed_package)
+            shutil.copytree(package, installed_package)
+            with open(installed, "rb") as handle:
+                shim_ok = handle.read() == hook_bytes
+            package_ok = True
+            for name, want in package_bytes.items():
+                try:
+                    with open(os.path.join(installed_package, name),
+                              "rb") as handle:
+                        got = handle.read()
+                except OSError:
+                    package_ok = False
+                    break
+                if got != want:
+                    package_ok = False
+                    break
+            return shim_ok, package_ok
+
+        checks["hook_precommit_installed"], \
+            checks["hook_precommit_package_installed"] = install_hook()
+        if not checks["hook_precommit_installed"]:
+            failures.append("installed .git/hooks/pre-commit differs "
+                            "from core/hooks/studio-check.py")
+        if not checks["hook_precommit_package_installed"]:
+            failures.append("installed .git/hooks/studio_check differs "
+                            "from core/hooks/studio_check/")
+        code, _secs, tail = run([installed], project,
+                                stdin_devnull=True)
+        checks["hook_precommit_blocked_secret"] = code != 0
+        if code == 0:
+            failures.append("pre-commit hook passed the staged secret")
+        if code != 0 and "generic-secret-assignment" not in tail:
+            failures.append("pre-commit hook blocked the staged "
+                            "secret but did not name the check")
+        run(["git", "reset", "-q"], project)
+        run(["git", "add", "clean.py"], project)
+        # Re-install after those git commands, for the same
+        # quarantine reason — the cmp proves the file survived.
+        checks["hook_precommit_installed_clean"], \
+            checks["hook_precommit_package_installed_clean"] = \
+            install_hook()
+        if not checks["hook_precommit_installed_clean"]:
+            failures.append("installed .git/hooks/pre-commit differs "
+                            "from core/hooks/studio-check.py")
+        if not checks["hook_precommit_package_installed_clean"]:
+            failures.append("installed .git/hooks/studio_check differs "
+                            "from core/hooks/studio_check/")
+        code, _secs, _tail = run([installed], project,
+                                 stdin_devnull=True)
+        checks["hook_precommit_passed_clean"] = code == 0
+        if code != 0:
+            failures.append("pre-commit hook blocked a clean staged file")
+
+    elif harness["hook_mode"] == "openclaw-precommit":
+        # OpenClaw has no hook mechanism for tool calls at all
+        # and no project settings file, so there is no hook wiring
+        # to parse: the secret-scan hook runs as a git pre-commit
+        # check, like Trae and Zed. Three things are proved here.
+        # First, the view must not carry files OpenClaw never
+        # reads — a .openclaw/ dir, an openclaw.json or an
+        # OPENCLAW.md in the project would be a passing lie
+        # (config is global in ~/.openclaw/openclaw.json, and
+        # OpenClaw reads AGENTS.md natively), and a translator
+        # script would claim a PreToolUse event that does not
+        # exist. Second, the pre-commit install: the hook shim is
+        # copied to .git/hooks/pre-commit (byte-identical, proved
+        # with cmp) together with the core/hooks/studio_check/
+        # package directory next to it (every .py file
+        # byte-identical — the shim imports the package from its
+        # own directory, so a shim alone cannot run) and run
+        # directly with no arguments and stdin from
+        # /dev/null — exactly how git runs a pre-commit hook — in
+        # a fresh git repo with the secret staged (must BLOCK,
+        # exit 1, check named, secret never printed) and then
+        # with only a clean file staged (must PASS, exit 0). No
+        # repo hook is executed by git itself here (git add runs
+        # no hook); the run proves the no-args staged-files
+        # fallback the installed hook relies on. The install
+        # (cp + cmp, shim and package) happens AFTER the last git
+        # command, the way the proof run did it — this environment
+        # quarantines repo hooks in temp repos, and the cmp proves
+        # the file survived.
+        checks["hook_wiring"] = harness["hook_wiring"]
+        if os.path.exists(os.path.join(project, ".openclaw")):
+            failures.append(".openclaw exists but OpenClaw has no "
+                            "project config directory — config is "
+                            "global in ~/.openclaw/openclaw.json")
+        if os.path.exists(os.path.join(project, "openclaw.json")):
+            failures.append("openclaw.json exists but OpenClaw has "
+                            "no project settings file")
+        if os.path.exists(os.path.join(project, "OPENCLAW.md")):
+            failures.append("OPENCLAW.md exists but OpenClaw reads "
+                            "AGENTS.md natively — generating one "
+                            "would drift from the constitution")
+        if os.path.exists(os.path.join(
+                clone, "scripts", "openclaw_hook_translate.py")):
+            failures.append("scripts/openclaw_hook_translate.py "
+                            "exists but OpenClaw has no PreToolUse "
+                            "event to translate — nothing to "
+                            "translate, because no OpenClaw event "
+                            "carries a tool call")
         hook = os.path.join(clone, "core", "hooks", "studio-check.py")
         package = os.path.join(clone, "core", "hooks", "studio_check")
         with open(hook, "rb") as handle:

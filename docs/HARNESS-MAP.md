@@ -27,6 +27,7 @@ generated views live in — one row per harness, one folder per view.
 | Kiro (Wave 2, fourth) | `.kiro/skills/` | `.kiro/agents/` | `AGENTS.md` (read natively) | claude-opus-5.5 / claude-sonnet-5.5 / claude-haiku-5.5 | `.kiro/hooks/devpeak.json`, PreToolUse write |
 | CodeBuddy (Wave 3, first) | `.codebuddy/skills/` | `.codebuddy/agents/` | `AGENTS.md` (read natively) | claude-opus-5.5 / claude-sonnet-5.5 / deepseek-v4.1-flash | `.codebuddy/settings.json`, PreToolUse Write\|Edit |
 | Grok (Wave 3, second) | `.grok/skills/` | `.grok/agents/` | `AGENTS.md` (read natively) | grok-4.7 / grok-4.7 / grok-build-0.1 | `.grok/hooks/devpeak.json`, PreToolUse Write\|Edit\|write\|search_replace |
+| OpenClaw (Wave 3, third) | `skills/` | — (agents are config roster entries, not files) | `AGENTS.md` (read natively) | anthropic/claude-opus-5-5 / anthropic/claude-sonnet-5-5 / anthropic/claude-haiku-5-5 | git pre-commit check (no tool-call hook mechanism) |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -60,6 +61,7 @@ generated views live in — one row per harness, one folder per view.
 | `adapters/kiro/` | `.kiro/` mapping, Kiro model names, steering generation with `inclusion: always`, agent `resources:` injection, `hooks.json.tmpl` (PreToolUse write → `scripts/kiro_hook_translate.py`, exit 2 blocks) (no commands dir, no settings file, no main-file template — Kiro reads `AGENTS.md` natively; skills ARE the slash commands) |
 | `adapters/codebuddy/` | `.codebuddy/` mapping, CodeBuddy model names, rule generation with `alwaysApply: true`, command generation (CodeBuddy HAS a project-file command mechanism), `hooks-settings.json.tmpl` (PreToolUse Write\|Edit → `scripts/codebuddy_hook_translate.py`, exit 2 blocks; model as a plain string) (no main-file template — CodeBuddy reads `AGENTS.md` natively when no CODEBUDDY.md exists) |
 | `adapters/grok/` | `.grok/` mapping, Grok model names, `hooks.json.tmpl` (PreToolUse Write\|Edit\|write\|search_replace → `scripts/grok_hook_translate.py`, exit 2 blocks; `failClosed` deliberately NOT set — the studio's translators are fail-open by design) (no main-file template — Grok reads `AGENTS.md` natively; no settings file — Grok has no project settings file; commands dir YES per three third-party references — xAI's own docs do not document a project `.grok/commands/` dir, see the file; `model:` binding UNVERIFIED) |
+| `adapters/openclaw/` | `skills/` mapping (top-level workspace skill root, highest precedence), OpenClaw model names (Anthropic `provider/model` refs — strong `anthropic/claude-opus-5-5`, default `anthropic/claude-sonnet-5-5`, fast `anthropic/claude-haiku-5-5`; per-agent `model:` binding VERIFIED at config level) (no agents/commands/rules/settings/hook file — OpenClaw has none of those surfaces; skills ARE the slash commands, the hook runs as a git pre-commit check; no `.openclaw/` dir, no `OPENCLAW.md` — OpenClaw reads `AGENTS.md` natively) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -583,7 +585,11 @@ agreeing on `.grok/commands/*.md` — xAI's own docs pages
 document skills-as-commands and user-level
 `~/.agents/commands/` discovery, not this dir), so there IS
 a `.grok/commands/` dir (110 commands) and the loop runs by
-invoking the skill or the command of the same name. Sync
+invoking the command of the same name, or by following the
+chain in AGENTS.md where a command's Chain table names skills
+(measured 2026-12-02: 85 of the 110 command names are not
+skill dir names, so there is no same-name skill fallback for
+those). Sync
 does NOT inject a `skills:` list into the generated
 subagents (no such field is documented for Grok agent
 definitions — the main session auto-invokes skills by
@@ -604,11 +610,80 @@ fallback and all five Edit spellings, and the live shape is
 unprobed — recorded as an open item in
 `adapters/grok/adapter.yaml`.
 
+### OpenClaw — why it gets its own copies
+
+OpenClaw gets its own skill copies only — no agent, command,
+rule, settings or hook file, because OpenClaw has none of
+those surfaces — on the same treatment Gemini CLI, Qoder
+CLI, Kimi Code CLI, Qwen Code CLI, Trae, Kiro, CodeBuddy and
+Grok need: the shared `.agents/` copies start with the HTML
+generated header, and OpenClaw's skills doc shows SKILL.md
+starting with `---` frontmatter carrying `name:` +
+`description:` (on line 1, no blank lines before it — any
+YAML error silently prevents loading), so the shared copy
+would fail the frontmatter parse and be silently
+undiscovered. The copies carry the generated marker as a YAML
+comment inside the frontmatter (the file still starts with
+`---`), exactly like the Gemini, Qoder, Kimi, Qwen, Trae,
+Kiro, CodeBuddy and Grok copies. **Golden run BLOCKED,
+honestly recorded** — OpenClaw is not installed on the build
+machine and needs Sir's go naming the exact file to install,
+plus a provider API key, and no third-party-model path has
+been proved on this machine (OpenClaw is provider-agnostic
+by design, so an OpenAI-compatible endpoint could serve it
+— unverified here), so no loop has run; what is proved is
+the view (sync drift zero, 4,424/4,424 simulated cells),
+every skill parsing under OpenClaw's frontmatter shape
+(316/316), every `skill:` ref in every command chain
+resolving to a dir in `skills/`, and the pre-commit hook
+proof (shim + package byte-identical, staged secret blocked,
+clean file passed). OpenClaw reads `AGENTS.md` natively as
+the first bootstrap file, so there is no `OPENCLAW.md`, no
+`.openclaw/` dir and no `openclaw.json` at the project root
+— config is global, in `~/.openclaw/openclaw.json`. Its
+models are the official docs, checked 2026-12-02: strong
+`anthropic/claude-opus-5-5`, default
+`anthropic/claude-sonnet-5-5`, fast
+`anthropic/claude-haiku-5-5` — Anthropic is the default
+provider and refs are always `provider/model`; the per-agent
+`model:` binding IS verified at config level (the
+multi-agent docs show per-agent models binding in config —
+alex → `anthropic/claude-opus-5-5`, mia →
+`anthropic/claude-haiku-5-5` — and `sessions_spawn` accepts
+a per-spawn `model` override), but there is no agent file
+to write it into, so sync writes NO agent files and NO
+`model:` line anywhere. Unlike Grok, CodeBuddy, Kiro and
+Qwen, OpenClaw has NO project-file command mechanism:
+skills ARE the slash commands (user-invocable skills, the
+default, are exposed as `/<name>`), and the loop runs by
+following the chain in `AGENTS.md` — every core command is
+a chain (`agent:<name>` + `skill:<name>` steps) and every
+skill a chain names exists in `skills/`. Command names do
+NOT match skill names 1:1 (measured: 85 of the 110 command
+names are not skill dir names), so the chain — not a
+name match — is what the test proves. Rules reach OpenClaw
+only as the `AGENTS.md` roster (all 35 names + one-liners
+under `## Rules`), NOT as full text — a recorded gap, not
+a hidden one; the full text lives in `core/rules/` and the
+shared `.agents/rules/` view, read on demand. The hook is a
+git pre-commit check, like Trae, Zed and Codex — NOT a real
+hook mechanism: OpenClaw's internal hooks fire only on
+gateway lifecycle events (`command:new`, `message:received`,
+`session:compact:before`, `agent:bootstrap`,
+`gateway:startup`, and the rest), there is NO tool-call
+event in that list, so there is no hook file to copy and no
+translator to write. Blocking a tool call needs a typed
+plugin hook (`api.on(...)` in plugin code), a separate build,
+not a generated file. `.openclaw/skills/` is NOT a
+documented skill root (only one third-party article claims
+it), so no view is written there — the copies live in the
+documented highest-precedence root, `<workspace>/skills`.
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
-`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `.grok/`, `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `.grok/`, `skills/` (OpenClaw), `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 
