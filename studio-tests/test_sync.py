@@ -7,7 +7,7 @@ The generated views agree with core/:
 - every agent reaches all seven agent views (7 checks);
 - every command reaches all four markdown command views (4 checks);
 - every rule reaches the shared rules views (4 checks);
-- the adapters exist and resolve every tier (7 checks);
+- the adapters exist and resolve every tier (9 checks);
 - .codex-plugin/plugin.json lists exactly the skills, agents and
   commands on disk (3 checks);
 - the generated root files match regeneration (3 checks);
@@ -60,9 +60,9 @@ The generated views agree with core/:
 - the Qwen marker in eval_matrix.py matches sync's
   with_yaml_comment_marker and every .qwen/ file parses under
   Qwen Code's own frontmatter regex, carries the marker, and
-  wires the hook (5 checks).
+  wires the hook (6 checks).
 
-  Total: 124 checks.
+  Total: 126 checks.
 """
 import hashlib
 import json

@@ -1,8 +1,8 @@
 {
   "budget_tokens": 2000,
-  "generated_at": "2026-12-02T00:31:31.488820Z",
+  "generated_at": "2026-12-02T00:45:00.394160Z",
   "generated_by": "scripts/run_evals.py",
-  "git_head": "e86f73b",
+  "git_head": "3a470b6",
   "harnesses": [
     "claude-code",
     "codex",
@@ -10,10 +10,12 @@
     "gemini-cli",
     "qoder",
     "kimi-code",
+    "zed",
+    "vscode",
     "qwen-code"
   ],
   "mode": "simulated",
-  "note": "Simulated harness runs: each cell proves the skill reaches the harness view intact (generated view matches core). No live harness was run \u2014 Codex CLI is not logged in, Claude Code and Antigravity CLIs are absent on this machine, Gemini CLI 0.71.1 is installed but not authenticated, Qoder CLI 1.1.103 is installed but not logged in, and Kimi Code CLI is not installed at all \u2014 its install needs Sir's go.",
+  "note": "Simulated harness runs: each cell proves the skill reaches the harness view intact (generated view matches core). No live harness was run for these cells \u2014 they are parity checks, not runs. Live runs are proved separately: Gemini CLI ran its golden run on the real model (API key, 2026-12-01, PASS); Kimi Code CLI ran its golden run via LLMSwitch + Step-5-Preview (2026-12-01, PASS \u2014 harness mechanics, not the Kimi model); Codex CLI ran its golden run logged in (2026-12-02, loop complete, release BLOCKED by the review). Qoder CLI 1.1.103 is installed but not logged in, Claude Code and Antigravity CLIs are absent, and Zed 1.30.2 is installed and runs headless under Xvfb but no model is configured \u2014 its golden run is blocked on a Zed plan or an Anthropic key; VS Code and the Copilot CLI are not installed at all, and the VS Code golden run also needs a GitHub login with a Copilot subscription.",
   "skills": [
     {
       "cost": "low",
@@ -54,12 +56,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "a11y-check",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0009
+      "static_eval_seconds": 0.0014
     },
     {
       "cost": "medium",
@@ -100,12 +112,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "acceptance-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "low",
@@ -146,12 +168,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "accessibility-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "medium",
@@ -192,12 +224,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "activation-metric",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -238,12 +280,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "adr-writer",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "high",
@@ -284,12 +336,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "agent-build",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -330,12 +392,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "agent-handoff",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -376,12 +448,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "agent-tools",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -422,12 +504,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "ai-incident",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -468,12 +560,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "ai-privacy",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -511,6 +613,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -560,12 +672,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "analytics-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -606,12 +728,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "animation-pass",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "medium",
@@ -649,6 +781,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -698,12 +840,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "api-docs",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -744,12 +896,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "api-explore",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -790,12 +952,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "api-gateway",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "medium",
@@ -836,12 +1008,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "api-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "medium",
@@ -882,12 +1064,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "api-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "medium",
@@ -928,12 +1120,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "api-versioning",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "high",
@@ -974,12 +1176,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "app-release",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -1020,12 +1232,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "assumption-log",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -1066,12 +1288,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "audit-log",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "high",
@@ -1112,12 +1344,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "auth-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -1131,7 +1373,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -1158,12 +1400,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "auth-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "medium",
@@ -1204,12 +1456,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "background-worker",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0006
     },
     {
       "cost": "low",
@@ -1250,12 +1512,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "backlog-groom",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -1296,6 +1568,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "backup-plan",
@@ -1330,7 +1612,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -1339,6 +1621,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -1371,7 +1663,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -1381,10 +1673,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -1402,27 +1704,27 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -1431,6 +1733,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -1473,10 +1785,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -1526,6 +1848,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "build-api",
@@ -1569,6 +1901,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -1618,6 +1960,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "build-fix",
@@ -1664,12 +2016,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "build-form",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "medium",
@@ -1710,12 +2072,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "build-page",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -1753,6 +2125,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -1802,6 +2184,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "cache-setup",
@@ -1848,12 +2240,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "canary-deploy",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -1891,6 +2293,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -1940,6 +2352,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "changelog",
@@ -1986,12 +2408,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "changelog-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -2032,6 +2464,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "chaos-test",
@@ -2051,7 +2493,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -2075,6 +2517,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -2124,6 +2576,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "ci-setup",
@@ -2167,6 +2629,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -2216,6 +2688,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "client-routing",
@@ -2259,6 +2741,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -2308,6 +2800,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "compare-options",
@@ -2342,7 +2844,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -2351,6 +2853,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -2400,6 +2912,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "competitor-watch",
@@ -2439,10 +2961,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0004,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -2451,7 +2983,7 @@
       "name": "compliance-check",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "high",
@@ -2489,6 +3021,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -2538,6 +3080,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "config-review",
@@ -2557,7 +3109,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "codex": {
@@ -2581,6 +3133,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -2630,6 +3192,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "context-measure",
@@ -2676,6 +3248,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "context-pack",
@@ -2705,12 +3287,12 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -2719,6 +3301,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -2746,7 +3338,7 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -2765,6 +3357,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -2814,12 +3416,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "context-retrieve",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -2833,7 +3445,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "codex": {
@@ -2858,7 +3470,17 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
@@ -2879,7 +3501,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "codex": {
@@ -2899,10 +3521,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -2911,7 +3543,7 @@
       "name": "contribution-guide",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -2949,6 +3581,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -2998,12 +3640,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "cost-monitor",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -3027,7 +3679,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "kimi-code": {
@@ -3044,12 +3696,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "cost-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -3090,12 +3752,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "coverage-gate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -3136,12 +3808,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "cron-job",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0007
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -3182,12 +3864,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "crud-module",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -3225,6 +3917,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -3274,12 +3976,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "cut-scope",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -3317,6 +4029,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -3366,6 +4088,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "data-anonymise",
@@ -3412,12 +4144,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "data-dictionary",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -3441,7 +4183,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "kimi-code": {
@@ -3456,14 +4198,24 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "data-export",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -3504,6 +4256,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "data-fetching",
@@ -3523,7 +4285,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -3550,12 +4312,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "data-import",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -3589,10 +4361,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -3642,6 +4424,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "data-quality",
@@ -3676,7 +4468,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -3688,12 +4480,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "data-retention",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -3734,6 +4536,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "data-table",
@@ -3763,12 +4575,12 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -3777,6 +4589,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -3826,6 +4648,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "dead-code-review",
@@ -3869,6 +4701,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -3916,6 +4758,16 @@
         },
         "qwen-code": {
           "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
         }
@@ -3947,7 +4799,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -3961,6 +4813,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -4010,12 +4872,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "dependency-map",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -4039,7 +4911,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -4053,6 +4925,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -4102,6 +4984,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "dependency-scan",
@@ -4148,6 +5040,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "deploy",
@@ -4172,7 +5074,7 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -4191,6 +5093,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -4240,6 +5152,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "deploy-verification",
@@ -4274,7 +5196,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -4283,6 +5205,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -4305,7 +5237,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -4315,7 +5247,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -4329,6 +5261,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -4361,7 +5303,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -4375,6 +5317,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -4402,7 +5354,7 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -4424,12 +5376,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "disaster-recovery",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -4467,6 +5429,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -4514,6 +5486,16 @@
         },
         "qwen-code": {
           "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
         }
@@ -4521,7 +5503,7 @@
       "name": "django-orm",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -4559,6 +5541,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -4608,6 +5600,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "doc-structure",
@@ -4647,10 +5649,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -4700,6 +5712,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "docker-setup",
@@ -4746,12 +5768,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "docs-check",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -4792,12 +5824,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "docs-gap",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -4835,6 +5877,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -4884,6 +5936,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "e2e-test",
@@ -4930,12 +5992,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "email-integrate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -4973,6 +6045,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -5022,6 +6104,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "encryption-audit",
@@ -5068,12 +6160,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "env-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -5114,12 +6216,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "error-handling",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -5160,6 +6272,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "error-handling-review",
@@ -5174,7 +6296,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "claude-code": {
@@ -5199,10 +6321,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -5250,6 +6382,16 @@
         },
         "qwen-code": {
           "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
         }
@@ -5257,7 +6399,7 @@
       "name": "estimate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -5291,10 +6433,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -5303,7 +6455,7 @@
       "name": "etl-pipeline",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -5341,6 +6493,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -5390,6 +6552,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "event-handler",
@@ -5436,12 +6608,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "evidence-pack",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -5482,12 +6664,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "example-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -5528,6 +6720,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "experiment",
@@ -5562,7 +6764,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -5574,12 +6776,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "experiment-design",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -5620,6 +6832,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "fastapi-setup",
@@ -5639,7 +6861,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -5649,7 +6871,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -5663,6 +6885,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -5680,7 +6912,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "claude-code": {
@@ -5712,12 +6944,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "feature-flag",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -5758,6 +7000,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "feedback-loop",
@@ -5787,7 +7039,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0007,
           "status": "PASS"
         },
         "kimi-code": {
@@ -5802,7 +7054,17 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
@@ -5847,6 +7109,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -5896,6 +7168,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "flutter-setup",
@@ -5935,10 +7217,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -5961,7 +7253,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -5976,17 +7268,27 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0004,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0373,
           "status": "PASS"
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
@@ -6017,7 +7319,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -6031,6 +7333,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -6063,7 +7375,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -6077,6 +7389,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -6109,7 +7431,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -6123,6 +7445,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -6172,12 +7504,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "go-concurrency",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -6201,12 +7543,12 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -6216,14 +7558,24 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0007,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
       "name": "go-services",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -6264,6 +7616,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "graphql-api",
@@ -6278,7 +7640,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "claude-code": {
@@ -6307,6 +7669,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -6339,7 +7711,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -6355,6 +7727,16 @@
         "qwen-code": {
           "detail": "view matches core",
           "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0003,
           "status": "PASS"
         }
       },
@@ -6402,12 +7784,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "health-check",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -6431,7 +7823,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -6441,10 +7833,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0007,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -6482,17 +7884,27 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0004,
           "status": "PASS"
         },
         "qwen-code": {
           "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
           "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
@@ -6540,12 +7952,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "incident-comms",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0006
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -6583,6 +8005,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -6632,6 +8064,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "incident-response",
@@ -6656,12 +8098,12 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -6678,12 +8120,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "index-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "high",
@@ -6721,6 +8173,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -6770,6 +8232,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "instinct-create",
@@ -6816,6 +8288,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "instinct-prune",
@@ -6855,10 +8337,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -6908,6 +8400,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "integration-test",
@@ -6942,7 +8444,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -6951,6 +8453,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -7000,6 +8512,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "kickoff",
@@ -7043,6 +8565,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -7092,6 +8624,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "landing-optimise",
@@ -7106,12 +8648,12 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0011,
           "status": "PASS"
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "codex": {
@@ -7121,7 +8663,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -7135,6 +8677,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -7184,12 +8736,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "laravel-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -7230,12 +8792,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "launch-checklist",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -7249,7 +8821,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "codex": {
@@ -7264,7 +8836,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -7273,6 +8845,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -7295,7 +8877,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -7310,15 +8892,25 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -7351,7 +8943,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -7365,6 +8957,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -7392,12 +8994,12 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -7412,6 +9014,16 @@
         },
         "qwen-code": {
           "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0007,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
         }
@@ -7419,7 +9031,7 @@
       "name": "llm-endpoint",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -7448,7 +9060,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -7460,12 +9072,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "llm-feature",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -7489,7 +9111,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -7503,6 +9125,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -7535,12 +9167,12 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -7550,6 +9182,16 @@
         },
         "qwen-code": {
           "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
         }
@@ -7557,7 +9199,7 @@
       "name": "load-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -7566,12 +9208,12 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0005,
           "status": "PASS"
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -7581,7 +9223,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -7591,10 +9233,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0015,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -7603,7 +9255,7 @@
       "name": "loading-states",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -7627,22 +9279,32 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0004,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
           "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
           "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
@@ -7673,7 +9335,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -7689,6 +9351,16 @@
         "qwen-code": {
           "detail": "view matches core",
           "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0006,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
           "status": "PASS"
         }
       },
@@ -7736,12 +9408,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "maps-integrate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -7779,6 +9461,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -7828,6 +9520,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "memory-search",
@@ -7874,12 +9576,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "middleware",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -7920,12 +9632,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "migration",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -7966,6 +9688,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "migration-guide",
@@ -8000,7 +9732,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0301,
           "status": "PASS"
         },
         "qoder": {
@@ -8012,12 +9744,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "migration-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -8058,12 +9800,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "milestone-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -8087,7 +9839,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0007,
           "status": "PASS"
         },
         "kimi-code": {
@@ -8104,12 +9856,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "mobile-accessibility",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -8150,12 +9912,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "mobile-api-client",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -8193,6 +9965,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -8242,6 +10024,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "mobile-forms",
@@ -8256,7 +10048,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0004,
           "status": "PASS"
         },
         "claude-code": {
@@ -8288,12 +10080,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "mobile-nav",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -8334,12 +10136,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "mobile-notifications",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0006
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -8380,12 +10192,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "mobile-performance",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -8426,12 +10248,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "mobile-screen",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -8469,6 +10301,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -8518,6 +10360,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "mobile-testing",
@@ -8537,7 +10389,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0004,
           "status": "PASS"
         },
         "codex": {
@@ -8557,10 +10409,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0006,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -8583,7 +10445,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0014,
           "status": "PASS"
         },
         "codex": {
@@ -8603,10 +10465,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -8656,6 +10528,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "modal-dialog",
@@ -8699,6 +10581,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -8748,12 +10640,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "model-fallback",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -8791,6 +10693,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -8840,6 +10752,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "multi-tenant-data",
@@ -8874,7 +10796,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -8883,6 +10805,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -8932,12 +10864,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "mvp-scope",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -8978,12 +10920,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "navigation",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -9021,6 +10973,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -9070,12 +11032,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "nextjs-testing",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -9113,6 +11085,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -9162,12 +11144,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "node-api-patterns",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -9186,7 +11178,7 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -9205,6 +11197,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -9254,12 +11256,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "oauth-integrate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -9297,6 +11309,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -9346,6 +11368,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "on-call-handover",
@@ -9392,12 +11424,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "onboarding-flow",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -9438,12 +11480,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "pagination",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -9484,12 +11536,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "pattern-scan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "high",
@@ -9527,6 +11589,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -9576,6 +11648,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "pentest-prep",
@@ -9615,10 +11697,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -9668,6 +11760,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "performance-review",
@@ -9714,12 +11816,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "performance-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0005
     },
     {
       "cost": "medium",
@@ -9760,12 +11872,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "permission-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -9806,12 +11928,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "poc-to-production",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -9849,6 +11981,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -9898,6 +12040,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "pricing-page",
@@ -9944,6 +12096,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "privacy-audit",
@@ -9987,6 +12149,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -10036,6 +12208,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "project-memory",
@@ -10079,6 +12261,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -10128,6 +12320,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "prompt-injection-review",
@@ -10171,6 +12373,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -10220,6 +12432,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "property-test",
@@ -10263,6 +12485,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -10312,12 +12544,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "prototype-measure",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -10358,12 +12600,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "prototype-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -10401,6 +12653,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -10447,6 +12709,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -10496,12 +12768,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "query-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "medium",
@@ -10535,10 +12817,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -10588,6 +12880,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "rag-chunking",
@@ -10631,6 +12933,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -10680,6 +12992,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "rag-setup",
@@ -10694,7 +13016,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "claude-code": {
@@ -10723,6 +13045,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -10772,6 +13104,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "rbac-setup",
@@ -10815,6 +13157,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -10864,6 +13216,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "react-patterns",
@@ -10907,6 +13269,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -10956,6 +13328,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "realtime-setup",
@@ -10999,6 +13381,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -11045,6 +13437,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -11094,6 +13496,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "release",
@@ -11137,6 +13549,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -11186,6 +13608,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "release-rollout",
@@ -11232,6 +13664,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "remember",
@@ -11271,10 +13713,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -11312,7 +13764,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
@@ -11324,12 +13776,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "repository-pattern",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -11353,7 +13815,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0006,
           "status": "PASS"
         },
         "kimi-code": {
@@ -11363,10 +13825,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -11409,10 +13881,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -11445,7 +13927,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -11459,6 +13941,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -11508,6 +14000,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "restore-runbook",
@@ -11522,7 +14024,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "claude-code": {
@@ -11551,6 +14053,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -11600,6 +14112,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "review-response",
@@ -11646,12 +14168,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "risk-register",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -11689,6 +14221,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -11738,12 +14280,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "rollback-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -11781,6 +14333,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -11830,6 +14392,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "runbook",
@@ -11876,12 +14448,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "rust-services",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -11922,12 +14504,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "schema-design",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -11965,6 +14557,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -12014,12 +14616,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "search-integrate",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -12060,12 +14672,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "search-setup",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -12099,10 +14721,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -12130,12 +14762,12 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "kimi-code": {
@@ -12152,12 +14784,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "secrets-rotation",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0005
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "high",
@@ -12198,12 +14840,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "security-review",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -12241,6 +14893,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -12283,10 +14945,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -12336,6 +15008,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "seo-page",
@@ -12370,24 +15052,34 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0028,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0002,
+          "status": "PASS"
         }
       },
       "name": "service-layer",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0009
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "medium",
@@ -12428,12 +15120,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "session-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -12474,12 +15176,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "session-handover",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0004
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -12517,6 +15229,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -12566,6 +15288,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "shield-scan",
@@ -12609,6 +15341,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -12658,12 +15400,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "snapshot-test",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -12704,12 +15456,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "soft-delete",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -12747,6 +15509,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -12796,12 +15568,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "spec-writer",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -12842,12 +15624,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "spike",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -12888,12 +15680,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "sprint-plan",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -12927,10 +15729,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -12980,12 +15792,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "sprint-status",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -13009,7 +15831,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0003,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "kimi-code": {
@@ -13023,6 +15845,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -13072,6 +15904,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "start",
@@ -13118,6 +15960,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "state-setup",
@@ -13152,7 +16004,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
           "status": "PASS"
         },
         "qoder": {
@@ -13161,6 +16013,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -13210,6 +16072,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "store-listing",
@@ -13254,33 +16126,43 @@
         },
         "qwen-code": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
           "status": "PASS"
         }
       },
       "name": "stub-api",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
       "description_tokens": 42,
-      "full_tokens": 14477,
+      "full_tokens": 14781,
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0004,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0004,
+          "seconds": 0.0005,
           "status": "PASS"
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0002,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "gemini-cli": {
@@ -13290,7 +16172,7 @@
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0004,
+          "seconds": 0.0005,
           "status": "PASS"
         },
         "qoder": {
@@ -13302,12 +16184,22 @@
           "detail": "view matches core",
           "seconds": 0.0004,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0004,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0004,
+          "status": "PASS"
         }
       },
       "name": "studio-help",
       "over_budget": true,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0032
+      "static_eval_seconds": 0.0034
     },
     {
       "cost": "medium",
@@ -13345,6 +16237,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -13394,12 +16296,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "supply-chain-audit",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "low",
@@ -13440,12 +16352,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "supply-chain-sign",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -13454,7 +16376,7 @@
       "harness": {
         "antigravity": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0011,
           "status": "PASS"
         },
         "claude-code": {
@@ -13483,6 +16405,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -13532,6 +16464,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "task-breakdown",
@@ -13578,12 +16520,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "tdd",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0002
     },
     {
       "cost": "medium",
@@ -13624,12 +16576,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "tech-debt",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0003
+      "static_eval_seconds": 0.0004
     },
     {
       "cost": "low",
@@ -13667,6 +16629,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -13716,6 +16688,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "test-isolation",
@@ -13759,6 +16741,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -13808,6 +16800,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "theme-setup",
@@ -13851,6 +16853,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -13900,6 +16912,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "toast-notifications",
@@ -13943,6 +16965,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -13992,6 +17024,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "ui-review",
@@ -14035,6 +17077,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -14084,6 +17136,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "upgrade-scan",
@@ -14127,6 +17189,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -14176,12 +17248,22 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "user-guide",
       "over_budget": false,
       "static_eval": "PASS",
-      "static_eval_seconds": 0.0002
+      "static_eval_seconds": 0.0003
     },
     {
       "cost": "low",
@@ -14219,6 +17301,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -14268,6 +17360,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "visual-regression",
@@ -14314,6 +17416,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "vue-patterns",
@@ -14333,7 +17445,7 @@
         },
         "claude-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "codex": {
@@ -14357,6 +17469,16 @@
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -14404,6 +17526,16 @@
         },
         "qwen-code": {
           "detail": "view matches core",
+          "seconds": 0.0003,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
         }
@@ -14430,25 +17562,35 @@
         },
         "codex": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0015,
           "status": "PASS"
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "kimi-code": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0002,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -14498,6 +17640,16 @@
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0006,
+          "status": "PASS"
+        },
+        "zed": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
         }
       },
       "name": "wireframe",
@@ -14527,7 +17679,7 @@
         },
         "gemini-cli": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0152,
           "status": "PASS"
         },
         "kimi-code": {
@@ -14537,10 +17689,20 @@
         },
         "qoder": {
           "detail": "view matches core",
-          "seconds": 0.0001,
+          "seconds": 0.0003,
           "status": "PASS"
         },
         "qwen-code": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "vscode": {
+          "detail": "view matches core",
+          "seconds": 0.0001,
+          "status": "PASS"
+        },
+        "zed": {
           "detail": "view matches core",
           "seconds": 0.0001,
           "status": "PASS"
@@ -14553,13 +17715,13 @@
     }
   ],
   "summary": {
-    "harness_cells": 2212,
-    "harness_pass": 2212,
+    "harness_cells": 2844,
+    "harness_pass": 2844,
     "over_budget": [
       "studio-help"
     ],
     "skills": 316,
     "static_pass": 316,
-    "total_seconds": 0.327
+    "total_seconds": 0.502
   }
 }
