@@ -24,6 +24,15 @@ read_file and bash allow, a snake_case Write secret (the fallback
 for a Claude-shaped event) — plus malformed JSON allows and
 non-string content allows, stdout empty, stderr naming
 generic-secret-assignment on blocks.
+Plus the Adal translator (21 checks): Adal's snake_case
+PreToolUse events — create_file content secret/clean, create_file
+text secret/clean, rewrite_file secret, replace_by_string secret
+under all five spellings, edit_file secret, replace_by_string via
+the edits array (secret, clean, secret in the second entry),
+read_file, bash and delete_lines allow, a camelCase write secret
+(the fallback), a create_file with no content allows — plus
+malformed JSON allows and non-string content allows, stdout empty,
+stderr naming generic-secret-assignment on blocks.
 
 The planted triggers are built from fragments, the same way the
 hook builds its own patterns from parts: no planted trigger
@@ -1535,6 +1544,223 @@ class TestPiTranslator(unittest.TestCase):
                 # must not crash the translator — allow, exit 0.
                 event = self._event(
                     "write", {"path": new_file, "content": 42}, tmp)
+                code, out, _err = self._run_translator(
+                    json.dumps(event), tmp)
+                self.assertEqual(code, 0,
+                                 "non-string content exited %d, expected 0"
+                                 % code)
+                self.assertEqual(out, "",
+                                 "non-string content printed on stdout:\n%s"
+                                 % out)
+
+
+class TestAdalTranslator(unittest.TestCase):
+    """scripts/adal_hook_translate.py: Adal PreToolUse
+    -> --qoder-hook.
+
+    AdaL calls the hook with one JSON event on stdin
+    (session_id, cwd, hook_event_name, transcript_path,
+    tool_name, tool_input — docs.sylph.ai/customize/
+    lifecycle-hooks, snake_case) and blocks on the exit
+    code: exit 2 blocks the tool (the message appears in
+    the agent output), exit 0 allows; any other exit,
+    timeout or launch failure is fail-open by AdaL ("Script
+    failures and timeouts are intentionally fail-open: they
+    do not block the agent"). The translator maps AdaL's
+    create_file / rewrite_file / replace_by_string /
+    edit_file onto the hook's Write / Edit and passes the
+    hook engine's exit code straight through, with the
+    reason on stderr and nothing on stdout. Write content
+    is read from `content` with `text` as a fallback —
+    AdaL's hooks doc shows NO Write example at all (its
+    examples are a Bash matcher and an `edit_file`
+    PostToolUse matcher), so the write/edit tools'
+    tool_input field names are UNVERIFIED and every
+    spelling is covered. Edit's input is the `edits` array
+    ([{oldText, newText}] — one engine call per entry,
+    because the engine verifies each Edit's old text
+    against the target file and joining entries would make
+    the joined old text match no file and the check would
+    be skipped; the Pi lesson) plus the flat old/new
+    spellings under all five forms the translator accepts.
+    `delete_lines` is deliberately NOT in the matcher (a
+    deletion carries no new content, so no secret can be
+    introduced by it) and any other tool — read_file,
+    bash, grep — allows without invoking the hook. The
+    translator also accepts the camelCase event shape as
+    a fallback, the same tolerance the Grok translator
+    keeps. The translator is fail-open by design: malformed
+    input, a missing hook file, a timeout or a crash exits
+    0. The planted secret is built from fragments at
+    runtime, so no trigger appears literally in this file.
+    """
+
+    TRANSLATOR = os.path.join(ROOT, "scripts",
+                              "adal_hook_translate.py")
+
+    def _run_translator(self, event_text, tmp):
+        proc = subprocess.run(
+            [python(), self.TRANSLATOR], cwd=tmp,
+            input=event_text, capture_output=True, text=True,
+            timeout=60)
+        return proc.returncode, proc.stdout, proc.stderr
+
+    @staticmethod
+    def _event(tool_name, tool_input, tmp):
+        return {
+            "session_id": "studio-test",
+            "cwd": tmp,
+            "hook_event_name": "PreToolUse",
+            "transcript_path": os.path.join(tmp, "transcript.jsonl"),
+            "tool_name": tool_name,
+            "tool_input": tool_input,
+        }
+
+    @staticmethod
+    def _camel_event(tool_name, tool_input, tmp):
+        return {
+            "sessionId": "studio-test",
+            "cwd": tmp,
+            "hookEventName": "PreToolUse",
+            "toolName": tool_name,
+            "toolInput": tool_input,
+        }
+
+    def test_adal_translator(self):
+        planted = ("api_" + "key" + " = \"sk-live-"
+                   + secrets.token_hex(24) + "\"\n")
+        with tempfile.TemporaryDirectory(
+                prefix="devpeak-hook-adal-") as tmp:
+            target = os.path.join(tmp, "config.py")
+            with open(target, "w", encoding="utf-8") as handle:
+                # Both lines: the edits-array case edits the
+                # second line too, and each entry's old text
+                # must be in the file for the engine to check it.
+                handle.write('print("hello devpeak")\n'
+                             'print("goodbye devpeak")\n')
+            new_file = os.path.join(tmp, "new.py")
+            old = 'print("hello devpeak")\n'
+            old2 = 'print("goodbye devpeak")\n'
+            cases = (
+                ("create-file-content-secret-blocks", "create_file",
+                 {"path": new_file, "content": planted}, 2),
+                ("create-file-content-clean-allows", "create_file",
+                 {"path": new_file,
+                  "content": 'print("hello devpeak")\n'}, 0),
+                # AdaL's hooks doc shows NO Write example — the
+                # `text` spelling is the translator's fallback,
+                # probed the same way.
+                ("create-file-text-secret-blocks", "create_file",
+                 {"path": new_file, "text": planted}, 2),
+                ("create-file-text-clean-allows", "create_file",
+                 {"path": new_file,
+                  "text": 'print("hello devpeak")\n'}, 0),
+                ("rewrite-file-secret-blocks", "rewrite_file",
+                 {"path": new_file, "content": planted}, 2),
+                # The flat shape under all five spellings the
+                # translator accepts — a secret in any of them
+                # must block. (replace_by_string is the Edit
+                # spelling; edit_file is probed separately below.)
+                ("replace-old-string-secret-blocks",
+                 "replace_by_string",
+                 {"path": target, "old_string": old,
+                  "new_string": planted}, 2),
+                ("replace-old-str-secret-blocks",
+                 "replace_by_string",
+                 {"path": target, "old_str": old,
+                  "new_str": planted}, 2),
+                ("replace-old-text-secret-blocks",
+                 "replace_by_string",
+                 {"path": target, "old_text": old,
+                  "new_text": planted}, 2),
+                ("replace-oldStr-secret-blocks",
+                 "replace_by_string",
+                 {"path": target, "oldStr": old,
+                  "newStr": planted}, 2),
+                ("replace-oldText-secret-blocks",
+                 "replace_by_string",
+                 {"path": target, "oldText": old,
+                  "newText": planted}, 2),
+                ("edit-file-secret-blocks", "edit_file",
+                 {"path": target, "old_string": old,
+                  "new_string": planted}, 2),
+                # Edit's current input is the edits array — one
+                # engine call per entry, so a secret in the
+                # second entry must block too.
+                ("replace-edits-array-secret-blocks",
+                 "replace_by_string",
+                 {"path": target,
+                  "edits": [{"oldText": old, "newText": planted}]},
+                 2),
+                ("replace-edits-array-clean-allows",
+                 "replace_by_string",
+                 {"path": target,
+                  "edits": [{"oldText": old,
+                             "newText": 'print("hello adal")\n'}]},
+                 0),
+                ("replace-edits-array-second-secret-blocks",
+                 "replace_by_string",
+                 {"path": target,
+                  "edits": [{"oldText": old,
+                             "newText": 'print("hello adal")\n'},
+                            {"oldText": old2, "newText": planted}]},
+                 2),
+                # Non-write tools allow without invoking the
+                # hook — delete_lines carries no new content,
+                # so no secret can be introduced by it.
+                ("read-file-allows", "read_file",
+                 {"path": target}, 0),
+                ("bash-allows", "bash",
+                 {"command": "ls"}, 0),
+                ("delete-lines-allows", "delete_lines",
+                 {"path": target, "lines": [1]}, 0),
+                # The camelCase fallback: a camelCase-shaped
+                # event must block the same way.
+                ("camel-case-write-secret-blocks", "create_file",
+                 {"path": new_file, "content": planted}, 2,
+                 True),
+                # A write with no checkable content allows
+                # rather than blocking on a guess.
+                ("create-file-no-content-allows", "create_file",
+                 {"path": new_file}, 0),
+            )
+            for case in cases:
+                name, tool, tool_input, want = case[:4]
+                camel = len(case) > 4 and case[4]
+                with self.subTest(case=name):
+                    event = (self._camel_event(tool, tool_input, tmp)
+                             if camel
+                             else self._event(tool, tool_input, tmp))
+                    code, out, err = self._run_translator(
+                        json.dumps(event), tmp)
+                    self.assertEqual(code, want,
+                                     "%s exited %d, expected %d:\n%s"
+                                     % (name, code, want, err))
+                    self.assertEqual(out, "",
+                                     "%s printed on stdout:\n%s"
+                                     % (name, out))
+                    if want == 2:
+                        self.assertIn("generic-secret-assignment", err,
+                                      "%s blocked but stderr did not name "
+                                      "the check:\n%s" % (name, err))
+                    if want == 0:
+                        self.assertEqual(err, "",
+                                         "%s allowed but printed on "
+                                         "stderr:\n%s" % (name, err))
+            with self.subTest(case="malformed-json-allows"):
+                code, out, _err = self._run_translator("not json {", tmp)
+                self.assertEqual(code, 0,
+                                 "malformed event exited %d, expected 0"
+                                 % code)
+                self.assertEqual(out, "",
+                                 "malformed event printed on stdout:\n%s"
+                                 % out)
+            with self.subTest(case="non-string-content-allows"):
+                # A Write event whose content is not a string
+                # must not crash the translator — allow, exit 0.
+                event = self._event(
+                    "create_file",
+                    {"path": new_file, "content": 42}, tmp)
                 code, out, _err = self._run_translator(
                     json.dumps(event), tmp)
                 self.assertEqual(code, 0,

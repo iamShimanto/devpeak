@@ -473,6 +473,72 @@ HARNESSES = (
         "hook_mode": "pi-extension",
         "hook_wiring": ".pi/extensions/devpeak-secret-scan.ts",
     },
+    {
+        "name": "Adal",
+        "copies": [(".adal", ".adal"), ("AGENTS.md", "AGENTS.md"),
+                   ("adapters/adal/hooks-settings.json.tmpl",
+                    "hooks-settings.json.tmpl")],
+        "counts": [(".adal/skills", "SKILL.md")],
+        # AdaL loads hooks from ~/.adal/settings.json ONLY
+        # (user scope — project/plugin hook scopes are not
+        # available; hooks doc: docs.sylph.ai/customize/
+        # lifecycle-hooks), so there is NO generated hook file
+        # in the view: the hook ships as the
+        # adapters/adal/hooks-settings.json.tmpl snippet, which
+        # the user merges into ~/.adal/settings.json and which
+        # the install copies to the project as
+        # hooks-settings.json.tmpl (hook_mode adal-settings).
+        # The PreToolUse hook matches create_file /
+        # replace_by_string / rewrite_file / edit_file (exact
+        # tool-name matches, case-insensitive per the hooks
+        # doc) and runs scripts/adal_hook_translate.py with
+        # the event as JSON on stdin (session_id, cwd,
+        # hook_event_name, transcript_path, tool_name +
+        # tool_input — AdaL's own snake_case event shape),
+        # passing the exit code through (2 blocks with the
+        # reason on stderr, 0 allows; any other exit, timeout
+        # or launch failure is fail-open by AdaL). The
+        # translator maps AdaL's create_file / rewrite_file /
+        # replace_by_string / edit_file onto the hook's
+        # --qoder-hook event: Write content from `content`
+        # with `text` as a fallback, Edit from the {edits:
+        # [{oldText, newText}]} array (one engine call per
+        # entry — the engine verifies each Edit's old text
+        # against the file) plus the flat old/new spellings
+        # under all five forms the translator accepts. The
+        # translator test below proves the wiring this
+        # harness actually uses, fed with Adal-shaped events
+        # (create_file secret / clean, create_file-text
+        # secret, rewrite_file secret, replace_by_string
+        # under all five spellings, edit_file secret, edit
+        # via the edits array incl. a secret in the second
+        # entry, plus read_file and bash, which must allow
+        # without invoking the hook). `delete_lines` is
+        # deliberately NOT in the matcher (a deletion carries
+        # no new content, so no secret can be introduced by
+        # it) and is allowed by the translator without
+        # invoking the hook. Adal reads AGENTS.md natively,
+        # so there is no ADAL.md to copy. Adal has NO
+        # documented project agent-file dir (subagents are
+        # built-in delegation configured with /subagent), NO
+        # custom-command dir (built-ins only) and NO rules
+        # dir (AGENTS.md is read every turn), so there are no
+        # agents / commands / rules counts — skills only. The
+        # tier resolution lives in
+        # adapters/adal/models.yaml (strong
+        # anthropic-claude-opus-5-5, default
+        # anthropic-claude-sonnet-5-5, fast
+        # openai-gpt-6-luna — the /model picker slugs,
+        # checked 2026-12-02; whether -m accepts the picker
+        # slug or the short form is UNVERIFIED, see the
+        # adapter). The hook template is a user-settings
+        # snippet, NOT a generated project file: sync writes
+        # no hook file, and the template is only live once
+        # merged into ~/.adal/settings.json and Adal is
+        # restarted.
+        "hook_mode": "adal-settings",
+        "hook_wiring": "hooks-settings.json.tmpl",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -489,7 +555,8 @@ GATE_STEPS = (
     ("sync_drift", ["git", "diff", "--exit-code", "--", ".claude",
                     ".agents", ".codex-plugin", ".gemini", ".qoder",
                     ".kimi-code", ".zed", ".github", ".qwen", ".trae",
-                    ".kiro", ".codebuddy", ".grok", ".pi", "skills",
+                    ".kiro", ".codebuddy", ".grok", ".pi", ".adal",
+                    "skills",
                     "AGENTS.md",
                     "CLAUDE.md", "GEMINI.md",
                     "docs/COMMANDS.md", "core/commands/INDEX.md"]),
@@ -592,6 +659,7 @@ def check_harness(clone, project, harness, core):
                 ".codebuddy/skills": core["skills"],
                 ".grok/skills": core["skills"],
                 ".pi/skills": core["skills"],
+                ".adal/skills": core["skills"],
                 "skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
@@ -2173,6 +2241,224 @@ def check_harness(clone, project, harness, core):
                 # (a reason belongs on stderr, only when blocking);
                 # anything on the merged output is a stray print.
                 failures.append("Pi translator printed output for "
+                                "the allowed %s event" % label)
+
+    elif harness["hook_mode"] == "adal-settings":
+        # The Adal hook wiring is a JSON snippet, not a settings
+        # file: the user merges it into ~/.adal/settings.json
+        # (AdaL loads hooks from user settings only — project
+        # and plugin hook scopes are not available; hooks doc:
+        # docs.sylph.ai/customize/lifecycle-hooks). It must
+        # parse as JSON, carry exactly one PreToolUse entry with
+        # matcher create_file|replace_by_string|rewrite_file|
+        # edit_file, one command hook running
+        # scripts/adal_hook_translate.py, timeout 30. The
+        # translator test below feeds Adal-shaped events
+        # (session_id, cwd, hook_event_name, transcript_path,
+        # tool_name + tool_input — AdaL's own snake_case event
+        # shape): a create_file carrying a planted secret must
+        # exit 2, a clean create_file exit 0, a rewrite_file
+        # secret exit 2, a replace_by_string secret exit 2
+        # under all five old/new spellings, an edit_file secret
+        # exit 2, an edit via the edits array with the secret
+        # in the second entry exit 2 (one engine call per
+        # entry — the Pi lesson), and read_file, bash and
+        # delete_lines exit 0 without invoking the hook
+        # (delete_lines carries no new content, so no secret
+        # can be introduced by it).
+        try:
+            with open(wiring, "r", encoding="utf-8") as handle:
+                template = json.load(handle)
+        except (ValueError, OSError) as exc:
+            failures.append("hook template %s does not parse as JSON: %s"
+                            % (harness["hook_wiring"], exc))
+            template = None
+        if template is not None:
+            checks["hook_wiring"] = harness["hook_wiring"]
+            hooks = template.get("hooks")
+            pre = hooks.get("PreToolUse") \
+                if isinstance(hooks, dict) else None
+            if not isinstance(pre, list) or len(pre) != 1:
+                failures.append("hook template %s must carry exactly "
+                                "one PreToolUse entry"
+                                % harness["hook_wiring"])
+            else:
+                entry = pre[0]
+                if entry.get("matcher") != \
+                        "create_file|replace_by_string|rewrite_file|" \
+                        "edit_file":
+                    failures.append("hook template matcher is %r, not "
+                                    "'create_file|replace_by_string|"
+                                    "rewrite_file|edit_file'"
+                                    % entry.get("matcher"))
+                hook_list = entry.get("hooks")
+                if not isinstance(hook_list, list) or len(hook_list) != 1:
+                    failures.append("hook template %s must carry exactly "
+                                    "one command hook in its PreToolUse "
+                                    "entry" % harness["hook_wiring"])
+                else:
+                    hook = hook_list[0]
+                    if hook.get("type") != "command":
+                        failures.append("hook template hook type is %r, "
+                                        "not 'command'" % hook.get("type"))
+                    if "scripts/adal_hook_translate.py" not in \
+                            str(hook.get("command", "")):
+                        failures.append("hook template %s does not name "
+                                        "scripts/adal_hook_translate.py"
+                                        % harness["hook_wiring"])
+                    if hook.get("timeout") != 30:
+                        failures.append("hook template timeout is %r, not "
+                                        "30" % hook.get("timeout"))
+        if os.path.exists(os.path.join(project, "ADAL.md")):
+            failures.append("ADAL.md exists but Adal reads AGENTS.md "
+                            "natively — generating one would drift from "
+                            "the constitution")
+        for surface, why in (
+                (".adal/agents",
+                 "no project agent-file dir is documented for Adal"),
+                (".adal/commands",
+                 "no custom slash-command dir is documented for Adal"),
+                (".adal/rules",
+                 "Adal has no native rules dir — AGENTS.md is read "
+                 "every turn"),
+                (".adal/settings.json",
+                 "there is no project settings file for Adal — the "
+                 "model persists in ~/.adal/settings.json")):
+            if os.path.exists(os.path.join(project, surface)):
+                failures.append("%s exists but %s"
+                                % (surface, why))
+        translator = os.path.join(clone, "scripts",
+                                  "adal_hook_translate.py")
+        planted = os.path.join(project, "planted-secret.py")
+        # The Edit events apply old -> new to the on-disk file in
+        # memory, so the file must exist with the old content for
+        # the Edit cases to reach the check — both lines, because
+        # the edits-array case edits the second line too.
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write('print("hello devpeak")\n'
+                         'print("goodbye devpeak")\n')
+        secret = ('api_key = "sk-live-%s"\n' % secrets.token_hex(24))
+        old = 'print("hello devpeak")\n'
+        old2 = 'print("goodbye devpeak")\n'
+        # Adal-shaped events are snake_case (session_id, cwd,
+        # hook_event_name, tool_name, tool_input); tool names are
+        # AdaL's create_file / replace_by_string / rewrite_file /
+        # edit_file.
+        cases = (
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "create_file",
+              "tool_input": {"path": planted, "content": secret}},
+             2, "create-file-secret"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "create_file",
+              "tool_input": {"path": planted,
+                             "content": 'print("hello devpeak")\n'}},
+             0, "create-file-clean"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "create_file",
+              "tool_input": {"path": planted, "text": secret}},
+             2, "create-file-text-secret"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "rewrite_file",
+              "tool_input": {"path": planted, "content": secret}},
+             2, "rewrite-file-secret"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "replace_by_string",
+              "tool_input": {"path": planted, "old_string": old,
+                             "new_string": secret}},
+             2, "replace-old-string"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "replace_by_string",
+              "tool_input": {"path": planted, "old_str": old,
+                             "new_str": secret}},
+             2, "replace-old-str"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "replace_by_string",
+              "tool_input": {"path": planted, "old_text": old,
+                             "new_text": secret}},
+             2, "replace-old-text"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "replace_by_string",
+              "tool_input": {"path": planted, "oldStr": old,
+                             "newStr": secret}},
+             2, "replace-oldStr"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "replace_by_string",
+              "tool_input": {"path": planted, "oldText": old,
+                             "newText": secret}},
+             2, "replace-oldText"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "edit_file",
+              "tool_input": {"path": planted, "old_string": old,
+                             "new_string": secret}},
+             2, "edit-file-secret"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "replace_by_string",
+              "tool_input": {"path": planted,
+                             "edits": [{"oldText": old,
+                                        "newText":
+                                            'print("hello adal")\n'},
+                                       {"oldText": old2,
+                                        "newText": secret}]}},
+             2, "replace-edits-array-second-secret"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "read_file",
+              "tool_input": {"path": planted}},
+             0, "read-file"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "bash",
+              "tool_input": {"command": "ls"}},
+             0, "bash"),
+            ({"session_id": "fresh-install-test",
+              "cwd": project,
+              "hook_event_name": "PreToolUse",
+              "tool_name": "delete_lines",
+              "tool_input": {"path": planted, "lines": [1]}},
+             0, "delete-lines"),
+        )
+        for event, want, label in cases:
+            code, _secs, tail = run(
+                ["python3", translator], project,
+                stdin_text=json.dumps(event))
+            checks["hook_adal_%s" % label] = code
+            if code != want:
+                failures.append("Adal translator exited %d for the "
+                                "%s event, want %d"
+                                % (code, label, want))
+            if want == 2 and "generic-secret-assignment" not in tail:
+                failures.append("Adal translator blocked the %s "
+                                "event but did not name the check" % label)
+            if want == 0 and code == 0 and tail.strip():
+                # The translator prints nothing on stdout on allow
+                # (a reason belongs on stderr, only when blocking);
+                # anything on the merged output is a stray print.
+                failures.append("Adal translator printed output for "
                                 "the allowed %s event" % label)
 
     elif harness["hook_mode"] == "precommit":

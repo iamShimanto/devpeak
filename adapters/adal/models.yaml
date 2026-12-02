@@ -1,0 +1,80 @@
+# Adal models by tier (Wave 3, fifth harness).
+#
+# Checked 2026-12-02. Adal is SylphAI's terminal coding
+# agent (the `adal` CLI; site adal.sylph.ai, docs
+# docs.sylph.ai). Model refs are AdaL's own catalog slugs
+# (`provider-model` with a hyphen — NOT `provider/model`):
+# the /model picker lists them in that form on the official
+# models page (docs.sylph.ai/getting-started/models/,
+# checked 2026-12-02), and the three tiers below are the
+# Recommended picks from that page:
+#
+#   strong  -> anthropic-claude-opus-5-5
+#   default -> anthropic-claude-sonnet-5-5
+#   fast    -> openai-gpt-6-luna
+#
+# strong: anthropic-claude-opus-5-5 — Claude Opus 5.5, the
+# flagship: 1,000,000-token context; the models page calls
+# it "Best for visual work · motion graphics, video &
+# design · long-running agentic coding". The most capable
+# model in the recommended set, for the strong tier's
+# judgement calls.
+#
+# default: anthropic-claude-sonnet-5-5 — Claude Sonnet 5.5,
+# the standard: 1,000,000-token context; the models page
+# calls it "Fast agentic coding & review". The session
+# default — the default tier's model, picked with /model
+# or -m/--model.
+#
+# fast: openai-gpt-6-luna — GPT-6 Luna, the fast tier:
+# 1,100,000-token context; the models page calls it
+# "Focused, high-volume tasks at the lowest cost" and stars
+# it as recommended. High-volume, low-risk output at the
+# lowest cost in the recommended set.
+#
+# No per-model prices are listed on the models page
+# (checked 2026-12-02 — the page says pay-per-token with
+# 50–90% prompt-caching savings, no per-model table), so
+# none are claimed here. Contexts above are from the
+# models page's own table.
+#
+# SLUG FORMS — read this before citing a model id. Three
+# different id forms appear across AdaL's own official
+# docs, and which form `-m` accepts is UNVERIFIED on this
+# machine (no CLI to probe): the /model picker slugs used
+# here (`anthropic-claude-opus-5-5`), the SDK's short form
+# (`claude-sonnet-4-6` in AdalAgentOptions,
+# docs.sylph.ai/integration/sdk/quickstart/), and the
+# headless doc's `-m` example (`claude-sonnet-4-20250514`,
+# a dated Anthropic id,
+# docs.sylph.ai/integration/headless/). The tier values
+# below are the picker slugs — re-probe with the real CLI
+# (`adal -q ... -m anthropic-claude-sonnet-5-5` vs
+# `-m claude-sonnet-4-6`) before treating either as the
+# headless form.
+#
+# VERIFY AT BUILD TIME with `/model` (or the models page
+# at docs.sylph.ai/getting-started/models/): the catalog
+# moves with provider releases (the 5.5 family is current
+# as of 2026-12-02). Change a tier mapping HERE and re-run
+# scripts/sync_harnesses.py — never in .adal/skills/*.md
+# or ~/.adal/settings.json by hand.
+#
+# Also recorded, not used: the other Recommended picks on
+# the models page — openai-gpt-6.2-sol ("Near-Astra coding
+# and agentic work at a lower cost"), google-gemini-4-argon
+# ("Google's flagship reasoning model · 1M context") and
+# zai-glm-5.3-flash ("Native multimodal · flash-cost
+# coding") — plus minimax-MiniMax-M2.7 ("Lightweight
+# agentic coding") and deepseek-deepseek-v4-flash ("Fast
+# reasoning · 1M context"). The Anthropic flagship family
+# is the tier choice for strong/default; GPT-6 Luna is the
+# fast choice because the models page itself calls it the
+# lowest-cost recommended model — not the only option.
+# A custom OpenAI-compatible endpoint can be added via
+# /byoak (Pro + BYOAK) — that is the UNVERIFIED LLMSwitch
+# candidate in adapters/adal/adapter.yaml, not a tier
+# mapping.
+strong: anthropic-claude-opus-5-5
+default: anthropic-claude-sonnet-5-5
+fast: openai-gpt-6-luna

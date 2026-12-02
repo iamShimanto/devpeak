@@ -3,18 +3,18 @@ Wave 2 VS Code / Copilot).
 
 The generated views agree with core/:
 - sync is idempotent: two runs hash identically (1 check);
-- every skill reaches all fourteen skill views (14 checks);
+- every skill reaches all fifteen skill views (15 checks);
 - every agent reaches all twelve agent views (12 checks);
 - every command reaches all seven markdown command views (7 checks);
 - every rule reaches the shared rules views (6 checks);
-- the adapters exist and resolve every tier (14 checks);
+- the adapters exist and resolve every tier (16 checks);
 - .codex-plugin/plugin.json lists exactly the skills, agents and
   commands on disk (3 checks);
 - the generated root files match regeneration (3 checks);
 - the template groups on disk match the plan targets (14 checks:
   total + one per group);
 - a clean-checkout simulation: core/ + scripts/ copied to a temp
-  dir, sync run there, views identical to the repo's (43 checks:
+  dir, sync run there, views identical to the repo's (44 checks:
   one per view × subdir — .kimi-code has no commands dir, .zed
   has skills only, .trae has skills + agents + rules (no commands
   dir), .kiro has skills + agents + steering + hooks (no commands
@@ -30,13 +30,17 @@ The generated views agree with core/:
   AGENTS.md roster; the hook is a TypeScript extension, and
   .pi/settings.json carries defaultModel + defaultProvider
   only — no hook entry, the extension is auto-discovered),
+  .adal has skills only (no agent file dir, no custom-command
+  dir, no rules dir and no project settings file are
+  documented for AdaL — the hook is a snippet for the user's
+  ~/.adal/settings.json, not a generated file),
   .github has prompts + instructions instead of
   commands + rules);
 - the hook wiring files exist in every view that needs them
-  (12 checks: .claude settings, .agents hooks, Antigravity hooks,
+  (13 checks: .claude settings, .agents hooks, Antigravity hooks,
   Gemini settings, Qoder settings, Kimi hooks template, VS Code
   hooks file, Qwen settings, Kiro hooks file, CodeBuddy settings,
-  Grok hooks file, Pi extension file);
+  Grok hooks file, Pi extension file, Adal hooks template);
 - sync refuses nothing and warns about nothing on a clean tree
   (1 check: no WARNING on stdout);
 - the view counts match disk (6 checks: one per subdir — skills,
@@ -123,8 +127,20 @@ The generated views agree with core/:
   file names the default model + provider, the extension file
   wires the translator on tool_call, and the view carries no
   PI.md and no .pi/rules/ (554 checks).
+- the Adal marker in eval_matrix.py matches sync's
+  with_yaml_comment_marker and every .adal/skills file parses,
+  carries the marker, the tier table in
+  adapters/adal/models.yaml maps three tiers to three
+  distinct provider-model slugs (no slash — AdaL refs are
+  `provider-model`, not `provider/model`), the hook template
+  is a valid JSON PreToolUse snippet wiring the translator,
+  the view carries no ADAL.md, no .adal/agents/, no
+  .adal/commands/, no .adal/rules/, no .adal/settings.json
+  and no .adal/tools.py, and every skill: ref in every
+  command chain resolves to a dir in .adal/skills/
+  (321 checks).
 
-  Total: 1078 checks.
+  Total: 1404 checks.
 """
 import hashlib
 import json
@@ -254,13 +270,31 @@ OPENCLAW_FRONTMATTER = re.compile(
 PI_FRONTMATTER = re.compile(
     r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
 
+# Adal parses SKILL.md frontmatter the same way: AdaL skills
+# are "compatible with Claude Code skills" — "You can use any
+# Claude Code skill repository with AdaL" (skills doc:
+# docs.sylph.ai/customize/plugins-and-skills), and every
+# Claude Code skill file carries `---` frontmatter with name: +
+# description:. No BOM or CRLF handling is documented, so the
+# pattern is Qwen's own (anchored at the start of the file, no
+# BOM allowance) — a leading HTML comment would fail the parse
+# the same way. OPEN ITEM: the skills doc's own example omits
+# the `---` fences — the `---` shape is used here on the Claude
+# Code compatibility evidence (see adapters/adal/adapter.yaml);
+# if the real CLI rejects it, the view must be rebuilt to the
+# doc's bare shape. Adal has no agent, command or rule file
+# surface — only skills — so this pattern is checked against
+# .adal/skills/ only, in test_adal_marker_matches_evals.
+ADAL_FRONTMATTER = re.compile(
+    r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
+
 
 def hash_views(base):
     digest = hashlib.sha256()
     for view in (".claude", ".agents", ".codex-plugin", ".gemini",
                  ".qoder", ".kimi-code", ".zed", ".github", ".qwen",
                  ".trae", ".kiro", ".codebuddy", ".grok", ".pi",
-                 "skills"):
+                 ".adal", "skills"):
         for dirpath, _dirnames, filenames in os.walk(
                 os.path.join(base, view)):
             for filename in sorted(filenames):
@@ -294,7 +328,8 @@ class TestSync(unittest.TestCase):
         skills = set(list_skill_names())
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code", ".zed",
                               ".github", ".qwen", ".trae", ".kiro",
-                              ".codebuddy", ".grok", ".pi", "skills"):
+                              ".codebuddy", ".grok", ".pi", ".adal",
+                              "skills"):
             with self.subTest(view=view):
                 # OpenClaw's view IS the top-level skills/ dir —
                 # there is no skills/skills.
@@ -363,7 +398,7 @@ class TestSync(unittest.TestCase):
         for harness in ("claude", "codex", "antigravity", "gemini",
                           "qoder", "kimi", "zed", "vscode", "qwen",
                           "trae", "kiro", "codebuddy", "grok", "openclaw",
-                          "pi"):
+                          "pi", "adal"):
             with self.subTest(harness=harness):
                 path = os.path.join(ROOT, "adapters", harness,
                                     "models.yaml")
@@ -431,7 +466,7 @@ class TestSync(unittest.TestCase):
             for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
                                   ".zed", ".github", ".qwen", ".trae",
                                   ".kiro", ".codebuddy", ".grok", ".pi",
-                                  "skills"):
+                                  ".adal", "skills"):
                 # .kimi-code has no commands directory (Kimi Code
                 # has no custom slash-command mechanism).
                 # .zed has skills only (Zed has no agents, commands
@@ -462,6 +497,11 @@ class TestSync(unittest.TestCase):
                 # only as the AGENTS.md roster — and its hook is
                 # a TypeScript extension under .pi/extensions/,
                 # not a settings entry).
+                # .adal has skills only: no agent file dir, no
+                # custom-command dir, no rules dir and no project
+                # settings file are documented for AdaL — the hook
+                # is a snippet for the user's
+                # ~/.adal/settings.json, not a generated file.
                 # .github has prompts + instructions instead of commands +
                 # rules (prompt files and targeted instructions are
                 # the VS Code shapes).
@@ -484,6 +524,8 @@ class TestSync(unittest.TestCase):
                 elif view == ".pi":
                     subdirs = ("skills", "agents", "prompts",
                                "extensions")
+                elif view == ".adal":
+                    subdirs = ("skills",)
                 elif view == "skills":
                     subdirs = ("skills",)
                 else:
@@ -535,7 +577,13 @@ class TestSync(unittest.TestCase):
           # (.pi/extensions/devpeak-secret-scan.ts, the
           # TypeScript extension wiring the translator on
           # tool_call — see test_pi_marker_matches_evals for
-          # the shape assertions).
+          # the shape assertions), and the Adal hooks template
+          # (adapters/adal/hooks-settings.json.tmpl, a JSON
+          # PreToolUse snippet for the user's
+          # ~/.adal/settings.json — Adal loads hooks from user
+          # settings only, so there is no generated hook file —
+          # see test_adal_marker_matches_evals for the shape
+          # assertions).
         for path, label in (
                 (os.path.join(ROOT, ".claude", "settings.json"),
                  "Claude settings"),
@@ -563,7 +611,10 @@ class TestSync(unittest.TestCase):
                    "Grok hooks file"),
                   (os.path.join(ROOT, ".pi", "extensions",
                                 "devpeak-secret-scan.ts"),
-                   "Pi extension file")):
+                   "Pi extension file"),
+                  (os.path.join(ROOT, "adapters", "adal",
+                                "hooks-settings.json.tmpl"),
+                   "Adal hooks template")):
             with self.subTest(wiring=label):
                 self.assertTrue(os.path.isfile(path),
                                 "%s is missing (%s)" % (label, path))
@@ -597,10 +648,15 @@ class TestSync(unittest.TestCase):
                 # skills and agents checks. .kiro has no commands
                 # directory either (skills ARE the slash commands),
                 # but it counts in the skills and agents checks.
+                # .adal has skills only (no agent file dir, no
+                # custom-command dir, no rules dir and no project
+                # settings file are documented for AdaL), so it
+                # counts in the skills check only.
                 if subdir == "skills":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
                                      ".zed", ".github", ".qwen", ".trae",
-                                     ".kiro", ".codebuddy", ".grok", ".pi")
+                                     ".kiro", ".codebuddy", ".grok", ".pi",
+                                     ".adal")
                 elif subdir == "agents":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
                                      ".github", ".qwen", ".trae", ".kiro",
@@ -725,15 +781,16 @@ class TestSync(unittest.TestCase):
         # agents are <name>.agent.md, its commands are prompt
         # files and its rules are targeted instructions.
         bad = []
-        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro", ".codebuddy", ".grok", "skills"):
+        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro", ".codebuddy", ".grok", ".adal", "skills"):
             if view == ".github":
                 shapes = (("skills", list_skill_names(), "SKILL.md"),
                           ("agents", list_agent_names(), ".agent.md"),
                           ("prompts", list_command_names(), ".prompt.md"),
                           ("instructions", list_rule_names(),
                            ".instructions.md"))
-            elif view in (".zed", "skills"):
-                # .zed and OpenClaw's skills/ are skills-only views.
+            elif view in (".zed", ".adal", "skills"):
+                # .zed, .adal and OpenClaw's skills/ are
+                # skills-only views.
                 shapes = (("skills", list_skill_names(), "SKILL.md"),)
             else:
                 shapes = (("skills", list_skill_names(), "SKILL.md"),
@@ -1811,7 +1868,7 @@ class TestSync(unittest.TestCase):
         # loop runs without a commands dir: every skill: ref in
         # every core command's Chain table must resolve to a dir
         # in skills/ (command names do NOT match skill names 1:1
-        # — measured 85 of 110 differ — so the test pins the
+        # — measured 94 of 110 differ — so the test pins the
         # chain refs, not a name match).
         sys.path.insert(0, os.path.join(ROOT, "scripts"))
         import eval_matrix
@@ -1892,7 +1949,7 @@ class TestSync(unittest.TestCase):
             # Every skill: ref in every core command's Chain table
             # must resolve to a dir in skills/ — the loop runs by
             # following the chain, not by matching command names
-            # to skill names (85 of 110 command names are not
+            # to skill names (94 of 110 command names are not
             # skill dir names).
             skill_dirs = {d for d in os.listdir(
                 os.path.join(ROOT, "skills"))}
@@ -1948,7 +2005,7 @@ class TestSync(unittest.TestCase):
         # prompt templates: every core command is a chain
         # (agent:<name> + skill:<name> steps) and every skill a
         # chain names exists in .pi/skills/ — command names do
-        # NOT match skill names 1:1 (measured 85 of the 110
+        # NOT match skill names 1:1 (measured 94 of the 110
         # command names are not skill dir names), so the test
         # pins the templates' existence, not a name match.
         # The settings file names the default model + provider,
@@ -2120,6 +2177,233 @@ class TestSync(unittest.TestCase):
                     ROOT, ".pi", "hooks", "devpeak.json")),
                 ".pi/hooks/devpeak.json exists but Pi has no JSON "
                 "hook file — the hook is a TypeScript extension")
+
+    def test_adal_marker_matches_evals(self):
+        # Adal carries the same marker as the other views
+        # (with_yaml_comment_marker). The marker is the only thing
+        # that distinguishes a generated Adal file from a
+        # hand-written one, and evals compares the same expected
+        # string: if they drift, a generated file looks hand-edited
+        # (or vice versa) and the parity table lies. The marker
+        # string is defined ONCE in scripts/sync_markers.py; the
+        # evals module keeps its own expected value, and this test
+        # pins them together — and then checks the view carries it.
+        # AdaL's own docs describe the shape the test pins:
+        # SKILL.md carries frontmatter name: + description: and
+        # AdaL skills are "compatible with Claude Code skills" —
+        # "You can use any Claude Code skill repository with AdaL"
+        # (skills doc: docs.sylph.ai/customize/plugins-and-skills)
+        # — and every Claude Code skill file starts with `---`
+        # frontmatter, so the test pins the `---` + marker shape
+        # (line 2) on the compatibility evidence. OPEN ITEM: the
+        # skills doc's own SKILL.md example shows the name:/
+        # description: lines with NO `---` fences around them —
+        # if the real CLI rejects the `---` shape, the view must
+        # be rebuilt to the doc's bare shape (see
+        # adapters/adal/adapter.yaml). No description length cap
+        # is documented for AdaL skills, so no cap is asserted —
+        # the longest core description was measured at 227 chars
+        # during landing (pentest-run), 0 of 316 over any cap
+        # Pi's 1024-char cap would impose. Adal has no agent,
+        # command or rule file surface — only skills — so the
+        # test pins skills only, and then pins what the view must
+        # NOT carry: no ADAL.md (it reads AGENTS.md natively, on
+        # every turn), no .adal/agents/ (no project agent-file
+        # dir is documented — subagents are built-in delegation
+        # configured with /subagent), no .adal/commands/ (no
+        # custom slash-command dir is documented — built-ins
+        # only), no .adal/rules/ (AGENTS.md is read every turn),
+        # no .adal/settings.json (no project settings file — the
+        # model persists per project in ~/.adal/settings.json),
+        # and no .adal/tools.py (custom tools are Python code,
+        # not a generated file). The tier table must map three
+        # tiers to three DISTINCT provider-model slugs — AdaL
+        # refs are `provider-model` with a hyphen, NOT
+        # `provider/model` — and the test pins the exact values
+        # from the official models page (checked 2026-12-02).
+        # There is no agent file to write a model: line into, so
+        # whether a subagent's model can be pinned per agent is
+        # UNVERIFIED — the test pins the TABLE, not a binding
+        # claim. The hook template is a JSON PreToolUse snippet
+        # for the user's ~/.adal/settings.json (Adal loads hooks
+        # from user settings only), wiring the translator on
+        # create_file / replace_by_string / rewrite_file /
+        # edit_file with timeout 30. And the loop runs without a
+        # commands dir: every skill: ref in every core command's
+        # Chain table must resolve to a dir in .adal/skills/
+        # (command names do NOT match skill names 1:1 — measured
+        # 94 of 110 differ with the repo's own helpers,
+        # 2026-12-02; the OpenClaw/Pi landings recorded 85, which
+        # does not reproduce under any of the three matching
+        # definitions tried — the old files are corrected to 94
+        # in this landing (see the Adal proof log §7) — so the
+        # test pins the chain refs, not a name match, and the
+        # measured 94).
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import eval_matrix
+        import sync_harnesses
+        core_text = read_text(os.path.join(
+            ROOT, "core", "skills", "start", "SKILL.md"))
+        with self.subTest(check="marker_matches_evals"):
+            self.assertEqual(
+                eval_matrix.yaml_marker_expected(core_text),
+                sync_harnesses.with_yaml_comment_marker(core_text),
+                "eval_matrix.yaml_marker_expected disagrees with "
+                "sync_harnesses.with_yaml_comment_marker for Adal")
+        for name in list_skill_names():
+            with self.subTest(kind="skill", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".adal", "skills", name, "SKILL.md"))
+                match = ADAL_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".adal/skills/%s/SKILL.md does not "
+                    "parse as an Adal skill" % name)
+                front = match.group(1)
+                self.assertIn("name: %s" % name, front,
+                              "Adal skill %s is missing name:" % name)
+                self.assertIn("description:", front,
+                              "Adal skill %s is missing "
+                              "description:" % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    "Adal skill %s does not carry the marker "
+                    "on line 2" % name)
+        with self.subTest(check="tier_models"):
+            models = {}
+            for line in read_text(os.path.join(
+                    ROOT, "adapters", "adal", "models.yaml")).split(
+                    "\n"):
+                line = line.strip()
+                if not line or line.startswith("#") or ":" not in line:
+                    continue
+                key, value = line.split(":", 1)
+                models[key.strip()] = value.strip().strip('"').strip("'")
+            by_tier = {k: v for k, v in models.items()
+                       if k in ("strong", "default", "fast")}
+            self.assertEqual(len(by_tier), 3,
+                             "adapters/adal/models.yaml must map 3 "
+                             "tiers to 3 models, got %r" % by_tier)
+            self.assertEqual(len(set(by_tier.values())), 3,
+                             "adapters/adal/models.yaml tiers are "
+                             "not distinct: %r" % by_tier)
+            for tier, model in sorted(by_tier.items()):
+                self.assertNotIn(
+                    "/", model,
+                    "adapters/adal/models.yaml tier %r maps to "
+                    "%r — Adal refs are provider-model slugs, "
+                    "not provider/model" % (tier, model))
+                self.assertIn(
+                    "-", model,
+                    "adapters/adal/models.yaml tier %r maps to "
+                    "%r — Adal refs are provider-model slugs"
+                    % (tier, model))
+            self.assertEqual(
+                by_tier,
+                {"strong": "anthropic-claude-opus-5-5",
+                 "default": "anthropic-claude-sonnet-5-5",
+                 "fast": "openai-gpt-6-luna"},
+                "adapters/adal/models.yaml tiers are %r, not the "
+                "Recommended picks from the official models page "
+                "(checked 2026-12-02)" % by_tier)
+        with self.subTest(check="hook_template"):
+            template = load_json(os.path.join(
+                ROOT, "adapters", "adal", "hooks-settings.json.tmpl"))
+            hooks = template.get("hooks")
+            self.assertIsInstance(
+                hooks, dict,
+                "adapters/adal/hooks-settings.json.tmpl must carry "
+                "a hooks object, got %r" % (hooks,))
+            pre = hooks.get("PreToolUse")
+            self.assertIsInstance(
+                pre, list,
+                "the Adal hook template must carry a PreToolUse "
+                "list, got %r" % (pre,))
+            self.assertEqual(
+                len(pre), 1,
+                "the Adal hook template must carry exactly one "
+                "PreToolUse entry, got %d" % len(pre))
+            entry = pre[0]
+            self.assertEqual(
+                entry.get("matcher"),
+                "create_file|replace_by_string|rewrite_file|edit_file",
+                "the Adal hook template matcher is %r, not the "
+                "four write/edit tool names"
+                % entry.get("matcher"))
+            hook_list = entry.get("hooks")
+            self.assertIsInstance(
+                hook_list, list,
+                "the Adal hook template PreToolUse entry must carry "
+                "a hooks list, got %r" % (hook_list,))
+            self.assertEqual(
+                len(hook_list), 1,
+                "the Adal hook template must carry exactly one "
+                "command hook, got %d" % len(hook_list))
+            hook = hook_list[0]
+            self.assertEqual(
+                hook.get("type"), "command",
+                "the Adal hook template hook type is %r, not "
+                "'command'" % hook.get("type"))
+            self.assertIn(
+                "scripts/adal_hook_translate.py",
+                str(hook.get("command", "")),
+                "the Adal hook template does not name "
+                "scripts/adal_hook_translate.py")
+            self.assertEqual(
+                hook.get("timeout"), 30,
+                "the Adal hook template timeout is %r, not 30"
+                % hook.get("timeout"))
+        with self.subTest(check="no_file_surface_beyond_skills"):
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, "ADAL.md")),
+                "ADAL.md exists but Adal reads AGENTS.md natively "
+                "— generating one would drift from the constitution")
+            for surface, why in (
+                    (".adal/agents",
+                     "no project agent-file dir is documented for "
+                     "Adal — subagents are built-in delegation"),
+                    (".adal/commands",
+                     "no custom slash-command dir is documented "
+                     "for Adal — built-ins only"),
+                    (".adal/rules",
+                     "Adal has no native rules dir — AGENTS.md is "
+                     "read every turn"),
+                    (".adal/settings.json",
+                     "there is no project settings file for Adal "
+                     "— the model persists in ~/.adal/settings.json"),
+                    (".adal/tools.py",
+                     "custom tools are Python code, not a "
+                     "generated file")):
+                self.assertFalse(
+                    os.path.exists(os.path.join(ROOT, surface)),
+                    "%s exists but %s" % (surface, why))
+        with self.subTest(check="commands_run_through_skills"):
+            # Every skill: ref in every core command's Chain table
+            # must resolve to a dir in .adal/skills/ — the loop
+            # runs by following the chain, not by matching command
+            # names to skill names (94 of 110 command names are
+            # not skill dir names, measured 2026-12-02).
+            skill_dirs = {d for d in os.listdir(
+                os.path.join(ROOT, ".adal", "skills"))}
+            core_skills = {d for d in os.listdir(
+                os.path.join(ROOT, "core", "skills"))}
+            for name in list_command_names():
+                text = read_text(os.path.join(
+                    ROOT, "core", "commands", name + ".md"))
+                refs = re.findall(r"skill:([a-z0-9-]+)", text)
+                self.assertTrue(
+                    refs,
+                    "core/commands/%s.md names no skill: — every "
+                    "command is a chain of skill steps" % name)
+                for ref in refs:
+                    self.assertIn(
+                        ref, skill_dirs,
+                        "core/commands/%s.md names skill:%s, which "
+                        "has no dir in .adal/skills/ — the Adal loop "
+                        "cannot run it" % (name, ref))
+                    self.assertIn(
+                        ref, core_skills,
+                        "core/commands/%s.md names skill:%s, which "
+                        "has no dir in core/skills/" % (name, ref))
 
     def test_trae_marker_matches_evals(self):
         # eval_matrix.py: yaml_marker_expected must produce exactly

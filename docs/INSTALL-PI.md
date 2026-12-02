@@ -216,7 +216,7 @@ project (step 4).
    of the same name from `.pi/prompts/`. Each command names
    the skills it runs; the agent reads the skill from
    `.pi/skills/` and follows it step by step. (Command names
-   do NOT match skill names 1:1 — measured 85 of the 110
+   do NOT match skill names 1:1 — measured 94 of the 110
    command names are not skill dir names — so the chain in
    `AGENTS.md`, not a name match, is what runs.)
 

@@ -143,6 +143,33 @@ Reads:
                               template for the generated
                               .pi/extensions/devpeak-secret-scan.ts
                               (copied verbatim by sync)
+  adapters/adal/models.yaml  Adal model names by tier (checked
+                              2026-12-02 from AdaL's own models
+                              page docs.sylph.ai/getting-started/
+                              models — refs are provider-model
+                              slugs with a hyphen, NOT
+                              provider/model: strong
+                              anthropic-claude-opus-5-5, default
+                              anthropic-claude-sonnet-5-5, fast
+                              openai-gpt-6-luna, see the file)
+  adapters/adal/adapter.yaml Adal adapter notes (docs links, no
+                              agent file dir, no custom-command
+                              dir, no rules dir and no project
+                              settings file are documented —
+                              skills only in .adal/skills/;
+                              AGENTS.md read every turn; hook =
+                              a PreToolUse entry in the USER's
+                              ~/.adal/settings.json (template
+                              adapters/adal/hooks-settings.json.
+                              tmpl, merged by hand, NOT
+                              generated); model: binding
+                              UNVERIFIED — no agent-file surface
+                              is documented at all, see the file)
+  adapters/adal/hooks-settings.json.tmpl
+                              template for the Adal PreToolUse
+                              hook in ~/.adal/settings.json
+                              (merged by the user by hand — sync
+                              writes NO hook file for Adal)
 
 Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   .claude/skills/<name>/SKILL.md
@@ -518,11 +545,41 @@ Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
                               error, so the extension is fail-open
                               by design. Project extensions need
                               trust on first open.
+  .adal/skills/<name>/SKILL.md
+                              same marker rule as .gemini/, .qoder/,
+                              .kimi-code/, .zed/, .qwen/, .trae/,
+                              .kiro/, .codebuddy/, .grok/ and .pi/ —
+                              AdaL skills are "compatible with
+                              Claude Code skills" (skills doc:
+                              docs.sylph.ai/customize/
+                              plugins-and-skills), so the shared
+                              .agents/ copy (leading HTML comment)
+                              would fail the frontmatter parse and
+                              be silently undiscovered. The .adal
+                              copy carries the same YAML-comment
+                              marker. OPEN ITEM: the skills doc's
+                              own example omits the `---` fences —
+                              the `---` shape is used here on the
+                              Claude Code compatibility evidence
+                              (see adapters/adal/adapter.yaml).
+  (no .adal/agents/ — no project agent-file dir is
+  documented for AdaL; subagents are built-in delegation
+  configured with the interactive /subagent command, so
+  sync writes no agent files and no model: line anywhere
+  (model: binding UNVERIFIED). No .adal/commands/ — no
+  custom slash-command dir is documented; the loop runs by
+  following the chain in AGENTS.md. No .adal/rules/ —
+  AGENTS.md at the workspace root is read every turn. No
+  .adal/settings.json — the model persists per project in
+  the user's ~/.adal/settings.json. No hook file — AdaL
+  loads hooks from ~/.adal/settings.json only, so the hook
+  ships as adapters/adal/hooks-settings.json.tmpl, merged
+  by hand. No ADAL.md — Adal reads AGENTS.md natively.)
   AGENTS.md                    shared constitution; also the Qoder,
                               Kimi, Zed, VS Code / Copilot, Qwen Code,
-                              Trae, Kiro, CodeBuddy, Grok, OpenClaw
-                              and Pi main file (all eleven read it
-                              natively)
+                              Trae, Kiro, CodeBuddy, Grok, OpenClaw,
+                              Pi and Adal main file (all twelve read
+                              it natively)
   core/commands/INDEX.md       grouped index of all commands, from core/
   docs/COMMANDS.md             one-page quick reference: all commands, one line each
   AGENTS.md                    shared constitution, rosters from core
@@ -634,6 +691,7 @@ from sync_views_wave2 import (
     view_vscode_hooks,
 )
 from sync_views_wave3 import (
+    view_adal,
     view_codebuddy,
     view_codebuddy_settings,
     view_grok,
@@ -684,6 +742,7 @@ __all__ = [
     "read_text",
     "replace_model_tier",
     "roster_bullets",
+    "view_adal",
     "view_antigravity_hooks",
     "view_claude_agents",
     "view_claude_settings",
@@ -768,12 +827,13 @@ def main():
     view_openclaw(agents, skills, rules, commands)
     pi_models = view_pi(agents, skills, rules, commands)
     view_pi_settings(pi_models)
+    view_adal(agents, skills, rules, commands)
     view_root_files(agents, skills, rules, commands, core_empty)
 
     print("sync: done — %d agents, %d skills, %d rules, %d commands "
           "from core/ into .claude/, .agents/, .codex-plugin/, .gemini/, "
           ".qoder/, .kimi-code/, .zed/, .github/, .qwen/, .trae/, .kiro/, "
-          ".codebuddy/, .grok/, .pi/ and skills/ (OpenClaw)"
+          ".codebuddy/, .grok/, .pi/, .adal/ and skills/ (OpenClaw)"
           % (len(agents), len(skills), len(rules), len(commands)))
     return 0
 

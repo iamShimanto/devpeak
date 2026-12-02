@@ -73,7 +73,7 @@ the repo on demand when a task needs it. That is a recorded
 gap, not a hidden one — see `adapters/openclaw/adapter.yaml`.
 
 Commands have no file surface either, and command names do
-NOT match skill names 1:1 (measured: 85 of the 110 command
+NOT match skill names 1:1 (measured: 94 of the 110 command
 names are not skill dir names — e.g. `/brief` runs
 `agent:producer` + `skill:project-brief`). The loop runs by
 following the chain: every core command is a chain

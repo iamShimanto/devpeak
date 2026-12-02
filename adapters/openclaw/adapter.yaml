@@ -165,7 +165,7 @@ dirs:
   # to a dir in skills/). The agent follows the chain from
   # AGENTS.md and invokes the skills by name. NOTE — measured,
   # not assumed: command names do NOT match skill names 1:1
-  # (85 of the 110 command names are not skill dir names —
+  # (94 of the 110 command names are not skill dir names —
   # e.g. /brief runs agent:producer + skill:project-brief),
   # so the loop does NOT run by invoking a command of the
   # same name as a skill; it runs by following the chain.
@@ -257,7 +257,7 @@ install_doc: docs/INSTALL-OPENCLAW.md
 #   context, the fix is a core change to what build_agents_md
 #   puts in AGENTS.md, not a view edit.
 # - Commands have no file surface and command names do not
-#   match skill names 1:1 (measured: 85/110 differ) — the
+#   match skill names 1:1 (measured: 94/110 differ) — the
 #   loop runs by following the AGENTS.md chains to the
 #   skills. If a command's chain ever names a skill that is
 #   not in skills/, the studio test fails (it proves every

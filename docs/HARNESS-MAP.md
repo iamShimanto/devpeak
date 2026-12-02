@@ -29,6 +29,7 @@ generated views live in — one row per harness, one folder per view.
 | Grok (Wave 3, second) | `.grok/skills/` | `.grok/agents/` | `AGENTS.md` (read natively) | grok-4.7 / grok-4.7 / grok-build-0.1 | `.grok/hooks/devpeak.json`, PreToolUse Write\|Edit\|write\|search_replace |
 | OpenClaw (Wave 3, third) | `skills/` | — (agents are config roster entries, not files) | `AGENTS.md` (read natively) | anthropic/claude-opus-5-5 / anthropic/claude-sonnet-5-5 / anthropic/claude-haiku-5-5 | git pre-commit check (no tool-call hook mechanism) |
 | Pi (Wave 3, fourth) | `.pi/skills/` | `.pi/agents/` | `AGENTS.md` (read natively) | anthropic/claude-opus-5.5 / anthropic/claude-sonnet-5.5 / anthropic/claude-haiku-5.5 | `.pi/extensions/devpeak-secret-scan.ts`, `tool_call` write/edit |
+| Adal (Wave 3, fifth) | `.adal/skills/` | — (no project agent-file dir is documented — subagents are built-in delegation, configured with `/subagent`) | `AGENTS.md` (read natively, every turn) | anthropic-claude-opus-5-5 / anthropic-claude-sonnet-5-5 / openai-gpt-6-luna | PreToolUse entry in the user's `~/.adal/settings.json` (template `adapters/adal/hooks-settings.json.tmpl`, merged by hand), `create_file` / `replace_by_string` / `rewrite_file` / `edit_file` |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -64,6 +65,7 @@ generated views live in — one row per harness, one folder per view.
 | `adapters/grok/` | `.grok/` mapping, Grok model names, `hooks.json.tmpl` (PreToolUse Write\|Edit\|write\|search_replace → `scripts/grok_hook_translate.py`, exit 2 blocks; `failClosed` deliberately NOT set — the studio's translators are fail-open by design) (no main-file template — Grok reads `AGENTS.md` natively; no settings file — Grok has no project settings file; commands dir YES per three third-party references — xAI's own docs do not document a project `.grok/commands/` dir, see the file; `model:` binding UNVERIFIED) |
 | `adapters/openclaw/` | `skills/` mapping (top-level workspace skill root, highest precedence), OpenClaw model names (Anthropic `provider/model` refs — strong `anthropic/claude-opus-5-5`, default `anthropic/claude-sonnet-5-5`, fast `anthropic/claude-haiku-5-5`; per-agent `model:` binding VERIFIED at config level) (no agents/commands/rules/settings/hook file — OpenClaw has none of those surfaces; skills ARE the slash commands, the hook runs as a git pre-commit check; no `.openclaw/` dir, no `OPENCLAW.md` — OpenClaw reads `AGENTS.md` natively) |
 | `adapters/pi/` | `.pi/` mapping, Pi model names (Anthropic `provider/modelId` refs — strong `anthropic/claude-opus-5.5`, default `anthropic/claude-sonnet-5.5`, fast `anthropic/claude-haiku-5.5`; per-agent `model:` binding VERIFIED from the shipped subagent example's source), prompt-template generation (commands are `.pi/prompts/*.md`), `settings.json` generation (defaultModel + defaultProvider, no hook entry — the extension is auto-discovered), `devpeak-secret-scan.ts.tmpl` (the `tool_call` extension, copied verbatim) (no rules dir — Pi has no native rules mechanism, rules reach it only as the `AGENTS.md` roster; no main-file template — Pi reads `AGENTS.md` natively; the subagent view is only live when the subagent example extension is installed and the dispatch passes `agentScope` "project" / "both") |
+| `adapters/adal/` | `.adal/` mapping, Adal model names (AdaL `provider-model` slugs with a hyphen, NOT `provider/model` — strong `anthropic-claude-opus-5-5`, default `anthropic-claude-sonnet-5-5`, fast `openai-gpt-6-luna`; per-agent `model:` binding UNVERIFIED — no agent-file surface is documented at all, so sync writes no `model:` line anywhere), `hooks-settings.json.tmpl` (the PreToolUse snippet for the user's `~/.adal/settings.json`, merged by hand — sync writes NO hook file) (no agents/commands/rules/settings file surface — no project agent-file dir, no custom-command dir, no rules dir and no project settings file are documented; skills only in `.adal/skills/`; no main-file template — Adal reads `AGENTS.md` natively, on every turn) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -589,7 +591,7 @@ document skills-as-commands and user-level
 a `.grok/commands/` dir (110 commands) and the loop runs by
 invoking the command of the same name, or by following the
 chain in AGENTS.md where a command's Chain table names skills
-(measured 2026-12-02: 85 of the 110 command names are not
+(measured 2026-12-02: 94 of the 110 command names are not
 skill dir names, so there is no same-name skill fallback for
 those). Sync
 does NOT inject a `skills:` list into the generated
@@ -661,7 +663,7 @@ default, are exposed as `/<name>`), and the loop runs by
 following the chain in `AGENTS.md` — every core command is
 a chain (`agent:<name>` + `skill:<name>` steps) and every
 skill a chain names exists in `skills/`. Command names do
-NOT match skill names 1:1 (measured: 85 of the 110 command
+NOT match skill names 1:1 (measured: 94 of the 110 command
 names are not skill dir names), so the chain — not a
 name match — is what the test proves. Rules reach OpenClaw
 only as the `AGENTS.md` roster (all 35 names + one-liners
@@ -741,7 +743,7 @@ loop runs by invoking the template of the same name, or by
 following the chain in `AGENTS.md` — every core command is
 a chain (`agent:<name>` + `skill:<name>` steps) and every
 skill a chain names exists in `.pi/skills/`. Command names
-do NOT match skill names 1:1 (measured: 85 of the 110
+do NOT match skill names 1:1 (measured: 94 of the 110
 command names are not skill dir names), so the chain — not
 a name match — is what the test proves. Whether the
 prompt-template loader ignores extra frontmatter keys
@@ -763,11 +765,102 @@ listed in `.pi/settings.json` (auto-discovered). Every
 skill description is under Pi's 1024-char cap (longest 227
 chars, pentest-run, 0 over — measured during landing).
 
+### Adal — why it gets its own copies
+
+Adal gets its own skill copies only — no agent, command,
+rule, settings or hook file, because Adal has none of
+those surfaces documented — on the same treatment Gemini
+CLI, Qoder CLI, Kimi Code CLI, Qwen Code CLI, Trae, Kiro,
+CodeBuddy, Grok, OpenClaw and Pi need: the shared
+`.agents/` copies start with the HTML generated header,
+and AdaL skills are "compatible with Claude Code skills"
+("You can use any Claude Code skill repository with AdaL",
+skills doc: docs.sylph.ai/customize/plugins-and-skills),
+so the shared copy would fail the frontmatter parse and be
+silently undiscovered. The copies carry the generated
+marker as a YAML comment inside the frontmatter (the file
+still starts with `---`), exactly like the Gemini, Qoder,
+Kimi, Qwen, Trae, Kiro, CodeBuddy, Grok and Pi copies.
+OPEN ITEM: the skills doc's own SKILL.md example shows the
+`name:`/`description:` lines with NO `---` fences around
+them — the `---` shape is used here on the Claude Code
+compatibility evidence; if the real CLI rejects it, the
+view must be rebuilt to the doc's bare shape (recorded as
+an open item in `adapters/adal/adapter.yaml`). AdaL loads
+skills from `~/.adal/skills/`, `.adal/skills/` and
+`~/.adal/plugin-cache/` — NOT from `.agents/skills/` — so
+its own copies are required, not optional. **Golden run
+BLOCKED, honestly recorded** — Adal is not installed on the
+build machine and needs Sir's go naming the exact file to
+install (the native installer from the AdaL site — the npm
+package is NOT a live route, its own description says AdaL
+is no longer distributed through npm), plus a browser
+sign-in on first run or `/byoak` keys, and no
+third-party-model path has been proved on this machine
+(AdaL supports BYOAK via `/byoak`, optionally with your
+own endpoint — unverified here), so no loop has run; what
+is proved is the view (sync drift zero, 5,056/5,056
+simulated cells), every skill parsing under Adal's
+frontmatter shape (316/316), the tier table mapping three
+tiers to three distinct provider-model slugs, the hook
+template wiring the translator on PreToolUse, and the hook
+translator proof (planted secret blocked on create_file
+content / `text`, rewrite_file, replace_by_string under
+all five spellings, edit_file, and edit via the `edits`
+array incl. a secret in the second entry, clean writes and
+reads allowed). Adal reads `AGENTS.md` natively, on every
+turn, so there is no `ADAL.md`, and there is no
+`.adal/agents/`, no `.adal/commands/`, no `.adal/rules/`,
+no `.adal/settings.json` and no `.adal/tools.py` — rules
+reach Adal only as the `AGENTS.md` roster (all 35 names +
+one-liners under `## Rules`), NOT as full text — a recorded
+gap, not a hidden one; the full text lives in `core/rules/`
+and the shared `.agents/rules/` view, read on demand. Its
+models are AdaL's own models page, checked 2026-12-02:
+strong `anthropic-claude-opus-5-5`, default
+`anthropic-claude-sonnet-5-5`, fast `openai-gpt-6-luna` —
+1M / 1M / 1.1M context; refs are `provider-model` slugs
+with a hyphen, NOT `provider/model`; no per-model prices
+are listed on the models page, so none are claimed. Unlike
+Pi, CodeBuddy, Kiro and Qwen, Adal's per-agent `model:`
+binding is UNVERIFIED — there is no agent-file surface to
+verify a binding against, so sync writes no `model:` line
+anywhere and the tier resolution lives only in
+`adapters/adal/models.yaml` for `/model` and `-m`. Adal
+has NO documented project agent-file dir (subagents are
+built-in delegation configured with the interactive
+`/subagent` command) and NO documented custom slash-command
+dir (built-ins only), so the loop runs by following the
+chain in `AGENTS.md` — every core command is a chain
+(`agent:<name>` + `skill:<name>` steps) and every skill a
+chain names exists in `.adal/skills/`. Command names do NOT
+match skill names 1:1 (measured: 94 of the 110 command
+names are not skill dir names, with the repo's own helpers,
+2026-12-02 — the OpenClaw/Pi landings recorded 85, which
+does not reproduce under any of the three matching
+definitions tried; see the Adal proof log §7), so the chain
+— not a name match — is what the test proves. The hook is
+a REAL mechanism here, unlike Trae: a PreToolUse entry in
+the USER's `~/.adal/settings.json`, matcher
+`create_file|replace_by_string|rewrite_file|edit_file`,
+spawning `scripts/adal_hook_translate.py` (exit 2 blocks,
+25 s engine cap inside the 30 s hook timeout). Adal's
+fail-safe is that a hook failure is fail-open ("Script
+failures and timeouts are intentionally fail-open: they do
+not block the agent"), so the translator never throws — it
+is fail-open by design. The template is
+`adapters/adal/hooks-settings.json.tmpl`, merged by the user
+by hand — sync writes NO hook file, and the template is
+only live once merged into `~/.adal/settings.json` and Adal
+is restarted. Every skill description was measured (longest
+227 chars, pentest-run — no AdaL cap is documented, so
+none is asserted).
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
-`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `.grok/`, `.pi/`, `skills/` (OpenClaw), `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `.grok/`, `.pi/`, `.adal/`, `skills/` (OpenClaw), `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 

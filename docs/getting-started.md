@@ -22,6 +22,7 @@ clone to a shipped feature in about five minutes.
 - **Grok** — see [INSTALL-GROK.md](INSTALL-GROK.md)
 - **OpenClaw** — see [INSTALL-OPENCLAW.md](INSTALL-OPENCLAW.md)
 - **Pi** — see [INSTALL-PI.md](INSTALL-PI.md)
+- **Adal** — see [INSTALL-ADAL.md](INSTALL-ADAL.md)
 - **Cursor / OpenCode** — see [INSTALL-CURSOR-OPENCODE.md](INSTALL-CURSOR-OPENCODE.md)
 
 Every harness reads the same shared core. Only the folder the files live

@@ -1641,7 +1641,7 @@ the `AGENTS.md` roster (all 35 names + one-liners under
 hidden one; the full text lives in `core/rules/` and the
 shared `.agents/rules/` view, read on demand. Commands
 have no file surface either, and command names do NOT
-match skill names 1:1 (measured: 85 of the 110 command
+match skill names 1:1 (measured: 94 of the 110 command
 names are not skill dir names — e.g. `/brief` runs
 `agent:producer` + `skill:project-brief`), so the loop
 runs by following the chain in `AGENTS.md`: every core
@@ -1729,7 +1729,7 @@ project-file command mechanism — prompt templates in
 carries a prompts count, and the loop runs by invoking the
 template of the same name, or by following the chain in
 `AGENTS.md` where a command's Chain table names skills
-(measured 2026-12-02: 85 of the 110 command names are not
+(measured 2026-12-02: 94 of the 110 command names are not
 skill dir names, so there is no same-name skill fallback
 for those).
 
@@ -1833,6 +1833,146 @@ under Pi's frontmatter shape, every agent carries its
 names the default model + provider, the extension file
 wires the translator, and the hook translator blocks a
 planted secret and passes clean writes and reads.
+
+### Adal (Wave 3, fifth)
+
+Adal is SylphAI's terminal coding agent (the `adal` CLI,
+commercial, named after Ada Lovelace — site adal.sylph.ai,
+docs docs.sylph.ai, community repo
+github.com/SylphAI-Inc/adal-cli — the repo is the community
+home for the CLI, not the CLI source). The name is
+ambiguous and three different tools share it: this harness
+is (1) SylphAI's AdaL; (2) ADL, the Agent Definition
+Language (`adl` / @inference-gateway/adl-cli), a generator
+that turns an agent.yaml manifest into an A2A agent server
+— a different tool, a different binary; (3) Ada's adacli
+(docs.ada.cx), a CLI for a customer-support AI Agent's
+Knowledge and Playbooks — also unrelated. The adapter
+(`adapters/adal/`) maps the three tiers to AdaL's own
+models page (docs.sylph.ai/getting-started/models/) —
+strong to `anthropic-claude-opus-5-5`, default to
+`anthropic-claude-sonnet-5-5`, fast to
+`openai-gpt-6-luna` — checked 2026-12-02; refs are
+`provider-model` slugs with a hyphen, NOT `provider/model`,
+1M / 1M / 1.1M context, and no per-model prices are listed
+on the models page, so none are claimed. Sync generates a
+`.adal/` view: 316 skills — and NO agents dir, NO commands
+dir, NO rules dir and NO settings file, because none of
+those surfaces is documented for AdaL (see
+`adapters/adal/adapter.yaml`). Adal reads `AGENTS.md`
+natively, on every turn, so there is no `ADAL.md`. Adal has
+NO documented project agent-file dir — subagents are
+built-in delegation (v0.9.1 blog: fast cheap models for
+context gathering), configured with the interactive
+`/subagent` command — so sync writes no agent files and no
+`model:` line anywhere, and whether a subagent's model can
+be pinned per agent is UNVERIFIED: the tier resolution
+lives only in `adapters/adal/models.yaml` for `/model` and
+`-m`. Adal has NO documented custom slash-command dir
+(built-ins only), so the loop runs by following the chain
+in `AGENTS.md` — every core command is a chain
+(`agent:<name>` + `skill:<name>` steps) and every skill a
+chain names exists in `.adal/skills/` (measured 2026-12-02:
+94 of the 110 command names are not skill dir names, so
+there is no same-name skill fallback for those — and the
+OpenClaw/Pi landings' recorded 85 does not reproduce under
+any of the three matching definitions tried; see the Adal
+proof log §7). Skills load on demand when a task matches,
+or are listed and triggered with `/skills`.
+
+Adal gets its own copies on the same treatment Gemini CLI,
+Qoder CLI, Kimi Code CLI, Qwen Code CLI, Trae, Kiro,
+CodeBuddy, Grok, OpenClaw and Pi need: AdaL skills are
+"compatible with Claude Code skills" — "You can use any
+Claude Code skill repository with AdaL" — and every Claude
+Code skill file carries `---` frontmatter with `name:` +
+`description:`, so the shared `.agents/` copies (leading
+HTML comment) would fail the frontmatter parse. The copies
+carry the generated marker as a YAML comment inside the
+frontmatter (the file still starts with `---`). OPEN ITEM:
+the skills doc's own example omits the `---` fences — the
+`---` shape is used here on the Claude Code compatibility
+evidence; if the real CLI rejects it, the view must be
+rebuilt to the doc's bare shape. Rules are NOT copied at
+all — there is no `.adal/rules/` to copy into. The eval
+matrix grows with it: 316 skills × 16 harnesses, 5,056
+simulated parity cells, and `eval_matrix.py` checks the
+Adal copy against exactly what sync writes, with a studio
+test asserting the two agree — the test also proves the tier
+table maps three tiers to three distinct provider-model
+slugs (no slash), the hook template is a valid JSON
+PreToolUse snippet wiring the translator, the view carries
+no `ADAL.md` and no `.adal/agents/`, `.adal/commands/`,
+`.adal/rules/`, `.adal/settings.json` or `.adal/tools.py`,
+and every `skill:` ref in every command chain resolves to
+a dir in `.adal/skills/` — 107 distinct refs, 110 commands.
+
+The hook is a REAL mechanism here, unlike Trae: a
+PreToolUse entry in the USER's `~/.adal/settings.json`
+(matcher `create_file|replace_by_string|rewrite_file|
+edit_file`, timeout 30 s), running
+`scripts/adal_hook_translate.py` with the event as JSON on
+stdin (exit 2 blocks, 25 s engine cap). AdaL loads hooks
+from user settings only — project and plugin hook scopes
+are not available — so the hook ships as
+`adapters/adal/hooks-settings.json.tmpl`, a snippet the user
+merges into `~/.adal/settings.json` and NOT as a generated
+file; sync writes no hook file, and the template is only
+live once merged and Adal is restarted. AdaL itself is
+fail-open on hook failure ("Script failures and timeouts
+are intentionally fail-open: they do not block the agent"),
+so the translator never throws: every failure path allows,
+preserving the studio's fail-open translator design. The
+translator maps AdaL's `create_file` / `rewrite_file` /
+`replace_by_string` / `edit_file` onto the studio-check
+`--qoder-hook` event: Write content from `content` with
+`text` as a fallback, Edit from the `{edits: [{oldText,
+newText}]}` array (one engine call per entry — the engine
+verifies each Edit's old text against the target file, so
+joining entries would make the joined old text match no
+file and the check would be skipped) plus the flat old/new
+spellings under all five forms the translator accepts.
+`delete_lines` is deliberately NOT in the matcher (a
+deletion carries no new content, so no secret can be
+introduced by it). The fresh-install test proves the wiring
+the harness actually uses: the template parses as JSON and
+names the matcher, the translator and the timeout, the view
+carries no `ADAL.md` and no `.adal/agents/`,
+`.adal/commands/`, `.adal/rules/` or `.adal/settings.json`,
+and Adal-shaped events are blocked or allowed exactly like
+Grok's and Pi's — planted-secret create_file exits 2
+(content and `text` spellings), clean create_file exits 0,
+rewrite_file secret exits 2, replace_by_string secret exits
+2 under all five spellings, edit_file secret exits 2, edit
+via the `edits` array secret exits 2 (including a secret in
+the second entry), and `read_file`, `bash` and
+`delete_lines` exit 0 without invoking the hook.
+
+The golden run is BLOCKED 2026-12-02: the Adal CLI is not
+installed on the build machine (`which adal` empty, no
+`~/.adal/`, the global npm list is empty) and sign-in via
+browser OAuth on first run (or `/byoak` keys) does not
+exist; installing needs Sir's explicit go naming the exact
+file (the native installer from the AdaL site — the npm
+package is NOT a live route, its own description says AdaL
+is no longer distributed through npm), and no
+third-party-model path has been proved on this machine
+(AdaL supports BYOAK via `/byoak`, optionally with your own
+endpoint — unverified here), so a run through LLMSwitch
+would prove harness mechanics, NOT the Adal model. The
+headless path itself is documented and real — `adal -q
+"prompt"` / `--prompt` with `--output`, `-m`/`--model`,
+`--permission-mode`, `--yolo`, `--system-prompt-file`,
+`--resume` — so once the install + auth exist, the run is
+a normal headless run, not a GUI drive. What was provable
+without a run IS proved in
+`workspace/devpeak-live-tests-proof/wave3-adal/`
+(PROOF-LOG.md): the view generates from core/ (sync drift
+zero), every skill file parses under Adal's frontmatter
+shape, the tier table maps three tiers to three distinct
+provider-model slugs, the hook template wires the
+translator, and the hook translator blocks a planted secret
+and passes clean writes and reads.
 
 ## Working rules
 

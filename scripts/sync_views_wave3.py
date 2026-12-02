@@ -12,7 +12,11 @@ settings file surface — see adapters/openclaw/adapter.yaml),
 Pi fourth (skills, agents, prompt templates, settings.json and
 a TypeScript extension; no rules dir — Pi has no native rules
 mechanism, rules reach it only as the AGENTS.md roster — see
-adapters/pi/adapter.yaml).
+adapters/pi/adapter.yaml), Adal fifth (skills only: no agent
+file dir, no custom-command dir, no rules dir and no project
+settings file are documented for AdaL — see
+adapters/adal/adapter.yaml; the hook lives in the user's
+~/.adal/settings.json, not in a generated file).
 
 Stdlib only.
 """
@@ -446,3 +450,80 @@ def view_pi_settings(pi_models):
                 "/", 1)[0]
     write_json(os.path.join(ROOT, ".pi", "settings.json"),
                with_generated_key(pi_settings))
+
+
+def view_adal(agents, skills, rules, commands):
+    # --- skills: Adal view (.adal/) ---
+    # Skills only. Same marker rule as .gemini/, .qoder/,
+    # .kimi-code/, .zed/, .qwen/, .trae/, .kiro/, .codebuddy/,
+    # .grok/ and .pi/ (see with_yaml_comment_marker): AdaL
+    # skills are "compatible with Claude Code skills" — "You
+    # can use any Claude Code skill repository with AdaL"
+    # (skills doc: docs.sylph.ai/customize/plugins-and-skills),
+    # and every Claude Code skill file carries `---`
+    # frontmatter with name: + description:, so the shared
+    # .agents/ copies (leading HTML comment) would fail the
+    # frontmatter parse and the skills would be silently
+    # undiscovered. The skills get the YAML-comment marker.
+    # OPEN ITEM (re-probe with the real CLI): the skills doc's
+    # own SKILL.md example shows the name:/description: lines
+    # with NO `---` fences around them — the `---` shape is
+    # used here on the Claude Code compatibility evidence
+    # (see adapters/adal/adapter.yaml); if the real CLI
+    # rejects it, rebuild the view to the doc's bare shape.
+    # AdaL loads skills from ~/.adal/skills/ (personal),
+    # .adal/skills/ (project) and ~/.adal/plugin-cache/
+    # (plugins) — NOT from .agents/skills/ — so its own
+    # copies are required, not optional. No description
+    # length cap is documented for AdaL skills; the longest
+    # core description was measured during landing — 227
+    # chars (pentest-run), 0 of 316 over any cap Pi's
+    # 1024-char cap would impose.
+    # There is NO agents dir: no project agent-file dir is
+    # documented for AdaL (subagents are built-in delegation
+    # configured with the interactive /subagent command —
+    # see adapters/adal/adapter.yaml), so the `agents`
+    # argument is accepted for the common signature and
+    # deliberately unused, and no `model:` line is written
+    # anywhere — whether a subagent's model can be pinned
+    # per agent is UNVERIFIED, and the tier resolution lives
+    # only in adapters/adal/models.yaml for /model and -m.
+    # There is NO commands dir: no custom slash-command dir
+    # is documented for AdaL (the slash-commands doc lists
+    # built-ins only), so the `commands` argument is accepted
+    # and deliberately unused — the loop runs by following
+    # the chain in AGENTS.md. There is NO rules dir: AGENTS.md
+    # at the workspace root is read every turn, so the
+    # `rules` argument is accepted and deliberately unused —
+    # the rules reach AdaL only as the AGENTS.md roster,
+    # exactly like OpenClaw and Pi. There is NO settings
+    # file: the model and permission mode persist per project
+    # under that folder's entry in ~/.adal/settings.json
+    # (user scope), so there is nothing to generate — and
+    # there is NO hook file either: AdaL loads hooks from
+    # ~/.adal/settings.json only (project/plugin hook scopes
+    # are not available), so the hook ships as the
+    # adapters/adal/hooks-settings.json.tmpl snippet the user
+    # merges into ~/.adal/settings.json and NOT as a
+    # generated file. Adal reads AGENTS.md natively, so there
+    # is no ADAL.md — generating one would drift from the
+    # constitution.
+    # The models table is loaded only to guard the adapter —
+    # a missing or tier-incomplete models.yaml warns, the
+    # OpenClaw precedent — and nothing is returned: no
+    # settings function consumes the table and no caller
+    # needs it back (the dead-return lesson).
+    for skill in skills:
+        path = os.path.join(ROOT, ".adal", "skills", skill["name"],
+                            "SKILL.md")
+        write_text(path, with_yaml_comment_marker(skill["text"]))
+    prune_dir(os.path.join(ROOT, ".adal", "skills"),
+              {s["name"] for s in skills})
+    adal_models = load_simple_yaml(
+        os.path.join(ADAPTERS, "adal", "models.yaml"))
+    if not adal_models or not all(
+            tier in adal_models for tier in ("strong", "default",
+                                             "fast")):
+        print("sync: WARNING — adapters/adal/models.yaml missing "
+              "or tier-incomplete; the .adal/skills view was "
+              "still written (skills carry no model refs).")

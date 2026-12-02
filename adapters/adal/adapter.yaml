@@ -1,0 +1,316 @@
+# Adal adapter (Wave 3, fifth harness).
+#
+# Adal is SylphAI's terminal coding agent: the `adal` CLI
+# (commercial, named after Ada Lovelace; site adal.sylph.ai,
+# docs docs.sylph.ai, community repo github.com/SylphAI-Inc/
+# adal-cli — the repo is the community home for the CLI, not
+# the CLI source). Install with the native installer from the
+# AdaL site (macOS / Linux / WSL shell installer, Windows
+# PowerShell installer; the installer URL answers HTTP 200,
+# checked 2026-12-02). The native installer manages the
+# runtime and updates — no other prerequisites. Do NOT use
+# npm: the @sylphai/adal-cli package still lists 1.11.18 as
+# latest (checked 2026-12-02 via `npm view`; 732 published
+# versions, first 0.1.0-beta.19), but its own description
+# says "AdaL is no longer distributed through npm" — the
+# blog-era `npm install -g @sylphai/adal-cli` route (v0.8.0 /
+# v0.9.1 posts) is stale, and the version number is NOT an
+# installable recommendation.
+# run (`adal` opens the browser once; credentials cached in
+# ~/.adal/adal_oauth_creds.json), or bring your own API keys
+# with /byoak (Pro + BYOAK). It runs interactively (`adal`),
+# headless (`adal -q "prompt"` / --prompt, --output
+# text/json/stream-json, -m/--model, --permission-mode,
+# --yolo, --system-prompt-file, --resume), and as a Python
+# SDK (AdalAgentOptions — pip install from
+# github.com/SylphAI-Inc/adal-sdk). The docs cited below are
+# the official docs pages (docs.sylph.ai), all checked
+# 2026-12-02.
+# Sources: docs.sylph.ai/ (Quickstart), /customize/
+# plugins-and-skills, /customize/lifecycle-hooks,
+# /getting-started/models, /features/slash-commands,
+# /integration/headless, /getting-started/how-adal-works,
+# /customize/custom-tools, /features/engineer-mode,
+# /features/capabilities, /integration/sdk/quickstart;
+# blog.sylph.ai/posts/adal-cli-v0-9-1-release (subagents);
+# github.com/SylphAI-Inc/adal-cli (community home).
+#
+# NAME — read this before assuming which "Adal" this is.
+# The name is ambiguous and three different tools share it:
+# (1) THIS harness — SylphAI's AdaL, the terminal coding
+# agent above (docs.sylph.ai, `adal` CLI, @sylphai/
+# adal-cli). (2) ADL — the Agent Definition Language
+# (adl.inference-gateway.com, `adl` / @inference-gateway/
+# adl-cli), a generator that turns an agent.yaml manifest
+# into an A2A agent server — a different tool, a different
+# binary, no skills/agents surface in common. (3) Ada's
+# adacli (docs.ada.cx) — a CLI that manages a customer-
+# support AI Agent's Knowledge and Playbooks — also
+# unrelated. The Wave 3 plan names "Adal" after Pi in the
+# harness sequence, and the matching terminal coding agent
+# is (1) SylphAI's AdaL, so this adapter targets (1).
+harness: adal
+display_name: Adal
+home_page: https://adal.sylph.ai
+docs:
+  overview: https://docs.sylph.ai/
+  skills: https://docs.sylph.ai/customize/plugins-and-skills
+  hooks: https://docs.sylph.ai/customize/lifecycle-hooks
+  models: https://docs.sylph.ai/getting-started/models
+  slash-commands: https://docs.sylph.ai/features/slash-commands
+  headless: https://docs.sylph.ai/integration/headless
+  how-it-works: https://docs.sylph.ai/getting-started/how-adal-works
+  custom-tools: https://docs.sylph.ai/customize/custom-tools
+  engineer-mode: https://docs.sylph.ai/features/engineer-mode
+  capabilities: https://docs.sylph.ai/features/capabilities
+  sdk: https://docs.sylph.ai/integration/sdk/quickstart
+  install: https://docs.sylph.ai/
+  source: https://github.com/SylphAI-Inc/adal-cli
+dirs:
+  # Skills: .adal/skills/<name>/SKILL.md, frontmatter name: +
+  # description: (docs.sylph.ai/customize/plugins-and-skills
+  # — "Skills are reusable, filesystem-based resources";
+  # "AdaL skills are compatible with Claude Code skills. You
+  # can use any Claude Code skill repository with AdaL.").
+  # Discovery: ~/.adal/skills/ (personal, highest priority),
+  # .adal/skills/ (project, shared via git), ~/.adal/
+  # plugin-cache/ (plugins, lowest priority — first-loaded
+  # wins on a name clash). Skills load on demand when a task
+  # matches; supporting files are discovered through links
+  # in SKILL.md, and bundled scripts run via bash. The
+  # shared .agents/ copies carry the HTML generated header,
+  # so Adal needs its own copies with the marker as a YAML
+  # comment inside the frontmatter — exactly the Gemini/
+  # Qoder/Kimi/Zed/Qwen/Trae/Kiro/CodeBuddy/Grok/Pi shape.
+  # The file must start with `---`.
+  # OPEN ITEM (re-probe with the real CLI): the skills doc's
+  # own SKILL.md example shows the name:/description: lines
+  # with NO `---` fences around them, while the Claude Code
+  # compatibility line implies `---` frontmatter parses
+  # (every Claude Code skill file carries it). The view uses
+  # the `---` + marker shape on the compatibility evidence;
+  # if the real CLI rejects it, the view must be rebuilt to
+  # the doc's bare shape. AdaL loads skills from
+  # ~/.adal/skills/, .adal/skills/ and plugins — NOT from
+  # .agents/skills/ — so its own copies are required, not
+  # optional. No description length cap is documented for
+  # AdaL skills; the longest core description was measured
+  # during landing — 227 chars (pentest-run), 0 of 316 over
+  # any cap Pi's 1024-char cap would impose. Recorded with
+  # the number, not assumed.
+  skills: .adal/skills
+  # Agents (subagents): NO documented project agent-file
+  # dir — dirs.agents is null. What the docs DO document:
+  # subagents are BUILT-IN delegation (blog v0.9.1:
+  # "lightweight agents that run on fast, cheap models to
+  # handle context-heavy tasks like codebase exploration,
+  # multi-file reads, and web research"; the main agent
+  # delegates discovery work and the subagent returns a
+  # concise summary), configured interactively with the
+  # `/subagent` slash command — no file format, no
+  # `.adal/agents/` dir, no frontmatter fields are
+  # documented anywhere in the official docs (three
+  # searches of docs.sylph.ai on 2026-12-02 found no
+  # subagent file page; the SDK's AdalAgentOptions names
+  # no subagent file option either). There is therefore no
+  # agent file for sync to write a `model:` line into, and
+  # no `model:` binding to claim: whether a subagent's
+  # model can be pinned per agent is UNVERIFIED, and the
+  # tier resolution lives only in adapters/adal/models.yaml
+  # for the session model (`/model`, `-m`/`--model`). The
+  # 123 core agents are NOT lost: the loop reaches them
+  # through the skills + the chain in AGENTS.md (every
+  # command's Chain table names the agent + skill steps),
+  # and the main agent delegates to its built-in subagents
+  # as it sees fit. If a later docs version (or a real-CLI
+  # probe) reveals a project agent file, add the dir then —
+  # do not invent one now. The Engineer mode
+  # (`adal --agent-mode engineer`, CLI only) runs multiple
+  # specialist workers in parallel in git worktrees — that
+  # is a mode, not an agent-file surface, and it is
+  # experimental ("expect rough edges — the default coding
+  # agent is the recommended way to work").
+  agents: null
+  # Rules: NO rules dir — dirs.rules is null. AdaL has ONE
+  # project instructions file: `AGENTS.md` at the workspace
+  # root, read on EVERY turn and injected as project
+  # instructions (the skills doc's AGENTS.md comparison;
+  # `/init` analyzes the codebase and creates it; a custom
+  # `--system-prompt-file` replaces the default role prompt
+  # but AGENTS.md still loads as project context). The
+  # studio's rules reach Adal only as the AGENTS.md roster,
+  # exactly like OpenClaw and Pi. (The full rule text lives
+  # in core/rules/ and the shared .agents/rules/ view, read
+  # on demand — a recorded gap, not a hidden one.)
+  rules: null
+  # Commands: NO documented project custom-command dir —
+  # dirs.commands is null. The slash-commands doc lists
+  # ONLY built-ins (`/model`, `/init`, `/compact`, `/resume`,
+  # `/subagent`, `/permissions`, `/skills`, `/plugin`,
+  # `/mcp`, `/cron`, `/schedule`, `/byoak` and the rest) —
+  # no custom-command directory is documented anywhere in
+  # the official docs (three searches of docs.sylph.ai on
+  # 2026-12-02 found none; `.adal/` holds skills and
+  # `tools.py` only). User-invocable skills as slash
+  # commands are NOT documented for AdaL either (unlike
+  # Grok, whose docs say user-invocable skills appear as
+  # `/<skill-name>`) — do not claim them. The loop runs by
+  # following the chain in AGENTS.md: every core command is
+  # a chain (`agent:<name>` + `skill:<name>` steps) and
+  # every skill a chain names exists in .adal/skills/ —
+  # command names do NOT match skill names 1:1 (measured
+  # 2026-12-02 with the repo's own helpers: 94 of the 110
+  # command names are not skill dir names — NOT the 85
+  # recorded in the OpenClaw/Pi landings; see the proof
+  # log §7 for the discrepancy), so the test pins the chain
+  # refs, not a name match. (Pi's README wording is the
+  # correct model: "invoking the template of the same
+  # name, or by following the chain" — only where the
+  # template file IS the command; for Adal there is no
+  # template file, so it is the chain alone.)
+  commands: null
+  # Settings: NO project settings file — dirs.settings is
+  # null. The model selection "persists across future AdaL
+  # sessions in this project" (models doc) and the
+  # permission mode "is remembered for the folder you are
+  # in, under that folder's entry in ~/.adal/settings.json"
+  # (slash-commands doc) — both live in the USER settings
+  # file, not in a project file. There is no `.adal/
+  # settings.json` to generate; the tier mapping in
+  # adapters/adal/models.yaml is what `/model` and
+  # `-m`/`--model` are pointed at at build time.
+  settings: null
+  # Hooks: ~/.adal/settings.json (USER scope only) — the
+  # lifecycle-hooks doc: "Add a `hooks` object to
+  # ~/.adal/settings.json"; "AdaL currently loads hooks from
+  # user settings at ~/.adal/settings.json; project and
+  # plugin hook scopes are not available." There is NO
+  # project hook file to generate, so sync writes none —
+  # the hook ships as adapters/adal/hooks-settings.json.tmpl,
+  # a snippet the user merges into ~/.adal/settings.json
+  # (the Kimi precedent: adapters/kimi/hooks-config.toml.tmpl
+  # for the user's config). Restart AdaL after changing the
+  # file. Unknown event names / invalid shapes are rejected
+  # at startup, so a typo cannot silently disable the
+  # guardrail.
+  hooks: ~/.adal/settings.json
+# Hooks: the `hooks` object in ~/.adal/settings.json (user
+# scope only — see dirs.hooks above), PreToolUse, matcher
+# "create_file|replace_by_string|rewrite_file|edit_file"
+# (exact tool-name matches, case-insensitive per the hooks
+# doc — plain and pipe-separated matchers are exact, not
+# substrings; `re:` prefix for regex). Action: a shell
+# command running scripts/adal_hook_translate.py (run from
+# the session's project directory, so the relative path
+# resolves when the project is the DevPeak repo), timeout
+# 30 s (the hooks doc default is 60 s; 30 is set
+# explicitly, matching Claude Code, Qoder, Qwen, Kiro,
+# CodeBuddy and Grok). Input is one JSON event on stdin
+# (session_id, cwd, hook_event_name, transcript_path, and
+# for tool events tool_name + tool_input — snake_case per
+# the hooks doc). A PreToolUse hook decides by exit code:
+# exit 2 blocks (stderr becomes the reason), exit 0
+# allows (stdout becomes additional context — the
+# translator prints nothing on stdout); any other exit,
+# timeout or launch failure is FAIL-OPEN by AdaL ("Script
+# failures and timeouts are intentionally fail-open: they
+# do not block the agent") — the studio's translators are
+# fail-open by design, and the translator caps its engine
+# call at 25 s inside the 30 s hook timeout. The
+# translator maps AdaL's create_file / rewrite_file /
+# replace_by_string / edit_file onto the studio-check
+# --qoder-hook event and passes the exit code straight
+# through, exactly like the Grok/CodeBuddy/Kiro
+# translators. `delete_lines` is deliberately NOT in the
+# matcher: a deletion carries no new content, so no secret
+# can be introduced by it; the translator allows it
+# without invoking the hook. There is NO failClosed
+# equivalent documented for AdaL — the hooks doc lists no
+# fail-closed option (unlike Grok's "failClosed": true),
+# so there is nothing to set and nothing to flag as
+# deliberately unset.
+hook_mode: adal-settings
+hook_wiring: adapters/adal/hooks-settings.json.tmpl
+# Adal reads AGENTS.md natively (one project instructions
+# file, read every turn — see dirs.rules above). No ADAL.md
+# is generated — the repo's AGENTS.md IS the memory file,
+# and generating a second copy would make the two drift.
+# (`/init` would generate an AGENTS.md of its own; the
+# repo's file is the studio's, do not let /init overwrite
+# it.)
+main_file: AGENTS.md
+models_file: adapters/adal/models.yaml
+install_doc: docs/INSTALL-ADAL.md
+# Notes / open items (recorded, not solved here):
+# - Adal CLI is NOT installed on the build machine (checked
+#   2026-12-02: no `adal` on PATH, no ~/.adal/, the global
+#   npm list is empty) and installing it needs Sir's go
+#   naming the exact file — the native installer from the
+#   AdaL site (the shell installer; the npm package is NOT
+#   a live route — its own description says AdaL is no
+#   longer distributed through npm, so there is no npm
+#   version to name). Sign-in is a browser sign-in on first
+#   run (credentials cached in ~/.adal/adal_oauth_creds.json)
+#   or /byoak keys. Golden run BLOCKED on Sir's install +
+#   sign-in; see docs/INSTALL-ADAL.md "Golden run".
+# - A third-party-model path is NOT the same here as for
+#   other harnesses: AdaL has a documented BYOAK route
+#   (/byoak — "Bring your own API keys, optionally with
+#   your own endpoint", Pro + BYOAK) and the SDK takes an
+#   explicit model, so LLMSwitch COULD serve the CLI
+#   through it — but that path is UNVERIFIED on this
+#   machine (no CLI to test it against), so LLMSwitch
+#   serving Adal is a candidate, NOT a claim. Do not record
+#   it as proved until a real CLI run answers through it —
+#   and even then it proves harness mechanics, NOT the
+#   Adal model. The SDK's model id form (`claude-sonnet-
+#   4-6`, short) differs from the /model picker slugs
+#   (`anthropic-claude-sonnet-5-5`) and from the headless
+#   doc's `-m` example (`claude-sonnet-4-20250514`,
+#   dated) — which form `-m` accepts is UNVERIFIED; the
+#   tier values in models.yaml are the picker slugs, and
+#   the `-m` form must be re-probed with the real CLI.
+# - The write/edit tools' tool_input field names are NOT
+#   documented by AdaL (the hooks doc names no Write
+#   example at all — its examples are a Bash matcher and
+#   an `edit_file` PostToolUse matcher). The translator
+#   accepts the Claude shapes (content / text for Write;
+#   old/new under all five spellings for Edit) plus an
+#   `edits` array (one engine call per entry — the Pi
+#   lesson) — the live shape is unprobed; re-probe with
+#   the real CLI. The translator checks a tool only when
+#   it carries checkable content, and allows it otherwise
+#   (recorded, not hidden) — the CodeBuddy precedent.
+# - Whether the skills loader accepts the `---`
+#   frontmatter + YAML-comment marker shape is UNVERIFIED
+#   (see dirs.skills above — the doc's own example omits
+#   the fences; the Claude Code compatibility line is the
+#   evidence the view relies on). Re-probe with the real
+#   CLI; if it rejects the fences, rebuild the view to the
+#   doc's bare shape.
+# - No subagent file format is documented (see
+#   dirs.agents above) — if one exists, it lives outside
+#   the official docs; re-probe with the real CLI
+#   (`/subagent` in-session) before inventing a dir.
+# - No custom slash-command dir is documented (see
+#   dirs.commands above) — same re-probe note.
+# - The studio-help skill is far over the 5k-word
+#   progressive-disclosure note other harnesses carry
+#   (14,774 tokens, the context-budget exception); whether
+#   Adal truncates it is unverified here; no Adal-side
+#   trim is made.
+# - No documented catalog-size cap for skills and no
+#   per-model prices on the models page (the page says
+#   pay-per-token with 50–90% prompt-caching savings, no
+#   per-model table) — nothing is trimmed for Adal and no
+#   prices are claimed in models.yaml.
+# - AdaL reads AGENTS.md on every turn, not once per
+#   session — the rules roster is therefore always in
+#   front of it; the full rule text is still a recorded
+#   gap (see dirs.rules).
+# - The hook template is a USER-settings snippet, not a
+#   generated project file: sync writes no hook file, and
+#   the template is only live once the user merges it into
+#   ~/.adal/settings.json and restarts AdaL. The install
+#   doc's step 6 covers the merge; without it the hook
+#   never runs, silently.
