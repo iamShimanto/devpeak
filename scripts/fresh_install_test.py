@@ -194,8 +194,11 @@ HARNESSES = (
         # only (provider zed.dev, model from models.yaml) — no
         # hook or MCP entry. The secret-scan hook runs as a git
         # pre-commit check, like Codex: the install copies
-        # core/hooks/studio-check.py to .git/hooks/pre-commit,
-        # and the branch below proves the installed hook blocks a
+        # core/hooks/studio-check.py to .git/hooks/pre-commit
+        # plus the core/hooks/studio_check/ package directory
+        # next to it (the shim imports the package from its own
+        # directory, so a shim alone cannot run), and the branch
+        # below proves the installed hook blocks a
         # staged secret and passes a clean file, run with no args
         # and stdin /dev/null — exactly how git runs it. The
         # settings template is copied here so the test can read
@@ -261,7 +264,10 @@ HARNESSES = (
         # frontmatter sync writes (adapters/trae/models.yaml).
         # The secret-scan hook runs as a git pre-commit check,
         # like Zed: the install copies core/hooks/studio-check.py
-        # to .git/hooks/pre-commit, and the branch below proves
+        # to .git/hooks/pre-commit plus the
+        # core/hooks/studio_check/ package directory next to it
+        # (the shim imports the package from its own directory,
+        # so a shim alone cannot run), and the branch below proves
         # the installed hook blocks a staged secret and passes a
         # clean file, run with no args and stdin /dev/null —
         # exactly how git runs it. Trae reads AGENTS.md natively,
@@ -673,9 +679,13 @@ def check_harness(clone, project, harness, core):
         # default-tier model from adapters/zed/models.yaml — and
         # carry NO hook or MCP entry (a settings file naming a
         # hook Zed never runs would be a passing lie). Second, the
-        # pre-commit install: the hook is copied to
+        # pre-commit install: the hook shim is copied to
         # .git/hooks/pre-commit (byte-identical, proved with cmp)
-        # and run directly with no arguments and stdin from
+        # together with the core/hooks/studio_check/ package
+        # directory next to it (every .py file byte-identical —
+        # the shim imports the package from its own directory,
+        # so a shim alone cannot run) and run directly with no
+        # arguments and stdin from
         # /dev/null — exactly how git runs a pre-commit hook — in
         # a fresh git repo with the secret staged (must BLOCK,
         # exit 1, check named, secret never printed) and then
@@ -683,7 +693,8 @@ def check_harness(clone, project, harness, core):
         # repo hook is executed by git itself here (git add runs
         # no hook); the run proves the no-args staged-files
         # fallback the installed hook relies on. The install
-        # (cp + cmp) happens AFTER the last git command, the way
+        # (cp + cmp, shim and package) happens AFTER the last git
+        # command, the way
         # the proof run did it — this environment quarantines
         # repo hooks in temp repos, and the cmp proves the file
         # survived.
@@ -734,8 +745,14 @@ def check_harness(clone, project, harness, core):
                                     "entry, but Zed has no hook "
                                     "mechanism" % key)
         hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        package = os.path.join(clone, "core", "hooks", "studio_check")
         with open(hook, "rb") as handle:
             hook_bytes = handle.read()
+        package_bytes = {}
+        for name in sorted(os.listdir(package)):
+            if name.endswith(".py"):
+                with open(os.path.join(package, name), "rb") as handle:
+                    package_bytes[name] = handle.read()
         run(["git", "init", "-q", project], project)
         planted = os.path.join(project, "planted-secret.py")
         with open(planted, "w", encoding="utf-8") as handle:
@@ -751,17 +768,47 @@ def check_harness(clone, project, harness, core):
         def install_hook():
             """Copy the hook in AFTER the last git command (this
             environment quarantines repo hooks in temp repos) and
-            prove it byte-identical; return True when it matches."""
+            prove it byte-identical; return (shim_ok, package_ok).
+
+            Two copies: the shim (core/hooks/studio-check.py) to
+            .git/hooks/pre-commit and the package directory
+            (core/hooks/studio_check/) next to it — the shim
+            imports the package from its own directory, so a shim
+            alone cannot run. The shim is proved byte-identical
+            and every .py file in the copied package is proved
+            byte-identical to the repo's.
+            """
             os.makedirs(hooks_dir, exist_ok=True)
             shutil.copy2(hook, installed)
             os.chmod(installed, 0o755)
+            installed_package = os.path.join(hooks_dir, "studio_check")
+            if os.path.isdir(installed_package):
+                shutil.rmtree(installed_package)
+            shutil.copytree(package, installed_package)
             with open(installed, "rb") as handle:
-                return handle.read() == hook_bytes
+                shim_ok = handle.read() == hook_bytes
+            package_ok = True
+            for name, want in package_bytes.items():
+                try:
+                    with open(os.path.join(installed_package, name),
+                              "rb") as handle:
+                        got = handle.read()
+                except OSError:
+                    package_ok = False
+                    break
+                if got != want:
+                    package_ok = False
+                    break
+            return shim_ok, package_ok
 
-        checks["hook_precommit_installed"] = install_hook()
+        checks["hook_precommit_installed"], \
+            checks["hook_precommit_package_installed"] = install_hook()
         if not checks["hook_precommit_installed"]:
             failures.append("installed .git/hooks/pre-commit differs "
                             "from core/hooks/studio-check.py")
+        if not checks["hook_precommit_package_installed"]:
+            failures.append("installed .git/hooks/studio_check differs "
+                            "from core/hooks/studio_check/")
         code, _secs, tail = run([installed], project,
                                 stdin_devnull=True)
         checks["hook_precommit_blocked_secret"] = code != 0
@@ -774,10 +821,15 @@ def check_harness(clone, project, harness, core):
         run(["git", "add", "clean.py"], project)
         # Re-install after those git commands, for the same
         # quarantine reason — the cmp proves the file survived.
-        checks["hook_precommit_installed_clean"] = install_hook()
+        checks["hook_precommit_installed_clean"], \
+            checks["hook_precommit_package_installed_clean"] = \
+            install_hook()
         if not checks["hook_precommit_installed_clean"]:
             failures.append("installed .git/hooks/pre-commit differs "
                             "from core/hooks/studio-check.py")
+        if not checks["hook_precommit_package_installed_clean"]:
+            failures.append("installed .git/hooks/studio_check differs "
+                            "from core/hooks/studio_check/")
         code, _secs, _tail = run([installed], project,
                                  stdin_devnull=True)
         checks["hook_precommit_passed_clean"] = code == 0
@@ -1026,9 +1078,13 @@ def check_harness(clone, project, harness, core):
         # not carry a settings file or a commands directory — a
         # .trae/settings.json naming a hook Trae never runs, or a
         # .trae/commands/ Trae never reads, would be a passing
-        # lie. Second, the pre-commit install: the hook is copied
-        # to .git/hooks/pre-commit (byte-identical, proved with
-        # cmp) and run directly with no arguments and stdin from
+        # lie. Second, the pre-commit install: the hook shim is
+        # copied to .git/hooks/pre-commit (byte-identical, proved
+        # with cmp) together with the core/hooks/studio_check/
+        # package directory next to it (every .py file
+        # byte-identical — the shim imports the package from its
+        # own directory, so a shim alone cannot run) and run
+        # directly with no arguments and stdin from
         # /dev/null — exactly how git runs a pre-commit hook — in
         # a fresh git repo with the secret staged (must BLOCK,
         # exit 1, check named, secret never printed) and then
@@ -1036,7 +1092,8 @@ def check_harness(clone, project, harness, core):
         # repo hook is executed by git itself here (git add runs
         # no hook); the run proves the no-args staged-files
         # fallback the installed hook relies on. The install
-        # (cp + cmp) happens AFTER the last git command, the way
+        # (cp + cmp, shim and package) happens AFTER the last git
+        # command, the way
         # the proof run did it — this environment quarantines
         # repo hooks in temp repos, and the cmp proves the file
         # survived.
@@ -1049,8 +1106,14 @@ def check_harness(clone, project, harness, core):
             failures.append(".trae/commands exists but Trae has no "
                             "custom slash-command directory")
         hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        package = os.path.join(clone, "core", "hooks", "studio_check")
         with open(hook, "rb") as handle:
             hook_bytes = handle.read()
+        package_bytes = {}
+        for name in sorted(os.listdir(package)):
+            if name.endswith(".py"):
+                with open(os.path.join(package, name), "rb") as handle:
+                    package_bytes[name] = handle.read()
         run(["git", "init", "-q", project], project)
         planted = os.path.join(project, "planted-secret.py")
         with open(planted, "w", encoding="utf-8") as handle:
@@ -1066,17 +1129,47 @@ def check_harness(clone, project, harness, core):
         def install_hook():
             """Copy the hook in AFTER the last git command (this
             environment quarantines repo hooks in temp repos) and
-            prove it byte-identical; return True when it matches."""
+            prove it byte-identical; return (shim_ok, package_ok).
+
+            Two copies: the shim (core/hooks/studio-check.py) to
+            .git/hooks/pre-commit and the package directory
+            (core/hooks/studio_check/) next to it — the shim
+            imports the package from its own directory, so a shim
+            alone cannot run. The shim is proved byte-identical
+            and every .py file in the copied package is proved
+            byte-identical to the repo's.
+            """
             os.makedirs(hooks_dir, exist_ok=True)
             shutil.copy2(hook, installed)
             os.chmod(installed, 0o755)
+            installed_package = os.path.join(hooks_dir, "studio_check")
+            if os.path.isdir(installed_package):
+                shutil.rmtree(installed_package)
+            shutil.copytree(package, installed_package)
             with open(installed, "rb") as handle:
-                return handle.read() == hook_bytes
+                shim_ok = handle.read() == hook_bytes
+            package_ok = True
+            for name, want in package_bytes.items():
+                try:
+                    with open(os.path.join(installed_package, name),
+                              "rb") as handle:
+                        got = handle.read()
+                except OSError:
+                    package_ok = False
+                    break
+                if got != want:
+                    package_ok = False
+                    break
+            return shim_ok, package_ok
 
-        checks["hook_precommit_installed"] = install_hook()
+        checks["hook_precommit_installed"], \
+            checks["hook_precommit_package_installed"] = install_hook()
         if not checks["hook_precommit_installed"]:
             failures.append("installed .git/hooks/pre-commit differs "
                             "from core/hooks/studio-check.py")
+        if not checks["hook_precommit_package_installed"]:
+            failures.append("installed .git/hooks/studio_check differs "
+                            "from core/hooks/studio_check/")
         code, _secs, tail = run([installed], project,
                                 stdin_devnull=True)
         checks["hook_precommit_blocked_secret"] = code != 0
@@ -1089,10 +1182,15 @@ def check_harness(clone, project, harness, core):
         run(["git", "add", "clean.py"], project)
         # Re-install after those git commands, for the same
         # quarantine reason — the cmp proves the file survived.
-        checks["hook_precommit_installed_clean"] = install_hook()
+        checks["hook_precommit_installed_clean"], \
+            checks["hook_precommit_package_installed_clean"] = \
+            install_hook()
         if not checks["hook_precommit_installed_clean"]:
             failures.append("installed .git/hooks/pre-commit differs "
                             "from core/hooks/studio-check.py")
+        if not checks["hook_precommit_package_installed_clean"]:
+            failures.append("installed .git/hooks/studio_check differs "
+                            "from core/hooks/studio_check/")
         code, _secs, _tail = run([installed], project,
                                  stdin_devnull=True)
         checks["hook_precommit_passed_clean"] = code == 0

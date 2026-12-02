@@ -162,8 +162,9 @@ the hook, not that the path resolves in an installed project.
 is copied into the installed view by sync (and the wiring points at
 the copy), or the install docs state plainly that the hook runs from
 the studio repo and the user must copy `core/hooks/studio-check.py`
-into their project and point the command at it. Either outcome is
-fine; a silently dead hook is not.
+and the `core/hooks/studio_check/` package directory into their
+project and point the command at it. Either outcome is fine; a
+silently dead hook is not.
 
 **Files:** `scripts/sync_harnesses.py`, `adapters/claude/`,
 `adapters/antigravity/`, `docs/INSTALL-CLAUDE-CODE.md`,

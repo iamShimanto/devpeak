@@ -102,8 +102,14 @@ Codex shares the `.agents/` view with Antigravity and reads the shared
 
    ```bash
    cp core/hooks/studio-check.py <your-project>/.git/hooks/pre-commit
+   cp -r core/hooks/studio_check <your-project>/.git/hooks/studio_check
    chmod +x <your-project>/.git/hooks/pre-commit
    ```
+
+   Copy the package directory too: `studio-check.py` is a thin
+   shim — the engine lives in `core/hooks/studio_check/`, and the
+   shim imports it from its own directory, so a shim alone
+   cannot run.
 
    The check is simple on purpose: exit non-zero blocks the commit, exit
    0 passes it. With no arguments the hook checks the files staged for

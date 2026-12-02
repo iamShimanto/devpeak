@@ -135,15 +135,19 @@ per-file limit), longest 717 lines (studio-help, over Zed's
 
    ```bash
    cp core/hooks/studio-check.py .git/hooks/pre-commit
+   cp -r core/hooks/studio_check .git/hooks/studio_check
    chmod +x .git/hooks/pre-commit
    ```
 
    Git runs it with no arguments and stdin from /dev/null, and
    the hook falls back to the staged files in that mode. Keep the
    `core/` folder in the project (or copy the script and point
-   the install at it). The installed file must be byte-identical
+   the install at it). The installed shim must be byte-identical
    to the hook — check with `cmp .git/hooks/pre-commit
-   core/hooks/studio-check.py`.
+   core/hooks/studio-check.py` — and every .py file in the
+   installed `studio_check/` package byte-identical to
+   `core/hooks/studio_check/` (the shim imports the package from
+   its own directory, so a shim alone cannot run).
 
 7. Open your project in Zed. Skills are discovered from
    `~/.agents/skills/` (global) or your project's
@@ -203,8 +207,10 @@ git add clean.py
 The hook is run here exactly as git runs it: no arguments, stdin
 from /dev/null (the proof run used `stdin` from `/dev/null`
 explicitly). If the hook never fires, check that the installed
-file is byte-identical to `core/hooks/studio-check.py` (`cmp`),
-and that it is executable. A real `git commit` firing the hook
+shim is byte-identical to `core/hooks/studio-check.py` (`cmp`),
+that the `studio_check/` package sits next to it with every
+.py file byte-identical to `core/hooks/studio_check/`, and
+that the shim is executable. A real `git commit` firing the hook
 is the final proof — this environment quarantines repo hooks in
 temp repos, so the direct invocation above is the proof that
 runs here; prove the commit path on a machine without that

@@ -1067,8 +1067,10 @@ not `file_path`, and its Edit takes `path`, `old_string`,
 `new_string` (official tools reference, 2026-12-01) — and the
 hook reader accepts `path` as a fallback, so the same mode
 blocks Kimi writes without growing `core/hooks/studio-check.py`
-by a single line (it stays at 1,047 lines, still self-WARNing
-`file-over-1000-lines`). The fresh-install test proves the
+by a single line (it stayed at 1,047 lines at the time, still self-WARNing
+`file-over-1000-lines`; the engine has since been split into the
+`core/hooks/studio_check/` package, the 25-line shim no longer
+self-WARNing). The fresh-install test proves the
 wiring the harness actually uses: the template parses as TOML
 with exactly one `[[hooks]]` table (event PreToolUse, matcher
 `Write|Edit`, timeout 30), and Kimi-shaped events are blocked
@@ -1205,8 +1207,10 @@ fresh-install test proves the installed hook blocks a staged
 secret and passes a clean file (the `trae-precommit` branch,
 modelled on Zed's, minus the settings checks) and that the view
 carries no settings file or commands directory. No hook-engine
-growth: `core/hooks/studio-check.py` gains zero lines for Trae
-(stays 1,064 lines, still self-WARNing `file-over-1000-lines`).
+growth: the engine gains zero lines for Trae — it lives in the
+`core/hooks/studio_check/` package now (1,166 lines across 7 modules,
+split from the old 1,064-line single file); the `studio-check.py`
+shim is 25 lines and no longer self-WARNs `file-over-1000-lines`).
 
 The golden run is BLOCKED, honestly recorded: Trae is not
 installed on the build machine and has no individual-plan
@@ -1275,9 +1279,10 @@ hook, matcher `write`, to a translator
 fs_append / str_replace onto the studio-check `--qoder-hook`
 event and passes the exit code straight through (exit 2
 blocks, 0 allows). No hook-engine growth: the translator is a
-new script, `core/hooks/studio-check.py` gains zero lines for
-Kiro (stays 1,064 lines, still self-WARNing
-`file-over-1000-lines`), and sync grows by the config-driven
+new script, the engine gains zero lines for Kiro — it lives in the
+`core/hooks/studio_check/` package now (1,166 lines across 7 modules,
+split from the old 1,064-line single file; the 25-line shim no longer
+self-WARNs `file-over-1000-lines`), and sync grows by the config-driven
 Kiro section only. The fresh-install test proves the wiring
 the harness actually uses: the hook file parses as JSON with
 version `v1`, exactly one PreToolUse entry, matcher `write`,

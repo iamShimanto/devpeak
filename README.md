@@ -85,7 +85,7 @@ Full steps, install, auth (Coding Plan or `--auth-type openai` — the free OAut
 
 ### Trae
 
-Copy `.trae/` and `AGENTS.md` into your project root, then open the project in Trae. Skills live in `.trae/skills/`, subagents in `.trae/agents/`, rules in `.trae/rules/`, and there is no commands directory and no settings file — Trae commands are IDE-managed in Settings → Commands, and Trae has no project settings file, so the secret-scan hook runs as a git pre-commit check (copy `core/hooks/studio-check.py` to `.git/hooks/pre-commit`). Trae reads `AGENTS.md` natively, so there is no separate main file. Like Qwen, Trae binds a model from an agent's `model:` frontmatter field, so the `model:` line sync writes is a real binding here — and the subagents Beta toggle ("Enable Subagents Directory") must be on for `.trae/agents/` to load.
+Copy `.trae/` and `AGENTS.md` into your project root, then open the project in Trae. Skills live in `.trae/skills/`, subagents in `.trae/agents/`, rules in `.trae/rules/`, and there is no commands directory and no settings file — Trae commands are IDE-managed in Settings → Commands, and Trae has no project settings file, so the secret-scan hook runs as a git pre-commit check (copy `core/hooks/studio-check.py` to `.git/hooks/pre-commit` plus the `core/hooks/studio_check/` package directory next to it — the shim imports the package from its own directory, so a shim alone cannot run). Trae reads `AGENTS.md` natively, so there is no separate main file. Like Qwen, Trae binds a model from an agent's `model:` frontmatter field, so the `model:` line sync writes is a real binding here — and the subagents Beta toggle ("Enable Subagents Directory") must be on for `.trae/agents/` to load.
 Full steps, install, sign-in (a Trae account is required) and the model tiers (gpt-5.4 / Dola-Seed-2.0-Code / gemini-3-flash-solo): [docs/INSTALL-TRAE.md](docs/INSTALL-TRAE.md).
 **Golden run BLOCKED, honestly recorded** — Trae is not installed on the studio's build machine and has no individual-plan headless path (the only documented CLI is Enterprise-only), so no loop has run; what is proved is the view (sync drift zero, 3,160/3,160 simulated cells), the frontmatter + model binding, and the pre-commit hook proof. Proof in `workspace/devpeak-live-tests-proof/wave2-trae/`.
 
@@ -913,7 +913,8 @@ for the release announcement (draft — not published anywhere yet).
   install was a silent no-op. Git runs hooks with stdin from
   /dev/null, and the hook with no files and nothing on stdin
   checked 0 files and exited 0 — so the documented install
-  (`cp core/hooks/studio-check.py .git/hooks/pre-commit`) passed
+  (`cp core/hooks/studio-check.py .git/hooks/pre-commit` plus
+  `cp -r core/hooks/studio_check .git/hooks/studio_check`) passed
   every commit. The hook now falls back to the staged files
   (`git diff --cached --name-only`) in that case: a staged secret
   blocks, a staged clean file passes, nothing staged passes with 0
