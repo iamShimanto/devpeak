@@ -73,7 +73,7 @@ job, and a page that converts badly wastes every visitor it gets.
 - **Pass criteria:** one thing changed; the change was measured
   against the old page; the result was recorded.
 - **Cost:** medium — one diagnosis, one change, one measurement.
-- **Context:** ~862 tokens to load the full skill; ~41 tokens descriptions-first.
+- **Context:** ~853 tokens to load the full skill; ~32 tokens descriptions-first.
 
 ## Done means
 

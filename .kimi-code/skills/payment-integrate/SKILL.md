@@ -78,7 +78,7 @@ not verify.
   charge on retry; no unverified webhook accepted; no secret in
   any log.
 - **Cost:** high — one provider, four flows, full test-mode proof.
-- **Context:** ~927 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~922 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

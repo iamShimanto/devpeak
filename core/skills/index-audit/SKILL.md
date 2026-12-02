@@ -65,7 +65,7 @@ The neighbours draw the boundary of this skill. query-optimise fixes one measure
 - **Expected output:** an index plan naming 1 missing index on (status, due_date) for the overdue list, 2 unused indexes (on middle_name and on a retired legacy_code), 1 duplicate (loans(borrower_id) duplicated by loans(borrower_id, created_at)), the before-and-after timings, and a review date at 1,000,000 rows.
 - **Pass criteria:** every recommendation names its query and its scan-count evidence, the overdue list drops under its 100 ms pass bar, the monthly report's index is kept, and the dropped indexes are proven unused over a full workload cycle.
 - **Cost:** low — one audit, one plan, local only, no external calls.
-- **Context:** ~1604 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1598 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

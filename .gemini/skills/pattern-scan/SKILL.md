@@ -86,7 +86,7 @@ instead of forcing the feature into a shape that does not hold it.
   verdict with the difference named, example vetted, spec names the
   pattern.
 - **Cost:** low — one docs read, one fit check.
-- **Context:** ~1099 tokens to load the full skill; ~51 tokens descriptions-first.
+- **Context:** ~1088 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

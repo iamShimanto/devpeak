@@ -57,7 +57,7 @@ The conflict rule is the whole skill. Two copies of the same record changed in t
 - **Expected output:** The application queued and drained in order on reconnect; the note conflict resolved by the last-write-wins rule and recorded; the sync status shows the last synced time and zero pending.
 - **Pass criteria:** The queued write arrives once, the conflict follows the written rule, and the tests cover offline write, drain, conflict, and failed write.
 - **Cost:** high — queue, drain, conflict rule, sync status, and tests.
-- **Context:** ~1096 tokens to load the full skill; ~39 tokens descriptions-first.
+- **Context:** ~1090 tokens to load the full skill; ~33 tokens descriptions-first.
 
 ## Done means
 

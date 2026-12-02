@@ -85,7 +85,7 @@ because then nobody knows the spec rests on an unanswered question.
   recorded, owner and date named, the un-assumable stated, closure
   recorded with a source or a spec change.
 - **Cost:** low — one gap, one record.
-- **Context:** ~1076 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~1066 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

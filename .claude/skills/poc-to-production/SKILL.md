@@ -78,7 +78,7 @@ undo is rollback-plan's job.
   tests, security, data, and reversibility each checked;
   verdict written as ship, rebuild, or kill.
 - **Cost:** high — four gates, one verdict.
-- **Context:** ~958 tokens to load the full skill; ~30 tokens descriptions-first.
+- **Context:** ~954 tokens to load the full skill; ~26 tokens descriptions-first.
 
 ## Done means
 

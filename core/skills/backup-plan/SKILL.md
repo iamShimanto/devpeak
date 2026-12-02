@@ -55,7 +55,7 @@ The plan also names the proof. Every backup is proven by restoring it — see th
 - **Expected output:** a plan naming the database and the files, a daily copy to a separate store, a 30-day retention, a named owner, and a restore proof with its time.
 - **Pass criteria:** every irreplaceable data set has a copy, the copy lives away from the original, and the restore proof is recorded.
 - **Cost:** low — plan, schedule, restore proof.
-- **Context:** ~1105 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~1096 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

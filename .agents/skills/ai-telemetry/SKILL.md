@@ -56,7 +56,7 @@ The log never holds the user's data in full. A log that holds the prompt is a co
 - **Expected output:** A log line per call with latency, tokens, cost, and outcome; daily aggregates per feature; alerts on the budgets; and the aggregates matching the bill.
 - **Pass criteria:** Every call has a log line, no log line holds user data, and the aggregates match the bill.
 - **Cost:** medium — log record, aggregation, alerts, and the bill check.
-- **Context:** ~945 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~936 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

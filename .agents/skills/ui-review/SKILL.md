@@ -61,7 +61,7 @@ The neighbours draw the boundary of this skill. a11y-check audits a finished pag
 - **Expected output:** a review with 1 blocking finding (no empty state — a blank page), 2 major (the error state has no Retry; the button says "Submit" not "Create loan"), 1 minor (24 px spacing where the design says 16 px), a NEEDS CHANGES verdict, and a concrete fix per finding.
 - **Pass criteria:** the screen was compared with the design at both widths, every state was walked, every word was read, every finding names its element, and the verdict matches the findings.
 - **Cost:** medium — one screen read at two widths plus a state walk.
-- **Context:** ~1546 tokens to load the full skill; ~50 tokens descriptions-first.
+- **Context:** ~1537 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

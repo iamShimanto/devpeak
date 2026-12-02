@@ -72,7 +72,7 @@ A toast that blocks, traps focus, or never dismisses is a modal wearing a toast'
 - **Expected output:** one toast store and container, three toast types, auto-dismiss with a manual close, a stack limit, live-region announcements, and tests for each behaviour.
 - **Pass criteria:** each toast appears after its action, dismisses on its own, closes manually by keyboard, announces to a screen reader without moving focus, and the error stays longer and names the next step.
 - **Cost:** low — one shared system, no new pages, one manual check after a real action.
-- **Context:** ~1905 tokens to load the full skill; ~61 tokens descriptions-first.
+- **Context:** ~1894 tokens to load the full skill; ~49 tokens descriptions-first.
 
 ## Done means
 

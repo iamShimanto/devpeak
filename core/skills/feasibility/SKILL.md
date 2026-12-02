@@ -59,7 +59,7 @@ The neighbours draw the boundary of this skill. discovery learns the problem fro
 - **Expected output:** a verdict with all five checks evidenced, the blocking question named, and what would change a NO-GO.
 - **Pass criteria:** all five checks answered with evidence, the verdict is one of GO, NO-GO, or GO-IF with its condition, and the blocking question is named.
 - **Cost:** medium — five checks with evidence and a verdict, no code.
-- **Context:** ~1249 tokens to load the full skill; ~56 tokens descriptions-first.
+- **Context:** ~1242 tokens to load the full skill; ~48 tokens descriptions-first.
 
 ## Done means
 

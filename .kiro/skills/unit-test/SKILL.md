@@ -56,7 +56,7 @@ A unit test proves one module does what its callers need, in isolation. It tests
 - **Expected output:** three unit tests, one per behaviour, each failing before the fix and passing after; no database or network.
 - **Pass criteria:** every behaviour has a test, every test was shown to fail, tests are fast and independent.
 - **Cost:** low — one module, local only, no external calls.
-- **Context:** ~972 tokens to load the full skill; ~41 tokens descriptions-first.
+- **Context:** ~968 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

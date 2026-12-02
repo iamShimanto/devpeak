@@ -59,7 +59,7 @@ The neighbours draw the boundary of this skill. sprint-status reports where the 
 - **Expected output:** what worked and what did not, one or two improvements with owners and dates, and the one-sentence change for the next sprint.
 - **Pass criteria:** facts are specific, at most two improvements with owners and dates, the last retro's improvements are checked, and the next sprint's change is one sentence.
 - **Cost:** low — one meeting and a written record, no code.
-- **Context:** ~1215 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~1210 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

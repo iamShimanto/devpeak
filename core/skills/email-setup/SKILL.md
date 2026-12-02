@@ -69,7 +69,7 @@ The distinction matters: email-integrate connects one email provider — its acc
 - **Expected output:** a payment-due template with subject, body, and placeholders, a queued send triggered three days before the due date, a retry policy for transient failures, bounce recording with suppression, and tests covering rendering, a single send, retry, and bounce suppression.
 - **Pass criteria:** every test passes, lint and type checks pass, the rendered mail carries the right loan id, amount, and due date, a double trigger sends exactly one mail, and a hard bounce suppresses the next send.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1862 tokens to load the full skill; ~52 tokens descriptions-first.
+- **Context:** ~1852 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

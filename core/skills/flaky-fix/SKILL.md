@@ -64,7 +64,7 @@ The neighbours draw the boundary of this skill. test-isolation is the work that 
 - **Expected output:** a flaky-test report classifying the cause as timing — a 2-second fixed wait for the list to render — the test quarantined with an owner and a 5-day deadline, the wait replaced by a state-based wait for the row, and 50 green local runs plus 20 green CI runs before it leaves quarantine.
 - **Pass criteria:** the cause is named from the log comparison, the fix removes the fixed wait instead of lengthening it, and the proof counts are recorded in the report.
 - **Cost:** medium — reproduction loops, log comparison, proof runs, local and CI.
-- **Context:** ~1730 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~1720 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

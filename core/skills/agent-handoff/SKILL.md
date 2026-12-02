@@ -55,7 +55,7 @@ The escalation is the case that matters most. An agent that cannot proceed must 
 - **Expected output:** A handover naming the library, the sources checked, the versions found, the next step, and the question for the human.
 - **Pass criteria:** The human can act from the handover alone, without asking the agent anything.
 - **Cost:** medium — handover, evidence, escalation, and the receiver check.
-- **Context:** ~916 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~906 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

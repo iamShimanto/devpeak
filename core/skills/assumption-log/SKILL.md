@@ -58,7 +58,7 @@ The neighbours draw the boundary of this skill. risk-register tracks what may go
 - **Expected output:** a log with each assumption owned, tested, dated, and blast-radius ordered, with what breaks if each is wrong.
 - **Pass criteria:** every assumption is one belief sentence with owner, concrete test, date, and blast radius; the biggest blast radius is first; no plan step relies on an unlogged assumption.
 - **Cost:** low — a living list, reviewed each sprint.
-- **Context:** ~1194 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~1185 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

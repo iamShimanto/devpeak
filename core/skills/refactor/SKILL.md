@@ -55,7 +55,7 @@ Refactoring improves structure without changing what code does. A module that wo
 - **Expected output:** the function split into validation, pricing, persistence helpers in small moves, tests green after every move, behaviour unchanged.
 - **Pass criteria:** tests green before, during, after; no output changed; moves reviewable one at a time.
 - **Cost:** medium — one module, local only, no external calls.
-- **Context:** ~1012 tokens to load the full skill; ~39 tokens descriptions-first.
+- **Context:** ~1008 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 

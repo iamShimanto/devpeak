@@ -75,7 +75,7 @@ writes the human guide for the people moving across it.
   state-changing step has a rollback; the guide was followed on a
   copy without stopping.
 - **Cost:** medium — one change list, one test run on a copy, one guide.
-- **Context:** ~878 tokens to load the full skill; ~57 tokens descriptions-first.
+- **Context:** ~863 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

@@ -64,7 +64,7 @@ A Django feature is built around the model: the model carries the data rules, th
 - **Expected output:** the app with both models and a migration, a list view using `select_related` for the author, admin registration for both models, and tests covering the model rules, the list response, and the query count.
 - **Pass criteria:** every test passes including the query-count test, the migration runs clean, lint, format, and type checks pass, and the list response matches the contract.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1863 tokens to load the full skill; ~72 tokens descriptions-first.
+- **Context:** ~1835 tokens to load the full skill; ~47 tokens descriptions-first.
 
 ## Done means
 

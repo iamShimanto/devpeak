@@ -56,7 +56,7 @@ A listing that promises what the app does not do is a one-star review waiting to
 - **Expected output:** A listing with real screenshots, copy that says what the app does, privacy answers matching the audit, and a working support link.
 - **Pass criteria:** The screenshots are the real app, the copy makes no unprovable claim, and the privacy answers match the audit.
 - **Cost:** medium — screenshots, copy, privacy answers, and a stranger review.
-- **Context:** ~965 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~961 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

@@ -87,7 +87,7 @@ cannot trace to a method is reported as untraceable, not as a number.
   verdict is stated per number, no bare number is quoted, the
   recommendation names which numbers may be used.
 - **Cost:** medium — one benchmark read per candidate, one report.
-- **Context:** ~1146 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~1136 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

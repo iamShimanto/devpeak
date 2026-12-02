@@ -72,7 +72,7 @@ drop-offs, and the actions that correlate with staying.
 - **Pass criteria:** cohorts drawn; cliff named by week;
   retained-vs-churned comparison done; bar set.
 - **Cost:** medium — one cohort table, one plan.
-- **Context:** ~836 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~825 tokens to load the full skill; ~31 tokens descriptions-first.
 
 ## Done means
 

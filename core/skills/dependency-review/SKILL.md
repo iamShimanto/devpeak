@@ -61,7 +61,7 @@ The neighbours draw the boundary of this skill. dependency-audit audits the whol
 - **Expected output:** a review with 1 blocking finding (moment must not be added — unmaintained, and date-fns already covers the call), 0 findings on the pg and lodash bumps (both approved, the pg bump fixing a CVE recorded as a reason to merge), a NEEDS CHANGES verdict, and a concrete fix: use date-fns for the format call and drop moment.
 - **Pass criteria:** every dependency change was listed with its size, every bump had its changelog read, the new package faced all three questions, safety and licence were checked, and the verdict matches the findings.
 - **Cost:** medium — one diff read plus three changelog checks.
-- **Context:** ~1680 tokens to load the full skill; ~48 tokens descriptions-first.
+- **Context:** ~1670 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

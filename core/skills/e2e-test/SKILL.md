@@ -55,7 +55,7 @@ An end-to-end test proves one user journey works through the real app: the user 
 - **Expected output:** a test driving the real app through every stage with seeded data, stable selectors, state-based waits; three green runs.
 - **Pass criteria:** the test passes three times from a clean seed, and fails if creation is broken.
 - **Cost:** medium — one journey, the real app running, local only.
-- **Context:** ~971 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~965 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

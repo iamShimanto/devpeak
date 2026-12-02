@@ -62,7 +62,7 @@ The neighbours draw the boundary of this skill. refactor does the restructuring 
 - **Expected output:** a ranked register of all 10 items with interest, principal, and payback each; the duplicated calculation ranked first; a pay-down plan for the next sprint taking the top items within 10 hours; and a report showing 17 hours a week of total interest and that the full register pays down in 5 sprints at the reserved rate.
 - **Pass criteria:** every item has measured interest and a sized principal, the rank follows payback then risk, the sprint plan fits the reserved hours, and the totals add up: 17 hours a week, 47 hours principal, 5 sprints.
 - **Cost:** medium — one register read, one scoring pass, one plan.
-- **Context:** ~1620 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~1612 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

@@ -55,7 +55,7 @@ The order is the discipline: prompt, evals, guardrails first, then the endpoint.
 - **Expected output:** A spec with the prompt, an eval set of ten cases, and guardrails that refuse invented numbers; the endpoint behind the guardrails; the evals green.
 - **Pass criteria:** All ten eval cases pass, the guardrail cases refuse correctly, and the result is recorded.
 - **Cost:** high — spec, prompt, eval set, guardrails, endpoint, and the eval run.
-- **Context:** ~1011 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~998 tokens to load the full skill; ~30 tokens descriptions-first.
 
 ## Done means
 

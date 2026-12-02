@@ -59,7 +59,7 @@ The neighbours draw the boundary of this skill. brainstorm explores solution app
 - **Expected output:** a one-paragraph problem statement agreed with the user, the current statement process with its pain points, what was tried before, and open questions with owners.
 - **Pass criteria:** the problem statement names who hurts and how often, at least one prior attempt is recorded with why it failed, and unknowns are open questions, not guesses.
 - **Cost:** medium — conversations, a process map, and a written problem statement.
-- **Context:** ~1249 tokens to load the full skill; ~62 tokens descriptions-first.
+- **Context:** ~1235 tokens to load the full skill; ~48 tokens descriptions-first.
 
 ## Done means
 

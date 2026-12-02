@@ -72,7 +72,7 @@ prototype; if it needs an answer on paper, run a spike instead.
 - **Pass criteria:** one question named; one flow built; three
   borrowers tried it; verdict written as rebuild or delete.
 - **Cost:** medium — one question, one working thing.
-- **Context:** ~872 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~863 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

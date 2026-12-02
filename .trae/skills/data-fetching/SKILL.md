@@ -72,7 +72,7 @@ The distinction from api-client-gen matters: api-client-gen generates the typed 
 - **Expected output:** Server Component fetching with a cache key per query, one-minute revalidation for counts, fresh fetch for the recent list, dedup across the three queries, stale counts shown while refetching, and loading, error with retry, and empty states per section.
 - **Pass criteria:** every test passes, lint and type checks pass, the three queries send one request each, a failed overdue query shows its error state with a working retry, and stale counts stay visible during the refetch.
 - **Cost:** medium — one page's fetching, keys, and states, one review handoff.
-- **Context:** ~1996 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1988 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

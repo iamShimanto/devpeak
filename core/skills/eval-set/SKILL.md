@@ -55,7 +55,7 @@ The failing cases are the exam. A set of cases the feature already passes proves
 - **Expected output:** An eval set of ten questions with expected sources, a run showing ten of ten retrieved, and the result recorded.
 - **Pass criteria:** Every question retrieves its expected source, and the result is recorded with the failing cases named — there are none.
 - **Cost:** medium — cases, expected sources, pass bar, and the eval run.
-- **Context:** ~1014 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1008 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

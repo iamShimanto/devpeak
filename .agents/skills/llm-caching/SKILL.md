@@ -56,7 +56,7 @@ The cache is only as safe as its invalidation. A cached answer about a loan that
 - **Expected output:** The repeats answered from the cache instantly; the changed loan's entry retired and recomputed; the hit rate and the saved cost measured.
 - **Pass criteria:** The repeats cost nothing, the changed loan is recomputed, and no stale answer is served.
 - **Cost:** medium — repeat analysis, exact and near-match cache, invalidation, and measurement.
-- **Context:** ~1003 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~995 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

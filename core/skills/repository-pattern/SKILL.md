@@ -71,7 +71,7 @@ One repository covers one aggregate in one run — users, loans, or payments, ne
 - **Expected output:** a repository interface with those three methods, queries and row-to-object mapping inside the repository only, a written transaction rule for recording a payment, database failures translated to not-found and conflict errors, and tests covering find, list, record, not-found, and write-then-read.
 - **Pass criteria:** every test passes, lint and type checks pass, no service in the codebase imports the database client or writes SQL, and a write followed by a read returns exactly what was written.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1985 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1978 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

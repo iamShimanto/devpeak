@@ -74,7 +74,7 @@ build, but the flow decides what the screens must do.
 - **Pass criteria:** first success named as an action; every
   unnecessary step removed or moved after it; the flow measured.
 - **Cost:** medium — one walk-through, one redesign, one measurement.
-- **Context:** ~859 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~854 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

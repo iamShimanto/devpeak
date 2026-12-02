@@ -55,7 +55,7 @@ The streamed answer is still an answer, and it is still validated. A partial ren
 - **Expected output:** Tokens rendering as they arrive, a stop that cancels and marks the answer stopped, a dropped stream that keeps its text and offers a retry, and a validated final answer.
 - **Pass criteria:** The full stream completes and validates, the stop cancels the call, and the dropped stream keeps what arrived.
 - **Cost:** medium — stream wiring, partial render, stop, drop handling, and tests.
-- **Context:** ~1000 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~989 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

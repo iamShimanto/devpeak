@@ -63,7 +63,7 @@ The neighbours draw the boundary of this skill. migration applies the migration 
 - **Expected output:** a review with 3 blocking findings (the `NOT NULL` column with no default breaks every insert the old code makes; the index without `CONCURRENTLY` locks writes on a 480,005-row table; there is no down migration), 1 major (the foreign key is added before the data is checked clean), a NEEDS CHANGES verdict, and a concrete fix per finding: add the column nullable, backfill in batches, then set `NOT NULL` in a second migration; build the index with `CONCURRENTLY`; write the down migration.
 - **Pass criteria:** every statement was judged on the production row count, backwards compatibility was checked against the old code, the down migration was checked for existence and data outcome, every finding names its statement, and the verdict matches the findings.
 - **Cost:** medium — one migration read against live table sizes.
-- **Context:** ~1726 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1716 tokens to load the full skill; ~46 tokens descriptions-first.
 
 ## Done means
 

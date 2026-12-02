@@ -73,7 +73,7 @@ blocking finding unresolved.
 - **Pass criteria:** every claim checked; findings graded; the
   wrong limit caught with evidence; verdict given.
 - **Cost:** medium — one document read, one code read, one check.
-- **Context:** ~813 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~806 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

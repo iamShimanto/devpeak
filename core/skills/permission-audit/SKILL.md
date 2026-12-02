@@ -53,7 +53,7 @@ A permission audit reads every grant of power in a project and asks whether each
 - **Expected output:** all three flagged, each with its narrow replacement (contents read for the workflow, named permissions for the plugin, one account per job), file modes clean.
 - **Pass criteria:** every grant listed, every broad grant has a narrow replacement, file modes and accounts checked.
 - **Cost:** medium — one repo read across five grant kinds.
-- **Context:** ~756 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~747 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

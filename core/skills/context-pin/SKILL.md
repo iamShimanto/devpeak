@@ -83,7 +83,7 @@ than filed ones is a pack that was not pruned.
   carry reasons, contracts carry status codes, results carry
   numbers, the list is short, the cut list is visible.
 - **Cost:** low — one list decided, one list written.
-- **Context:** ~1034 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~1025 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

@@ -68,7 +68,7 @@ The neighbours draw the boundary of this skill. stub-api builds a fake API so a 
 - **Expected output:** a strategy naming a fake in-memory repository (checked against the real read-back tests), a notification mock called once per approved loan for borrower Amina Rahman (b-1042, ৳50,000), a stub clock fixed at 2026-12-01, the 3 repository mocks replaced with the fake, and the boundary map plus the strategy page.
 - **Pass criteria:** every dependency has one named double with a reason, no double sits inside the module, the fake passes the real read-back tests, and breaking the service logic fails its test.
 - **Cost:** low — one module's dependencies, one strategy page, local only.
-- **Context:** ~1779 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~1773 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

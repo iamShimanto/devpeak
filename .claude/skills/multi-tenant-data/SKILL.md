@@ -63,7 +63,7 @@ The neighbours draw the boundary of this skill. rbac-setup controls who may do w
 - **Expected output:** a multi-tenant spec naming `tenant_id` on `loans` and `payments`, the base-query filter, no exceptions, and leak tests proving the `tn-ctg` user gets 404 for `ln-8841`, sees zero `tn-dhk` rows in their list, and finds no `tn-dhk` matches in search.
 - **Pass criteria:** every tenant-owned table carries `tenant_id`, the filter is enforced in the base query, the cross-tenant request returns 404, and all four leak tests pass with seeded data in both tenants.
 - **Cost:** low — one spec and four leak tests, local only, no external calls.
-- **Context:** ~1714 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1701 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

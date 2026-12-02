@@ -57,7 +57,7 @@ The manifests are also the deploy's contract with the cluster. They are written 
 - **Expected output:** deployment, service, and config manifests with limits, readiness and liveness probes, a rolling update strategy, and secrets by reference only.
 - **Pass criteria:** the manifests apply from version control, every pod becomes ready, the rollout keeps the service up, and the previous version is available for undo.
 - **Cost:** high — manifests, probes, rollout proof, rollback proof.
-- **Context:** ~1327 tokens to load the full skill; ~57 tokens descriptions-first.
+- **Context:** ~1316 tokens to load the full skill; ~46 tokens descriptions-first.
 
 ## Done means
 

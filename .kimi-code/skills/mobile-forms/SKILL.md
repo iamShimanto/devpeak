@@ -56,7 +56,7 @@ A form that waits until submit to say what is wrong wastes the user's time twice
 - **Expected output:** A form with per-field validation and matching keyboards, errors that name the fix, values kept on a failed submit, and a draft that survives a restart.
 - **Pass criteria:** Every rule is tested, every keyboard matches its field, and a failed submit keeps the values and names the field.
 - **Cost:** medium — form, validation, keyboards, draft, and tests for four fields.
-- **Context:** ~948 tokens to load the full skill; ~38 tokens descriptions-first.
+- **Context:** ~940 tokens to load the full skill; ~30 tokens descriptions-first.
 
 ## Done means
 

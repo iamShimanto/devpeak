@@ -77,7 +77,7 @@ for one event.
 - **Pass criteria:** verification first; idempotency proved;
   ordering proved; fast answer proved.
 - **Cost:** medium — one provider, two events, three proofs.
-- **Context:** ~917 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~910 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

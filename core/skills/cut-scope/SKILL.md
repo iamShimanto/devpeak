@@ -79,7 +79,7 @@ starts from nothing and keeps only what is needed.
   every cut is a whole item, not a slice of everything; every cut
   is recorded with a reason.
 - **Cost:** low — one sorting pass, one record.
-- **Context:** ~1004 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~993 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

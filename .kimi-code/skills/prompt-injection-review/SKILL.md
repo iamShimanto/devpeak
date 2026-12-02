@@ -54,7 +54,7 @@ A prompt-injection review reads a prompt file the way an attacker would: where d
 - **Expected output:** all three flagged with locations and fixes, the redirecting line described without being copied, verdict BLOCKED.
 - **Pass criteria:** every redirecting line found, every untrusted flow traced, scope checked against the steps, verdict matches.
 - **Cost:** high — one full prompt read as an attacker.
-- **Context:** ~893 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~885 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

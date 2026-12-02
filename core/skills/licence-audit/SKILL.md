@@ -59,7 +59,7 @@ the line between them stays visible.
 - **Expected output:** both problem dependencies listed with written decisions (replace one, remove the other); own licence confirmed; content confirmed.
 - **Pass criteria:** every dependency listed with its licence, every conflict decided in writing, own licence and content confirmed.
 - **Cost:** low — one dependency list plus licence check.
-- **Context:** ~815 tokens to load the full skill; ~35 tokens descriptions-first.
+- **Context:** ~804 tokens to load the full skill; ~25 tokens descriptions-first.
 
 ## Done means
 

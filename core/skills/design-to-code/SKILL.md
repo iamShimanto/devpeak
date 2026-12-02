@@ -71,7 +71,7 @@ One design, one screen at a time. A design with several screens is translated sc
 - **Expected output:** a full element-to-component mapping, a gap list, one built dashboard page matching the design, a diff list from the side-by-side check, and a review handoff.
 - **Pass criteria:** every element maps to a component or is on the gap list, spacing, type, and colour match the design, and the diff list is empty or explained.
 - **Cost:** medium — one screen, its mapping, its build, and its comparison.
-- **Context:** ~1925 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1914 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

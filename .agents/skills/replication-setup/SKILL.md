@@ -63,7 +63,7 @@ The neighbours draw the boundary of this skill. backup-plan is a point-in-time c
 - **Expected output:** a streaming replica set up from a base backup, list reads routed to the replica with a 5-second lag budget, writes and read-after-write staying on the primary, failover steps rehearsed in 6 minutes, and lag alerts set at 10 seconds.
 - **Pass criteria:** the replica replays within the 5-second budget under load, a read after a write returns the new row, the rehearsed failover restores reads and writes in 6 minutes, and lag alerts fire in the test.
 - **Cost:** medium — a replica to build, a failover to rehearse, and monitoring to set.
-- **Context:** ~1675 tokens to load the full skill; ~51 tokens descriptions-first.
+- **Context:** ~1663 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

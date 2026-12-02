@@ -58,7 +58,7 @@ The setup also decides what not to alert on. Every alert must name a real action
 - **Expected output:** a dashboard with error, latency, saturation, and business panels; alert rules with lines, durations, and owners; a proven alert firing to the right person.
 - **Pass criteria:** every signal has a panel and a budget line, every alert names an action and an owner, and the firing proof is recorded.
 - **Cost:** medium — dashboard, rules, firing proof.
-- **Context:** ~1226 tokens to load the full skill; ~33 tokens descriptions-first.
+- **Context:** ~1222 tokens to load the full skill; ~29 tokens descriptions-first.
 
 ## Done means
 

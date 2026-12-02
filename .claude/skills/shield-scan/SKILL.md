@@ -55,7 +55,7 @@ Shield-scan is the workflow around PeakShield: run the scanner, read every findi
 - **Expected output:** all three flagged with file, line, and reason; each fixed; re-scan clean; fixture suite all passing; verdict PASS.
 - **Pass criteria:** full scope scanned, every finding fixed or excepted in writing, re-scan clean, fixtures all passing.
 - **Cost:** medium — one scan plus triage.
-- **Context:** ~861 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~854 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

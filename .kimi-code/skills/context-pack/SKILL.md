@@ -96,7 +96,7 @@ number nobody can reproduce.
 - **Pass criteria:** pack in format, within budget, pins with
   sources, summaries with token counts, Left out complete.
 - **Cost:** low — four files summarised, one pack written.
-- **Context:** ~1224 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1213 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

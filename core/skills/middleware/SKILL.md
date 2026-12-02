@@ -71,7 +71,7 @@ One middleware does one step in one run — auth, logging, or timing, never all 
 - **Expected output:** one middleware that logs after the handler, registered last in the pipeline, a written pipeline order, a written failure behaviour for a logging failure that never blocks the response, and tests covering a logged request, an error response still logged, and the response body unchanged.
 - **Pass criteria:** every test passes, lint and type checks pass, every request is logged once with method, path, status, and duration, and no response body differs with the middleware on or off.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1964 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~1956 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

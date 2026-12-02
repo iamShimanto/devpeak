@@ -74,7 +74,7 @@ outgrow it.
 - **Pass criteria:** every plan comparable line by line; price
   honest; edges named; a buyer can choose alone.
 - **Cost:** medium — one plan list, one page, one buyer test.
-- **Context:** ~860 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~852 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

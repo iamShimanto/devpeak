@@ -74,7 +74,7 @@ sorting, the decision, and the reply.
   the top item decided with evidence; replies sent, including
   refusals.
 - **Cost:** medium — one channel list, one sort, one decision, replies.
-- **Context:** ~837 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~826 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

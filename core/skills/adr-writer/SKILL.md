@@ -73,7 +73,7 @@ template (`core/templates/adr.md`).
 - **Pass criteria:** context, alternatives with reasons, decision,
   honest consequences, and a reversal condition are all present.
 - **Cost:** medium — one decision, one document.
-- **Context:** ~843 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~836 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

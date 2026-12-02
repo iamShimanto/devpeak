@@ -59,7 +59,7 @@ The neighbours draw the boundary of this skill. milestone-plan defines one miles
 - **Expected output:** the three themes ordered with dependencies and horizons, change-triggers with their new order, and any success criterion left unserved.
 - **Pass criteria:** themes are ordered by value and dependency, each names what it unlocks, horizons are rough not dated, and every success criterion is served by some theme.
 - **Cost:** medium — an ordered roadmap with triggers, no code.
-- **Context:** ~1163 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~1156 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

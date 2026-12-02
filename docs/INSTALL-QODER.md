@@ -105,7 +105,7 @@ Before trusting the hook, plant a secret and watch it get blocked.
 In a scratch project with the view installed:
 
 ```bash
-printf 'api_key = "sk-live-EXAMPLE-DO-NOT-USE"\n' > /tmp/planted.py
+printf 'api_key = "sk-live-%s"\n' "$(python3 -c "import secrets; print(secrets.token_hex(24))")" > /tmp/planted.py
 ```
 
 Then ask Qoder to write that line into a new file. The hook must
@@ -116,6 +116,19 @@ never fires, check that `.qoder/settings.json` is in the project
 root and that `python3 core/hooks/studio-check.py --qoder-hook`
 runs by hand (it reads one PreToolUse JSON event on stdin and exits
 2 to block, 0 to allow).
+
+> The planted value matters: it must look like a real key. The
+> hook deliberately ignores obvious placeholders — a value
+> containing `example`, `placeholder`, `changeme`, `dummy`, `xxx`
+> or `todo` is treated as a stand-in, not a secret, and is
+> allowed (proved live 2026-12-01: `<redacted>` went through, a
+> realistic fake key was denied with exit 2 naming
+> `generic-secret-assignment`). That is why the probe generates
+> the key fresh with `secrets.token_hex(24)` instead of printing
+> a literal: a realistic literal in this doc would trip the
+> hook's own secret scan of the repo, while a placeholder literal
+> would never be denied. Generate it fresh every time; never paste
+> a real key.
 
 ## Models
 

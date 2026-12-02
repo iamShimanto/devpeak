@@ -55,7 +55,7 @@ The map is the contract the screens build against. A screen that navigates somew
 - **Expected output:** A map naming all five screens and their routes, back behaviour for the apply flow, and the deep link landing on loan detail with the loan id, plus a fallback.
 - **Pass criteria:** Every screen has a route, every route has a screen, back is named for the apply flow, and the deep link lands correctly.
 - **Cost:** medium — map, back behaviour, and deep-link entries for five screens.
-- **Context:** ~961 tokens to load the full skill; ~37 tokens descriptions-first.
+- **Context:** ~953 tokens to load the full skill; ~28 tokens descriptions-first.
 
 ## Done means
 

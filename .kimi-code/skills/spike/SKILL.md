@@ -80,7 +80,7 @@ means for the plan.
   written in the template; answer has measured evidence;
   decision named.
 - **Cost:** low — one question, one time box.
-- **Context:** ~922 tokens to load the full skill; ~40 tokens descriptions-first.
+- **Context:** ~916 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

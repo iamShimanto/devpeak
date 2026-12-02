@@ -96,7 +96,7 @@ world.
   stale entry is marked with owner and date, every spec item has
   an entry, no entry is orphaned.
 - **Cost:** low — three findings collected, one pack written.
-- **Context:** ~1238 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1228 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

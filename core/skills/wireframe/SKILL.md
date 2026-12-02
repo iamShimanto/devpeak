@@ -78,7 +78,7 @@ drew.
   each screen has one action; a stranger can say what each screen
   is for; no colour, no final copy, no pixel detail.
 - **Cost:** low — paper or simple markup, two screens.
-- **Context:** ~1047 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~1039 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

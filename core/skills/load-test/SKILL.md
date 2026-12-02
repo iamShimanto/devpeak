@@ -55,7 +55,7 @@ The test runs against a copy, never against production. It uses test data, test 
 - **Expected output:** a staged ramp to 200 users and beyond, latency and error readings per stage, a breaking point with the database pool named as the first failure, and a fix with an owner and a date.
 - **Pass criteria:** the test ran against a copy with test data, every stage is measured, the breaking point names its resource, and the fix has an owner.
 - **Cost:** high — traffic shape, staged run, measurements, breaking point, fix.
-- **Context:** ~1207 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~1195 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

@@ -69,7 +69,7 @@ This skill shapes the objects; it does not check the incoming request. For check
 - **Expected output:** a request object for the application, a response object for the loan, validation on both, a mapping from the request to the service shape and from the service shape to the response, an exclusion list naming the credit score and internal flags, a written versioning rule, and tests covering validation, mapping, and exclusion.
 - **Pass criteria:** every test passes, lint and type checks pass, the response carries exactly the four named fields, the credit score and internal flags never appear in the response, and a mapping test proves each field lands in the right place.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1998 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~1988 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

@@ -64,7 +64,7 @@ The neighbours draw the boundary of this skill. code-review reviews the change â
 - **Expected output:** a review with 1 blocking finding (no 404 test for an unknown borrower), 1 major (the list test asserts only the count, not the amounts), 1 minor (a test named for the function), a NEEDS CHANGES verdict, and a concrete fix per finding.
 - **Pass criteria:** every test was read against its claimed behaviour, the fail check ran on the new-behaviour tests, every finding names its file and test, and the verdict matches the findings.
 - **Cost:** medium â€” one test-file read plus a fail check and a test run.
-- **Context:** ~1774 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1769 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

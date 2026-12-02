@@ -65,7 +65,7 @@ The neighbours draw the boundary of this skill. migration changes the schema; se
 - **Expected output:** a seed plan and scripts that create 3 demo borrowers (Ayesha Demo, Rahim Demo, Tanvir Demo, all on example.com) and 5 loans — one active, one overdue, one fully repaid, one approved-but-undisbursed, one rejected — with a row-count report and a double-run proof.
 - **Pass criteria:** the seed runs twice with identical counts (3 borrowers, 5 loans), every demo row is marked and passes the same quality checks as real rows, the overdue loan appears in the overdue list, and the smoke test logs in as a demo borrower.
 - **Cost:** low — one seed plan and its scripts, local only, no external calls.
-- **Context:** ~1573 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~1566 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

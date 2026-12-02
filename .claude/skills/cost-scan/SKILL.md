@@ -86,7 +86,7 @@ reports only the money has reported a quarter of the price.
   pricing page with a date, time measured not guessed, maintenance
   named, totals with conditions.
 - **Cost:** low — two pricing pages read, one trial run, one total.
-- **Context:** ~1066 tokens to load the full skill; ~54 tokens descriptions-first.
+- **Context:** ~1055 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

@@ -66,7 +66,7 @@ The neighbours draw the boundary of this skill. data-export is the same formats 
 - **Expected output:** an import spec with the mapping and validation rules, a dry-run report showing 1,184 valid, 12 duplicate external_ids, and 4 rows rejected (2 missing national_id, 2 malformed phones), an approved real run, and a reconciliation of 1,200 = 1,184 created + 12 skipped + 4 rejected.
 - **Pass criteria:** no row was written before the dry run was approved, every rejected row has its row number, field, and reason, the counts reconcile exactly, and a second run of the same file creates zero new rows.
 - **Cost:** low — one import specified, dry-run, and loaded, local only, no external calls.
-- **Context:** ~1604 tokens to load the full skill; ~41 tokens descriptions-first.
+- **Context:** ~1597 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 

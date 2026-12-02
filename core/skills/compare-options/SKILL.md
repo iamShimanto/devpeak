@@ -85,7 +85,7 @@ docs-check or benchmark-scan instead of scoring from memory.
   sourced, decision with reason and reversal cost, runner-up
   recorded.
 - **Cost:** low — one table, one decision.
-- **Context:** ~1019 tokens to load the full skill; ~57 tokens descriptions-first.
+- **Context:** ~1007 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

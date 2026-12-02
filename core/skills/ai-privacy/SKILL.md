@@ -55,7 +55,7 @@ The redaction is tested, not assumed. A redactor that misses one format of a pho
 - **Expected output:** Names and IDs redacted before the call, phone numbers redacted in every format, the 30-day retention recorded as accepted, and telemetry logging no personal data.
 - **Pass criteria:** Every format of every personal field is redacted in the test, and the retention decision is recorded.
 - **Cost:** medium — data list, redaction, retention decision, and the format tests.
-- **Context:** ~964 tokens to load the full skill; ~38 tokens descriptions-first.
+- **Context:** ~959 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 

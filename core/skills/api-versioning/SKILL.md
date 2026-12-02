@@ -69,7 +69,7 @@ One run covers one API and one breaking change. If the change is not breaking â€
 - **Expected output:** `/v1/loans` returns the old shape with `status`, `/v2/loans` returns the new shape with `state`, a written deprecation rule with a sunset date for v1, and a migration mapping with a before-and-after example.
 - **Pass criteria:** every test passes, lint and type checks pass, an old client calling v1 sees no change, an unknown version is rejected, and the sunset warning is present on v1 responses.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1700 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~1690 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

@@ -63,7 +63,7 @@ The neighbours draw the boundary of this skill. a11y-check audits one finished p
 - **Expected output:** axe checks on the loaded, empty, error, and filtered states, each asserting zero critical and serious violations, with the filter input labelled, the table headers announced, and contrast at AA.
 - **Pass criteria:** every state passes with zero critical or serious violations, removing the filter label turns the suite red, and CI gates the merge on the suite.
 - **Cost:** low — one page, four states, one checker, local only, no external calls.
-- **Context:** ~1696 tokens to load the full skill; ~50 tokens descriptions-first.
+- **Context:** ~1688 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

@@ -70,7 +70,7 @@ One run covers one API and one limit. Different endpoints with different limits 
 - **Expected output:** a limit rule of 10 calls per 60 seconds per client key, a limiter wired after authentication and before the handler, an exceeded response with a retry time, and tests covering under-limit, over-limit, window reset, and key separation.
 - **Pass criteria:** every test passes, lint and type checks pass, 10 calls in a minute succeed, the 11th is rejected with the stated response and retry time, and a second client's calls are unaffected.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1822 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~1817 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

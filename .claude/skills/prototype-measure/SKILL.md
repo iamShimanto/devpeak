@@ -85,7 +85,7 @@ answered what it was built to ask.
   criterion is judged against dated evidence; the verdict names
   the gap.
 - **Cost:** medium — one question, one measurement, one verdict.
-- **Context:** ~1073 tokens to load the full skill; ~66 tokens descriptions-first.
+- **Context:** ~1059 tokens to load the full skill; ~51 tokens descriptions-first.
 
 ## Done means
 

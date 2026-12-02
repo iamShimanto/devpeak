@@ -61,7 +61,7 @@ The neighbours draw the boundary of this skill. schema-design proposes the chang
 - **Expected output:** a verdict of APPROVED WITH CHANGES — the default makes old inserts safe, but the backfill must be batched in 10,000-row chunks and the index must name the list-by-borrower query it serves.
 - **Pass criteria:** correctness, backwards compatibility, data migration need, and index impact are each checked and written down; the verdict names its reasons; the batched backfill and the rollback note are both required before approval.
 - **Cost:** low — one written review, no code, no migration run.
-- **Context:** ~1757 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1750 tokens to load the full skill; ~48 tokens descriptions-first.
 
 ## Done means
 

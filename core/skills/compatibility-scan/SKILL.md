@@ -89,7 +89,7 @@ wrong, the record is corrected first.
   with supported/unsupported/untested, every conflict with its
   change, silence recorded as a gap, verdict written.
 - **Cost:** low — one stack read, one docs read, one matrix.
-- **Context:** ~1164 tokens to load the full skill; ~56 tokens descriptions-first.
+- **Context:** ~1153 tokens to load the full skill; ~46 tokens descriptions-first.
 
 ## Done means
 

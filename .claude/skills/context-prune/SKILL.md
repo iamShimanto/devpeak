@@ -93,7 +93,7 @@ listed in the CI report, and this skill owns the fix.
   entries dropped, History updated, filed files still on disk,
   tokens saved recorded.
 - **Cost:** low — one pack pruned, one record written.
-- **Context:** ~1149 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1143 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

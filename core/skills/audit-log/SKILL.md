@@ -62,7 +62,7 @@ The neighbours draw the boundary of this skill. logging-setup records service ev
 - **Expected output:** an audit-log spec for `loans`, a trigger on the table writing append-only entries, and a coverage test proving both changes produced entries — Amina's with actor `u-221`, from `active` to `defaulted`, and the job's with actor type `service`, from ৳48,500 to ৳51,200.
 - **Pass criteria:** every write path produces exactly one entry with the right actor and from-and-to values, no entry carries a secret, an update attempt against an entry is refused, and the retention rule is stated.
 - **Cost:** low — one spec and two tests, local only, no external calls.
-- **Context:** ~1714 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1706 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

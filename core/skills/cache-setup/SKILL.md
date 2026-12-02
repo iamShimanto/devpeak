@@ -69,7 +69,7 @@ The distinction matters: cache-setup provisions the store and the policy. It cho
 - **Expected output:** a provisioned cache store with its connection from configuration, a TTL policy giving the loan summary five minutes, a key scheme for loan summaries, invalidation on payment, database fallback on outage, and tests covering hits, expiry, invalidation, and fallback.
 - **Pass criteria:** every test passes, lint and type checks pass, a second read of the same loan hits the cache, a payment invalidates the summary so the next read shows the new balance, and a cache outage still returns the correct balance from the database.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1814 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1803 tokens to load the full skill; ~31 tokens descriptions-first.
 
 ## Done means
 

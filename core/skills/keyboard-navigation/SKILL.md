@@ -71,7 +71,7 @@ A page is keyboard-usable when a stranger can tab through it, do everything the 
 - **Expected output:** a tab order following the visual order, a roving-tabindex filter menu, an escape-closable dialog that returns focus, visible focus everywhere, and a recorded keyboard walk.
 - **Pass criteria:** the whole page works by keyboard alone, focus is visible and never lost, escape closes the dialog and returns focus, and the approve action completes without a mouse.
 - **Cost:** medium — one page's keyboard pass plus a full keyboard walk and one review handoff.
-- **Context:** ~1996 tokens to load the full skill; ~62 tokens descriptions-first.
+- **Context:** ~1982 tokens to load the full skill; ~49 tokens descriptions-first.
 
 ## Done means
 

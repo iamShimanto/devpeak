@@ -64,7 +64,7 @@ The neighbours draw the boundary of this skill. e2e-test proves one user journey
 - **Expected output:** 8 automated tests, one per criterion, run against the real app from a clean seed; all 8 green three times in a row; a gate record naming each criterion pass; and a release verdict of shippable.
 - **Pass criteria:** every criterion has exactly one test with exact expected values, each test was shown to fail, the suite passed three times from a clean seed, and the gate record cites the run.
 - **Cost:** medium — one milestone's criteria, one suite, three runs, local only.
-- **Context:** ~1750 tokens to load the full skill; ~50 tokens descriptions-first.
+- **Context:** ~1740 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

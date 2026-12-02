@@ -70,7 +70,7 @@ One run covers one endpoint and its input. Different endpoints with different in
 - **Expected output:** one schema for the endpoint with all three fields and their rules, validation at the route boundary, and a rejection that names the failing fields in the project's error shape.
 - **Pass criteria:** every test passes, lint and type checks pass, a valid loan request reaches the service, an amount of -500 is rejected, a term of 120 is rejected, a missing borrower id is rejected, and a wrong type for the amount is rejected.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1719 tokens to load the full skill; ~37 tokens descriptions-first.
+- **Context:** ~1710 tokens to load the full skill; ~29 tokens descriptions-first.
 
 ## Done means
 

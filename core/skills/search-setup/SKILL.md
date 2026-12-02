@@ -69,7 +69,7 @@ The distinction matters: search-integrate connects one search provider — its a
 - **Expected output:** an index over loans with borrower name and purpose indexed, a query that parses the officer's text, a ranking rule with exact name first, index updates on create, update, and delete, query guards, and tests covering exact, partial, and wrong-field matches and ranking order.
 - **Pass criteria:** every test passes, lint and type checks pass, searching a borrower's exact name returns their loan first, searching a purpose word finds the matching loans, and a deleted loan returns no result.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1860 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~1855 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

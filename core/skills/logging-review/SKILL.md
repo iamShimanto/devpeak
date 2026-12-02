@@ -61,7 +61,7 @@ The neighbours draw the boundary of this skill. logging-setup sets up logging fo
 - **Expected output:** a review with 2 blocking findings (phone numbers logged; the password field in a dumped request body), 1 major (expected 404s at error level — alert noise), 1 minor (a failure line with no request id), a NEEDS CHANGES verdict, and a concrete fix per finding: log the borrower id instead of the phone, log named fields instead of the whole body, drop the 404s to info, add the request id.
 - **Pass criteria:** every new log line was listed with its level and fields, leaks were checked first, every level was judged against what happened, every finding names its log line, and the verdict matches the findings.
 - **Cost:** medium — one log read against the logging policy.
-- **Context:** ~1643 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1637 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

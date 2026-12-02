@@ -74,7 +74,7 @@ server and the calls debounced, cached, and counted.
 - **Pass criteria:** key never in the client; ambiguous results
   ask, not guess; usage counted against budget.
 - **Cost:** medium — one provider, three uses, one usage count.
-- **Context:** ~852 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~846 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

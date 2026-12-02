@@ -87,7 +87,7 @@ at a time.
   its docs URL, defaults quoted exactly, the gap listed instead of
   guessed.
 - **Cost:** medium — one docs read, one report.
-- **Context:** ~1069 tokens to load the full skill; ~58 tokens descriptions-first.
+- **Context:** ~1059 tokens to load the full skill; ~49 tokens descriptions-first.
 
 ## Done means
 

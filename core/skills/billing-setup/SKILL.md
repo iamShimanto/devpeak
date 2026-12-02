@@ -69,7 +69,7 @@ The distinction matters: payment-integrate connects one payment provider — its
 - **Expected output:** a standard servicing plan with its monthly price, a monthly invoice with the right amount and period, a charge tied to the invoice, a dunning schedule of two retries then pause, user notices after each failure, and tests covering the invoice, the charge, the retries, and the pause.
 - **Pass criteria:** every test passes, lint and type checks pass, the invoice carries the right amount and period, a failed payment retries after 3 and 7 days and then pauses the plan, and charging the same invoice twice charges once.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1926 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~1918 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

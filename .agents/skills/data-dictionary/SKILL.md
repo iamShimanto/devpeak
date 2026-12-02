@@ -63,7 +63,7 @@ The neighbours draw the boundary of this skill. schema-design writes the tables;
 - **Expected output:** a dictionary for the lending domain covering both tables field by field, `status` defined with all four values including `written_off (retired)`, the `total_due` formula, `borrower_national_id` marked sensitive with its masking rule, and a must-never-hold list.
 - **Pass criteria:** every field has a meaning, a source, and an owner; every code value is defined; the retired code is kept and marked; the sensitive field has a masking rule; no schema field is missing from the dictionary.
 - **Cost:** low — one written dictionary for one domain, no code.
-- **Context:** ~1646 tokens to load the full skill; ~51 tokens descriptions-first.
+- **Context:** ~1636 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

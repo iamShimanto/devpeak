@@ -71,7 +71,7 @@ One page per run. An audit that tries to cover the whole site at once produces a
 - **Expected output:** a severity-ordered findings list for that page, a keyboard-path report, measured contrast ratios, a screen-reader pass, and a re-check confirming blockers are fixed.
 - **Pass criteria:** every control is reachable and operable by keyboard alone, every control has an announced name, all text meets the contrast bar, and no blocker remains open.
 - **Cost:** low — one page, one audit pass, one re-check.
-- **Context:** ~1959 tokens to load the full skill; ~61 tokens descriptions-first.
+- **Context:** ~1949 tokens to load the full skill; ~51 tokens descriptions-first.
 
 ## Done means
 

@@ -70,7 +70,7 @@ One run covers one list endpoint. Different lists with different orderings or si
 - **Expected output:** a page-based contract with `page` and `per_page` parameters, a 50-row maximum, an envelope carrying items, total 250, current page, and whether a next page exists, and a stable order of newest first with the loan id as tiebreaker.
 - **Pass criteria:** every test passes, lint and type checks pass, page 3 returns rows 101-150, a full walk over all 5 pages finds 250 distinct loans with no duplicate and no missing row, and a request for page 6 returns an empty page in the same envelope.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1798 tokens to load the full skill; ~54 tokens descriptions-first.
+- **Context:** ~1788 tokens to load the full skill; ~45 tokens descriptions-first.
 
 ## Done means
 

@@ -80,7 +80,7 @@ template is where real signing is named if the project adopts it.
   on an unchanged tree and names the exact file on a changed one;
   the record states the manifest is hashes, not a key signature.
 - **Cost:** low — a hash walk over the skills and examples.
-- **Context:** ~1075 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~1063 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

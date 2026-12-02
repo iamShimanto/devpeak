@@ -69,7 +69,7 @@ One run covers one API. Every endpoint on that API answers failures from the sam
 - **Expected output:** one error envelope with a stable code and a human message, a catalogue with `LOAN_NOT_FOUND`, `LOAN_CLOSED`, and a generic server code, a mapping table, one central handler, and a reference id on the server fault.
 - **Pass criteria:** every test passes, lint and type checks pass, `GET /loans/:id` for a missing loan returns 404 with `LOAN_NOT_FOUND`, a payment on a closed loan returns 409 with `LOAN_CLOSED`, and an unexpected fault returns a generic 500 code with a reference id and no internals leaked.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1770 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1764 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

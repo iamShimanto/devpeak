@@ -63,7 +63,7 @@ The output is a design, not a migration. The migration skill turns this design i
 - **Expected output:** a design document naming a tasks entity with its fields and a status rule, a relation to the users entity, a uniqueness rule where it applies, an index serving the list-by-owner query, a do-not-store list, and one example task record.
 - **Pass criteria:** every field has a type and a required-or-optional mark, every relation names its direction and delete behaviour, every index names the query it serves, and the do-not-store list covers secrets and plain-text passwords.
 - **Cost:** low — one focused run, one focused run, local only, no external calls.
-- **Context:** ~1588 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~1575 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

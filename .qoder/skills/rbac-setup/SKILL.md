@@ -70,7 +70,7 @@ The distinction matters: auth-setup proves who the user is, and stops there. It 
 - **Expected output:** a role and permission list for the three roles, a single permission check run by every protected route, ownership enforcement so a borrower sees only their own loans, a uniform denied response, denial logging, and tests covering each role's allows and denies.
 - **Pass criteria:** every test passes, lint and type checks pass, a borrower requesting another borrower's loan is denied with the uniform error, an officer approving a loan succeeds, and an officer deleting a user is denied.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1884 tokens to load the full skill; ~57 tokens descriptions-first.
+- **Context:** ~1870 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

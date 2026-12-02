@@ -57,7 +57,7 @@ The plan also names the decision. Who decides to roll back, and on what evidence
 - **Expected output:** a plan naming 0.2.1 and its artefact, steps in order (stop, restore, reverse the migration, prove), a named decider with the live-check trigger, and a time budget.
 - **Pass criteria:** every step has an owner and a proof, the migration reversal is written, and the plan is filed with the release record.
 - **Cost:** medium — plan, rehearsal, filing.
-- **Context:** ~1188 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~1181 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

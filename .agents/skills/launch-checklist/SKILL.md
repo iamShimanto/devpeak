@@ -74,7 +74,7 @@ support, and the sign-off.
 - **Pass criteria:** every item has an owner and a check; the
   failed item stopped the launch; sign-off is recorded.
 - **Cost:** low — one list, one run.
-- **Context:** ~812 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~803 tokens to load the full skill; ~33 tokens descriptions-first.
 
 ## Done means
 

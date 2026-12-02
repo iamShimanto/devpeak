@@ -55,7 +55,7 @@ The eval set is the proof. A RAG system without an eval set is a search box that
 - **Expected output:** An index over the docs, retrieval returning the expected file in the top results for all ten questions, and answers that cite their sources.
 - **Pass criteria:** All ten eval questions retrieve their expected source, and no answer is given without a source.
 - **Cost:** high — documents, chunking, index, retrieval, and the eval run.
-- **Context:** ~1004 tokens to load the full skill; ~58 tokens descriptions-first.
+- **Context:** ~994 tokens to load the full skill; ~47 tokens descriptions-first.
 
 ## Done means
 

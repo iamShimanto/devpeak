@@ -75,7 +75,7 @@ each one to match the new truth, in the same change.
 - **Pass criteria:** every mention of the old name is fixed in the
   same change; the fixed docs' commands and links were checked.
 - **Cost:** medium — one search, three doc fixes, one check.
-- **Context:** ~836 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~830 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

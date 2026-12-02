@@ -75,7 +75,7 @@ skill makes true.
 - **Pass criteria:** each event fired and landed; the counts match
   the database after a week; the privacy line is written.
 - **Cost:** medium — three events, three proofs, one check.
-- **Context:** ~873 tokens to load the full skill; ~52 tokens descriptions-first.
+- **Context:** ~859 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

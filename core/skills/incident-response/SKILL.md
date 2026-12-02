@@ -54,7 +54,7 @@ Incident-response is the skill for the moment an incident is declared: it runs t
 - **Expected output:** severity declared, route isolated and evidence preserved, cause removed (ownership check added), service restored and verified, users told on schedule, review written and recorded as an instinct.
 - **Pass criteria:** severity declared, containment before cleanup, cause removed, recovery verified, communication on schedule, review recorded.
 - **Cost:** high — one full incident run, end to end.
-- **Context:** ~888 tokens to load the full skill; ~34 tokens descriptions-first.
+- **Context:** ~879 tokens to load the full skill; ~25 tokens descriptions-first.
 
 ## Done means
 

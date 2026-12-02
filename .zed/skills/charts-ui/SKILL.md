@@ -72,7 +72,7 @@ A chart that cannot be read without a mouse, or that hides its numbers from a sc
 - **Expected output:** a line chart from the loan service, a data table with the same monthly totals, loading and empty states, responsive sizing, and a written scale decision starting at zero.
 - **Pass criteria:** the chart and the table agree, the axis starts at zero, loading and empty states were seen working, and the chart is readable at phone width.
 - **Cost:** medium — one chart plus its table fallback and three states, one review handoff.
-- **Context:** ~1828 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1813 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

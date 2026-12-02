@@ -75,7 +75,7 @@ from a clean state.
 - **Pass criteria:** followed from clean without stopping; every
   step has its expected result; the finished result exists.
 - **Cost:** medium — one tutorial, one clean-state proof run.
-- **Context:** ~840 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~831 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

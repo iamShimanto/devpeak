@@ -56,7 +56,7 @@ The stop rule is the whole skill. An agent without a stop rule is a loop that bi
 - **Expected output:** An agent that finds the docs and reports them, stops when the docs are not found, and asks a human when the version is ambiguous — all three observed.
 - **Pass criteria:** The done case finishes, the not-found case stops, and the ambiguous case asks a human.
 - **Cost:** high — spec, loop, tools, stop rules, and the three observed stops.
-- **Context:** ~954 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~946 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

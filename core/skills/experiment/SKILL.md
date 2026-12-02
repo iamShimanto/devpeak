@@ -79,7 +79,7 @@ attached.
   changed; window kept; result read against the pre-set bar;
   decision carried out and recorded.
 - **Cost:** medium — one design, one run.
-- **Context:** ~960 tokens to load the full skill; ~48 tokens descriptions-first.
+- **Context:** ~953 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

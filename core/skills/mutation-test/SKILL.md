@@ -64,7 +64,7 @@ The neighbours draw the boundary of this skill. unit-test writes tests that pass
 - **Expected output:** 24 mutants generated (comparison flips, arithmetic swaps, condition removals), 21 killed, 3 survivors, a new test killing each survivor, and a final score of 100% killed with 0 equivalents.
 - **Pass criteria:** every survivor gets a killing test shown to fail against its mutant, the final score meets the 80% target, and no mutant was written off without a reason.
 - **Cost:** medium — one module, one mutant at a time, local only.
-- **Context:** ~1584 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~1575 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

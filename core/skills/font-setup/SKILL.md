@@ -71,7 +71,7 @@ A font that swaps in and reflows the page is a layout shift wearing a typeface. 
 - **Expected output:** the same family served through the built-in loader, only the two weights used, a matched fallback with no reflow, no invisible text, and measured font cost.
 - **Pass criteria:** readable fallback text at first paint, no layout shift on swap, no missing glyphs, and the font files are smaller than before.
 - **Cost:** low — one project's fonts, no new behaviour, one slow-connection check.
-- **Context:** ~1900 tokens to load the full skill; ~60 tokens descriptions-first.
+- **Context:** ~1889 tokens to load the full skill; ~49 tokens descriptions-first.
 
 ## Done means
 

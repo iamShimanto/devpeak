@@ -55,7 +55,7 @@ The rollout is part of the release skill's package, not a replacement for it: th
 - **Expected output:** stages of 5%, 25%, 50%, then all users, each starting on green signals for its window, with readings recorded at each stage.
 - **Pass criteria:** every stage started on evidence, no stage was skipped, and the record names each stage, share, and reading.
 - **Cost:** medium — stages, windows, readings, record.
-- **Context:** ~1190 tokens to load the full skill; ~52 tokens descriptions-first.
+- **Context:** ~1174 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

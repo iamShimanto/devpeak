@@ -57,7 +57,7 @@ The communication also separates the audiences. Users get the impact and the nex
 - **Expected output:** a first message within minutes, updates every 15 minutes, separate messages for users, team, and manager, and an all-clear after the verification checks pass.
 - **Pass criteria:** the first message is on time, the schedule held, the audiences are separate, and the all-clear waited for proof.
 - **Cost:** medium — first message, scheduled updates, all-clear, filing.
-- **Context:** ~1195 tokens to load the full skill; ~34 tokens descriptions-first.
+- **Context:** ~1188 tokens to load the full skill; ~27 tokens descriptions-first.
 
 ## Done means
 

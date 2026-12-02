@@ -60,7 +60,7 @@ The neighbours draw the boundary of this skill. task-breakdown produces the task
 - **Expected output:** a map of every edge with kind, target, and owner, the list reordered where an edge proved it wrong, ownerless edges named, and the critical path.
 - **Pass criteria:** every task's needs are edges with kinds and owners, no task depends on a later task, ownerless edges are named as plan holes, and the critical path is drawn.
 - **Cost:** low — a written map over an existing task list, no code.
-- **Context:** ~1234 tokens to load the full skill; ~57 tokens descriptions-first.
+- **Context:** ~1224 tokens to load the full skill; ~47 tokens descriptions-first.
 
 ## Done means
 

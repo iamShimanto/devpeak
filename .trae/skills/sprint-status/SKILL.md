@@ -60,7 +60,7 @@ The neighbours draw the boundary of this skill. sprint-retro looks back at the e
 - **Expected output:** done, in flight, blocked, and next, each cited; the blocker with its owner; the register reviewed; a verdict on the done line.
 - **Pass criteria:** every claim cites its task, the blocked item names its blocker and owner, the next step is one task, and the done line has a verdict.
 - **Cost:** low — a cited status report, no code.
-- **Context:** ~1120 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~1110 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

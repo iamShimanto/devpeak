@@ -72,7 +72,7 @@ One page per run. SEO is page-shaped work: a title, a description, and structure
 - **Expected output:** a unique title and meta description, canonical URL, Open Graph tags with a real image, valid structured data, ordered headings, internal links, and a rendered verification.
 - **Pass criteria:** every tag renders and validates, the title and description are unique and within length, structured data matches the page content, and the page is linked in and out.
 - **Cost:** low — one page, its tags, and a rendered check.
-- **Context:** ~1877 tokens to load the full skill; ~52 tokens descriptions-first.
+- **Context:** ~1866 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

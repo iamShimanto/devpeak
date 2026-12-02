@@ -62,7 +62,7 @@ The neighbours draw the boundary of this skill. backup-plan keeps copies; retent
 - **Expected output:** a retention policy naming 7 years as the ceiling, the nightly job deleting `activity_logs` older than 90 days and purging soft-deleted loans after 30 days, a log entry proving the last run deleted 1,240 log rows, and the borrower's request answered with what was deleted and the backup-survival date.
 - **Pass criteria:** every data kind has a period with a reason, the ceiling is stated, deletion is a hard delete by a job with a log, the backup truth is written down, and the user request is handled within the stated days.
 - **Cost:** low — one policy and one job log check, no code.
-- **Context:** ~1731 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1724 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

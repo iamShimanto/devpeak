@@ -82,7 +82,7 @@ a conversation nobody can act on.
   decision points; the not-promised list is stated in the demo;
   the record lists decisions and open questions with owners.
 - **Cost:** medium — one script, one rehearsal, one record.
-- **Context:** ~1028 tokens to load the full skill; ~57 tokens descriptions-first.
+- **Context:** ~1014 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

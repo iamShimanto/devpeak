@@ -56,7 +56,7 @@ A contract test proves an API does what its written contract promises: the reque
 - **Expected output:** a success test asserting shape and 201, a 400 test, a 404 test, a boundary test; a clean breaking-change check.
 - **Pass criteria:** every case has a test, each shown to fail, no break unreported.
 - **Cost:** medium — one endpoint, local only, no external calls.
-- **Context:** ~1033 tokens to load the full skill; ~39 tokens descriptions-first.
+- **Context:** ~1027 tokens to load the full skill; ~33 tokens descriptions-first.
 
 ## Done means
 

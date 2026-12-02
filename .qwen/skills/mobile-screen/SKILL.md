@@ -56,7 +56,7 @@ The screen is built in the stack the project chose, React Native or Flutter, and
 - **Expected output:** A loans screen with loading, content, empty, and error states; navigation to the loan detail and back; a test covering all three states.
 - **Pass criteria:** The screen renders in all four states, navigation works both ways, and the test passes.
 - **Cost:** medium — layout, state, data, navigation, and a test for one screen.
-- **Context:** ~1029 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1018 tokens to load the full skill; ~30 tokens descriptions-first.
 
 ## Done means
 

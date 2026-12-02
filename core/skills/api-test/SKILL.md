@@ -62,7 +62,7 @@ The neighbours draw the boundary of this skill. contract-test checks the respons
 - **Expected output:** page 2 returns exactly 10 loans in order with no overlap with page 1 and `total: 27`; a request with no token returns 401; the same POST sent twice with one idempotency key creates exactly one loan, and the second response returns the same loan id.
 - **Pass criteria:** every auth row, error case, and pagination rule has a test, each shown to fail, the idempotency test proves one row for two identical requests, and all tests run against the real app on a test database.
 - **Cost:** medium — one endpoint, real app on a test port, local only, no external calls.
-- **Context:** ~1730 tokens to load the full skill; ~54 tokens descriptions-first.
+- **Context:** ~1720 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

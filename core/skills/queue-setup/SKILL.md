@@ -65,7 +65,7 @@ The request enqueues the job and returns; the worker does the work. The job's pa
 - **Expected output:** a job definition, an enqueue point in the signup flow, a worker that loads the user and sends the email, a retry policy of three attempts, a failure record, an idempotency note stating a second run sends no duplicate email, and tests for enqueueing, success, retry, giving up, and running twice.
 - **Pass criteria:** every test passes; a failed job is visible in the failure list; a second run sends no duplicate; lint and type checks pass.
 - **Cost:** medium — one focused run, one focused run, local only, no external calls.
-- **Context:** ~1757 tokens to load the full skill; ~52 tokens descriptions-first.
+- **Context:** ~1742 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

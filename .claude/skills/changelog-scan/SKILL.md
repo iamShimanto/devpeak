@@ -84,7 +84,7 @@ range that was checked.
   versions was read, every breaking change is listed or marked
   not-applicable, migration notes carry their source.
 - **Cost:** low — one changelog read, one report.
-- **Context:** ~1056 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~1045 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

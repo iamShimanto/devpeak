@@ -65,7 +65,7 @@ The neighbours draw the boundary of this skill. data-import is the same formats 
 - **Expected output:** an export spec with the field table and the 31-day filter, a file `repayments_2026-03-31.csv` with 8,412 rows, borrower phones masked to the last 4 digits, a signed link valid 72 hours, and a log entry naming the requester, the filter, and the row count.
 - **Pass criteria:** every row falls inside 1–31 March 2026, the count reconciles with the repayments table for that range, no password hash or token is in the file, the export is logged, and the file is deleted after 7 days.
 - **Cost:** low — one export specified, built, and delivered, local only, no external calls.
-- **Context:** ~1560 tokens to load the full skill; ~41 tokens descriptions-first.
+- **Context:** ~1554 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

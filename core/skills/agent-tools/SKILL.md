@@ -55,7 +55,7 @@ The cost is part of the definition. A tool that writes to a database, sends a me
 - **Expected output:** Three tools defined with input, output, failure, and cost; the fetch tool marked as the one that asks a human before a paid source; each tool tested alone.
 - **Pass criteria:** Each tool's good call, bad input, and failure are all tested, and the forbidden tool is refused when requested.
 - **Cost:** medium — tool definitions, cost marks, and the per-tool tests.
-- **Context:** ~897 tokens to load the full skill; ~41 tokens descriptions-first.
+- **Context:** ~887 tokens to load the full skill; ~31 tokens descriptions-first.
 
 ## Done means
 

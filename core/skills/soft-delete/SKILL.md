@@ -62,7 +62,7 @@ The neighbours draw the boundary of this skill. migration adds the column; soft-
 - **Expected output:** a soft-delete spec for `loans`, `deleted_at` set on `ln-8841`, the loan hidden from list, search, and counts, the borrower's email rule decided, a restore that brings `ln-8841` back, and a purge job deleting rows 30 days past `deleted_at`.
 - **Pass criteria:** delete hides the row from list, search, and counts; restore brings it back with its data intact; the unique-value rule is written down; purge removes it permanently only after the window closes and the audit check passes.
 - **Cost:** low — one spec and three state tests, local only, no external calls.
-- **Context:** ~1740 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~1730 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

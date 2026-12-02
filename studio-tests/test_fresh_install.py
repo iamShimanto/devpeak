@@ -14,8 +14,11 @@ scripts/fresh_install_test.py`):
   fresh-install test's own gate run in a clone where the record does
   not exist yet, while the same missing record fails without the flag
   (2 checks).
+- a harness whose view directory is missing from the clone gets a
+  clean FAIL row naming the missing dir instead of crashing the
+  whole run with FileNotFoundError (1 check).
 
-Total: 24 checks.
+Total: 25 checks.
 
 Why this file is separate, and why the runner can exclude it: the
 record is the fresh-install test's own output, so the gate it runs
@@ -32,7 +35,9 @@ limited to the one run that produces the record.
 """
 import json
 import os
+import shutil
 import sys
+import tempfile
 import unittest
 
 from helpers import ROOT, read_text, run_cli
@@ -128,6 +133,53 @@ class TestFreshInstallRecord(unittest.TestCase):
         if had_record:
             self.assertEqual(read_text(results_path), original,
                              "the results file was not restored byte-for-byte")
+
+
+class TestMissingViewDir(unittest.TestCase):
+    def test_missing_view_dir_is_a_fail_row_not_a_crash(self):
+        # A harness whose view directory is missing from the clone
+        # used to crash the whole run with FileNotFoundError (copy2
+        # on a missing source) and no results file. check_harness
+        # must return a clean FAIL row naming the missing dir.
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import fresh_install_test
+        tmp = tempfile.mkdtemp(prefix="devpeak-missing-view-")
+        try:
+            clone = os.path.join(tmp, "devpeak")
+            project = os.path.join(tmp, "project")
+            os.makedirs(os.path.join(clone, "core", "skills", "start"))
+            os.makedirs(os.path.join(clone, "core", "agents"))
+            os.makedirs(os.path.join(clone, "core", "rules"))
+            os.makedirs(os.path.join(clone, "core", "commands"))
+            with open(os.path.join(clone, "core", "skills", "start",
+                                   "SKILL.md"), "w",
+                      encoding="utf-8") as handle:
+                handle.write("# x\n")
+            with open(os.path.join(clone, "AGENTS.md"), "w",
+                      encoding="utf-8") as handle:
+                handle.write("# x\n")
+            # NOTE: .qwen/ is deliberately absent from the clone.
+            os.makedirs(project)
+            core = {"skills": 1, "agents": 0, "rules": 0, "commands": 0}
+            harness = {"name": "Qwen Code CLI",
+                       "copies": [(".qwen", ".qwen"),
+                                  ("AGENTS.md", "AGENTS.md")],
+                       "counts": [],
+                       "hook_mode": "constitution",
+                       "hook_wiring": "AGENTS.md"}
+            row = fresh_install_test.check_harness(
+                clone, project, harness, core)
+            self.assertEqual(row["harness"], "Qwen Code CLI")
+            self.assertEqual(len(row["failures"]), 1,
+                             "expected exactly the missing-dir failure, "
+                             "got %r" % (row["failures"],))
+            self.assertIn("view dir missing", row["failures"][0])
+            self.assertIn(".qwen", row["failures"][0])
+            for key in ("install_seconds", "within_budget", "checks",
+                        "failures"):
+                self.assertIn(key, row, "FAIL row is missing %r" % key)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":

@@ -80,7 +80,7 @@ use, and never trusts an identity it did not verify.
 - **Pass criteria:** minimal scopes; state and token verified;
   tokens never in the client; refresh and revoke proved.
 - **Cost:** high — one provider, full flow, five proofs.
-- **Context:** ~946 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~942 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

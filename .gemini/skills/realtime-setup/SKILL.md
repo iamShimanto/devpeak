@@ -70,7 +70,7 @@ The distinction matters: websocket-api builds one websocket endpoint or channel 
 - **Expected output:** a loan-status channel per loan, a subscribe check that refuses other borrowers, a publish step tied to the approval, presence tracking, written scale limits, reconnect with resync to the current state, and tests covering delivery, refusal, and resync.
 - **Pass criteria:** every test passes, lint and type checks pass, approving a loan reaches the watching borrower within a second, a borrower subscribing to another's loan is refused, and a dropped connection resyncs to the current approved state.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1852 tokens to load the full skill; ~41 tokens descriptions-first.
+- **Context:** ~1841 tokens to load the full skill; ~30 tokens descriptions-first.
 
 ## Done means
 

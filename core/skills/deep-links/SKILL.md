@@ -55,7 +55,7 @@ The fallback is the part people skip, and it is the part users meet most: a link
 - **Expected output:** Both live links land on their screens with validated parameters; the deleted-loan link lands on the loans list with a note.
 - **Pass criteria:** Every link lands correctly, bad parameters land on the fallback, and the missing-app case opens the store page.
 - **Cost:** medium — link map, registration on both platforms, validation, and tap proofs.
-- **Context:** ~975 tokens to load the full skill; ~48 tokens descriptions-first.
+- **Context:** ~967 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

@@ -64,7 +64,7 @@ The neighbours draw the boundary of this skill. mutation-test counts faults the 
 - **Expected output:** a coverage report showing the module at 86% lines, 79% branches, 88% functions after 4 new tests, the CI gate green, and the diff check passing on the 120 lines changed.
 - **Pass criteria:** the gate fails the build below any bar, the diff check catches uncovered new lines, and every exclusion is named with a reason — none was needed here.
 - **Cost:** low — one module measured, thresholds in config, one CI step.
-- **Context:** ~1694 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1679 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

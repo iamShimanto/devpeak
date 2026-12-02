@@ -66,7 +66,7 @@ The neighbours draw the boundary of this skill. e2e-test proves a journey works 
 - **Expected output:** baseline screenshots for both viewports, a diff report with zero unclassified regions, and one intended diff — the new overdue badge on L-1987 — approved with its reason, baseline updated for that region only.
 - **Pass criteria:** every diff region is classified, the accidental shift of the filter bar at 390px is fixed rather than baselined, and the run passes with the threshold unchanged.
 - **Cost:** medium — two viewports, seeded data, the real app running, local only.
-- **Context:** ~1714 tokens to load the full skill; ~61 tokens descriptions-first.
+- **Context:** ~1702 tokens to load the full skill; ~49 tokens descriptions-first.
 
 ## Done means
 

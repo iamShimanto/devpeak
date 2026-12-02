@@ -56,7 +56,7 @@ The staged rollout is the whole skill. A release to everyone at once is a bug to
 - **Expected output:** Version 1.4.0 released in stages, signals green at each stage, the record naming every stage and decision, and the previous version 1.3.0 named as the rollback.
 - **Pass criteria:** The rollout advanced on green signals, the record is complete, and the rollback version is named.
 - **Cost:** high — gates, staged rollout, signal watch, and the release record.
-- **Context:** ~993 tokens to load the full skill; ~35 tokens descriptions-first.
+- **Context:** ~988 tokens to load the full skill; ~29 tokens descriptions-first.
 
 ## Done means
 

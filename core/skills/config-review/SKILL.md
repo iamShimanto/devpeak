@@ -62,7 +62,7 @@ The neighbours draw the boundary of this skill. env-audit audits all the environ
 - **Expected output:** a review with 1 blocking finding (a real secret committed — the SMTP password, named by shape, never printed, rotation required), 1 major (FEATURE_FLAGS parsed without validation — a typo breaks the boot silently), 1 minor (LOAN_LIMIT's unit undocumented), a NEEDS CHANGES verdict, and a concrete fix per finding.
 - **Pass criteria:** every value was listed with its default, secrets were checked first, every default was judged for production, parsing was checked at boot, every finding names its value, and the verdict matches the findings.
 - **Cost:** medium — one config diff read against the inventory.
-- **Context:** ~1626 tokens to load the full skill; ~54 tokens descriptions-first.
+- **Context:** ~1614 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

@@ -59,7 +59,7 @@ The neighbours draw the boundary of this skill. roadmap orders the themes and mi
 - **Expected output:** a milestone "statement data ready" with a date, three to five testable exit criteria, scope in and out, and dependencies.
 - **Pass criteria:** every exit criterion is checkable without opinion, the out-list is explicit, the date names its dependency, and the milestone serves a success criterion.
 - **Cost:** medium — one milestone defined in full, no code.
-- **Context:** ~1119 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~1108 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

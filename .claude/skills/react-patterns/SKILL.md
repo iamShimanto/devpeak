@@ -62,7 +62,7 @@ Where this skill overlaps with build-component, it does not repeat it: build-com
 - **Expected output:** small components with plain props, one hook for the filter, a written state decision (filter local, list fetched), loading and empty states seen working, and a test covering success, empty, loading, and error.
 - **Pass criteria:** the feature renders, loading and empty states have been seen working, the state decision is written down with its reason, and all tests, lint, and type checks pass.
 - **Cost:** medium — one focused run, local only, no external calls.
-- **Context:** ~1581 tokens to load the full skill; ~38 tokens descriptions-first.
+- **Context:** ~1569 tokens to load the full skill; ~29 tokens descriptions-first.
 
 ## Done means
 

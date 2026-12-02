@@ -202,5 +202,5 @@ model.
   any `*_KEY` / `*_TOKEN` name next to a secret-shaped value
   (placeholders and short values never flag); a public key under
   such a name is treated as a secret.
-- `studio-help` is over the 2,000-token full-skill budget (9,434
+- `studio-help` is over the 2,000-token full-skill budget (14,774
   tokens) because it lists the whole roster. The prune owns the fix.

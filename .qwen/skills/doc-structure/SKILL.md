@@ -76,7 +76,7 @@ to the skill for each doc.
   doc has one job and a path; two clicks from the README reach any
   answer.
 - **Cost:** low — one reader list, one structure, one index.
-- **Context:** ~858 tokens to load the full skill; ~54 tokens descriptions-first.
+- **Context:** ~845 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

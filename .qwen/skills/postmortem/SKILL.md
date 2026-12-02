@@ -57,7 +57,7 @@ The postmortem is blameless by rule. It asks what allowed the mistake, not who m
 - **Expected output:** a postmortem with a log-based timeline, the evidenced cause, three honest lists, changes with owners and dates, and a lesson recorded as an instinct.
 - **Pass criteria:** the timeline matches the logs, the cause carries evidence, every change has an owner and a date, and the instinct is recorded.
 - **Cost:** medium — timeline, cause, lists, changes, lesson.
-- **Context:** ~1177 tokens to load the full skill; ~40 tokens descriptions-first.
+- **Context:** ~1171 tokens to load the full skill; ~33 tokens descriptions-first.
 
 ## Done means
 

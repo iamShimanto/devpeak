@@ -71,7 +71,7 @@ A dark mode that only covers the homepage is worse than no dark mode, because it
 - **Expected output:** light and dark values for every colour token, a pre-paint script, a working toggle with a persisted override, all dashboard components reading tokens, and contrast checked in both modes.
 - **Pass criteria:** no flash on load in either system mode, the toggle switches every screen, a reload keeps the chosen mode, and contrast passes in light and in dark.
 - **Cost:** medium — one app-wide theme pass plus a pre-paint script and a manual check in both modes.
-- **Context:** ~1970 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~1964 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

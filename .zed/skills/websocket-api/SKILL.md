@@ -69,7 +69,7 @@ This skill is one endpoint and one channel, nothing more. For the whole realtime
 - **Expected output:** a websocket endpoint with an auth-checked handshake, a `loan.status` message shape carrying the loan id and the new status, per-owner scoping so a user sees only their own loans, a clean close on disconnect, written liveness rules, and tests covering the handshake, the message, the scoping, and the cleanup.
 - **Pass criteria:** every test passes, lint and type checks pass, an unauthenticated handshake is refused, a status change reaches only the loan's owner, and a disconnect leaves no connection registered in the channel.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1946 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~1940 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

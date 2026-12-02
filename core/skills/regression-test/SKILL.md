@@ -63,7 +63,7 @@ The neighbours draw the boundary of this skill. bug-fix repairs one bug: reprodu
 - **Expected output:** a guard test named for BF-114, failing on the old formatter and passing on the fixed one, placed at the cheapest level that catches it, run in CI on every change, and listed in the suite inventory.
 - **Pass criteria:** the guard fails with the fix reverted and passes with it applied, its name carries the bug id, the suite runs on every change, and the inventory lists BF-114 as guarded.
 - **Cost:** medium — one guard, one inventory entry, local only, no external calls.
-- **Context:** ~1725 tokens to load the full skill; ~41 tokens descriptions-first.
+- **Context:** ~1721 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

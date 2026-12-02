@@ -70,7 +70,7 @@ The distinction from build-form matters: build-form builds the form itself — i
 - **Expected output:** a rule list for the five fields matching the server, as-you-type checks for format and range, full validation on submit, fixable messages next to each field, focus on the first error, server errors mapped to fields, input preserved on failure, and a blocked double submit.
 - **Pass criteria:** every test passes, lint and type checks pass, amounts 0 and 50,001 fail naming the range, a bad email fails as typed, a server error for the amount lands on that field, and a failed submit keeps every typed value.
 - **Cost:** low — one form's rules, messages, and tests, one review handoff.
-- **Context:** ~1995 tokens to load the full skill; ~62 tokens descriptions-first.
+- **Context:** ~1984 tokens to load the full skill; ~52 tokens descriptions-first.
 
 ## Done means
 

@@ -56,7 +56,7 @@ The handover also names the escalation. Who to wake when the incident is bigger 
 - **Expected output:** a handover naming the degraded service, the recent deploy, the escalation path with contacts, and a confirmation that the incoming person can receive alerts and roll back.
 - **Pass criteria:** every fragile area is listed, the escalation path is named with contacts, and the incoming person confirms tools and access.
 - **Cost:** low — handover, walkthrough, confirmation.
-- **Context:** ~1234 tokens to load the full skill; ~40 tokens descriptions-first.
+- **Context:** ~1224 tokens to load the full skill; ~31 tokens descriptions-first.
 
 ## Done means
 

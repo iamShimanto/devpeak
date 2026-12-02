@@ -71,7 +71,7 @@ One page or one feature per run. A whole app converted at once hides the hard-co
 - **Expected output:** every string in the message file, locale routing wired, amounts, rates, and dates formatted per locale, RTL-ready layout, and a render in both locales.
 - **Pass criteria:** no hard-coded string remains, values change shape between locales, the layout holds with longer text and flipped direction, and lint and type checks pass.
 - **Cost:** medium — one page, its strings, routing, formatting, and two-locale render.
-- **Context:** ~1942 tokens to load the full skill; ~59 tokens descriptions-first.
+- **Context:** ~1931 tokens to load the full skill; ~48 tokens descriptions-first.
 
 ## Done means
 

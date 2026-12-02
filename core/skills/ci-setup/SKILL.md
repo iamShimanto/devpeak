@@ -56,7 +56,7 @@ The pipeline must also be runnable by hand. Every step the pipeline runs is a st
 - **Expected output:** a pipeline file from the template with install, lint, typecheck, test, build, and the studio checks; every step green locally; a scratch branch with a failing test that goes red and stays blocked.
 - **Pass criteria:** the pipeline file exists with least-privilege permissions, all steps run green locally with the same commands, and the red-run proof is recorded before the scratch branch is deleted.
 - **Cost:** medium — pipeline file, local proof, red-run proof.
-- **Context:** ~1321 tokens to load the full skill; ~60 tokens descriptions-first.
+- **Context:** ~1305 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

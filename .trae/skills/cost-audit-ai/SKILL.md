@@ -56,7 +56,7 @@ The audit is per feature, not per bill. A total that went up tells nobody what t
 - **Expected output:** A breakdown naming the doubled feature and the repeats, the waste quantified, and a fix per feature: a cache for the repeats, a shorter prompt for the doubled one.
 - **Pass criteria:** Every feature's cost is named, the waste is quantified, and each over-budget feature has a fix.
 - **Cost:** medium — telemetry pull, bill comparison, waste hunt, and the recorded audit.
-- **Context:** ~933 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~927 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

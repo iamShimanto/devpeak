@@ -55,7 +55,7 @@ The audit also guards the boundary between code and secrets. Environment files n
 - **Expected output:** an audit naming the five set values, the one missing value with its owner and date, and a clean check that no secret is in the repo.
 - **Pass criteria:** every required value is checked with evidence, the missing value has an owner, and the re-run after the fix is green and filed.
 - **Cost:** low — list, compare, check, re-run.
-- **Context:** ~1168 tokens to load the full skill; ~50 tokens descriptions-first.
+- **Context:** ~1160 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

@@ -55,7 +55,7 @@ The 'nothing relevant' case is the test that matters. A retriever that always re
 - **Expected output:** The count and ranking tuned, the relevance bar set, and all ten questions retrieving their expected source; the before-and-after recorded.
 - **Pass criteria:** All ten eval questions retrieve their expected source, and a question the docs cannot answer returns nothing.
 - **Cost:** medium — eval run, tuning, document fixes, and the re-run.
-- **Context:** ~945 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~935 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

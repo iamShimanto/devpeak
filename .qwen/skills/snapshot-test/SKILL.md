@@ -65,7 +65,7 @@ The neighbours draw the boundary of this skill. visual-regression compares rende
 - **Expected output:** a snapshot of the response body, reviewed in full before commit, that fails when a field is dropped or reordered, and passes unchanged across two runs.
 - **Pass criteria:** the snapshot fails if `due_date` is removed or the field order changes, passes twice with identical output, and no volatile field appears un-normalised in the file.
 - **Cost:** low — one endpoint, one snapshot, local only.
-- **Context:** ~1710 tokens to load the full skill; ~57 tokens descriptions-first.
+- **Context:** ~1700 tokens to load the full skill; ~47 tokens descriptions-first.
 
 ## Done means
 

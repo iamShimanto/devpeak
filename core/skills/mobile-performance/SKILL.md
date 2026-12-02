@@ -55,7 +55,7 @@ The budget is written before the measuring starts. A startup time with no budget
 - **Expected output:** A virtualised list scrolling at 60fps, startup at 1.2 seconds after deferring the non-essential work, and the measurement recorded.
 - **Pass criteria:** The list scrolls smoothly on the slowest supported device, startup is inside the budget, and the budget is now a release gate.
 - **Cost:** medium — budget, measurement, fixes, and a re-measurement on the slow device.
-- **Context:** ~964 tokens to load the full skill; ~41 tokens descriptions-first.
+- **Context:** ~958 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

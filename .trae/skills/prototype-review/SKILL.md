@@ -87,7 +87,7 @@ that passes code-review is still a prototype.
   the verdict is one of KEEP, KILL, or EXTEND; EXTEND names
   the question and the timebox.
 - **Cost:** medium — one prototype, one question, one verdict.
-- **Context:** ~1095 tokens to load the full skill; ~61 tokens descriptions-first.
+- **Context:** ~1083 tokens to load the full skill; ~50 tokens descriptions-first.
 
 ## Done means
 

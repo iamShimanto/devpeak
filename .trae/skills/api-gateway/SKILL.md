@@ -70,7 +70,7 @@ This skill is the edge for all services, not middleware inside one service. For 
 - **Expected output:** a gateway with a route table sending loan routes to the loans service and payment routes to the payments service, auth checked at the edge with identity forwarded, a 100-per-minute per-client limit, a 5-second service timeout, an agreed down-service error, header handling in one place, request logging, and tests covering routing, auth, limits, down-service, and unknown routes.
 - **Pass criteria:** every test passes, lint and type checks pass, each route reaches only its own service, an unauthenticated request never reaches a service, a client over 100 a minute is refused, and a down service answers with the agreed error inside 5 seconds.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1999 tokens to load the full skill; ~48 tokens descriptions-first.
+- **Context:** ~1993 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

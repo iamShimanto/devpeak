@@ -73,7 +73,7 @@ ranks, what is invisible, and what to fix first.
   sitemap and robots checked against the crawl; fixes ordered by
   traffic.
 - **Cost:** medium — one crawl, one report.
-- **Context:** ~842 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~837 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

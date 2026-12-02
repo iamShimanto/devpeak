@@ -75,7 +75,7 @@ measurement — it does not choose it by opinion.
   definition in one sentence with window; measurement wired and
   reported.
 - **Cost:** medium — one cohort split, one definition.
-- **Context:** ~879 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~873 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

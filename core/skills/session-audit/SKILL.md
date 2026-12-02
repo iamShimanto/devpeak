@@ -54,7 +54,7 @@ A session audit reads one login and session flow end to end: how a session start
 - **Expected output:** all three flagged with lifecycle step and fix (expiry + idle timeout, rotation on login and role change, server-side logout); cookie flags verified.
 - **Pass criteria:** every lifecycle step checked, every finding has a fix, cookie and storage verified.
 - **Cost:** medium — one login flow read end to end.
-- **Context:** ~773 tokens to load the full skill; ~32 tokens descriptions-first.
+- **Context:** ~769 tokens to load the full skill; ~28 tokens descriptions-first.
 
 ## Done means
 

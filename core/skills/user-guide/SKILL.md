@@ -73,7 +73,7 @@ what worked. It uses the user-guide-doc template
 - **Pass criteria:** a fresh reader completes the flow using only
   the guide; the 5 MB mistake is named with its fix.
 - **Cost:** medium — one feature used as a user, one guide, one fresh-reader test.
-- **Context:** ~839 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~831 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

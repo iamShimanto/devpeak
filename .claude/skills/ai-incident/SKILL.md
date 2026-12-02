@@ -56,7 +56,7 @@ The tell is part of the fix. A wrong answer corrected silently is a user who no 
 - **Expected output:** The feature disabled, the customer told, the invented-number case in the eval set, the guardrail fixed, the evals green, and the postmortem recorded.
 - **Pass criteria:** The harm stopped, the case is now a test, the evals are green, and the customer was told.
 - **Cost:** medium — stop, tell, fix, eval, and the postmortem.
-- **Context:** ~949 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~940 tokens to load the full skill; ~33 tokens descriptions-first.
 
 ## Done means
 

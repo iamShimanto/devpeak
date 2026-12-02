@@ -56,7 +56,7 @@ The check also has to be cheap and safe. It runs often, so it must not write dat
 - **Expected output:** an endpoint answering status, version, and one line per dependency; cheap read-only probes; the endpoint turning down when Postgres is stopped.
 - **Pass criteria:** the endpoint answers from outside the service, each dependency has a probe, and the stopped-database proof shows the answer turning down.
 - **Cost:** low — endpoint, probes, down-proof.
-- **Context:** ~1173 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~1165 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

@@ -70,7 +70,7 @@ One run covers one service for one feature. Different features with different ru
 - **Expected output:** one payment service with a named operation, a written rule list in enforcement order, a transaction covering the payment record and the balance update, and a named domain error for a payment on a closed loan.
 - **Pass criteria:** every test passes, lint and type checks pass, a valid payment applies interest-first and updates the balance, a payment on a closed loan is rejected, and a failure after the payment record rolls the balance update back.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1800 tokens to load the full skill; ~54 tokens descriptions-first.
+- **Context:** ~1789 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

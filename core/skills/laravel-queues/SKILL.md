@@ -59,7 +59,7 @@ A job that fails silently is worse than a job that never ran: the user believes 
 - **Expected output:** a thin job calling the email service, a written retry policy (three tries, backoff, dead-letter on give-up), an idempotency guard on the order, and a test covering run, retry, give-up, and no-duplicate.
 - **Pass criteria:** the job runs, retries as stated, gives up as stated, a second run sends nothing twice, the failure is visible, and all tests pass.
 - **Cost:** medium — one focused run, local only, no external calls.
-- **Context:** ~1338 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1331 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

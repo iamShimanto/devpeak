@@ -88,7 +88,7 @@ a new package earns its place at all.
   transitive dependencies listed, verdict per candidate with a
   reason, licence handed to license-check where it needed one.
 - **Cost:** low — three package pages read, one verdict each.
-- **Context:** ~1064 tokens to load the full skill; ~50 tokens descriptions-first.
+- **Context:** ~1056 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

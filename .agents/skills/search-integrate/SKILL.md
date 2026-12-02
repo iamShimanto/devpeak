@@ -79,7 +79,7 @@ recency what should rank by relevance.
 - **Pass criteria:** partial queries work; relevance ranks
   first; empty state guides; measurement exists.
 - **Cost:** medium — one index, one ranking, one measurement.
-- **Context:** ~916 tokens to load the full skill; ~52 tokens descriptions-first.
+- **Context:** ~908 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

@@ -75,7 +75,7 @@ this product's own strategy.
 - **Pass criteria:** competitors named by buyer comparison;
   every change sourced; the judgement says what it means here.
 - **Cost:** medium — two rivals, one report.
-- **Context:** ~834 tokens to load the full skill; ~48 tokens descriptions-first.
+- **Context:** ~829 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

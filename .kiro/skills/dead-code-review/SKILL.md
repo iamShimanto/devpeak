@@ -61,7 +61,7 @@ The neighbours draw the boundary of this skill. refactor restructures code that 
 - **Expected output:** a dead-code list with all 3 candidates and their proof (no caller in code, tests, scripts, or config); a deletion change removing 340 lines — 28% of the module — with the suite 16/16 green after; and a sweep report recording the removal and the commit.
 - **Pass criteria:** every candidate was proven dead by reachability, false friends were checked, the spec was checked, the deletion was one change per module, the tests ran green after, and the totals add up: 120 + 40 + 180 = 340 lines, 28% of 1,200.
 - **Cost:** medium — one reachability sweep plus a deletion and a test run.
-- **Context:** ~1566 tokens to load the full skill; ~50 tokens descriptions-first.
+- **Context:** ~1558 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

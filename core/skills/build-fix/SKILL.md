@@ -57,7 +57,7 @@ A broken build blocks everyone; the fastest safe way back is to read the actual 
 - **Expected output:** a diagnosis naming the change and error, a minimal fix, the failing checks run again and green.
 - **Pass criteria:** the cause was read from the log, the fix is minimal, the same checks now pass in full.
 - **Cost:** medium — one failure, one log, local only.
-- **Context:** ~964 tokens to load the full skill; ~37 tokens descriptions-first.
+- **Context:** ~960 tokens to load the full skill; ~32 tokens descriptions-first.
 
 ## Done means
 

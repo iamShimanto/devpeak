@@ -70,7 +70,7 @@ The distinction from deep-links matters: deep-links wires links that open a scre
 - **Expected output:** a route map with guards, App Router routes with layouts and a dynamic loan segment, guards reusing the existing checks, a one-hop redirect from /my-loans to /loans, a not-found screen for unknown addresses and missing loans, a loading boundary per route, and scroll restoration verified on the loans list.
 - **Pass criteria:** every test passes, lint and type checks pass, a signed-out user hitting /admin is redirected to sign-in, a borrower opening another borrower's loan is denied, /my-loans lands on /loans in one hop, and an unknown address renders not-found.
 - **Cost:** medium — one app's route map, guards, redirects, and boundaries, one review handoff.
-- **Context:** ~1991 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~1983 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

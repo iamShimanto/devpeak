@@ -56,7 +56,7 @@ The test pyramid is the discipline: most tests are cheap unit tests, fewer are w
 - **Expected output:** Unit tests for the logic and the queue, widget tests for all four screen states, and device checks for font scaling and interruption — all green in CI.
 - **Pass criteria:** The logic, the screens, and the offline path are all proven, and the suite passes in CI.
 - **Cost:** medium — unit tests, widget tests, device checks, and the CI run.
-- **Context:** ~974 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~962 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 

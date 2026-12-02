@@ -78,7 +78,7 @@ project — but this skill is the writing.
 - **Pass criteria:** every endpoint in the router is documented;
   every example was observed from a real call; the 403 is listed.
 - **Cost:** medium — one router read, four real calls, one document.
-- **Context:** ~907 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~900 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

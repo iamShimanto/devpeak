@@ -88,7 +88,7 @@ propose a behaviour rule (that is instinct-create).
   every decision has its reason, the risk has an owner, and the file is
   found by a memory search for "loans".
 - **Cost:** low — one page, written from the log.
-- **Context:** ~1221 tokens to load the full skill; ~50 tokens descriptions-first.
+- **Context:** ~1212 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

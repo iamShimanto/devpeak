@@ -58,7 +58,7 @@ The neighbours draw the boundary of this skill. spec-writer writes acceptance cr
 - **Expected output:** three to five criteria, each with a number, a measurement, and a deadline, in the brief.
 - **Pass criteria:** every criterion has a number, a named measurement source, and a deadline; there are at most five; and the brief carries them before approval.
 - **Cost:** medium — a written set of measurements, no code.
-- **Context:** ~1174 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~1166 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

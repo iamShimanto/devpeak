@@ -83,7 +83,7 @@ wrong, not the screen.
   field; the loans list renders from the stub alone; the swap
   note names the one interface to replace.
 - **Cost:** low — one contract, one stub, one swap point.
-- **Context:** ~1018 tokens to load the full skill; ~64 tokens descriptions-first.
+- **Context:** ~1006 tokens to load the full skill; ~53 tokens descriptions-first.
 
 ## Done means
 

@@ -55,7 +55,7 @@ This is not push-setup. Push arrives from the server when the app is closed; the
 - **Expected output:** The reminder fires once and opens the draft; the badge counts unread decisions and clears on read; nothing fires in quiet hours.
 - **Pass criteria:** The reminder opens the right screen, the badge clears correctly, and a cancelled reminder never fires.
 - **Cost:** low — reminders, badge rule, grouping, quiet hours, and a device proof.
-- **Context:** ~939 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~929 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

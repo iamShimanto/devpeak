@@ -66,7 +66,7 @@ The request enqueues the job and returns; the worker does the work. The job's pa
 - **Expected output:** a job definition with an id payload, a queue, a worker, an enqueue call in the signup request, a written retry policy, an idempotency key on the user id, and tests covering success, transient retry, give-up on a missing user, and a double run that sends one email.
 - **Pass criteria:** every test passes, lint and type checks pass, a double run sends exactly one email, and a job that gives up is logged with its job id and visible where the team watches.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1831 tokens to load the full skill; ~54 tokens descriptions-first.
+- **Context:** ~1816 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

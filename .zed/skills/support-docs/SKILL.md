@@ -78,7 +78,7 @@ nobody asked.
   every answer was checked against the product; the order is by
   frequency.
 - **Cost:** low — one ticket read, one FAQ, one support page.
-- **Context:** ~877 tokens to load the full skill; ~41 tokens descriptions-first.
+- **Context:** ~869 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 

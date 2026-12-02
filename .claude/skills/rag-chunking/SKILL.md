@@ -56,7 +56,7 @@ The heading is the context the chunk keeps. A paragraph without its heading is a
 - **Expected output:** Chunks split at headings and paragraph breaks with overlap, every chunk carrying file, line, and heading, and the eval set retrieving the right chunk for every question.
 - **Pass criteria:** Every eval question retrieves a chunk from its expected file, and no chunk is split mid-sentence.
 - **Cost:** medium — chunking rules, split, metadata, and the eval check.
-- **Context:** ~928 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~922 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

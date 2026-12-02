@@ -70,7 +70,7 @@ it by following it as a stranger would.
 - **Pass criteria:** setup proved from clean; every rule stated
   is a rule the team follows; the stranger's change landed.
 - **Cost:** low — one guide, one stranger's first change.
-- **Context:** ~792 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~786 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

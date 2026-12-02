@@ -63,7 +63,7 @@ The neighbours draw the boundary of this skill. index-audit decides which indexe
 - **Expected output:** a partition design with monthly boundaries and a rule creating next month's partition on the 25th, a migration moving all 38 million rows in batches with a per-partition count proof, and plans showing the monthly report query pruning to one partition.
 - **Pass criteria:** rows before equal rows after, per partition; the monthly report prunes to one partition in `EXPLAIN ANALYZE`; the feature's tests pass against the split copy; the next-partition rule is written down.
 - **Cost:** low — one design and one tested migration, local only, no external calls.
-- **Context:** ~1678 tokens to load the full skill; ~54 tokens descriptions-first.
+- **Context:** ~1670 tokens to load the full skill; ~47 tokens descriptions-first.
 
 ## Done means
 

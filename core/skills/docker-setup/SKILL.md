@@ -58,7 +58,7 @@ The image is also a security boundary. Secrets are never baked into an image, th
 - **Expected output:** an image definition with the pinned base, a non-root user, and the health endpoint; a compose file with a named volume for Postgres and a health condition on the database; an image built from a clean checkout; the container answering /health.
 - **Pass criteria:** the image builds clean, the container answers health, no secret or local environment file is in the image, and the release checklist names the exact image tag.
 - **Cost:** medium — image definition, compose file, clean build, health proof.
-- **Context:** ~1390 tokens to load the full skill; ~50 tokens descriptions-first.
+- **Context:** ~1380 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

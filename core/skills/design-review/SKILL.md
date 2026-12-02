@@ -62,7 +62,7 @@ The neighbours draw the boundary of this skill. design-to-code translates an app
 - **Expected output:** a review with 2 blocking findings (the missing empty state; the missing error state for a failed PDF), 1 major (no way back from the detail to the list), 1 major (the inconsistent date formats), 1 minor (the download button with no component), a NEEDS CHANGES verdict, and a concrete fix per finding.
 - **Pass criteria:** every screen was listed against its behaviour, every state was walked, every flow was walked end to end, consistency was checked across screens, component coverage was checked, every finding names its screen and element, and the verdict matches the findings.
 - **Cost:** medium — one design read plus a state and flow walk.
-- **Context:** ~1671 tokens to load the full skill; ~52 tokens descriptions-first.
+- **Context:** ~1662 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

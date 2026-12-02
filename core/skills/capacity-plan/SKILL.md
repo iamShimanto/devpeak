@@ -59,7 +59,7 @@ The neighbours draw the boundary of this skill. estimate sizes the work — the 
 - **Expected output:** the capacity in task-points with its workings, the biggest drain named, and the load-versus-capacity verdict.
 - **Pass criteria:** leave, meetings, and support are subtracted, a focus factor is applied, the number is in the estimate's unit, and the verdict says whether the load fits.
 - **Cost:** low — a written capacity number with its workings, no code.
-- **Context:** ~1257 tokens to load the full skill; ~50 tokens descriptions-first.
+- **Context:** ~1250 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

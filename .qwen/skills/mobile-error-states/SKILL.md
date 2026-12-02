@@ -56,7 +56,7 @@ The retry is the feature. An error with no retry is a dead end; an error with a 
 - **Expected output:** Three designed states with plain messages and retries, an empty state with the first action, and crash reporting wired.
 - **Pass criteria:** Every failure mode shows its state, every retry works, and the crash reaches the team.
 - **Cost:** medium — error designs, messages, retries, and tests for four failure modes.
-- **Context:** ~945 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~939 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

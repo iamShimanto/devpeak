@@ -62,7 +62,7 @@ The flag is a runtime switch, not a release. The neighbours draw the boundary. r
 - **Expected output:** the code ships dark and the deploy proves green with the flag off. Internal users see the new page with no errors. At 10%: 2,400 renders in the window — 240 flag-on with 3 failures (1.25%) against 2,160 flag-off with 2 failures (0.09%) — past the 0.5% line — so the flag is killed in 40 seconds with one config change and no deploy, and the old page serves everyone again. The record names each audience, share, reading, and the kill time.
 - **Pass criteria:** every audience was named with its share and selection rule, the kill worked without a deploy, the flag's default is off, the breach was caught by the flag's own metric before users reported it, and the removal date is set.
 - **Cost:** low — one flag, audiences, one kill record.
-- **Context:** ~1654 tokens to load the full skill; ~54 tokens descriptions-first.
+- **Context:** ~1644 tokens to load the full skill; ~45 tokens descriptions-first.
 
 ## Done means
 

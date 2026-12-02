@@ -71,7 +71,7 @@ One pass, one surface at a time. A pass over the whole app at once finds everyth
 - **Expected output:** a findings list with fixes applied in place, before-and-after timings, a reduced-motion check, and a performance check on a throttled browser.
 - **Pass criteria:** every animation uses transform or opacity only, all timings are short and purposeful, reduced motion is respected, and nothing stutters throttled.
 - **Cost:** low — one surface, one pass, fixes in place.
-- **Context:** ~1907 tokens to load the full skill; ~56 tokens descriptions-first.
+- **Context:** ~1899 tokens to load the full skill; ~48 tokens descriptions-first.
 
 ## Done means
 

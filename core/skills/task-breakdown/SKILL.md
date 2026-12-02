@@ -59,7 +59,7 @@ The neighbours draw the boundary of this skill. dependency-map records what bloc
 - **Expected output:** a task list of one-job tasks in build order, each with inputs, outputs, and a done-checklist, unclear tasks marked.
 - **Pass criteria:** every task is one job finishable in one run, the order builds on itself, every task serves an exit criterion, and no task depends on a later task.
 - **Cost:** medium — a full task list with checklists, no code.
-- **Context:** ~1135 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1128 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

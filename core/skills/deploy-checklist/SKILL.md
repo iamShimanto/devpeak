@@ -56,7 +56,7 @@ The checklist is also the record. Every step gets marked with its result and the
 - **Expected output:** a checklist from the template with gates, owners, and the switch order; a marked run of the checklist from a deploy, every step with a result and a time.
 - **Pass criteria:** every step is marked, every gate is stated, no step is blank, and the marked checklist is filed with the release.
 - **Cost:** low — checklist, marked run, filing.
-- **Context:** ~1108 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~1095 tokens to load the full skill; ~33 tokens descriptions-first.
 
 ## Done means
 

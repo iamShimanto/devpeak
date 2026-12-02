@@ -61,7 +61,7 @@ The neighbours draw the boundary of this skill. query-optimise fixes what the pl
 - **Expected output:** a plan reading naming the sequential scan as the bottleneck (1,840 ms, 1.4 million rows scanned, 312 kept), the sort spill, and the fix target — an index on `loans(borrower_id, status, created_at DESC)`.
 - **Pass criteria:** the slowest node is named with its time and row count, the scan type is stated, estimated vs actual rows are compared, the sort spill is noted, and the fix target names the index.
 - **Cost:** low — one plan read, no query rewritten, no index created.
-- **Context:** ~1640 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~1631 tokens to load the full skill; ~45 tokens descriptions-first.
 
 ## Done means
 

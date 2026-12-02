@@ -62,7 +62,7 @@ The neighbours draw the boundary of this skill. code-review writes the findings 
 - **Expected output:** a response record answering all 9 findings — 7 fixed with their commits, 2 pushed back with reasons the reviewer can judge — the suite green after the fixes, no new findings introduced, and a re-request handing the record to the reviewer.
 - **Pass criteria:** every finding was answered exactly once, every fix names its finding, every pushback has a reason the reviewer can judge, the totals add up: 7 fixed + 2 pushed back = 9 findings, and the re-request carries the record.
 - **Cost:** low — one findings read, one fix pass, one re-request.
-- **Context:** ~1668 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~1662 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

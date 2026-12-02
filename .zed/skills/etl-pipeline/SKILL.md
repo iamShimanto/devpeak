@@ -66,7 +66,7 @@ The neighbours draw the boundary of this skill. data-import is one load, done on
 - **Expected output:** a pipeline document naming the source, the transforms (filter to posted repayments, join loans for branch, normalise to UTC, sum by branch and day), the destination table reporting.daily_repayments with a deduplication key on (branch_id, day), a 02:00 UTC schedule, 3 retries 5 minutes apart, and a dashboard showing the last run.
 - **Pass criteria:** the first run loads 12,400 repayment rows into 86 branch-day totals that reconcile with production, a re-run loads zero new rows, a forced failure leaves the previous night's totals untouched, and a quality check fails the run when the row count falls outside ±10% of yesterday.
 - **Cost:** low — one pipeline documented, built, and proven, local only, no external calls.
-- **Context:** ~1696 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~1692 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

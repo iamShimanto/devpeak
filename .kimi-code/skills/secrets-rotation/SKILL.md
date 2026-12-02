@@ -56,7 +56,7 @@ The rotation never writes a secret down. Values move from the secret store to th
 - **Expected output:** a new value in the secret store, both services confirmed on it, the old value revoked, a sweep showing no lingering copy, and a record with the date and the person.
 - **Pass criteria:** every reader moved before the old value died, no value was written down anywhere, and the sweep is clean.
 - **Cost:** medium — new value, move, confirm, revoke, sweep, record.
-- **Context:** ~1187 tokens to load the full skill; ~40 tokens descriptions-first.
+- **Context:** ~1182 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

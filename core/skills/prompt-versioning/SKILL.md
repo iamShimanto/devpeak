@@ -55,7 +55,7 @@ The eval run is what decides between versions. A new prompt is better only when 
 - **Expected output:** Version 4 recorded with its reason and its eval score against version 3; version 4 promoted because it scored higher; version 3 kept as the rollback.
 - **Pass criteria:** The registry names both versions, the scores are recorded, and the rollback to version 3 works.
 - **Cost:** medium — registry, change log, eval comparison, and a rehearsed rollback.
-- **Context:** ~913 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~907 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

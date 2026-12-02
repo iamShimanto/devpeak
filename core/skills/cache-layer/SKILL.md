@@ -68,7 +68,7 @@ This skill is the in-code layer; it does not provision the store. For choosing a
 - **Expected output:** a caching layer with a key rule naming the product, a read path that hits the cache on the second application, a one-hour lifetime, an invalidation that clears only the changed product's keys, safe fallback to the source when the store is down, and tests covering hits, invalidation, expiry, and store failure.
 - **Pass criteria:** every test passes, lint and type checks pass, the second read for the same product hits the cache, a product change clears only that product's keys, an expired value is re-read, and the service still answers correctly with the store down.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1998 tokens to load the full skill; ~51 tokens descriptions-first.
+- **Context:** ~1985 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

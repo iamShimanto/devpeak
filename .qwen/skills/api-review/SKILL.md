@@ -62,7 +62,7 @@ The neighbours draw the boundary of this skill. contract-test tests an API again
 - **Expected output:** a review with 2 blocking findings (POST must return 201, not 200; the error body has no code), 1 major (the list has no page cap), 1 minor (the field named `amt` in one response and `amount` in the other), a NEEDS CHANGES verdict, and a concrete fix per finding.
 - **Pass criteria:** every endpoint was read as a caller sees it, versioning was checked against the rule, every error was checked against the catalogue, every finding names its endpoint and field, and the verdict matches the findings.
 - **Cost:** medium — one contract read plus a versioning check.
-- **Context:** ~1596 tokens to load the full skill; ~40 tokens descriptions-first.
+- **Context:** ~1589 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 

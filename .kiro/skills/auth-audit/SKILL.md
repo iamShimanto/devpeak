@@ -55,7 +55,7 @@ An auth audit reads one service route by route and asks the same question each t
 - **Expected output:** a per-route verdict; the loan detail route flagged BLOCKED (any signed-in user can read any loan — no ownership check), every other route passing, login throttling and session expiry confirmed.
 - **Pass criteria:** every route checked including the quiet ones, every finding has a fix, the verdict matches the findings.
 - **Cost:** high — one full service read, route by route.
-- **Context:** ~877 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~866 tokens to load the full skill; ~32 tokens descriptions-first.
 
 ## Done means
 

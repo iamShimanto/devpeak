@@ -55,7 +55,7 @@ The degraded answer is the design. A feature that shows nothing when the model f
 - **Expected output:** A chain that moves to the fallback on timeout, serves the last good summary labelled as degraded when both fail, and escalates a refusal to a human.
 - **Pass criteria:** The timeout, the refusal, and the unusable output each land on their designed fallback, and the degraded answer is labelled.
 - **Cost:** high — chain, degraded answer, escalation, and the three failure tests.
-- **Context:** ~980 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~973 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

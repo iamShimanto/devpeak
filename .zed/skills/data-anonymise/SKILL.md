@@ -64,7 +64,7 @@ The neighbours draw the boundary of this skill. data-export moves data out; an e
 - **Expected output:** an anonymisation plan replacing every personal field with consistent fake values, Amina becoming a fake name with a fake national id and a fake phone in the same format, free-text notes blanked, and a zero-match proof showing none of the 12,400 real names, ids, phones, or emails appear in the copy.
 - **Pass criteria:** every personal field is replaced or removed, the same person maps to the same fake value in every table, the zero-match search finds no real value, and the feature's tests pass against the scrubbed copy.
 - **Cost:** low — one plan, one scrub run, one proof, local only, no external calls.
-- **Context:** ~1799 tokens to load the full skill; ~56 tokens descriptions-first.
+- **Context:** ~1792 tokens to load the full skill; ~50 tokens descriptions-first.
 
 ## Done means
 

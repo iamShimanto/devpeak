@@ -64,7 +64,7 @@ The upgrade is the execution, not the research. The neighbours draw the boundary
 - **Expected output:** the changelog read first, naming zero breaking changes for the app; no codemod applies, so none runs; the full proof after — 42 tests green, typecheck clean, production build clean, the same counts as before; staging deploy proven with the main pages, login, and the health endpoint answering version 16.4.0; the record names the versions, the zero breaking changes, and the rollback version.
 - **Pass criteria:** every breaking change the changelog named is fixed, no test was changed to pass, the proof counts match before and after, staging proves the new version, and the record names the rollback version.
 - **Cost:** medium — one changelog read, one codemod run, one proof, one staging deploy.
-- **Context:** ~1822 tokens to load the full skill; ~69 tokens descriptions-first.
+- **Context:** ~1804 tokens to load the full skill; ~52 tokens descriptions-first.
 
 ## Done means
 

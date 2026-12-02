@@ -58,7 +58,7 @@ The neighbours draw the boundary of this skill. kickoff aligns the people the ma
 - **Expected output:** a map naming all four with interest, influence, decisions, and comms, the decision-makers marked, and any missing voice named.
 - **Pass criteria:** every affected person is listed, decision-makers are marked with what they decide, and each stakeholder has a comms channel and rhythm.
 - **Cost:** low — a written map, no code.
-- **Context:** ~1130 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~1125 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

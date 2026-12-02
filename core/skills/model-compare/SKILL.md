@@ -55,7 +55,7 @@ The eval set is the same for every candidate. A comparison run on different case
 - **Expected output:** A table with the eval score, cost, and latency for all three, a winner chosen by the weights, and the change conditions recorded.
 - **Pass criteria:** Every candidate ran the same eval set, all three numbers are recorded, and the winner follows the weights.
 - **Cost:** medium — eval runs, cost and latency measurement, and the comparison.
-- **Context:** ~949 tokens to load the full skill; ~48 tokens descriptions-first.
+- **Context:** ~944 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

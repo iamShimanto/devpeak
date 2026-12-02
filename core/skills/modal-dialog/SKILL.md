@@ -69,7 +69,7 @@ The distinction from build-component matters: build-component builds one reusabl
 - **Expected output:** a labelled dialog naming the loan, focus trapped inside on open, escape closing like cancel, focus returning to the Approve button on every close path, backdrop closing like cancel, a confirm button reading "Approve loan", and the page behind inert while open.
 - **Pass criteria:** every test passes, lint and type checks pass, the focus trap holds under tab, escape leaves the loan unapproved, focus returns to the Approve button after confirm and after cancel, and the page behind cannot be tabbed into while open.
 - **Cost:** low — one dialog flow and its tests, one review handoff.
-- **Context:** ~1993 tokens to load the full skill; ~51 tokens descriptions-first.
+- **Context:** ~1985 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

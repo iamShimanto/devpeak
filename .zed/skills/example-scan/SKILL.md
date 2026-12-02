@@ -84,7 +84,7 @@ failure is recorded, so the next person does not copy it either.
   checked, run recorded where it could run, omissions named,
   verdict recorded.
 - **Cost:** low — one example found, one vetting.
-- **Context:** ~1030 tokens to load the full skill; ~54 tokens descriptions-first.
+- **Context:** ~1022 tokens to load the full skill; ~46 tokens descriptions-first.
 
 ## Done means
 

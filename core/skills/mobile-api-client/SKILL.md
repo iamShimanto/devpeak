@@ -55,7 +55,7 @@ The client is also where the offline story starts: a write made without a connec
 - **Expected output:** One client: the read retries with backoff, the write queues when offline, the 401 refreshes once and retries once, and errors are named.
 - **Pass criteria:** The read retries, the offline write is queued and visible, the refresh happens once, and the tests pass.
 - **Cost:** medium — client, auth refresh, retry rules, offline queue, and tests.
-- **Context:** ~970 tokens to load the full skill; ~39 tokens descriptions-first.
+- **Context:** ~964 tokens to load the full skill; ~33 tokens descriptions-first.
 
 ## Done means
 

@@ -77,7 +77,7 @@ loop turns its result into the next experiment.
   measurement and bar set before the run; decisions named for
   each outcome.
 - **Cost:** medium — one question, one design.
-- **Context:** ~880 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~870 tokens to load the full skill; ~32 tokens descriptions-first.
 
 ## Done means
 

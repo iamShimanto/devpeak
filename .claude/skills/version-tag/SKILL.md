@@ -56,7 +56,7 @@ The tag also ties the release together. It points at the exact commit, names the
 - **Expected output:** a tag for 0.3.0 on the exact commit, with the reasoning "a new feature with no breaking change", matching the changelog entry.
 - **Pass criteria:** the bump matches the change, the gates were green before the cut, and the tag, changelog, and build agree on the version.
 - **Cost:** low — bump decision, gate check, tag, record.
-- **Context:** ~1108 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1098 tokens to load the full skill; ~32 tokens descriptions-first.
 
 ## Done means
 

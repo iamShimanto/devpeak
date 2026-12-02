@@ -55,7 +55,7 @@ The rule is simple and it is enforced: the server is the truth, the phone is a c
 - **Expected output:** A state map: loans as server truth with a refresh-on-open rule, the draft persisted, the filter screen-local; no value held twice.
 - **Pass criteria:** Every piece of state has one owner, the draft survives a restart, and the list refreshes from the server on open.
 - **Cost:** medium — state map and wiring for one app's state.
-- **Context:** ~978 tokens to load the full skill; ~40 tokens descriptions-first.
+- **Context:** ~973 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 

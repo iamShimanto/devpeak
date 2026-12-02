@@ -81,7 +81,7 @@ back — which item, by name — because "the research" is not an item.
   full, handed over with source and date, retrieval recorded, no
   other filed item loaded.
 - **Cost:** low — one item found, one item read.
-- **Context:** ~990 tokens to load the full skill; ~51 tokens descriptions-first.
+- **Context:** ~978 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

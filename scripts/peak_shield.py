@@ -388,6 +388,11 @@ def check_secrets(files):
     The secret value is never carried into a finding.
     """
     findings = []
+    if not files:
+        # Nothing to scan. Invoking the hook with no file arguments
+        # would make it read file paths from stdin — and with stdin
+        # held open by a parent process it waits there forever.
+        return findings
     if not os.path.isfile(STUDIO_CHECK):
         findings.append(("BLOCK", "secret-scan", STUDIO_CHECK, None,
                          "studio-check.py is missing — the secret scan "
@@ -771,6 +776,9 @@ def main(argv):
             return 2
         project_root = os.path.abspath(project_root)
         findings, file_count = run_project_scan(project_root)
+        if file_count == 0:
+            print("SHIELD: no scannable files in %s — nothing to scan"
+                  % project_root)
         blocks = sum(1 for item in findings if item[0] == "BLOCK")
         warns = sum(1 for item in findings if item[0] == "WARN")
         for severity, check, path, line_no, detail in findings:

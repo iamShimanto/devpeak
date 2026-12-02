@@ -71,7 +71,7 @@ The distinction from build-component matters: build-component builds one reusabl
 - **Expected output:** a table with real headers, API-driven sorting with direction shown, status and borrower filters that reset to page one, pagination with state in the address, row selection with bulk actions, and empty states for no matches and no loans at all.
 - **Pass criteria:** every test passes, lint and type checks pass, sorting by amount asks the API with the right field and direction, a filter change resets to page one, the address carries page, sort, and filters, and the no-match state offers clear-filters.
 - **Cost:** medium — one table with sorting, filters, paging, and selection, one review handoff.
-- **Context:** ~1979 tokens to load the full skill; ~51 tokens descriptions-first.
+- **Context:** ~1971 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

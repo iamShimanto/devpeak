@@ -70,7 +70,7 @@ The neighbours draw the boundary of this skill. component-library builds and mai
 - **Expected output:** a token set for colour, type, spacing, radius, and motion, component rules, usage documentation with examples, a versioning rule, and the loans dashboard rebuilt on the tokens.
 - **Pass criteria:** the dashboard reads only tokens, every colour pair meets the contrast bar, no hand-built component duplicates a system one, and the versioning rule is written down.
 - **Cost:** high — a full token set, rules, docs, versioning, and one page rebuilt as proof.
-- **Context:** ~1888 tokens to load the full skill; ~64 tokens descriptions-first.
+- **Context:** ~1877 tokens to load the full skill; ~53 tokens descriptions-first.
 
 ## Done means
 

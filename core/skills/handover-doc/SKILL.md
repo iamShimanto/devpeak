@@ -74,7 +74,7 @@ session; this one writes the document for the next maintainer.
 - **Pass criteria:** a new maintainer can set up and continue from
   the document alone; nothing half done is missing from it.
 - **Cost:** medium — one repo read, one memory read, one document.
-- **Context:** ~907 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~896 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

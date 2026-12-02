@@ -90,7 +90,7 @@ yet", and a plan built on an undecided rule is built on a guess.
   cites its file and line, the plan follows the instinct, and no pending
   instinct was returned as a rule.
 - **Cost:** low — one search, three lists, cited.
-- **Context:** ~1274 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1264 tokens to load the full skill; ~45 tokens descriptions-first.
 
 ## Done means
 

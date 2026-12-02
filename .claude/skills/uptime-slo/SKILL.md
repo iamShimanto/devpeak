@@ -56,7 +56,7 @@ The budget also decides when to stop shipping. While budget remains, the team sh
 - **Expected output:** a budget of about 43 minutes per month, rules that pause shipping when the budget is spent, and a report of the remaining budget with each release.
 - **Pass criteria:** the target names its measurement and period, the budget is a number in minutes, and the pause rule is written before the budget is spent.
 - **Cost:** medium — target, budget, rules, reporting.
-- **Context:** ~1184 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~1173 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

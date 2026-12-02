@@ -11,6 +11,8 @@ One check per Shield behaviour:
   MY_TOKEN) is BLOCKed the same way;
 - generic-key placeholder and short values pass (no finding);
 - a 4-file clean project passes (the 4 clean fixtures together);
+- a directory with zero scannable files exits 0 at once, saying
+  nothing to scan (no hook invocation on an empty file list);
 - --test-fixtures passes end to end;
 - three concurrent --test-fixtures runs all pass (each run uses
   its own temp directory for the runtime probes);
@@ -19,7 +21,7 @@ One check per Shield behaviour:
 - the fixtures directory holds exactly the 9 planted + 6 clean
   files the scanner expects.
 
-Total: 9 + 6 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 24 checks.
+Total: 9 + 6 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 25 checks.
 """
 import concurrent.futures
 import os
@@ -193,6 +195,36 @@ class TestShieldFixtures(unittest.TestCase):
         code, out, _err = run_cli([python(), SHIELD])
         self.assertEqual(code, 0,
                          "Shield self-scan exited %d\n%s" % (code, out))
+
+    def test_empty_project_exits_zero_quickly(self):
+        # A directory with zero scannable files must exit 0 at once:
+        # the old code invoked the hook with no file arguments, and
+        # with stdin held open the hook waited for file paths there
+        # forever. stdin is held open on purpose (an os.pipe whose
+        # write end stays open in this test) so the regression would
+        # hang here too, not only in a terminal; the scan runs with
+        # a short timeout so a regression fails in seconds instead
+        # of hanging the suite.
+        import subprocess
+        with tempfile.TemporaryDirectory(prefix="devpeak-shield-") as tmp:
+            read_end, write_end = os.pipe()
+            try:
+                proc = subprocess.run(
+                    [python(), SHIELD, "--project", tmp],
+                    stdin=read_end, capture_output=True, text=True,
+                    timeout=20)
+            except subprocess.TimeoutExpired:
+                self.fail("--project scan of an empty directory hung "
+                          "(timed out after 20 s with stdin held open)")
+            finally:
+                os.close(read_end)
+                os.close(write_end)
+            self.assertEqual(proc.returncode, 0,
+                             "empty project exited %d, expected 0\n%s"
+                             % (proc.returncode, proc.stdout))
+            self.assertIn("nothing to scan", proc.stdout,
+                          "empty project did not say nothing to scan:\n%s"
+                          % proc.stdout)
 
     def test_fixture_count(self):
         on_disk = sorted(f for f in os.listdir(FIXTURES_DIR))

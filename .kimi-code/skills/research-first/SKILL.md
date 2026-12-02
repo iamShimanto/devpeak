@@ -93,7 +93,7 @@ for missing one.
   question has a cited answer, the pack carries URL + version + date
   for each claim, and no claim in the spec is cited from memory.
 - **Cost:** medium — one brief, one docs check, one pack.
-- **Context:** ~1276 tokens to load the full skill; ~63 tokens descriptions-first.
+- **Context:** ~1260 tokens to load the full skill; ~47 tokens descriptions-first.
 
 ## Done means
 

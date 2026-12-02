@@ -72,7 +72,7 @@ One handler reacts to one event in one run — one trigger, one handler, one fai
 - **Expected output:** a PaymentRecorded event with its payload shape, a publisher in the payment recording step, one handler updating the loan balance, an idempotency key from the event id, a written failure rule, and tests covering publish, balance update, double delivery changing nothing, and give-up logging.
 - **Pass criteria:** every test passes, lint and type checks pass, a payment updates the balance exactly once even when the event is delivered twice, and a handler that gives up is logged with its event id.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1961 tokens to load the full skill; ~48 tokens descriptions-first.
+- **Context:** ~1955 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

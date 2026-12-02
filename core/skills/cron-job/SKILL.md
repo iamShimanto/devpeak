@@ -71,7 +71,7 @@ One scheduled job does one piece of recurring work in one run — one schedule, 
 - **Expected output:** one scheduled job at 02:00 in the stated timezone, a run key per day, a written overlap rule, a batch size of 100, failure logging with the run key, and tests covering a reconciled day, a second run for the same day changing nothing, and an overlapping run following the stated rule.
 - **Pass criteria:** every test passes, lint and type checks pass, a second run for the same day changes nothing, and a failed run is logged with its run key and visible where the team watches.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1939 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1932 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

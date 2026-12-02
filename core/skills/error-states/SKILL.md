@@ -71,7 +71,7 @@ The distinction from mobile-error-states matters: mobile-error-states designs ev
 - **Expected output:** four states — no-connection with retry, server error with retry, an empty state naming the empty list and offering a first loan application, and permission denied with a way back — each scoped to its section, technical detail logged, plain message shown.
 - **Pass criteria:** every test passes, lint and type checks pass, each failure shows its own state, the retry works for connection and server failures and is absent for permission denied, the empty state offers its next step, and a failed summary leaves the table usable.
 - **Cost:** low — one page's failure states and tests, one review handoff.
-- **Context:** ~1999 tokens to load the full skill; ~62 tokens descriptions-first.
+- **Context:** ~1987 tokens to load the full skill; ~49 tokens descriptions-first.
 
 ## Done means
 

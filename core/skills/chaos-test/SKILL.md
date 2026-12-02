@@ -63,7 +63,7 @@ The neighbours draw the boundary of this skill. load-test drives expected traffi
 - **Expected output:** a hypothesis (GET /loans answers within 800 ms for 95% of requests from cache, zero repayments lost), an injection record (database killed 30 seconds), measurements showing the list stayed under 800 ms and the repayment was queued and applied after recovery, and a recovery time of 42 seconds to normal latency.
 - **Pass criteria:** the experiment ran on staging with test data only, the hypothesis was written first, the repayment reconciles exactly once after recovery, and the recovery time is measured and recorded.
 - **Cost:** medium — one staging experiment, one failure, one recovery measurement.
-- **Context:** ~1745 tokens to load the full skill; ~60 tokens descriptions-first.
+- **Context:** ~1736 tokens to load the full skill; ~50 tokens descriptions-first.
 
 ## Done means
 

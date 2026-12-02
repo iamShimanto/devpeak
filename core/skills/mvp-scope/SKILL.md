@@ -76,7 +76,7 @@ the build no longer fits its box.
   stranger can reach the value with only the floor; the out list
   is written down.
 - **Cost:** low — one user, one value, one floor.
-- **Context:** ~1007 tokens to load the full skill; ~38 tokens descriptions-first.
+- **Context:** ~999 tokens to load the full skill; ~31 tokens descriptions-first.
 
 ## Done means
 

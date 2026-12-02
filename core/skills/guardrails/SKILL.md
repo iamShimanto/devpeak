@@ -55,7 +55,7 @@ This is not the prompt-injection-review skill. That skill scans prompts for inje
 - **Expected output:** Input and output checks running on every call, the invented-number trip refusing with a plain message, and every trip logged.
 - **Pass criteria:** The injection, the forbidden request, and the invented number each trip correctly, and the trips are logged.
 - **Cost:** high — policy, input and output checks, trip responses, and the trip tests.
-- **Context:** ~1017 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1005 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

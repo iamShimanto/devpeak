@@ -62,7 +62,7 @@ The neighbours draw the boundary of this skill. flaky-fix is the triage work tha
 - **Expected output:** both tests pass shuffled, in parallel with full workers, and alone; each test's data is unique to it, each runs in its own rolled-back transaction, and the three proof runs are recorded with identical results.
 - **Pass criteria:** all three runs are green with the same results, no test reads a row another test wrote, and no failure appears only in one order.
 - **Cost:** low — two tests, three proof runs, local only, no external calls.
-- **Context:** ~1797 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1787 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

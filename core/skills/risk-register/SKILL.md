@@ -58,7 +58,7 @@ The neighbours draw the boundary of this skill. assumption-log records what the 
 - **Expected output:** a register with each risk scored, owned, mitigated, and triggered, and the top three named for the next status.
 - **Pass criteria:** every risk is one event sentence with likelihood, impact, owner, mitigation, and trigger; the top three are ordered by impact; no fired risk is still listed as a risk.
 - **Cost:** low — a living list, reviewed each sprint.
-- **Context:** ~1189 tokens to load the full skill; ~52 tokens descriptions-first.
+- **Context:** ~1179 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

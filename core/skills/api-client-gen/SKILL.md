@@ -77,7 +77,7 @@ from the contract as it is.
   generator pinned; thin layer in one place; regeneration wired;
   real call proved.
 - **Cost:** medium — one contract, one client, one proof.
-- **Context:** ~891 tokens to load the full skill; ~54 tokens descriptions-first.
+- **Context:** ~880 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

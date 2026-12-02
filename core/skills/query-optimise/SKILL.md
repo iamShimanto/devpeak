@@ -64,7 +64,7 @@ The neighbours draw the boundary of this skill. query-plan reads the EXPLAIN; qu
 - **Expected output:** a baseline plan showing a sequential scan of 480,000 rows in 4,200 ms, a rewrite that selects only the needed columns, an index on (status, due_date), and an after plan showing an index scan of 312 rows in 38 ms, with the write-cost check and a regression test.
 - **Pass criteria:** the baseline and after measurements use the same 480,000 rows, the after time is under the 100 ms pass bar, the plan shows the index is used, and the regression test fails if the query goes over 100 ms again.
 - **Cost:** low — one query measured, rewritten, and re-measured, local only, no external calls.
-- **Context:** ~1549 tokens to load the full skill; ~40 tokens descriptions-first.
+- **Context:** ~1543 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

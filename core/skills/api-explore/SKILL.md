@@ -85,7 +85,7 @@ filled in from a guess.
   without a value, error shape complete, limits and pagination
   recorded, gap listed.
 - **Cost:** medium — one API reference read, one contract.
-- **Context:** ~1115 tokens to load the full skill; ~62 tokens descriptions-first.
+- **Context:** ~1101 tokens to load the full skill; ~47 tokens descriptions-first.
 
 ## Done means
 

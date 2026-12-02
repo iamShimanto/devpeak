@@ -76,7 +76,7 @@ failovers — and the same shape applies to all of them.
 - **Pass criteria:** every step has a check; every failure has a
   fix or an escalation; a first-time reader followed it.
 - **Cost:** medium — one watched run, one runbook, one first-time test.
-- **Context:** ~901 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~895 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

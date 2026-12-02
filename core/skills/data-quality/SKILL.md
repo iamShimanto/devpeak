@@ -63,7 +63,7 @@ The neighbours draw the boundary of this skill. etl-pipeline moves the data; dat
 - **Expected output:** a report naming 37 rows missing due_date, 12 duplicated loan numbers (24 rows), 5 amounts outside the range, 3 loans with no borrower, each with its row ids, and a verdict of usable with the 69 failing rows excluded from the report.
 - **Pass criteria:** every rule was written before the check ran, every failure has a count, a share, and row ids, the verdict follows the agreed thresholds, and the report went to the data owner with the suspected cause — a form that allowed a blank due date.
 - **Cost:** low — one dataset checked and reported, local only, no external calls.
-- **Context:** ~1611 tokens to load the full skill; ~53 tokens descriptions-first.
+- **Context:** ~1602 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

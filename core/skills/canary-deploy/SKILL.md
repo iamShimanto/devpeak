@@ -62,7 +62,7 @@ The canary is the sharp end of the rollout, not the rollout itself. The neighbou
 - **Expected output:** stage 1% runs its window on 1,000 requests with 2 errors (0.2%) and p95 140 ms — inside both lines — and promotes to 5%. Stage 5% runs its window on 2,000 requests with 20 errors (1.0%) — past the 0.5% line — so the canary stops at once, traffic returns to 0.3.0, and rollback-plan takes over with the readings that fired the stop. The record names each stage, share, and reading.
 - **Pass criteria:** every stage started on its signals, no stage was skipped, the stop fired on the breach, traffic returned to 0.3.0, and the record names each stage, share, and reading.
 - **Cost:** medium — stages, windows, readings, record.
-- **Context:** ~1813 tokens to load the full skill; ~62 tokens descriptions-first.
+- **Context:** ~1800 tokens to load the full skill; ~49 tokens descriptions-first.
 
 ## Done means
 

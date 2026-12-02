@@ -77,7 +77,7 @@ this skill writes this project's changelog for its own users.
 - **Pass criteria:** breaking change first with migration; every
   merged change listed; nothing listed that is not in the release.
 - **Cost:** low — one change list, one entry.
-- **Context:** ~879 tokens to load the full skill; ~39 tokens descriptions-first.
+- **Context:** ~864 tokens to load the full skill; ~24 tokens descriptions-first.
 
 ## Done means
 

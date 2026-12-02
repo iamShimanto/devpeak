@@ -64,7 +64,7 @@ The neighbours draw the boundary of this skill. integration-test proves modules 
 - **Expected output:** a migration proof (forward, second run, rollback on a copy), a transaction test committing both rows together and rolling back together on a failed ledger write, two parallel ৳10,000 repayments reconciling to a ৳100,000 balance, and the list query under 200 ms on the borrower index.
 - **Pass criteria:** every test runs on a real database reset between tests, the rollback is proven by a forced failure, the parallel writes reconcile exactly, and each test was shown to fail.
 - **Cost:** medium — one data-layer change, one real test database, local only.
-- **Context:** ~1780 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1773 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

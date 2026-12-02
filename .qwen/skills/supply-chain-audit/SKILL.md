@@ -68,7 +68,7 @@ manifest is hashes, not a key signature — the record says so.
 - **Expected output:** both flagged: drift named with the diff, the unnamed address flagged with its fix (pin it or remove it); provenance checked for the rest.
 - **Pass criteria:** lockfile verified, every source named and justified, every build fetch pinned, findings have fixes.
 - **Cost:** high — one full build read, source by source.
-- **Context:** ~978 tokens to load the full skill; ~35 tokens descriptions-first.
+- **Context:** ~972 tokens to load the full skill; ~29 tokens descriptions-first.
 
 ## Done means
 

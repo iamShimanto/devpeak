@@ -92,7 +92,7 @@ skill's job is that the number exists, is recorded, and is visible.
   covers every skill, report lists top users and flags the
   over-budget skill, numbers reproducible from the files.
 - **Cost:** low — one record, one table, one report.
-- **Context:** ~1172 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~1164 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

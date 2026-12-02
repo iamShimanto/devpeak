@@ -69,7 +69,7 @@ This skill owns the connections, not the queries. For the queries themselves —
 - **Expected output:** one pool at start, sized below the database limit with its reason written down, a 5-second wait timeout plus idle and query timeouts, safe borrowing with return on failure, a clear error when the database is unreachable, visible logging when requests wait, numbers in configuration, and tests covering sharing, timeout, return-on-failure, and an unreachable database.
 - **Pass criteria:** every test passes, lint and type checks pass, concurrent requests share the pool, a request that waits past 5 seconds fails with the agreed error, a failed query returns its connection, and the service answers cleanly with the database down.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~2000 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1994 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

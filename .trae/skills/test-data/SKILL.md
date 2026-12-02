@@ -65,7 +65,7 @@ The neighbours draw the boundary of this skill. seed-data fills a database with 
 - **Expected output:** a test-data plan with 5 scenarios, a `makeLoan` factory with valid defaults, fixtures named `active-loan`, `overdue-loan`, `repaid-loan`, and `borrower-with-no-loans`, each test creating and rolling back its own rows, and all rows passing the app's validation rules.
 - **Pass criteria:** no two tests share a row, every row is valid by the app's rules, the overdue loan appears only in the overdue test, and the suite passes twice in a row with identical results.
 - **Cost:** low — one plan, one factory, four fixtures, local only.
-- **Context:** ~1740 tokens to load the full skill; ~57 tokens descriptions-first.
+- **Context:** ~1726 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

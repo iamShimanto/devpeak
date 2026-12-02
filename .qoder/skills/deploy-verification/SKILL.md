@@ -57,7 +57,7 @@ The verification also decides. A check that fails rolls the deploy back — the 
 - **Expected output:** a health answer naming 0.3.0, pages and login working, the fix visible live, and the error rate inside its range, all recorded.
 - **Pass criteria:** every check passed with evidence, the version in the health answer matches the deploy, and the record names the metric values.
 - **Cost:** medium — health, surface, behaviour, metric, record.
-- **Context:** ~1186 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~1180 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

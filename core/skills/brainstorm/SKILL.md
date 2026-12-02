@@ -58,7 +58,7 @@ The neighbours draw the boundary of this skill. discovery explores the problem b
 - **Expected output:** three approaches (email PDF only, in-app only, both), each with gains, losses, needs and its own risk, one recommendation, and the user's pick recorded in the brief.
 - **Pass criteria:** at least two genuinely different approaches compared, trade-offs name what is lost, exactly one recommendation, and the pick plus the rejected approaches are in the brief.
 - **Cost:** low — a comparison and a recommendation, no code.
-- **Context:** ~1220 tokens to load the full skill; ~51 tokens descriptions-first.
+- **Context:** ~1211 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

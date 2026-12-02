@@ -71,7 +71,7 @@ One API covers one domain in one run — the loans domain, with its types, queri
 - **Expected output:** a schema with Loan, User, and Payment types, a loan query and a recordPayment mutation, resolvers fetching only the fields asked for, batched payment fetching, auth refusing another user's loan, a written error shape, and tests covering the query, the mutation, a refused loan, a missing loan, and a bounded fetch count for a list.
 - **Pass criteria:** every test passes, lint and type checks pass, a query returns exactly the fields asked for, a list of loans runs a bounded number of fetches, and a refused loan returns the stated error shape.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1969 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~1961 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

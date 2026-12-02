@@ -76,7 +76,7 @@ uses the readme template (`core/templates/readme.md`).
   the write; every link opens; the setup works from a clean
   checkout.
 - **Cost:** low — one repo read, one setup run, one file.
-- **Context:** ~865 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~856 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

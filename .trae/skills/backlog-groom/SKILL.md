@@ -59,7 +59,7 @@ The neighbours draw the boundary of this skill. roadmap is the themes the backlo
 - **Expected output:** a groomed backlog ordered by value with the top sized and refined, stale items dropped with reasons, and not-ready items marked.
 - **Pass criteria:** the top two sprints' worth is sized with acceptance criteria, the order follows value, stale items are dropped with reasons, and changes are recorded.
 - **Cost:** low — a regular grooming pass over the list, no code.
-- **Context:** ~1242 tokens to load the full skill; ~48 tokens descriptions-first.
+- **Context:** ~1233 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

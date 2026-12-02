@@ -65,7 +65,7 @@ The neighbours draw the boundary of this skill. unit-test proves chosen examples
 - **Expected output:** a property test generating 1,000 random loans (principal ৳0–৳5,000,000, rate 0–36%, term 1–60 months), all invariants holding, plus a shrunk case and a derived example test if any case fails.
 - **Pass criteria:** every generated case satisfies every invariant, the generator covers zero and the boundaries, any failure shrinks to a readable case and replays from its recorded seed, and the derived example test is in the unit suite.
 - **Cost:** medium — one module, generators, a 1,000-case run, local only, no external calls.
-- **Context:** ~1781 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1770 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

@@ -56,7 +56,7 @@ Dark mode is where a missing theme shows first: a screen with hard-coded colours
 - **Expected output:** A token theme with a dark-mode palette, all three screens on tokens, and dark mode readable on every screen.
 - **Pass criteria:** No hard-coded colour or size remains, dark mode is readable everywhere, and the largest text size holds.
 - **Cost:** low — tokens, theme, dark mode, and the screen-by-screen swap.
-- **Context:** ~890 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~885 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

@@ -89,7 +89,7 @@ repeated corrections into rules (that is instinct-create).
   new wording carries its reason and date, there are no duplicates, and
   the file reads true end to end.
 - **Cost:** low — one fact, one correction, one read-back.
-- **Context:** ~1264 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~1259 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

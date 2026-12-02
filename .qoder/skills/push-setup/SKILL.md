@@ -56,7 +56,7 @@ Permission is the decision that matters most. Asked on first launch, before the 
 - **Expected output:** Permission asked after the first application; the token stored and refreshed; the notification opens the loan detail; a refusal is respected.
 - **Pass criteria:** The notification arrives, opens the right screen, and the refused-permission case sends nothing.
 - **Cost:** medium — permission moment, token store, topics, deep links, and a device proof.
-- **Context:** ~998 tokens to load the full skill; ~48 tokens descriptions-first.
+- **Context:** ~991 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

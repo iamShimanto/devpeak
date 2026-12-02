@@ -71,7 +71,7 @@ One library, grown one component at a time. A library declared complete on day o
 - **Expected output:** a shared library with button, table, and card, tests and docs for each, a versioning rule, a deprecation rule, and every page importing from the library.
 - **Pass criteria:** no page keeps a private copy, every component has tests and a usage example, and a breaking change has a written migration path.
 - **Cost:** high — a library, its first components, tests, docs, versioning, and deprecation.
-- **Context:** ~1876 tokens to load the full skill; ~65 tokens descriptions-first.
+- **Context:** ~1862 tokens to load the full skill; ~51 tokens descriptions-first.
 
 ## Done means
 

@@ -59,7 +59,7 @@ The neighbours draw the boundary of this skill. task-breakdown splits a mileston
 - **Expected output:** a size per milestone with its reason and uncertainty, what would move each number, and the biggest risk to the estimate.
 - **Pass criteria:** every milestone cites its spec section, every size carries its uncertainty, and the biggest risk is named with what would retire it.
 - **Cost:** medium — a written estimate with reasons and ranges, no code.
-- **Context:** ~1171 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~1165 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

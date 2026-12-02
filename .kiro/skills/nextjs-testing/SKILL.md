@@ -64,7 +64,7 @@ The tests do not test the framework. They test what the project built on top of 
 - **Expected output:** a page test covering the loaded list, the empty state, the loading state, and the error state, with accessibility assertions for the filter field's label and the list's structure; a handler test covering a successful list, an empty result, and an invalid filter returning the agreed error shape with a 400.
 - **Pass criteria:** every state is seen in a passing test, the error case returns the contract's shape and status code, the accessibility assertions pass, and lint and type checks pass.
 - **Cost:** medium — one focused run, local only, no external calls.
-- **Context:** ~1865 tokens to load the full skill; ~59 tokens descriptions-first.
+- **Context:** ~1851 tokens to load the full skill; ~48 tokens descriptions-first.
 
 ## Done means
 

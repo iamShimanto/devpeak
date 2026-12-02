@@ -57,7 +57,7 @@ The deploy never runs from a local copy. It runs from the reviewed change — th
 - **Expected output:** a production build from the reviewed tag, the migration applied before the switch, traffic switched in the checklist's order, the live check green, and the deploy recorded with version, time, and artefact.
 - **Pass criteria:** the artefact matches the reviewed tag, migrations ran first, the live check passed, and the record names the exact version now live.
 - **Cost:** medium — build, migrations, switch, live check, record.
-- **Context:** ~1324 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~1317 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

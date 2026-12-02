@@ -55,7 +55,7 @@ The plan is rehearsed, because a plan never rehearsed is a plan assumed. The reh
 - **Expected output:** a plan naming region loss as a disaster, the decider and the runner, the order of return (database, then files, then service), targets as numbers, and a rehearsal record.
 - **Pass criteria:** every disaster has a declaring signal, the order and the targets are numbers, and the rehearsal was run and its findings fixed the plan.
 - **Cost:** high — plan, targets, rehearsal, fixes, filing.
-- **Context:** ~1211 tokens to load the full skill; ~46 tokens descriptions-first.
+- **Context:** ~1203 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

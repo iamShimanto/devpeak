@@ -68,7 +68,7 @@ Review in severity order, and say the blocking findings first. An author who rea
 - **Expected output:** findings grouped blocking/major/minor, each blocking finding with a concrete file-and-line fix, verdict NEEDS CHANGES (one blocking finding: no 404 test for updating a non-existent loan) — or APPROVED if clean — verdict stated up front, and a review record saved.
 - **Pass criteria:** the full diff was read, the tests were run by the reviewer, and the verdict matches the findings.
 - **Cost:** medium — one full read of the diff plus a test run.
-- **Context:** ~1866 tokens to load the full skill; ~51 tokens descriptions-first.
+- **Context:** ~1855 tokens to load the full skill; ~40 tokens descriptions-first.
 
 ## Done means
 

@@ -398,6 +398,16 @@ def check_harness(clone, project, harness, core):
     for src, dest in harness["copies"]:
         src_path = os.path.join(clone, src)
         dest_path = os.path.join(project, dest)
+        if not os.path.exists(src_path):
+            # A missing view directory used to crash the whole run
+            # with FileNotFoundError (copy2 on a missing source) and
+            # no results file. Record a clean FAIL row for this
+            # harness instead — the caller keeps installing the rest.
+            return {"harness": harness["name"],
+                    "install_seconds": round(time.time() - started, 1),
+                    "within_budget": True,
+                    "checks": checks,
+                    "failures": ["view dir missing: %s" % src]}
         if os.path.isdir(src_path):
             shutil.copytree(src_path, dest_path)
         else:
@@ -1560,7 +1570,32 @@ def main(argv):
                     harness["name"].lower().replace(" ", "-")
                     .replace("/", "-"))
                 os.makedirs(project)
-                row = check_harness(clone, project, harness, core)
+                harness_started = time.time()
+                try:
+                    row = check_harness(clone, project, harness, core)
+                except FileNotFoundError as exc:
+                    # A missing view directory (e.g. a harness whose
+                    # view was never generated in the clone) used to
+                    # crash the whole run with a traceback and no
+                    # results file. Record a clean FAIL row for that
+                    # harness instead and keep installing the rest.
+                    row = {
+                        "harness": harness["name"],
+                        "install_seconds": round(
+                            time.time() - harness_started, 1),
+                        "within_budget": True,
+                        "checks": {},
+                        "failures": ["view dir missing: %s" % exc],
+                    }
+                except OSError as exc:
+                    row = {
+                        "harness": harness["name"],
+                        "install_seconds": round(
+                            time.time() - harness_started, 1),
+                        "within_budget": True,
+                        "checks": {},
+                        "failures": ["install failed: %s" % exc],
+                    }
                 harness_results.append(row)
                 print("  %-18s %6.1f s %s"
                       % (harness["name"], row["install_seconds"],

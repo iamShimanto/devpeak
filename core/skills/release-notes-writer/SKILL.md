@@ -67,7 +67,7 @@ This skill writes the notes the users read.
 - **Pass criteria:** user language throughout; breaking change
   linked, not buried; every listed item is in the release.
 - **Cost:** low — one change list, one set of notes.
-- **Context:** ~756 tokens to load the full skill; ~35 tokens descriptions-first.
+- **Context:** ~747 tokens to load the full skill; ~26 tokens descriptions-first.
 
 ## Done means
 

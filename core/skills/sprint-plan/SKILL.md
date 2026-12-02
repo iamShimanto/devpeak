@@ -59,7 +59,7 @@ The neighbours draw the boundary of this skill. task-breakdown splits a mileston
 - **Expected output:** tasks in the sprint within 8 points, waiting tasks named in order, a testable done line, and dependencies ordered.
 - **Pass criteria:** the sprint fits the capacity, waiting tasks are named, the done line is a testable state, and no task depends on a later task in the sprint.
 - **Cost:** low — one sprint filled from a groomed backlog, no code.
-- **Context:** ~1161 tokens to load the full skill; ~51 tokens descriptions-first.
+- **Context:** ~1146 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

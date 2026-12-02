@@ -83,7 +83,7 @@ the tech.
   real; the stranger reaches the confirmation screen unaided in
   under five minutes.
 - **Cost:** medium — four screens, one stranger test.
-- **Context:** ~1097 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1092 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

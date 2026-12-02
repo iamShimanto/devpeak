@@ -66,7 +66,7 @@ The server is the source of truth for validation. Client validation is a courtes
 - **Expected output:** one form component, one test file covering each client rule failing, a server rejection that keeps all three fields filled, and a successful submit showing a confirmation; plus a note of the error shape the server returns.
 - **Pass criteria:** every client rule fails with an error next to its field; a server rejection keeps the input and shows the server's message at the right field; the submit button is disabled while submitting; the full form works by keyboard with focus on the first error after a failed submit; lint and type checks pass.
 - **Cost:** medium — one form with both validation layers and its error cases.
-- **Context:** ~1980 tokens to load the full skill; ~40 tokens descriptions-first.
+- **Context:** ~1972 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 

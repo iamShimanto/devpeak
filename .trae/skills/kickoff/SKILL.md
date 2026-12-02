@@ -61,7 +61,7 @@ The neighbours draw the boundary of this skill. start is the studio's guided onb
 - **Expected output:** roles with one name each, an agreed cadence, a decision rule, a comms plan, and the pre-build decisions owned and dated.
 - **Pass criteria:** every role has one name, the cadence and comms are written, every pre-build decision has an owner and a date, and the brief was walked through together.
 - **Cost:** low — one meeting and a written record, no code.
-- **Context:** ~1247 tokens to load the full skill; ~40 tokens descriptions-first.
+- **Context:** ~1237 tokens to load the full skill; ~30 tokens descriptions-first.
 
 ## Done means
 

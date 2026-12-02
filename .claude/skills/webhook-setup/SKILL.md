@@ -70,7 +70,7 @@ The distinction matters: webhook-setup sends webhooks out. It owns the event, th
 - **Expected output:** a loan-approved event with a versioned payload, a signed delivery to the subscriber's endpoint, a queued delivery with a written retry policy, a stable delivery id, failing-endpoint handling, and tests covering delivery, signature, retry, give-up, and duplicate ids.
 - **Pass criteria:** every test passes, lint and type checks pass, the delivered payload carries the right loan id and amount with a verifiable signature, a transient failure retries and then delivers, and a retried delivery carries the same delivery id.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1884 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~1875 tokens to load the full skill; ~32 tokens descriptions-first.
 
 ## Done means
 

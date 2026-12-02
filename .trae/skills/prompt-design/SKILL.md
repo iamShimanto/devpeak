@@ -56,7 +56,7 @@ The examples are the prompt. A model shown three good summaries writes a fourth 
 - **Expected output:** A prompt with role, job, rules, two examples, and the output shape; the evals green, with the two edge cases passing.
 - **Pass criteria:** All ten eval cases pass, and the versioned prompt is recorded.
 - **Cost:** medium — prompt, examples, eval run, and versioning.
-- **Context:** ~930 tokens to load the full skill; ~41 tokens descriptions-first.
+- **Context:** ~919 tokens to load the full skill; ~30 tokens descriptions-first.
 
 ## Done means
 

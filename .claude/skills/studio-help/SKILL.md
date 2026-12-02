@@ -719,7 +719,7 @@ Commands are how a user drives the studio on purpose: each one chains named agen
 - **Expected output:** the 250 skills, 105 agents, and 35 rules grouped by job exactly as listed, plus one next step: run start.
 - **Pass criteria:** every name matches core/, the next step names one skill, and nothing is invented.
 - **Cost:** low — a single read of the roster and one recommendation.
-- **Context:** ~14477 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~14774 tokens to load the full skill; ~35 tokens descriptions-first.
 
 ## Done means
 

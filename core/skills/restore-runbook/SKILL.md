@@ -55,7 +55,7 @@ The runbook also records the clock. How long the restore took, what was lost bet
 - **Expected output:** the copy restored to a scratch database, counts checked, the application reading it, a cutover with writes stopped, and a verified service after.
 - **Pass criteria:** the copy was proven before the cutover, the cutover ran once with writes stopped, and the record names the copy, the time, and the loss window.
 - **Cost:** medium — safe restore, proof, cutover, verification, record.
-- **Context:** ~1180 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~1172 tokens to load the full skill; ~39 tokens descriptions-first.
 
 ## Done means
 

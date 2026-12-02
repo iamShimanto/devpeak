@@ -70,7 +70,7 @@ The distinction from error-states matters: error-states designs what the page sh
 - **Expected output:** a skeleton table matching the final columns and row count, fast filters and counts shown at once, the table skeleton replaced in place when data lands, a slow-load message past its threshold, and a handover to the error state if the table load fails.
 - **Pass criteria:** every test passes, lint and type checks pass, the skeleton and the loaded table line up with no measured layout shift, filters stay usable while the table loads, and a failed table load shows the error state.
 - **Cost:** low — one page's loading states, skeletons, and tests, one review handoff.
-- **Context:** ~1934 tokens to load the full skill; ~64 tokens descriptions-first.
+- **Context:** ~1922 tokens to load the full skill; ~52 tokens descriptions-first.
 
 ## Done means
 

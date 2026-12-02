@@ -74,7 +74,7 @@ actually uses.
 - **Pass criteria:** every term has one meaning; the code agrees
   with the words; the glossary is linked.
 - **Cost:** low — one term list, one glossary.
-- **Context:** ~807 tokens to load the full skill; ~41 tokens descriptions-first.
+- **Context:** ~800 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 

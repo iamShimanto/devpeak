@@ -71,7 +71,7 @@ One worker process owns one queue in one run — one kind of work, one concurren
 - **Expected output:** a worker process with its entry point, queue, and handler, written supervision and concurrency of 5, dead-letter handling with job id and last error, visible queue depth, and tests covering a completed reminder, a crash that returns the job, a given-up reminder in the dead-letter queue, and a graceful shutdown.
 - **Pass criteria:** every test passes, lint and type checks pass, a crashed job returns to the queue, a given-up job lands in the dead-letter queue with its id and last error, and a graceful shutdown loses no job in hand.
 - **Cost:** one focused run, local only, no external calls.
-- **Context:** ~1969 tokens to load the full skill; ~48 tokens descriptions-first.
+- **Context:** ~1963 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

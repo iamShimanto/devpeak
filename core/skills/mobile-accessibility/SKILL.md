@@ -55,7 +55,7 @@ The check is done with the tools the users use: VoiceOver and TalkBack on, the f
 - **Expected output:** Every element labelled with a role, contrast meeting the numbers, no clipping at the largest text size, and the screen reader reaching every action in order.
 - **Pass criteria:** The screen reader completes the apply flow, nothing clips at the largest size, and contrast meets the numbers.
 - **Cost:** medium — labels, contrast check, enlargement check, and a screen-reader pass.
-- **Context:** ~975 tokens to load the full skill; ~44 tokens descriptions-first.
+- **Context:** ~964 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 

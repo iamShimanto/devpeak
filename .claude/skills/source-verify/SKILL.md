@@ -81,7 +81,7 @@ the silence as a gap instead of upgrading the claim to verified.
   docs, the number (milliseconds) matches character for character,
   verdict recorded.
 - **Cost:** low — one claim, one source, one verdict.
-- **Context:** ~1008 tokens to load the full skill; ~60 tokens descriptions-first.
+- **Context:** ~992 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

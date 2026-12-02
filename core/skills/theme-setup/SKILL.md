@@ -71,7 +71,7 @@ One theme, one run, then the pages follow. A theme revisited every week is not a
 - **Expected output:** colour, type, and spacing tokens, a light theme as the base wired at the root, contrast results, and the loans dashboard themed with no hard-coded colour.
 - **Pass criteria:** every colour on the dashboard comes from a token, every pair meets the contrast bar, the light theme is the default, and lint and type checks pass.
 - **Cost:** medium — a token set, root wiring, contrast checks, and one page as proof.
-- **Context:** ~1823 tokens to load the full skill; ~63 tokens descriptions-first.
+- **Context:** ~1805 tokens to load the full skill; ~46 tokens descriptions-first.
 
 ## Done means
 

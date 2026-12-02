@@ -90,7 +90,7 @@ the line between them stays visible.
   allowed/forbidden/required per licence, policy verdict per
   candidate, no forbidden candidate kept in the running.
 - **Cost:** low — two licence files read, one comparison.
-- **Context:** ~1212 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1201 tokens to load the full skill; ~44 tokens descriptions-first.
 
 ## Done means
 

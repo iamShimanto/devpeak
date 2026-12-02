@@ -56,7 +56,7 @@ The timeout is the part people skip, and it is the part users meet most. A model
 - **Expected output:** An endpoint with a contract, input and output validation, a timeout, a retry rule that never duplicates, and telemetry for every call.
 - **Pass criteria:** The good call works, the bad input is refused, the timeout fails cleanly without a duplicate, and the guardrail trip returns its named error.
 - **Cost:** medium — contract, validation, timeout, retry rule, telemetry, and tests.
-- **Context:** ~1017 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~1010 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

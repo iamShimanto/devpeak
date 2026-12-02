@@ -62,7 +62,7 @@ The neighbours draw the boundary of this skill. error-handling defines one API's
 - **Expected output:** a review with 2 blocking findings (the two swallowed failures), 1 major (the negative amount answered 500 instead of 400 with code LOAN_AMOUNT_INVALID), 1 minor (the duplicate error message "Error 42" with no actionable code), a NEEDS CHANGES verdict, and a concrete fix per finding.
 - **Pass criteria:** every failure path was listed, swallowed failures were checked, every status and code was checked against the agreed shape, leaks were checked, every finding names its failure path, and the verdict matches the findings.
 - **Cost:** medium — one failure table plus a path-by-path check.
-- **Context:** ~1630 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~1625 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

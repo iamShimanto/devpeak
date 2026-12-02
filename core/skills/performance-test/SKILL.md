@@ -63,7 +63,7 @@ The neighbours draw the boundary of this skill. load-test drives sustained concu
 - **Expected output:** 20 warm runs with p50 84 ms and p95 163 ms, exactly 2 queries, peak memory 96 MB — and a deliberate N+1 version of the endpoint breaking the query-count assertion.
 - **Pass criteria:** p95, query count, and memory are all asserted and all under budget, the deliberate N+1 fails the test, and the numbers are recorded with the machine class.
 - **Cost:** medium — one endpoint, realistic seed, 20 warm runs, local only, no external calls.
-- **Context:** ~1690 tokens to load the full skill; ~52 tokens descriptions-first.
+- **Context:** ~1681 tokens to load the full skill; ~43 tokens descriptions-first.
 
 ## Done means
 

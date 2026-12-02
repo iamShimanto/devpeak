@@ -55,7 +55,7 @@ The monitor also separates the cost of the service from the cost of the research
 - **Expected output:** a cost table per service, the overrun named with its driver (a retry loop in the new feature), and a fix with an owner and a date.
 - **Pass criteria:** every cost carries a unit and a period, the driver is the change that moved the number, and the fix has an owner and a date.
 - **Cost:** medium — table, comparison, driver, fix, filing.
-- **Context:** ~1100 tokens to load the full skill; ~43 tokens descriptions-first.
+- **Context:** ~1095 tokens to load the full skill; ~37 tokens descriptions-first.
 
 ## Done means
 

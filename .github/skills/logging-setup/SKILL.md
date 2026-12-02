@@ -58,7 +58,7 @@ The setup also draws the line around what logs may never hold. Secrets, tokens, 
 - **Expected output:** a structured logger with the standard shape, request ids from the edge, a redaction proof with a fake credential, and lines visible at the destination.
 - **Pass criteria:** every line carries time, level, service, request id, and message; the redaction proof shows the marker and never the value; a line written by the service appears at the destination.
 - **Cost:** medium — logger, redaction proof, destination check.
-- **Context:** ~1254 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~1245 tokens to load the full skill; ~36 tokens descriptions-first.
 
 ## Done means
 

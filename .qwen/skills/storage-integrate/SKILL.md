@@ -76,7 +76,7 @@ a public link.
 - **Pass criteria:** validation by content; private bucket;
   signed short-lived URLs; lifecycle written.
 - **Cost:** medium — one provider, one upload flow, three refusals proved.
-- **Context:** ~877 tokens to load the full skill; ~45 tokens descriptions-first.
+- **Context:** ~870 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

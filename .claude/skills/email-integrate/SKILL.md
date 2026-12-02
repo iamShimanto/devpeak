@@ -77,7 +77,7 @@ never treats "sent" as "delivered".
 - **Pass criteria:** SPF/DKIM/DMARC in place; templates proved;
   bounces handled; no personal data in logs.
 - **Cost:** medium — one provider, three templates, one domain.
-- **Context:** ~899 tokens to load the full skill; ~47 tokens descriptions-first.
+- **Context:** ~890 tokens to load the full skill; ~38 tokens descriptions-first.
 
 ## Done means
 

@@ -86,7 +86,7 @@ from memory, and the skill refuses that shape: no report, no plan.
   steps in dependency order, each step with a proof, rollback
   written with its limits, owner and window named.
 - **Cost:** medium — one report read, one plan written.
-- **Context:** ~1101 tokens to load the full skill; ~48 tokens descriptions-first.
+- **Context:** ~1095 tokens to load the full skill; ~42 tokens descriptions-first.
 
 ## Done means
 

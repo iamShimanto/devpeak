@@ -56,7 +56,7 @@ A performance review checks one change against the budget before it ships: how f
 - **Expected output:** a finding with before-and-after timings, a concrete fix (one query with a join, or a batched fetch), verdict over budget with a plan.
 - **Pass criteria:** numbers on realistic data, top hot spot named, every finding fixed concretely.
 - **Cost:** medium — one change, one profile, local only.
-- **Context:** ~991 tokens to load the full skill; ~39 tokens descriptions-first.
+- **Context:** ~985 tokens to load the full skill; ~33 tokens descriptions-first.
 
 ## Done means
 

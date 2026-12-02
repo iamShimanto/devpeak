@@ -72,7 +72,7 @@ An image that shifts the layout is a bug even when it loads fast. The user reads
 - **Expected output:** all images through the built-in image component, responsive sizes per viewport, lazy loading below the fold, a priority hero where one exists, no layout shift, and before-and-after measurements.
 - **Pass criteria:** served sizes match displayed sizes at phone and desktop widths, nothing moves on a slow load, alternative text is intact, and the measured load improves.
 - **Cost:** low — one page's images, no new behaviour, one measurement pass.
-- **Context:** ~1913 tokens to load the full skill; ~55 tokens descriptions-first.
+- **Context:** ~1904 tokens to load the full skill; ~47 tokens descriptions-first.
 
 ## Done means
 

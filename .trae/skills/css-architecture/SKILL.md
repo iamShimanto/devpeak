@@ -72,7 +72,7 @@ Organisation decided late is organisation imposed on a mess. Decide it before th
 - **Expected output:** a written framework choice, layer order, and naming convention, one global stylesheet, component styles moved to their components, inline styles removed, and lint enforcement.
 - **Pass criteria:** the app renders unchanged, no duplicate rule remains, no inline layout or colour style remains, and a new style following the convention passes lint.
 - **Cost:** medium — one project's styles reorganised, plus a written decision and enforcement.
-- **Context:** ~1928 tokens to load the full skill; ~59 tokens descriptions-first.
+- **Context:** ~1915 tokens to load the full skill; ~46 tokens descriptions-first.
 
 ## Done means
 

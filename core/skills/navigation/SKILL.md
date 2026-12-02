@@ -70,7 +70,7 @@ The distinction from mobile-nav matters: mobile-nav draws the native app's navig
 - **Expected output:** a sidebar with the four sections, an active state marking the current section and its parent, breadcrumbs on loan detail pages, tabs with state in the address, a consistent top bar, a collapsed menu on small screens, and full keyboard reachability.
 - **Pass criteria:** every test passes, lint and type checks pass, a borrower sees no Admin link, Loans is active on a loan detail page, the overdue tab survives a shared address, and the whole navigation works by keyboard alone on a narrow viewport.
 - **Cost:** medium — one app's navigation, states, and tests, one review handoff.
-- **Context:** ~1994 tokens to load the full skill; ~49 tokens descriptions-first.
+- **Context:** ~1987 tokens to load the full skill; ~41 tokens descriptions-first.
 
 ## Done means
 

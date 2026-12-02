@@ -73,7 +73,7 @@ it — that belongs to experiment-design and the growth-engineer.
 - **Pass criteria:** table with counts; biggest drop by people
   lost; segment split done; the fix has a number to beat.
 - **Cost:** medium — one funnel, one split, one recommendation.
-- **Context:** ~835 tokens to load the full skill; ~42 tokens descriptions-first.
+- **Context:** ~827 tokens to load the full skill; ~34 tokens descriptions-first.
 
 ## Done means
 
