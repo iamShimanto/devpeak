@@ -26,6 +26,7 @@ Total: 9 + 6 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 25 checks.
 import concurrent.futures
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -205,7 +206,6 @@ class TestShieldFixtures(unittest.TestCase):
         # hang here too, not only in a terminal; the scan runs with
         # a short timeout so a regression fails in seconds instead
         # of hanging the suite.
-        import subprocess
         with tempfile.TemporaryDirectory(prefix="devpeak-shield-") as tmp:
             read_end, write_end = os.pipe()
             try:

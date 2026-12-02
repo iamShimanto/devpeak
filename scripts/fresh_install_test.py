@@ -1517,6 +1517,15 @@ def cmd_check():
     return 0
 
 
+def _fail_row(harness, started, failures):
+    """A harness row for an install that could not run at all."""
+    return {"harness": harness["name"],
+            "install_seconds": round(time.time() - started, 1),
+            "within_budget": True,
+            "checks": {},
+            "failures": failures}
+
+
 def main(argv):
     if "--check" in argv:
         return cmd_check()
@@ -1579,23 +1588,11 @@ def main(argv):
                     # crash the whole run with a traceback and no
                     # results file. Record a clean FAIL row for that
                     # harness instead and keep installing the rest.
-                    row = {
-                        "harness": harness["name"],
-                        "install_seconds": round(
-                            time.time() - harness_started, 1),
-                        "within_budget": True,
-                        "checks": {},
-                        "failures": ["view dir missing: %s" % exc],
-                    }
+                    row = _fail_row(harness, harness_started,
+                                    ["view dir missing: %s" % exc])
                 except OSError as exc:
-                    row = {
-                        "harness": harness["name"],
-                        "install_seconds": round(
-                            time.time() - harness_started, 1),
-                        "within_budget": True,
-                        "checks": {},
-                        "failures": ["install failed: %s" % exc],
-                    }
+                    row = _fail_row(harness, harness_started,
+                                    ["install failed: %s" % exc])
                 harness_results.append(row)
                 print("  %-18s %6.1f s %s"
                       % (harness["name"], row["install_seconds"],
