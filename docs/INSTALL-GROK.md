@@ -90,12 +90,13 @@ Copy the whole `.grok/` directory into your project (step 4).
    Cursor editor; its agent config is `bot/agent.ts` with
    `defineAgent`, a different surface entirely).
 
-   On the studio's build machine Grok CLI **is NOT
-   installed** (`which grok` empty, `~/.local/bin` has no
-   grok, `npm ls -g` empty, no `~/.grok/` — checked
-   2026-12-02) and no sign-in exists, so the golden run is
-   BLOCKED (see "Golden run" below). Installing needs Sir's
-   explicit go naming the exact file — no such go exists.
+   On the studio's build machine Grok CLI **is installed**
+   (`npm install -g @xai-official/grok@1.0.98`, 2026-12-02
+   18:29 on Sir's go, verified `/usr/bin/grok` → `grok
+   1.0.98 (11c359439e88)`) but no sign-in exists, so the
+   golden run is BLOCKED ON SIGN-IN (see "Golden run"
+   below). A VM restart wipes `/usr/bin/grok` (Qwen
+   precedent) — reinstall the same package if it is gone.
 
 2. Get a model. Grok's official models page
    (docs.grok.com/developers/models, updated 2026-11-26)
@@ -292,15 +293,20 @@ published, none invented). Change a tier mapping in
 
 ## Golden run
 
-**BLOCKED 2026-12-02 — CLI not installed, no sign-in.** The
-Grok CLI is not installed on the studio's build machine
-(`which grok` empty, `~/.local/bin` has no grok, `npm ls -g`
-empty, no `~/.grok/`) and sign-in via browser OAuth (`grok
-login`) or `XAI_API_KEY` does not exist. Installing needs
-Sir's explicit go naming the exact file
-(`@xai-official/grok` 1.0.98 via npm, the shell installer, or
-the Windows PowerShell installer) — no such go exists, and
-none was taken. A third-party-model path is a CANDIDATE, not
+**BLOCKED ON SIGN-IN 2026-12-02 — CLI installed, no sign-in.** The
+Grok CLI is installed on the studio's build machine
+(`npm install -g @xai-official/grok@1.0.98`, 2026-12-02 18:29
+on Sir's go, verified `/usr/bin/grok` → `grok 1.0.98
+(11c359439e88)`) but sign-in via browser OAuth (`grok
+login`) or `XAI_API_KEY` does not exist. A headless probe the
+same day (18:31) was refused by the CLI itself — `Error: Not
+signed in. To authenticate without a browser, run: grok login
+--device-code` (exit 1, stdout empty). No sign-in was
+attempted: `grok login --device-code` was NOT run (that
+starts a sign-in on Sir's behalf). What unblocks it is
+exactly one of: `grok login --device-code` (Sir completes it
+in his own browser), `grok login` (browser OAuth), or
+`XAI_API_KEY`. A third-party-model path is a CANDIDATE, not
 a claim: Grok natively supports custom / BYOK models
 (`[model.<name>]` in `~/.grok/config.toml` with `base_url` +
 `env_key`), but that was not proved on this machine — and
@@ -309,13 +315,12 @@ mechanics, NOT the Grok model. The golden run (the standard
 loop `/start` → `/brief` → `/spec` → `/crud` → `/tdd` →
 `/review` → `/release` on the loans feature, skills invoked
 as `/<name>`, commands from `.grok/commands/<name>.md`,
-headless via `grok -p "..." --output-format streaming-json`
-if the CLI is installed) needs the install + sign-in first.
-The CLI's headless path itself is documented and real —
+headless via `grok -p "..." --output-format streaming-json`)
+needs the sign-in first (the install is done). The CLI's headless path itself is documented and real —
 `grok -p "prompt"` with `--output-format plain/json/
 streaming-json`, `-m/--model`, `-s/--session-id`,
 `--always-approve`, `--cwd`, `--prompt-file`, `--max-turns`,
-`-c` to resume — so once the install + auth exist, the run
+`-c` to resume — so once the auth exists, the run
 is a normal headless run, not a GUI drive.
 
 What was provable without a run IS proved: the view generates

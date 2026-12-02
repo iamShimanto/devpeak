@@ -1543,14 +1543,15 @@ the hook, and a snake_case Write secret exits 2 (the fallback
 for a Claude-shaped event) — plus the assertions that the
 view carries no `GROK.md` and no settings file.
 
-The golden run is BLOCKED 2026-12-02: the Grok CLI is not
-installed on the build machine (`which grok` empty,
-`~/.local/bin` has no grok, `npm ls -g` empty, no
-`~/.grok/`) and sign-in via browser OAuth (`grok login`) or
-`XAI_API_KEY` does not exist; installing needs Sir's explicit
-go naming the exact file, and no third-party-model path has
-been proved on this machine (Grok natively supports custom /
-BYOK models in `~/.grok/config.toml` — unverified here), so
+The golden run is BLOCKED ON SIGN-IN 2026-12-02: the Grok CLI is installed
+on the build machine (npm `@xai-official/grok` 1.0.98,
+2026-12-02 18:29 on Sir's go, verified `/usr/bin/grok`) but
+sign-in via browser OAuth (`grok login --device-code`) or
+`XAI_API_KEY` does not exist — a headless probe the same day
+was refused by the CLI itself (`Error: Not signed in`, exit
+1) — and no third-party-model path has been proved on this
+machine (Grok natively supports custom / BYOK models in
+`~/.grok/config.toml` — unverified here), so
 a run through LLMSwitch would prove harness mechanics, NOT
 the Grok model. The headless path itself is documented and
 real — `grok -p "prompt"` with `--output-format

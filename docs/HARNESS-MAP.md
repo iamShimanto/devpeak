@@ -556,12 +556,14 @@ copy would fail the frontmatter parse and be silently
 undiscovered. The copies carry the generated marker as a YAML
 comment inside the frontmatter (the file still starts with
 `---`), exactly like the Gemini, Qoder, Kimi, Qwen, Trae,
-Kiro and CodeBuddy copies. **Golden run BLOCKED, honestly
-recorded** — the Grok CLI is not installed on the build
-machine and needs Sir's go naming the exact file to install,
-plus a browser-OAuth sign-in or `XAI_API_KEY`, and no
-third-party-model path has been proved on this machine
-(Grok natively supports custom / BYOK models in
+Kiro and CodeBuddy copies. **Golden run BLOCKED ON SIGN-IN,
+honestly recorded** — the Grok CLI is installed on the build
+machine (npm `@xai-official/grok` 1.0.98, 2026-12-02 on Sir's
+go, verified `/usr/bin/grok`), but a headless probe the same
+day was refused — not signed in — so a browser-OAuth sign-in
+(`grok login --device-code`) or `XAI_API_KEY` is still
+required, and no third-party-model path has been proved on
+this machine (Grok natively supports custom / BYOK models in
 `~/.grok/config.toml` — unverified here), so no loop has
 run; what is proved is the view (sync drift zero, 4,108/4,108
 simulated cells), every skill, subagent, rule and command file

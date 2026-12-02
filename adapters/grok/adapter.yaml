@@ -234,15 +234,16 @@ main_file: AGENTS.md
 models_file: adapters/grok/models.yaml
 install_doc: docs/INSTALL-GROK.md
 # Notes / open items (recorded, not solved here):
-# - Grok CLI is NOT installed on the build machine (checked
-#   2026-12-02: no `grok` on PATH, no ~/.grok/, no
-#   @xai-official/grok in the global npm list) and installing
-#   it needs Sir's go naming the exact file — the shell
-#   installer (x.ai/cli/install.sh), npm @xai-official/grok
-#   1.0.98 (Node 20+), or the Windows PowerShell installer.
-#   Sign-in is browser OAuth (`grok login`) or XAI_API_KEY.
-#   Golden run BLOCKED on Sir's install + sign-in; see
-#   docs/INSTALL-GROK.md "Golden run".
+# - Grok CLI IS installed on the build machine (npm
+#   @xai-official/grok 1.0.98, installed 2026-12-02 18:29 on
+#   Sir's go, verified /usr/bin/grok -> grok 1.0.98
+#   (11c359439e88)) — but a headless probe the same day was
+#   refused by the CLI itself: not signed in (exit 1).
+#   Sign-in is browser OAuth (`grok login --device-code` on
+#   this headless VM, or `grok login` with a browser) or
+#   XAI_API_KEY. Golden run BLOCKED ON SIGN-IN; see
+#   docs/INSTALL-GROK.md "Golden run". (A VM restart wipes
+#   /usr/bin/grok — reinstall the same package if it is gone.)
 # - A third-party-model path is NOT the same here as for other
 #   harnesses: Grok's own config supports custom / BYOK models
 #   natively ([model.<name>] in ~/.grok/config.toml with
