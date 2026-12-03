@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-03T10:27:10Z",
-  "commit": "b2d9ba04b83b4ca81873940332f6928d9a9b6ccd",
+  "generated_at": "2026-12-03T10:32:43Z",
+  "commit": "d621167c044b5b3285ed0f89fccd5578b1b7de0f",
   "dirty": false,
-  "clone_seconds": 11.0,
+  "clone_seconds": 9.3,
   "gate": [
     {
       "step": "validate_core",
-      "seconds": 1.0,
+      "seconds": 1.2,
       "exit": 0
     },
     {
@@ -21,12 +21,12 @@
     },
     {
       "step": "studio_tests",
-      "seconds": 44.7,
+      "seconds": 53.6,
       "exit": 0
     },
     {
       "step": "run_evals",
-      "seconds": 47.3,
+      "seconds": 59.1,
       "exit": 0
     },
     {
@@ -45,7 +45,7 @@
       "exit": 0
     }
   ],
-  "gate_seconds": 96.7,
+  "gate_seconds": 117.6,
   "harnesses": [
     {
       "harness": "Claude Code",
@@ -93,7 +93,7 @@
     },
     {
       "harness": "Cursor / OpenCode",
-      "install_seconds": 0.4,
+      "install_seconds": 0.3,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -106,7 +106,7 @@
     },
     {
       "harness": "Gemini CLI",
-      "install_seconds": 0.6,
+      "install_seconds": 0.5,
       "within_budget": true,
       "checks": {
         ".agents/skills": 316,
@@ -123,7 +123,7 @@
     },
     {
       "harness": "Qoder CLI",
-      "install_seconds": 0.5,
+      "install_seconds": 0.4,
       "within_budget": true,
       "checks": {
         ".qoder/skills": 316,
@@ -158,7 +158,7 @@
     },
     {
       "harness": "Zed",
-      "install_seconds": 0.9,
+      "install_seconds": 1.1,
       "within_budget": true,
       "checks": {
         ".zed/skills": 316,
@@ -176,7 +176,7 @@
     },
     {
       "harness": "VS Code / Copilot",
-      "install_seconds": 1.0,
+      "install_seconds": 0.9,
       "within_budget": true,
       "checks": {
         ".github/skills": 316,
@@ -196,7 +196,7 @@
     },
     {
       "harness": "Qwen Code CLI",
-      "install_seconds": 0.6,
+      "install_seconds": 0.5,
       "within_budget": true,
       "checks": {
         ".qwen/skills": 316,
@@ -215,7 +215,7 @@
     },
     {
       "harness": "Trae",
-      "install_seconds": 0.7,
+      "install_seconds": 0.8,
       "within_budget": true,
       "checks": {
         ".trae/skills": 316,
@@ -235,7 +235,7 @@
     },
     {
       "harness": "Kiro",
-      "install_seconds": 1.3,
+      "install_seconds": 1.4,
       "within_budget": true,
       "checks": {
         ".kiro/skills": 316,
@@ -259,7 +259,7 @@
     },
     {
       "harness": "CodeBuddy",
-      "install_seconds": 1.6,
+      "install_seconds": 1.7,
       "within_budget": true,
       "checks": {
         ".codebuddy/skills": 316,
@@ -286,7 +286,7 @@
     },
     {
       "harness": "Grok",
-      "install_seconds": 1.8,
+      "install_seconds": 1.7,
       "within_budget": true,
       "checks": {
         ".grok/skills": 316,
@@ -386,7 +386,7 @@
     },
     {
       "harness": "Hermes",
-      "install_seconds": 2.0,
+      "install_seconds": 1.8,
       "within_budget": true,
       "checks": {
         ".hermes/skills": 316,
@@ -411,7 +411,7 @@
     },
     {
       "harness": "Kilo Code",
-      "install_seconds": 0.7,
+      "install_seconds": 0.8,
       "within_budget": true,
       "checks": {
         ".kilo/skills": 316,
@@ -435,7 +435,7 @@
       "failures": []
     }
   ],
-  "install_seconds_max": 2.0,
+  "install_seconds_max": 1.9,
   "install_budget_s": 300,
   "pass": true
 }

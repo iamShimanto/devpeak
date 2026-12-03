@@ -2,9 +2,9 @@
 
 # Fresh-install test
 
-Generated: 2026-12-03T10:27:10Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
+Generated: 2026-12-03T10:32:43Z (timings vary run to run; the counts and pass/fail verdicts are what the check compares).
 
-What this is: a clone of DevPeak at commit `b2d9ba04b83b4ca81873940332f6928d9a9b6ccd` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
+What this is: a clone of DevPeak at commit `d621167c044b5b3285ed0f89fccd5578b1b7de0f` into a fresh temp dir — exactly what a stranger gets — then the full gate inside the clone, then one install per harness into a fresh empty project, following the README. Run it: `python3 scripts/fresh_install_test.py`.
 
 What this is NOT: a live harness run. This test itself runs no harness — the harness rows test the generated VIEWS (the files a harness reads), not a run through a harness. Live runs are proved separately: the Gemini CLI golden run PASSED 2026-12-01 on the real model (API key), and the Kimi Code CLI golden run PASSED 2026-12-01 via LLMSwitch + Step-5-Preview (harness mechanics, not the Kimi model). Qoder CLI 1.1.103 is installed but not logged in; Codex CLI is logged in (ChatGPT, 2026-12-01) and its golden run ran 2026-12-02 (loop complete, release BLOCKED on a real validation bug, fix loop PASS 16/16); Claude Code and Antigravity CLIs are absent. For Gemini CLI the install test proves the generated view + the hook's BeforeTool JSON protocol, not a live Gemini run. For Qoder and Kimi Code the install tests prove the generated view + the hook's PreToolUse exit-code protocol (Kimi's with Kimi-shaped events, since its Write/Edit take `path`), not a live run. For VS Code / Copilot the install test proves the generated view + the hook's PreToolUse permissionDecision protocol, via the translator fed Copilot-shaped events, not a live VS Code run. For Zed the install test proves the generated view + the settings file (default model, no hook entry) + the pre-commit hook proof (installed hook blocks a staged secret, passes a clean file), not a live Zed run — Zed 1.30.2 runs headless under Xvfb but no model is configured, so the golden run is blocked on a Zed plan or an Anthropic key. For Qwen Code the install test proves the generated view + the hook's PreToolUse exit-code protocol, fed Qwen-shaped events (its tools are named write_file/edit/replace), not a live Qwen-model run — Qwen Code CLI 0.29.1 is installed; its free OAuth tier was discontinued 2026-04-15, so the LLMSwitch path is the only headless one, and the golden run via LLMSwitch ran 2026-12-02 (loop complete, release NOT green — review NEEDS CHANGES, fix loop owed). For Trae the install test proves the generated view + the pre-commit hook proof (installed hook blocks a staged secret, passes a clean file) + that the view carries no settings file or commands directory, not a live Trae run — Trae is not installed and has no individual-plan headless path, so the golden run is blocked on Sir's go to install the IDE plus a Trae account sign-in. The first win (a shipped feature in 10 minutes) is proved separately by the Phase 12 stranger test, which shipped a feature using only the public docs.
 
@@ -12,15 +12,15 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 
 | Step | Seconds | Exit |
 | --- | --- | --- |
-| validate_core | 1.0 | 0 |
+| validate_core | 1.2 | 0 |
 | sync_harnesses | 1.0 | 0 |
 | sync_drift | 0.3 | 0 |
-| studio_tests | 44.7 | 0 |
-| run_evals | 47.3 | 0 |
+| studio_tests | 53.6 | 0 |
+| run_evals | 59.1 | 0 |
 | eval_report_check | 0.1 | 0 |
 | peak_shield | 2.2 | 0 |
 | coverage_check | 0.1 | 0 |
-| **Total** | **96.7** | — |
+| **Total** | **117.6** | — |
 
 ## Harness installs — budget 5 minutes each
 
@@ -29,22 +29,22 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 | Claude Code | 0.3 | yes | PASS |
 | Codex | 0.7 | yes | PASS |
 | Google Antigravity | 0.3 | yes | PASS |
-| Cursor / OpenCode | 0.4 | yes | PASS |
-| Gemini CLI | 0.6 | yes | PASS |
-| Qoder CLI | 0.5 | yes | PASS |
+| Cursor / OpenCode | 0.3 | yes | PASS |
+| Gemini CLI | 0.5 | yes | PASS |
+| Qoder CLI | 0.4 | yes | PASS |
 | Kimi Code CLI | 0.5 | yes | PASS |
-| Zed | 0.9 | yes | PASS |
-| VS Code / Copilot | 1.0 | yes | PASS |
-| Qwen Code CLI | 0.6 | yes | PASS |
-| Trae | 0.7 | yes | PASS |
-| Kiro | 1.3 | yes | PASS |
-| CodeBuddy | 1.6 | yes | PASS |
-| Grok | 1.8 | yes | PASS |
+| Zed | 1.1 | yes | PASS |
+| VS Code / Copilot | 0.9 | yes | PASS |
+| Qwen Code CLI | 0.5 | yes | PASS |
+| Trae | 0.8 | yes | PASS |
+| Kiro | 1.4 | yes | PASS |
+| CodeBuddy | 1.7 | yes | PASS |
+| Grok | 1.7 | yes | PASS |
 | OpenClaw | 0.7 | yes | PASS |
 | Pi | 1.9 | yes | PASS |
 | Adal | 1.9 | yes | PASS |
-| Hermes | 2.0 | yes | PASS |
-| Kilo Code | 0.7 | yes | PASS |
+| Hermes | 1.8 | yes | PASS |
+| Kilo Code | 0.8 | yes | PASS |
 
 ### Claude Code
 
@@ -340,5 +340,5 @@ What this is NOT: a live harness run. This test itself runs no harness — the h
 
 ## Verdict
 
-**PASS** — clone 11.0 s, gate 96.7 s, slowest harness install 2.0 s (budget 300 s).
+**PASS** — clone 9.3 s, gate 117.6 s, slowest harness install 1.9 s (budget 300 s).
 
