@@ -1722,9 +1722,10 @@ def check_harness(clone, project, harness, core):
         # not carry files Kilo never reads — a .kilo/plugin/
         # dir (the TypeScript plugin is a separate later build,
         # NOT this landing), a .kilocodemodes legacy file, a
-        # KILOCODE.md (Kilo reads AGENTS.md natively), or a
-        # translator script (nothing to translate — no Kilo
-        # event carries a tool call). Third and fourth, the
+        # .kilocode/ legacy config dir, a KILOCODE.md (Kilo reads
+        # AGENTS.md natively), or a translator script (nothing to
+        # translate — no Kilo event carries a tool call). Third
+        # and fourth, the
         # pre-commit install: the hook shim is copied to
         # .git/hooks/pre-commit (byte-identical, proved with
         # cmp) together with the core/hooks/studio_check/
@@ -1756,6 +1757,9 @@ def check_harness(clone, project, harness, core):
             failures.append("KILOCODE.md exists but Kilo reads AGENTS.md "
                             "natively — generating one would drift from "
                             "the constitution")
+        if os.path.exists(os.path.join(project, ".kilocode")):
+            failures.append(".kilocode exists but it is the legacy "
+                            "config dir — the view is .kilo/ only")
         if os.path.exists(os.path.join(
                 clone, "scripts", "kilo_hook_translate.py")):
             failures.append("scripts/kilo_hook_translate.py exists but "

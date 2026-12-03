@@ -177,11 +177,12 @@ whole `.kilo/` directory and `AGENTS.md` into your project
    }
    ```
 
-   The `apiKey: "{env:...}"` form vs the `env: [...]` form
-   is tested at landing on the installed 7.8.40 — the
-   working form is recorded in
-   `workspace/devpeak-live-tests-proof/wave4-kilocode/PROOF-LOG.md`
-   §2; use that one, not this sketch. A custom model entry
+   The `apiKey: "{env:...}"` form is the proved one on the installed
+   7.8.40 — `kilo debug config` resolves the provider block
+   (`apiKey` shows `""` when the var is unset, no error/warning) and
+   `kilo models llmswitch` lists
+   `llmswitch/nvidia:stepfun-ai/step-5-preview`; the `env: [...]`
+   variant was not needed and not tested. A custom model entry
    needs a `limit.context` / `limit.output` block or Kilo's
    automatic context compaction turns off and long sessions
    fall over with no obvious cause; the research example
@@ -370,17 +371,16 @@ by hand.
 
 **NOT RUN YET — the loop is a separate later step on Sir's
 go.** The CLI is installed (7.8.40, 2026-12-03, on Sir's
-go). The LLMSwitch provider path (RELAY-OK + file-write
-probe) is proved at landing, after the gate — the probes
-run as the last step of this build, and their result is
-recorded in PROOF-LOG.md §2 in
-`workspace/devpeak-live-tests-proof/wave4-kilocode/`; until
-they run, the provider block shape in step 2 above is the
-research sketch, not a proved config. Once proved, the loop
-can run headless via `kilo run --auto --format
+go). The LLMSwitch provider path is proved at landing
+(RELAY-OK in 27.5s + file-write PROBE-OK, 8 bytes, in 40s —
+see PROOF-LOG.md §2 in
+`workspace/devpeak-live-tests-proof/wave4-kilocode/`), so
+the loop can run headless via `kilo run --auto --format
 json` with Step-5-Preview serving every tier through the
 relay — but that proves harness mechanics, NOT a
 Kilo/Anthropic model, and the loop itself has not run. The
+`limit` values (131072/16384) stay the research example —
+the gateway's model card carries no context fields. The
 golden run (the standard loop `/start` → `/brief` → `/spec`
 → `/crud` → `/tdd` → `/review` → `/release` on the loans
 feature, workflows invoked as `/<name>`, chains followed

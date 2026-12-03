@@ -1073,13 +1073,10 @@ a separate later step on Sir's go. The CLI IS installed
 (`@kilocode/cli@7.8.40`, 2026-12-03, on Sir's go, verified
 `~/.local/bin/kilo --version` → 7.8.40; the shell installer
 was NOT used — it needs its own explicit go) and the
-LLMSwitch provider path (RELAY-OK + file-write probe) is
-proved at landing, after the gate — the probes run as the
-last step of this build, and their result is recorded in
-PROOF-LOG.md §2 in
-`workspace/devpeak-live-tests-proof/wave4-kilocode/`; until
-they run, the provider block is a research sketch, not a
-proved config. Once proved, the loop can run headless via
+LLMSwitch provider path is proved at landing (RELAY-OK in
+27.5s + file-write PROBE-OK, 8 bytes, in 40s — see PROOF-LOG.md
+§2 in `workspace/devpeak-live-tests-proof/wave4-kilocode/`;
+the `apiKey: "{env:...}"` form works on 7.8.40). Once proved, the loop can run headless via
 `kilo run --auto --format json` with Step-5-Preview serving
 every tier through the relay — but that proves harness
 mechanics, NOT a Kilo/Anthropic model. What is proved is
