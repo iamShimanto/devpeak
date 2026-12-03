@@ -615,6 +615,49 @@ HARNESSES = (
         "hook_mode": "hermes-settings",
         "hook_wiring": "hooks-config.yaml.tmpl",
     },
+    {
+        "name": "Kilo Code",
+        "copies": [(".kilo", ".kilo"), ("AGENTS.md", "AGENTS.md")],
+        "counts": [(".kilo/skills", "SKILL.md"),
+                   (".kilo/agents", ".md"),
+                   (".kilo/commands", ".md"),
+                   (".kilo/rules", ".md")],
+        # Kilo Code has the full file surface — skills + agents +
+        # commands + rules + a project config file — and NO shell
+        # hook mechanism at all, so the secret-scan hook runs as a
+        # git pre-commit check, like Trae, Zed, OpenClaw and Codex.
+        # Skills are .kilo/skills/ copies (the shared .agents/
+        # copies start with the HTML generated header and Kilo's
+        # frontmatter parse needs `---` on line 1 — proved
+        # 2026-12-03 with the installed 7.8.40: `kilo debug skill`
+        # in the repo listed 0/316 from the shared copies, while
+        # a .kilo/skills/ copy with the YAML-comment marker
+        # loads). Agents are .kilo/agents/<name>.md with `model:`
+        # (tier-resolved — the binding) and `mode: all`; the name
+        # comes from the filename, so no `name:` line. Commands
+        # are .kilo/commands/<name>.md workflows with fresh
+        # frontmatter (description + agent + model); rules are
+        # .kilo/rules/*.md plain Markdown, ALSO wired as
+        # `instructions` entries in the project .kilo/kilo.jsonc
+        # (hook_wiring — the file the kilo-precommit branch
+        # parses: it must name the default-tier model, list one
+        # instructions entry per rule file, and carry NO
+        # `{env:...}` and NO apiKey — a project kilo.jsonc
+        # containing any `{env:...}` is rejected as a whole).
+        # There is NO .kilo/plugin/ yet (the TypeScript
+        # secret-scan plugin is a separate later build), NO
+        # translator script (nothing to translate — no Kilo
+        # event carries a tool call to a shell hook), NO
+        # .kilocodemodes (legacy — agent-md only), and NO
+        # KILOCODE.md (Kilo reads AGENTS.md natively). The
+        # tier models are CANDIDATE (see
+        # adapters/kilocode/models.yaml): `kilo models
+        # anthropic` on the installed 7.8.40 returns "Provider
+        # not found: anthropic" with no Anthropic key, so the
+        # ids are NOT verified against the CLI's catalog.
+        "hook_mode": "kilo-precommit",
+        "hook_wiring": ".kilo/kilo.jsonc",
+    },
 )
 
 # The full gate, run inside the fresh clone. Each step is timed and
@@ -738,6 +781,7 @@ def check_harness(clone, project, harness, core):
                 ".pi/skills": core["skills"],
                 ".adal/skills": core["skills"],
                 ".hermes/skills": core["skills"],
+                ".kilo/skills": core["skills"],
                 "skills": core["skills"],
                 ".claude/agents": core["agents"],
                 ".agents/agents": core["agents"],
@@ -750,6 +794,7 @@ def check_harness(clone, project, harness, core):
                 ".codebuddy/agents": core["agents"],
                 ".grok/agents": core["agents"],
                 ".pi/agents": core["agents"],
+                ".kilo/agents": core["agents"],
                 ".claude/commands": core["commands"],
                 ".agents/commands": core["commands"],
                 ".gemini/commands": core["commands"],
@@ -757,6 +802,7 @@ def check_harness(clone, project, harness, core):
                 ".qwen/commands": core["commands"],
                 ".codebuddy/commands": core["commands"],
                 ".grok/commands": core["commands"],
+                ".kilo/commands": core["commands"],
                 ".pi/prompts": core["commands"],
                 ".agents/rules": core["rules"],
                 ".qoder/rules": core["rules"],
@@ -769,7 +815,8 @@ def check_harness(clone, project, harness, core):
                 ".trae/rules": core["rules"],
                 ".kiro/steering": core["rules"],
                 ".codebuddy/rules": core["rules"],
-                ".grok/rules": core["rules"]}
+                ".grok/rules": core["rules"],
+                ".kilo/rules": core["rules"]}
     for rel, suffix in harness["counts"]:
         got = count_files(os.path.join(project, rel), suffix)
         checks[rel] = got
@@ -1564,6 +1611,215 @@ def check_harness(clone, project, harness, core):
                             "event to translate — nothing to "
                             "translate, because no OpenClaw event "
                             "carries a tool call")
+        hook = os.path.join(clone, "core", "hooks", "studio-check.py")
+        package = os.path.join(clone, "core", "hooks", "studio_check")
+        with open(hook, "rb") as handle:
+            hook_bytes = handle.read()
+        package_bytes = {}
+        for name in sorted(os.listdir(package)):
+            if name.endswith(".py"):
+                with open(os.path.join(package, name), "rb") as handle:
+                    package_bytes[name] = handle.read()
+        run(["git", "init", "-q", project], project)
+        planted = os.path.join(project, "planted-secret.py")
+        with open(planted, "w", encoding="utf-8") as handle:
+            handle.write("api_key = \"sk-live-%s\"\n"
+                         % secrets.token_hex(24))
+        clean = os.path.join(project, "clean.py")
+        with open(clean, "w", encoding="utf-8") as handle:
+            handle.write("print(\"hello devpeak\")\n")
+        run(["git", "add", "planted-secret.py", "clean.py"], project)
+        hooks_dir = os.path.join(project, ".git", "hooks")
+        installed = os.path.join(hooks_dir, "pre-commit")
+
+        def install_hook():
+            """Copy the hook in AFTER the last git command (this
+            environment quarantines repo hooks in temp repos) and
+            prove it byte-identical; return (shim_ok, package_ok).
+
+            Two copies: the shim (core/hooks/studio-check.py) to
+            .git/hooks/pre-commit and the package directory
+            (core/hooks/studio_check/) next to it — the shim
+            imports the package from its own directory, so a shim
+            alone cannot run. The shim is proved byte-identical
+            and every .py file in the copied package is proved
+            byte-identical to the repo's.
+            """
+            os.makedirs(hooks_dir, exist_ok=True)
+            shutil.copy2(hook, installed)
+            os.chmod(installed, 0o755)
+            installed_package = os.path.join(hooks_dir, "studio_check")
+            if os.path.isdir(installed_package):
+                shutil.rmtree(installed_package)
+            shutil.copytree(package, installed_package)
+            with open(installed, "rb") as handle:
+                shim_ok = handle.read() == hook_bytes
+            package_ok = True
+            for name, want in package_bytes.items():
+                try:
+                    with open(os.path.join(installed_package, name),
+                              "rb") as handle:
+                        got = handle.read()
+                except OSError:
+                    package_ok = False
+                    break
+                if got != want:
+                    package_ok = False
+                    break
+            return shim_ok, package_ok
+
+        checks["hook_precommit_installed"], \
+            checks["hook_precommit_package_installed"] = install_hook()
+        if not checks["hook_precommit_installed"]:
+            failures.append("installed .git/hooks/pre-commit differs "
+                            "from core/hooks/studio-check.py")
+        if not checks["hook_precommit_package_installed"]:
+            failures.append("installed .git/hooks/studio_check differs "
+                            "from core/hooks/studio_check/")
+        code, _secs, tail = run([installed], project,
+                                stdin_devnull=True)
+        checks["hook_precommit_blocked_secret"] = code != 0
+        if code == 0:
+            failures.append("pre-commit hook passed the staged secret")
+        if code != 0 and "generic-secret-assignment" not in tail:
+            failures.append("pre-commit hook blocked the staged "
+                            "secret but did not name the check")
+        run(["git", "reset", "-q"], project)
+        run(["git", "add", "clean.py"], project)
+        # Re-install after those git commands, for the same
+        # quarantine reason — the cmp proves the file survived.
+        checks["hook_precommit_installed_clean"], \
+            checks["hook_precommit_package_installed_clean"] = \
+            install_hook()
+        if not checks["hook_precommit_installed_clean"]:
+            failures.append("installed .git/hooks/pre-commit differs "
+                            "from core/hooks/studio-check.py")
+        if not checks["hook_precommit_package_installed_clean"]:
+            failures.append("installed .git/hooks/studio_check differs "
+                            "from core/hooks/studio_check/")
+        code, _secs, _tail = run([installed], project,
+                                 stdin_devnull=True)
+        checks["hook_precommit_passed_clean"] = code == 0
+        if code != 0:
+            failures.append("pre-commit hook blocked a clean staged file")
+
+    elif harness["hook_mode"] == "kilo-precommit":
+        # Kilo Code has no hook mechanism for tool calls at all
+        # and no shell-hook system, so there is no hook wiring
+        # to parse beyond the project config: the secret-scan
+        # hook runs as a git pre-commit check, like Trae, Zed
+        # and OpenClaw. Four things are proved here. First, the
+        # project config .kilo/kilo.jsonc parses as strict JSON
+        # (it is generated strict by sync), names the
+        # default-tier model from adapters/kilocode/models.yaml,
+        # lists exactly one instructions entry per rule file in
+        # .kilo/rules/ (each pointing at a file that exists),
+        # and carries NO "{env:...}" reference and NO apiKey —
+        # a project kilo.jsonc containing any {env:...} is
+        # rejected as a whole by Kilo, so a secret or an env
+        # reference in the generated file would silently kill
+        # the model and the instructions. Second, the view must
+        # not carry files Kilo never reads — a .kilo/plugin/
+        # dir (the TypeScript plugin is a separate later build,
+        # NOT this landing), a .kilocodemodes legacy file, a
+        # KILOCODE.md (Kilo reads AGENTS.md natively), or a
+        # translator script (nothing to translate — no Kilo
+        # event carries a tool call). Third and fourth, the
+        # pre-commit install: the hook shim is copied to
+        # .git/hooks/pre-commit (byte-identical, proved with
+        # cmp) together with the core/hooks/studio_check/
+        # package directory next to it (every .py file
+        # byte-identical — the shim imports the package from its
+        # own directory, so a shim alone cannot run) and run
+        # directly with no arguments and stdin from /dev/null
+        # — exactly how git runs a pre-commit hook — in a fresh
+        # git repo with the secret staged (must BLOCK, exit 1,
+        # check named, secret never printed) and then with only
+        # a clean file staged (must PASS, exit 0). No repo hook
+        # is executed by git itself here (git add runs no hook);
+        # the run proves the no-args staged-files fallback the
+        # installed hook relies on. The install (cp + cmp, shim
+        # and package) happens AFTER the last git command, the
+        # way the proof run did it — this environment
+        # quarantines repo hooks in temp repos, and the cmp
+        # proves the file survived.
+        checks["hook_wiring"] = harness["hook_wiring"]
+        if os.path.exists(os.path.join(project, ".kilo", "plugin")):
+            failures.append(".kilo/plugin exists but the TypeScript "
+                            "secret-scan plugin is a separate later "
+                            "build, not this landing")
+        if os.path.exists(os.path.join(project, ".kilocodemodes")):
+            failures.append(".kilocodemodes exists but it is the legacy "
+                            "extension-modes file — the view is agent-md "
+                            "only")
+        if os.path.exists(os.path.join(project, "KILOCODE.md")):
+            failures.append("KILOCODE.md exists but Kilo reads AGENTS.md "
+                            "natively — generating one would drift from "
+                            "the constitution")
+        if os.path.exists(os.path.join(
+                clone, "scripts", "kilo_hook_translate.py")):
+            failures.append("scripts/kilo_hook_translate.py exists but "
+                            "Kilo has no shell-hook system to translate "
+                            "for — no Kilo event carries a tool call")
+        kilo_jsonc_path = os.path.join(project, ".kilo", "kilo.jsonc")
+        try:
+            with open(kilo_jsonc_path, encoding="utf-8") as handle:
+                kilo_jsonc_text = handle.read()
+            kilo_jsonc = json.loads(kilo_jsonc_text)
+            checks["hook_kilo_jsonc_parses"] = True
+        except (OSError, ValueError):
+            kilo_jsonc = None
+            kilo_jsonc_text = ""
+            checks["hook_kilo_jsonc_parses"] = False
+            failures.append(".kilo/kilo.jsonc does not parse as JSON")
+        if kilo_jsonc is not None:
+            models = {}
+            models_path = os.path.join(
+                clone, "adapters", "kilocode", "models.yaml")
+            try:
+                with open(models_path, encoding="utf-8") as handle:
+                    for line in handle:
+                        line = line.strip()
+                        if not line or line.startswith("#") \
+                                or ":" not in line:
+                            continue
+                        key, value = line.split(":", 1)
+                        models[key.strip()] = value.strip().strip(
+                            '"').strip("'")
+            except OSError:
+                models = {}
+            checks["hook_kilo_jsonc_model"] = \
+                kilo_jsonc.get("model") == models.get("default")
+            if not checks["hook_kilo_jsonc_model"]:
+                failures.append(".kilo/kilo.jsonc model %r is not the "
+                                "default tier %r from "
+                                "adapters/kilocode/models.yaml"
+                                % (kilo_jsonc.get("model"),
+                                   models.get("default")))
+            rules_dir = os.path.join(project, ".kilo", "rules")
+            want_instructions = sorted(
+                ".kilo/rules/%s" % name
+                for name in os.listdir(rules_dir)
+                if name.endswith(".md"))
+            got_instructions = kilo_jsonc.get("instructions", [])
+            checks["hook_kilo_jsonc_instructions"] = \
+                sorted(got_instructions) == want_instructions
+            if not checks["hook_kilo_jsonc_instructions"]:
+                failures.append(".kilo/kilo.jsonc instructions do not "
+                                "list exactly one entry per rule file")
+            for entry in got_instructions:
+                if not os.path.isfile(os.path.join(project, entry)):
+                    failures.append(".kilo/kilo.jsonc instructions entry "
+                                    "%r points at no file" % entry)
+            checks["hook_kilo_jsonc_no_env"] = \
+                "{env:" not in kilo_jsonc_text \
+                and "apiKey" not in kilo_jsonc_text
+            if not checks["hook_kilo_jsonc_no_env"]:
+                failures.append(".kilo/kilo.jsonc carries an {env:...} "
+                                "reference or an apiKey — a project file "
+                                "containing {env:...} is rejected as a "
+                                "whole by Kilo, and secrets never belong "
+                                "in a generated file")
         hook = os.path.join(clone, "core", "hooks", "studio-check.py")
         package = os.path.join(clone, "core", "hooks", "studio_check")
         with open(hook, "rb") as handle:
