@@ -21,6 +21,9 @@ directory is on sys.path, so plain sibling imports work):
                               view + settings (the blocks
                               of main(), verbatim); later Wave 3
                               harnesses land here in landing order
+  scripts/sync_views_kilo.py  Kilo Code view + project kilo.jsonc
+                              (Wave 4, first harness); later Wave 4
+                              harnesses land here in landing order
 All public helpers are re-exported here, so `import sync_harnesses`
 keeps working exactly as before.
 
@@ -200,6 +203,33 @@ Reads:
                               hook in ~/.hermes/config.yaml
                               (merged by the user by hand — sync
                               writes NO hook file for Hermes)
+  adapters/kilocode/models.yaml
+                              Kilo Code model names by tier
+                              (CANDIDATE — see the file: `kilo
+                              models anthropic` on the installed
+                              7.8.40 returns "Provider not found:
+                              anthropic" with no Anthropic key, so
+                              the claude-*-5-5 ids are NOT verified
+                              against the CLI's catalog; refs are
+                              provider/model slugs with a slash:
+                              strong anthropic/claude-opus-5-5,
+                              default anthropic/claude-sonnet-5-5,
+                              fast anthropic/claude-haiku-5-5)
+  adapters/kilocode/adapter.yaml
+                              Kilo Code adapter notes (docs links,
+                              skills + agents + commands + rules +
+                              project kilo.jsonc; `name:` is never
+                              written — the agent name comes from
+                              the filename; `mode: all` on every
+                              agent; no `permission:` map is
+                              generated; the hook runs as a git
+                              pre-commit check — Kilo has NO
+                              shell-hook system, the TypeScript
+                              plugin is a separate later build;
+                              project kilo.jsonc carries NO
+                              secrets and NO `{env:...}` — a
+                              project file containing one is
+                              rejected as a whole)
 
 Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   .claude/skills/<name>/SKILL.md
@@ -656,6 +686,70 @@ Writes (all generated -- never hand-edit; each carries a DO NOT EDIT header):
   No HERMES.md — Hermes reads AGENTS.md natively, and a
   `.hermes.md` would OUTRANK it and shadow the
   constitution, so one is never generated.)
+  .kilo/skills/<name>/SKILL.md
+                              same marker rule as .gemini/, .qoder/,
+                              .kimi-code/, .zed/, .qwen/, .trae/,
+                              .kiro/, .codebuddy/, .grok/, .pi/,
+                              .adal/ and .hermes/ — Kilo implements
+                              Agent Skills natively and its
+                              frontmatter parse needs `---` on line
+                              1, so the shared .agents/ copy
+                              (leading HTML comment) would fail the
+                              frontmatter parse and be silently
+                              undiscovered. PROVED 2026-12-03 with
+                              the installed 7.8.40: `kilo debug
+                              skill` in the repo listed 0 of the
+                              316 core skills from the shared
+                              copies, and a discriminating probe
+                              showed a .agents/skills/ copy with
+                              the header stripped loads while the
+                              same copy with the header does not,
+                              and a .kilo/skills/ copy with the
+                              marker loads. The .kilo copy carries
+                              the same YAML-comment marker.
+  .kilo/agents/<name>.md      same marker rule, frontmatter
+                              model_tier replaced by the resolved
+                              Kilo model from
+                              adapters/kilocode/models.yaml (Kilo
+                              BINDS a model from the agent's
+                              `model:` field — see
+                              adapters/kilocode/adapter.yaml), the
+                              core `name:` line stripped (the name
+                              comes from the filename), and
+                              `mode: all` after the model: line
+                              (every core agent is both selectable
+                              and delegable). No `permission:` map
+                              is generated (no per-role derivation
+                              exists in core/).
+  .kilo/commands/<name>.md    workflows (Kilo's slash commands):
+                              fresh frontmatter per command —
+                              `description` (from core,
+                              json.dumps-quoted), `agent` (the
+                              FIRST agent: step in the core chain),
+                              `model` (tier-resolved — the
+                              per-workflow model binding); body =
+                              the core command body verbatim (the
+                              Chain table + steps). The core
+                              frontmatter fields name:/cost:/
+                              model_tier:/group: do not ride along.
+  .kilo/rules/*.md            plain Markdown with the HTML generated
+                              header, the rule text unchanged
+                              (Kilo rule files carry NO frontmatter
+                              — the Grok shape); every rule is ALSO
+                              wired as an `instructions` entry in
+                              the project .kilo/kilo.jsonc.
+  .kilo/kilo.jsonc            project config, strict JSON: $schema,
+                              `model` (the default-tier model),
+                              `default_agent: "code"`, `instructions`
+                              (one entry per rule file). NO secrets
+                              and NO `{env:...}` — a project file
+                              containing one is rejected as a whole.
+  (no .kilo/plugin/ — the TypeScript secret-scan plugin is a
+  separate later build, not a generated file; the hook runs as
+  a git pre-commit check. No translator script — Kilo has no
+  shell-hook system to translate for. No `.kilocodemodes`
+  (legacy — agent-md only). No KILOCODE.md — Kilo reads
+  AGENTS.md natively, so there is none.)
   AGENTS.md                    shared constitution; also the Qoder,
                               Kimi, Zed, VS Code / Copilot, Qwen Code,
                               Trae, Kiro, CodeBuddy, Grok, OpenClaw,
@@ -737,6 +831,8 @@ from sync_builders import (
     build_codebuddy_rule,
     build_gemini_command_toml,
     build_gemini_md,
+    build_kilo_agent,
+    build_kilo_command,
     build_kiro_rule,
     build_trae_rule,
     build_vscode_instruction,
@@ -782,6 +878,10 @@ from sync_views_wave3 import (
     view_pi,
     view_pi_settings,
 )
+from sync_views_kilo import (
+    view_kilocode,
+    view_kilocode_config,
+)
 
 __all__ = [
     "ADAPTERS",
@@ -807,6 +907,8 @@ __all__ = [
     "build_commands_quick_ref",
     "build_gemini_command_toml",
     "build_gemini_md",
+    "build_kilo_agent",
+    "build_kilo_command",
     "build_kiro_rule",
     "build_trae_rule",
     "build_vscode_instruction",
@@ -838,6 +940,8 @@ __all__ = [
     "view_grok",
     "view_grok_hooks",
     "view_hermes",
+    "view_kilocode",
+    "view_kilocode_config",
     "view_kimi",
     "view_kiro",
     "view_kiro_hooks",
@@ -912,12 +1016,14 @@ def main():
     view_pi_settings(pi_models)
     view_adal(agents, skills, rules, commands)
     view_hermes(agents, skills, rules, commands)
+    kilo_models = view_kilocode(agents, skills, rules, commands)
+    view_kilocode_config(kilo_models, rules)
     view_root_files(agents, skills, rules, commands, core_empty)
 
     print("sync: done — %d agents, %d skills, %d rules, %d commands "
           "from core/ into .claude/, .agents/, .codex-plugin/, .gemini/, "
           ".qoder/, .kimi-code/, .zed/, .github/, .qwen/, .trae/, .kiro/, "
-          ".codebuddy/, .grok/, .pi/, .adal/, .hermes/ and skills/ (OpenClaw)"
+          ".codebuddy/, .grok/, .pi/, .adal/, .hermes/, .kilo/ and skills/ (OpenClaw)"
           % (len(agents), len(skills), len(rules), len(commands)))
     return 0
 

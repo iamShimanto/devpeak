@@ -10,11 +10,12 @@ Stdlib only.
 
 import json
 import os
+import re
 
 from sync_common import ADAPTERS, GENERATED_MD, GENERATED_YAML_COMMENT
-from sync_io import read_text
+from sync_io import parse_frontmatter, read_text
 from sync_listings import grouped_command_bullets, roster_bullets
-from sync_markers import with_yaml_comment_marker
+from sync_markers import (replace_model_tier, with_yaml_comment_marker)
 
 
 AGENTS_TEMPLATE = """# DevPeak — shared constitution
@@ -22,7 +23,7 @@ AGENTS_TEMPLATE = """# DevPeak — shared constitution
 DevPeak is an open-source AI development studio. One shared core of agents,
 skills, rules and templates is written once in `core/` and shipped, through
 thin adapters, to Claude Code, Codex, Google Antigravity, Gemini CLI, Qoder, Kimi Code, Zed,
-VS Code / Copilot, Qwen Code, Trae, Kiro, CodeBuddy, Grok, OpenClaw, Pi, Adal, Hermes, Cursor and OpenCode. This file is the constitution every harness reads. It is generated
+VS Code / Copilot, Qwen Code, Trae, Kiro, CodeBuddy, Grok, OpenClaw, Pi, Adal, Hermes, Kilo Code, Cursor and OpenCode. This file is the constitution every harness reads. It is generated
 from `core/` by `scripts/sync_harnesses.py` — never edit it by hand; change
 `core/` and re-run sync.
 
@@ -122,7 +123,7 @@ GEMINI_FALLBACK = """# GEMINI.md — Gemini CLI view
 
 DevPeak is an open-source AI development studio: one shared core of agents,
 skills, rules and templates, shipped to Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Qwen Code, Trae, Kiro, CodeBuddy, Grok, OpenClaw, Pi, Adal, Hermes, Cursor and OpenCode through thin adapters.
+Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Qwen Code, Trae, Kiro, CodeBuddy, Grok, OpenClaw, Pi, Adal, Hermes, Kilo Code, Cursor and OpenCode through thin adapters.
 
 ## Source of truth
 
@@ -319,11 +320,96 @@ def build_kiro_rule(rule):
     return with_yaml_comment_marker(text)
 
 
+def build_kilo_agent(text, model):
+    """One .kilo/agents/<name>.md for a core agent.
+
+    Kilo takes the agent name from the FILENAME — `name:` is
+    never written (the installed CLI's own bundled kilo-config
+    skill: "The agent name comes from the filename, not
+    frontmatter") — so the core `name:` line is stripped.
+    `model_tier:` becomes `model:` (the binding,
+    tier-resolved from adapters/kilocode/models.yaml), and
+    `mode: all` is inserted after it: every core agent is
+    both user-selectable and delegable (the research
+    recommendation — no primary/subagent split is made here).
+    No `permission:` map is generated: no per-role permission
+    derivation exists in core/, and inventing one from role
+    names would be a guess (see adapters/kilocode/
+    adapter.yaml). The marker goes on line 2 via
+    with_yaml_comment_marker, like the skill copies. The body
+    is unchanged below the frontmatter.
+    """
+    text = replace_model_tier(text, model)
+    lines = text.split("\n")
+    if not lines or lines[0].strip() != "---":
+        return with_yaml_comment_marker(text)
+    end = None
+    for i in range(1, len(lines)):
+        if lines[i].strip() == "---":
+            end = i
+            break
+    if end is None:
+        return with_yaml_comment_marker(text)
+    fm = []
+    saw_model = False
+    for line in lines[1:end]:
+        stripped = line.strip()
+        if re.match(r"name\s*:", stripped):
+            continue
+        fm.append(line)
+        if re.match(r"model\s*:", stripped):
+            fm.append("mode: all")
+            saw_model = True
+    if not saw_model:
+        # No model: line (no model_tier in the core file) — the
+        # view skips such an agent anyway, but keep mode: present
+        # so the file is never silently a primary-only agent.
+        fm.append("mode: all")
+    rebuilt = "\n".join(["---"] + fm + ["---"] + lines[end + 1:])
+    return with_yaml_comment_marker(rebuilt)
+
+
+def build_kilo_command(command, model):
+    """One .kilo/commands/<name>.md for a core command.
+
+    Kilo workflows ARE slash commands (filename without .md
+    is the command name). Fresh frontmatter per command:
+    `description` (from core, json.dumps-quoted so strict
+    YAML holds — the 2026-12-03 command-description fix),
+    `agent` (the FIRST agent: step in the core Chain table —
+    the one that starts the run; 25 of the 110 commands have
+    more than one distinct agent in the chain, and the rest
+    run by delegation from the body), `model`
+    (tier-resolved from adapters/kilocode/models.yaml — the
+    per-workflow model binding). The core frontmatter fields
+    name:/cost:/model_tier:/group: do NOT ride along: the
+    name comes from the filename, cost: and group: are
+    DevPeak-internal metadata Kilo has no field for, and
+    model_tier: is replaced by model:. Body = the core
+    command body verbatim (the Chain table + steps — the loop
+    follows the chain, it does not assume command names
+    match skill names 1:1). A command with no agent: step
+    (only core/commands/INDEX.md, which list_commands
+    excludes) falls back to Kilo's built-in default primary
+    agent `code`.
+    """
+    _fm, body = parse_frontmatter(command["text"])
+    chain_at = command["text"].find("## Chain")
+    search_from = chain_at if chain_at >= 0 else 0
+    match = re.search(r"agent:([a-z0-9-]+)",
+                      command["text"][search_from:])
+    agent = match.group(1) if match else "code"
+    text = ("---\ndescription: %s\nagent: %s\nmodel: %s\n---\n"
+            % (json.dumps(command["description"], ensure_ascii=False),
+               agent, model)) + body
+    return with_yaml_comment_marker(text)
+
+
 CLAUDE_FALLBACK = """# CLAUDE.md — Claude Code view
 
 DevPeak is an open-source AI development studio: one shared core of agents,
 skills, rules and templates, shipped to Claude Code, Codex, Google
-Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Qwen Code, Trae, Kiro, CodeBuddy, Grok, OpenClaw, Pi, Adal, Hermes, Cursor and OpenCode through thin adapters.
+Antigravity, Gemini CLI, Qoder, Kimi Code, Zed, VS Code / Copilot, Qwen Code, Trae, Kiro, CodeBuddy, Grok, OpenClaw, Pi, Adal, Hermes, Kilo Code, Cursor and OpenCode through thin adapters.
 
 ## Source of truth
 
