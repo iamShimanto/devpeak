@@ -3,18 +3,18 @@ Wave 2 VS Code / Copilot).
 
 The generated views agree with core/:
 - sync is idempotent: two runs hash identically (1 check);
-- every skill reaches all sixteen skill views (16 checks);
-- every agent reaches all twelve agent views (12 checks);
-- every command reaches all seven markdown command views (7 checks);
-- every rule reaches the shared rules views (6 checks);
-- the adapters exist and resolve every tier (17 checks);
+- every skill reaches all seventeen skill views (17 checks);
+- every agent reaches all thirteen agent views (13 checks);
+- every command reaches all eight markdown command views (8 checks);
+- every rule reaches the shared rules views (7 checks);
+- the adapters exist and resolve every tier (18 checks);
 - .codex-plugin/plugin.json lists exactly the skills, agents and
   commands on disk (3 checks);
 - the generated root files match regeneration (3 checks);
 - the template groups on disk match the plan targets (14 checks:
   total + one per group);
 - a clean-checkout simulation: core/ + scripts/ copied to a temp
-  dir, sync run there, views identical to the repo's (45 checks:
+  dir, sync run there, views identical to the repo's (49 checks:
   one per view × subdir — .kimi-code has no commands dir, .zed
   has skills only, .trae has skills + agents + rules (no commands
   dir), .kiro has skills + agents + steering + hooks (no commands
@@ -39,7 +39,13 @@ The generated views agree with core/:
   documented for Hermes — the hook is a snippet for the user's
   ~/.hermes/config.yaml, not a generated file),
   .github has prompts + instructions instead of
-  commands + rules);
+  commands + rules),
+  .kilo has skills + agents + commands + rules (Kilo HAS a
+  project-file command mechanism — workflows are slash
+  commands — and a project config file .kilo/kilo.jsonc
+  carrying the default-tier model + one instructions entry
+  per rule file; the hook runs as a git pre-commit check,
+  there is no .kilo/plugin/ yet);
 - the hook wiring files exist in every view that needs them
   (14 checks: .claude settings, .agents hooks, Antigravity hooks,
   Gemini settings, Qoder settings, Kimi hooks template, VS Code
@@ -157,8 +163,25 @@ The generated views agree with core/:
   .hermes/settings.json and no .hermes/config.yaml, and every
   skill: ref in every command chain resolves to a dir in
   .hermes/skills/ (321 checks).
+- the Kilo marker in eval_matrix.py matches sync's
+  with_yaml_comment_marker and every .kilo/skills file parses,
+  carries the marker, every .kilo/agents file parses, binds a
+  model from adapters/kilocode/models.yaml, carries mode: all
+  and no name: line, the tier table in
+  adapters/kilocode/models.yaml maps three tiers to three
+  distinct provider/model values (CANDIDATE — `kilo models
+  anthropic` returns "Provider not found" with no Anthropic
+  key), every .kilo/commands file parses and carries
+  description + agent + model, every .kilo/rules file is plain
+  Markdown with the rule text unchanged, .kilo/kilo.jsonc
+  parses and names the default-tier model with one
+  instructions entry per rule file and no {env:...} or apiKey,
+  the view carries no .kilo/plugin/, no .kilocodemodes, no
+  KILOCODE.md, no .kilocode/ and no translator script, and
+  every skill: ref in every command chain resolves to a dir in
+  .kilo/skills/ (589 checks).
 
-  Total: 1729 checks.
+  Total: 2327 checks.
 """
 import hashlib
 import json
@@ -316,6 +339,25 @@ GROK_FRONTMATTER = re.compile(
 OPENCLAW_FRONTMATTER = re.compile(
     r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
 
+# Kilo Code parses SKILL.md / agent / workflow frontmatter
+# the same way: the skills doc (kilo.ai/docs/customize/skills)
+# shows SKILL.md starting with `---` frontmatter carrying
+# name: + description:, the custom-agents doc shows
+# .kilo/agents/<name>.md with frontmatter description: +
+# model: + mode:, and the workflows doc shows
+# .kilo/commands/<name>.md with frontmatter description: +
+# agent: + model:. PROVED 2026-12-03 with the installed
+# 7.8.40: `kilo debug skill` in the repo listed 0 of the 316
+# core skills from the shared .agents/skills/ copies (leading
+# HTML comment), and a discriminating probe showed a copy with
+# the header stripped loads while the same copy with the header
+# does not — so the file must start with `---` on line 1, and
+# a leading HTML comment fails the parse the same way. No BOM
+# or CRLF handling is documented, so the pattern is Qwen's own
+# (anchored at the start of the file, no BOM allowance).
+KILO_FRONTMATTER = re.compile(
+    r"^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$")
+
 # Pi parses SKILL.md / agent / prompt-template frontmatter
 # the same way: the skills doc (docs.pi.dev/latest/skills)
 # shows SKILL.md starting with `---` frontmatter carrying
@@ -409,7 +451,7 @@ class TestSync(unittest.TestCase):
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code", ".zed",
                               ".github", ".qwen", ".trae", ".kiro",
                               ".codebuddy", ".grok", ".pi", ".adal",
-                              ".hermes", "skills"):
+                              ".hermes", ".kilo", "skills"):
             with self.subTest(view=view):
                 # OpenClaw's view IS the top-level skills/ dir —
                 # there is no skills/skills.
@@ -429,7 +471,7 @@ class TestSync(unittest.TestCase):
         agents = set(list_agent_names())
         for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
                               ".github", ".qwen", ".trae", ".kiro",
-                              ".codebuddy", ".grok", ".pi"):
+                              ".codebuddy", ".grok", ".pi", ".kilo"):
             with self.subTest(view=view):
                 # .github agents are <name>.agent.md (the current
                 # custom-agent format — .chatmode.md is legacy).
@@ -451,9 +493,10 @@ class TestSync(unittest.TestCase):
         # command name), so it belongs here under its own subdir.
         # .kimi-code has no commands directory at all (Kimi Code has
         # no custom slash-command mechanism) — test_kimi_marker_matches_evals
-        # asserts its absence.
+        # asserts its absence. .kilo/commands is markdown (workflows
+        # are slash commands), so it belongs here.
         for view in VIEWS + (".qoder", ".qwen", ".codebuddy",
-                              ".grok", ".pi"):
+                              ".grok", ".pi", ".kilo"):
             with self.subTest(view=view):
                 subdir = "prompts" if view == ".pi" else "commands"
                 on_disk = {f[:-3] for f in os.listdir(
@@ -466,7 +509,7 @@ class TestSync(unittest.TestCase):
     def test_rules_in_shared_view(self):
         rules = set(list_rule_names())
         for view in (".agents", ".qoder", ".kimi-code", ".qwen", ".trae",
-                     ".grok"):
+                     ".grok", ".kilo"):
             with self.subTest(view=view):
                 on_disk = {f[:-3] for f in os.listdir(
                     os.path.join(ROOT, view, "rules")) if f.endswith(".md")}
@@ -478,7 +521,7 @@ class TestSync(unittest.TestCase):
         for harness in ("claude", "codex", "antigravity", "gemini",
                           "qoder", "kimi", "zed", "vscode", "qwen",
                           "trae", "kiro", "codebuddy", "grok", "openclaw",
-                          "pi", "adal", "hermes"):
+                          "pi", "adal", "hermes", "kilocode"):
             with self.subTest(harness=harness):
                 path = os.path.join(ROOT, "adapters", harness,
                                     "models.yaml")
@@ -546,7 +589,7 @@ class TestSync(unittest.TestCase):
             for view in VIEWS + (".gemini", ".qoder", ".kimi-code",
                                   ".zed", ".github", ".qwen", ".trae",
                                   ".kiro", ".codebuddy", ".grok", ".pi",
-                                  ".adal", ".hermes", "skills"):
+                                  ".adal", ".hermes", ".kilo", "skills"):
                 # .kimi-code has no commands directory (Kimi Code
                 # has no custom slash-command mechanism).
                 # .zed has skills only (Zed has no agents, commands
@@ -587,6 +630,12 @@ class TestSync(unittest.TestCase):
                 # settings file are documented for Hermes — the
                 # hook is a snippet for the user's
                 # ~/.hermes/config.yaml, not a generated file.
+                # .kilo has skills + agents + commands + rules
+                # (Kilo HAS a project-file command mechanism —
+                # workflows are slash commands — and a project
+                # config file .kilo/kilo.jsonc; the hook runs as
+                # a git pre-commit check, there is no
+                # .kilo/plugin/ yet).
                 # .github has prompts + instructions instead of commands +
                 # rules (prompt files and targeted instructions are
                 # the VS Code shapes).
@@ -613,6 +662,8 @@ class TestSync(unittest.TestCase):
                     subdirs = ("skills",)
                 elif view == ".hermes":
                     subdirs = ("skills",)
+                elif view == ".kilo":
+                    subdirs = ("skills", "agents", "commands", "rules")
                 elif view == "skills":
                     subdirs = ("skills",)
                 else:
@@ -757,14 +808,14 @@ class TestSync(unittest.TestCase):
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
                                      ".zed", ".github", ".qwen", ".trae",
                                      ".kiro", ".codebuddy", ".grok", ".pi",
-                                     ".adal", ".hermes")
+                                     ".adal", ".hermes", ".kilo")
                 elif subdir == "agents":
                     views = VIEWS + (".gemini", ".qoder", ".kimi-code",
                                      ".github", ".qwen", ".trae", ".kiro",
-                                     ".codebuddy", ".grok", ".pi")
+                                     ".codebuddy", ".grok", ".pi", ".kilo")
                 else:
                     views = VIEWS + (".qoder", ".qwen", ".codebuddy",
-                                     ".grok")
+                                     ".grok", ".kilo")
                 for view in views:
                     count = len(os.listdir(
                         os.path.join(ROOT, view, subdir)))
@@ -882,7 +933,7 @@ class TestSync(unittest.TestCase):
         # agents are <name>.agent.md, its commands are prompt
         # files and its rules are targeted instructions.
         bad = []
-        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro", ".codebuddy", ".grok", ".adal", ".hermes", "skills"):
+        for view in (".gemini", ".qoder", ".kimi-code", ".zed", ".github", ".qwen", ".trae", ".kiro", ".codebuddy", ".grok", ".adal", ".hermes", ".kilo", "skills"):
             if view == ".github":
                 shapes = (("skills", list_skill_names(), "SKILL.md"),
                           ("agents", list_agent_names(), ".agent.md"),
@@ -944,6 +995,7 @@ class TestSync(unittest.TestCase):
                 (".claude/commands", ".md"),
                 (".codebuddy/commands", ".md"),
                 (".grok/commands", ".md"),
+                (".kilo/commands", ".md"),
                 (".pi/prompts", ".md"),
                 (".qoder/commands", ".md"),
                 (".qwen/commands", ".md")):
@@ -2143,6 +2195,280 @@ class TestSync(unittest.TestCase):
                         ref, skill_dirs,
                         "core/commands/%s.md names skill:%s, which "
                         "has no dir in skills/ — the OpenClaw loop "
+                        "cannot run it" % (name, ref))
+                    self.assertIn(
+                        ref, core_skills,
+                        "core/commands/%s.md names skill:%s, which "
+                        "has no dir in core/skills/" % (name, ref))
+
+    def test_kilocode_marker_matches_evals(self):
+        # Kilo carries the same marker as the other views
+        # (with_yaml_comment_marker). The marker is the only thing
+        # that distinguishes a generated Kilo file from a
+        # hand-written one, and evals compares the same expected
+        # string: if they drift, a generated file looks hand-edited
+        # (or vice versa) and the parity table lies. The marker
+        # string is defined ONCE in scripts/sync_markers.py; the
+        # evals module keeps its own expected value, and this test
+        # pins them together — and then checks the view carries it.
+        # Kilo's own docs describe the shape the test pins:
+        # SKILL.md starts with --- frontmatter carrying name: +
+        # description: (name must match the parent directory),
+        # agent files carry description: + model: + mode: with the
+        # name from the FILENAME (never a name: line), and
+        # workflow files carry description: + agent: + model:.
+        # PROVED 2026-12-03 with the installed 7.8.40: `kilo debug
+        # skill` in the repo listed 0 of the 316 core skills from
+        # the shared .agents/skills/ copies (leading HTML comment),
+        # and a discriminating probe showed a copy with the header
+        # stripped loads while the same copy with the header does
+        # not — so every .kilo file must start with --- and carry
+        # the marker on line 2. The tier table maps three tiers to
+        # three DISTINCT provider/model values — CANDIDATE, not
+        # settled: `kilo models anthropic` on the installed 7.8.40
+        # returns "Provider not found: anthropic" with no
+        # Anthropic key, so the ids are NOT verified against the
+        # CLI's catalog; the test pins the TABLE, not a catalog
+        # claim. The model: binding IS doc-verified (the agent
+        # docs + the installed CLI's own kilo-config skill both
+        # show model: pinning a specific model in provider/model
+        # format), not live-run verified. The test then pins what
+        # the view must NOT carry: no .kilo/plugin/ (the
+        # TypeScript plugin is a separate later build), no
+        # .kilocodemodes (legacy — agent-md only), no .kilocode/
+        # (legacy config dir), no KILOCODE.md (Kilo reads AGENTS.md
+        # natively), and no translator script (Kilo has no
+        # shell-hook system to translate for). Rules are plain
+        # Markdown with no frontmatter (the Grok shape) and the
+        # project kilo.jsonc must name the default-tier model,
+        # list one instructions entry per rule file, and carry no
+        # {env:...} and no apiKey. And the loop runs by following
+        # the chain: every skill: ref in every core command's
+        # Chain table must resolve to a dir in .kilo/skills/
+        # (command names do NOT match skill names 1:1 — measured
+        # 94 of 110 differ — so the test pins the chain refs, not
+        # a name match).
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import eval_matrix
+        import sync_harnesses
+        core_text = read_text(os.path.join(
+            ROOT, "core", "skills", "start", "SKILL.md"))
+        with self.subTest(check="marker_matches_evals"):
+            self.assertEqual(
+                eval_matrix.yaml_marker_expected(core_text),
+                sync_harnesses.with_yaml_comment_marker(core_text),
+                "eval_matrix.yaml_marker_expected disagrees with "
+                "sync_harnesses.with_yaml_comment_marker for Kilo")
+        for name in list_skill_names():
+            with self.subTest(kind="skill", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".kilo", "skills", name, "SKILL.md"))
+                match = KILO_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".kilo/skills/%s/SKILL.md does not "
+                    "parse as a Kilo skill" % name)
+                front = match.group(1)
+                self.assertIn("name: %s" % name, front,
+                              "Kilo skill %s is missing name:" % name)
+                self.assertIn("description:", front,
+                              "Kilo skill %s is missing "
+                              "description:" % name)
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    "Kilo skill %s does not carry the marker "
+                    "on line 2" % name)
+        models = {}
+        for line in read_text(os.path.join(
+                ROOT, "adapters", "kilocode", "models.yaml")).split(
+                "\n"):
+            line = line.strip()
+            if not line or line.startswith("#") or ":" not in line:
+                continue
+            key, value = line.split(":", 1)
+            models[key.strip()] = value.strip().strip('"').strip("'")
+        by_tier = {k: v for k, v in models.items()
+                   if k in ("strong", "default", "fast")}
+        with self.subTest(check="tier_models"):
+            self.assertEqual(len(by_tier), 3,
+                             "adapters/kilocode/models.yaml must map 3 "
+                             "tiers to 3 models, got %r" % by_tier)
+            self.assertEqual(len(set(by_tier.values())), 3,
+                             "adapters/kilocode/models.yaml tiers are "
+                             "not distinct: %r" % by_tier)
+            for tier, model in sorted(by_tier.items()):
+                self.assertIn(
+                    "/", model,
+                    "adapters/kilocode/models.yaml tier %r maps to "
+                    "%r — Kilo refs are always provider/model"
+                    % (tier, model))
+        for name in list_agent_names():
+            with self.subTest(kind="agent", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".kilo", "agents", name + ".md"))
+                match = KILO_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".kilo/agents/%s.md does not parse as a "
+                    "Kilo agent" % name)
+                front = match.group(1)
+                self.assertIn("description:", front,
+                              "Kilo agent %s is missing "
+                              "description:" % name)
+                self.assertNotIn("name:", front,
+                                 "Kilo agent %s carries a name: line — "
+                                 "the name comes from the filename" % name)
+                self.assertIn("mode: all", front,
+                              "Kilo agent %s is missing mode: all" % name)
+                model_line = [line for line in front.split("\n")
+                              if line.startswith("model:")]
+                self.assertEqual(len(model_line), 1,
+                                 "Kilo agent %s has no single model: "
+                                 "line" % name)
+                self.assertIn(model_line[0].split(":", 1)[1].strip(),
+                              set(by_tier.values()),
+                              "Kilo agent %s model %r is not one of the "
+                              "three tiers in adapters/kilocode/models.yaml"
+                              % (name, model_line[0]))
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    "Kilo agent %s does not carry the marker "
+                    "on line 2" % name)
+        with self.subTest(check="no_file_surface_beyond_view"):
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, ".kilo", "plugin")),
+                ".kilo/plugin exists but the TypeScript secret-scan "
+                "plugin is a separate later build, not this landing")
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, ".kilocodemodes")),
+                ".kilocodemodes exists but it is the legacy "
+                "extension-modes file — the view is agent-md only")
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, ".kilocode")),
+                ".kilocode exists but it is the legacy config dir — "
+                "the view is .kilo/ only")
+            self.assertFalse(
+                os.path.exists(os.path.join(ROOT, "KILOCODE.md")),
+                "KILOCODE.md exists but Kilo reads AGENTS.md "
+                "natively — generating one would drift from the "
+                "constitution")
+            self.assertFalse(
+                os.path.exists(os.path.join(
+                    ROOT, "scripts", "kilo_hook_translate.py")),
+                "scripts/kilo_hook_translate.py exists but Kilo has "
+                "no shell-hook system to translate for — nothing "
+                "to translate, because no Kilo event carries a tool "
+                "call")
+        for name in list_command_names():
+            with self.subTest(kind="command", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".kilo", "commands", name + ".md"))
+                match = KILO_FRONTMATTER.match(text)
+                self.assertIsNotNone(
+                    match, ".kilo/commands/%s.md does not parse as a "
+                    "Kilo workflow" % name)
+                front = match.group(1)
+                self.assertIn("description:", front,
+                              "Kilo command %s is missing "
+                              "description:" % name)
+                agent_line = [line for line in front.split("\n")
+                              if line.startswith("agent:")]
+                self.assertEqual(len(agent_line), 1,
+                                 "Kilo command %s has no single agent: "
+                                 "line" % name)
+                self.assertIn(agent_line[0].split(":", 1)[1].strip(),
+                              set(list_agent_names()),
+                              "Kilo command %s routes to agent %r, which "
+                              "is not a core agent"
+                              % (name, agent_line[0]))
+                model_line = [line for line in front.split("\n")
+                              if line.startswith("model:")]
+                self.assertEqual(len(model_line), 1,
+                                 "Kilo command %s has no single model: "
+                                 "line" % name)
+                self.assertIn(model_line[0].split(":", 1)[1].strip(),
+                              set(by_tier.values()),
+                              "Kilo command %s model %r is not one of "
+                              "the three tiers in adapters/kilocode/"
+                              "models.yaml"
+                              % (name, model_line[0]))
+                self.assertEqual(
+                    text.split("\n")[1], GEMINI_MARKER,
+                    "Kilo command %s does not carry the marker "
+                    "on line 2" % name)
+                core_text = read_text(os.path.join(
+                    ROOT, "core", "commands", name + ".md"))
+                _fm, kilo_body = sync_harnesses.parse_frontmatter(text)
+                _fm, core_body = sync_harnesses.parse_frontmatter(
+                    core_text)
+                self.assertEqual(
+                    kilo_body, core_body,
+                    "Kilo command %s body differs from "
+                    "core/commands/%s.md — the chain must ride along "
+                    "verbatim" % (name, name))
+        for name in list_rule_names():
+            with self.subTest(kind="rule", name=name):
+                text = read_text(os.path.join(
+                    ROOT, ".kilo", "rules", name + ".md"))
+                self.assertFalse(
+                    text.startswith("---"),
+                    "Kilo rule %s carries frontmatter — Kilo rule "
+                    "files are plain Markdown" % name)
+                core_text = read_text(os.path.join(
+                    ROOT, "core", "rules", name + ".md"))
+                self.assertEqual(
+                    text.split("\n", 1)[1], core_text,
+                    "Kilo rule %s is not the core rule text under "
+                    "the generated header" % name)
+        with self.subTest(check="kilo_jsonc"):
+            kilo_jsonc = load_json(os.path.join(
+                ROOT, ".kilo", "kilo.jsonc"))
+            self.assertEqual(kilo_jsonc.get("model"), by_tier["default"],
+                             ".kilo/kilo.jsonc model is not the default "
+                             "tier from adapters/kilocode/models.yaml")
+            self.assertEqual(kilo_jsonc.get("default_agent"), "code",
+                             ".kilo/kilo.jsonc default_agent is not code")
+            want_instructions = sorted(
+                ".kilo/rules/%s.md" % name
+                for name in list_rule_names())
+            self.assertEqual(sorted(kilo_jsonc.get("instructions", [])),
+                             want_instructions,
+                             ".kilo/kilo.jsonc instructions do not list "
+                             "exactly one entry per rule file")
+            for entry in kilo_jsonc.get("instructions", []):
+                self.assertTrue(
+                    os.path.isfile(os.path.join(ROOT, entry)),
+                    ".kilo/kilo.jsonc instructions entry %r points at "
+                    "no file" % entry)
+            raw = read_text(os.path.join(ROOT, ".kilo", "kilo.jsonc"))
+            self.assertNotIn("{env:", raw,
+                             ".kilo/kilo.jsonc carries an {env:...} "
+                             "reference — a project file containing one "
+                             "is rejected as a whole by Kilo")
+            self.assertNotIn("apiKey", raw,
+                             ".kilo/kilo.jsonc carries an apiKey — "
+                             "secrets never belong in a generated file")
+        with self.subTest(check="commands_run_through_skills"):
+            # Every skill: ref in every core command's Chain table
+            # must resolve to a dir in .kilo/skills/ — the loop runs
+            # by following the chain, not by matching command names
+            # to skill names (94 of 110 command names are not
+            # skill dir names).
+            skill_dirs = {d for d in os.listdir(
+                os.path.join(ROOT, ".kilo", "skills"))}
+            core_skills = {d for d in os.listdir(
+                os.path.join(ROOT, "core", "skills"))}
+            for name in list_command_names():
+                text = read_text(os.path.join(
+                    ROOT, "core", "commands", name + ".md"))
+                refs = re.findall(r"skill:([a-z0-9-]+)", text)
+                self.assertTrue(
+                    refs,
+                    "core/commands/%s.md names no skill: — every "
+                    "command is a chain of skill steps" % name)
+                for ref in refs:
+                    self.assertIn(
+                        ref, skill_dirs,
+                        "core/commands/%s.md names skill:%s, which "
+                        "has no dir in .kilo/skills/ — the Kilo loop "
                         "cannot run it" % (name, ref))
                     self.assertIn(
                         ref, core_skills,
