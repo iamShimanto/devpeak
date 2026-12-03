@@ -1,47 +1,34 @@
-# mobile-app
+# Mobile App
 
 A loans app for a phone: a loans list, a loan detail screen, and an
-add-loan screen. The screens are written-only — no React Native
-toolchain is on this machine — but the logic they depend on is real
-and executed: an offline queue and deep-link routing. It
-demonstrates mobile-screen, offline-sync, deep-links, and
-threat-model.
+add-loan screen. The screens are written definitions — no React Native
+toolchain is available here, so they are not rendered — but the logic
+they depend on is real and executed: an offline queue and deep-link
+routing. It demonstrates the mobile-screen, offline-sync, and
+deep-links skills.
 
-## Built with
-
-- Skills: mobile-screen, offline-sync, deep-links, threat-model, mobile-testing.
-- Commands: /screen, /offline, /shield, /threat.
-
-## Run
+## Run it
 
 ```bash
-node --test App.test.js offline-queue.test.js deep-links.test.js
-python3 ../../scripts/peak_security.py review --example mobile-app
+node --test App.test.js offline-queue.test.js deep-links.test.js   # 13 tests
 ```
+
+There is no server in this example. The screens in `App.js` are not
+rendered here; only the queue and deep-link logic runs under Node.
+
+## What is inside
+
+- `App.js` — the three screens (written, not rendered here).
+- `offline-queue.js` — the offline queue: loans queue in order and drain when the connection returns.
+- `deep-links.js` — deep-link routing to named screens.
+- `App.test.js`, `offline-queue.test.js`, `deep-links.test.js` — the checks.
+- `package.json` — `test` script (no `start` — there is no server).
+- [THREAT-MODEL.md](THREAT-MODEL.md) — the threat model for this example.
 
 ## Data
 
-Holds loans (title, amount) the user creates.
-Loans created offline sit in a queue on the device and sync in order
-when the connection returns; a failed item stays queued and is
-retried. There is no server in this example — the queue drains
-against whatever send function the app wires in. Data is deleted by
-removing the loan from the app; queued items are deleted by clearing
-the queue.
-
-## Security notes
-
-- Loans are validated before they enter the queue: title 1–120
-  characters, amount a positive integer.
-- Deep links only land on named screens; unknown schemes, unknown
-  screens, and a loan link without an id all fall back to the list.
-- The screens render loan titles as text, never as markup.
-- No secrets live in the app; a real app authenticates against a
-  server and never stores a token in plain storage.
-
-## What ran vs written-only
-
-- Ran here: `node --test` (13 tests: 4 offline queue, 6 deep links,
-  3 screen definitions).
-- Written-only: App.js itself — the screens were not rendered, because
-  no React Native toolchain is on this machine.
+Holds loans (title, amount) the user creates. A loan created offline is
+kept in the queue in memory on the device until it syncs; there is no
+server and no on-device store in this example. A queued loan is deleted
+once it has been sent, and everything in the queue is deleted when the
+app restarts.

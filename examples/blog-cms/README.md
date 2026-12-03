@@ -1,40 +1,30 @@
-# blog-cms
+# Blog CMS
 
-Posts with authors, publishing, and an HTML page that escapes
-everything it renders. A title is data, never markup. It demonstrates
-build-page, crud-module, a11y-check, threat-model, and pentest-run.
+Posts with authors and publishing, plus an HTML home page that escapes
+everything it renders — a title is data, never markup. It demonstrates
+the build-page, crud-module, and a11y-check skills.
 
-## Built with
-
-- Skills: build-page, crud-module, a11y-check, threat-model, pentest-run, input-validation-audit.
-- Commands: /page, /crud, /shield, /threat, /pentest-prep.
-
-## Run
+## Run it
 
 ```bash
-node server.js          # listens on PORT (default 37106)
-curl -s http://127.0.0.1:37106/health   # {"ok":true,"version":"0.1.0"} — the server is up (root / serves the blog home page)
-node --test test.js     # boots the server on a test port and runs the checks
-python3 ../../scripts/peak_security.py review --example blog-cms
+node server.js          # listens on port 37106 by default (set PORT to change it)
+curl -s http://127.0.0.1:37106/health   # {"ok":true,"version":"0.1.0"}
+node --test test.js     # 6 tests
 ```
+
+Open http://127.0.0.1:37106/ in a browser to see the blog home page.
+
+## What is inside
+
+- `server.js` — the blog server (no dependencies, Node built-ins only).
+- `test.js` — the checks; boots the server on a test port.
+- `package.json` — `start` and `test` scripts.
+- `PENTEST-TARGETS.json` — the scripted pentest targets for this example.
+- [THREAT-MODEL.md](THREAT-MODEL.md) — the threat model for this example.
 
 ## Data
 
-Holds posts (author, title, body, published state).
-Kept only in memory while the server runs; nothing is written to disk.
-Deleted when the server stops, or when the author or an admin removes
-a post — there is no database in this example.
-
-## Security notes
-
-- Published posts are public; drafts are visible only to their author or an admin.
-- Only the author or an admin can change or remove a post.
-- Everything rendered into the HTML page is escaped — titles, bodies,
-  authors, and the search term.
-- Credentials are dev-only example values. A real deployment reads secrets from the environment and stores hashed passwords.
-
-## What ran vs written-only
-
-- Ran here: `node --test test.js` (6 tests) and the scripted pentest
-  (`peak_security.py pentest --example blog-cms`).
-- Written-only: nothing in this example.
+Holds posts — author, title, body, and published state. Posts are kept
+only in memory while the server runs; nothing is written to disk. A post
+is deleted when its author or an admin removes it, and everything is
+deleted when the server stops.

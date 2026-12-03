@@ -1,12 +1,11 @@
 # Worked examples
 
 Twelve small but real examples. Each one is code plus a README (what it
-demonstrates, which skills and commands built it, a `## Data` section)
-plus a `THREAT-MODEL.md`. Nine have a Node server (standard library
-only, no dependencies); two are static pages with no backend;
-`mobile-app` is a React Native app whose screens are written-only (no
-React Native toolchain on this machine) while the logic they depend on
-is executed.
+demonstrates, how to run it, a `## Data` section) plus a `THREAT-MODEL.md`.
+Nine have a Node server (standard library only, no dependencies); two are
+static pages with no backend; `mobile-app` is a React Native app whose
+screens are written-only (no React Native toolchain here) while the logic
+they depend on is executed.
 
 Every example passes the Shield scan and the security review
 (`python3 scripts/peak_security.py review-all` — 12/12 PASS). Every
