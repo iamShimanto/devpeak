@@ -23,6 +23,31 @@ proves for the manual copy:
 The expectations come from the HARNESSES table itself (imported
 from scripts/fresh_install_test.py), so a drift between install.sh
 and that table fails here instead of silently.
+
+Two more things are proved here:
+
+- the hook engine: the settings files name a hook the installer
+  must also copy, or the wired hook fails on a missing file.
+  "direct" harnesses call core/hooks/studio-check.py straight from
+  their settings; "translator:*" harnesses call a scripts/<file>
+  translator, which resolves the engine as scripts/ -> repo root ->
+  core/hooks/ — so both land in the project. The ENGINE map below
+  mirrors install.sh; its source of truth is the wiring files
+  themselves (.claude/settings.json, .codebuddy/settings.json,
+  .kiro/hooks/devpeak.json, .grok/hooks/devpeak.json,
+  .qwen/settings.json, .qoder/settings.json, .gemini/settings.json,
+  .github/hooks/devpeak.json, .pi/extensions/devpeak-secret-scan.ts,
+  the kimi/adal/hermes hook templates, .agents/hooks.json).
+  Pre-commit harnesses get the .git hook instead; Cursor/OpenCode
+  wires no hook file and gets no engine copy.
+- --global: for the four harnesses whose global location is proved
+  (Claude Code, Kilo Code, OpenClaw, Zed) the view lands in the
+  harness's global dir with the full roster; the user's own files
+  in those dirs survive (global copies MERGE, never wipe); Claude
+  Code's settings file is never overwritten and the engine lands at
+  ~/.devpeak/hooks/ with the hooks snippet printed; Kilo Code's
+  rules snippet is printed for ~/.config/kilo/kilo.jsonc. Any other
+  harness with --global exits 2, and --global with --project exits 2.
 """
 
 import json
@@ -43,6 +68,32 @@ PRECOMMIT_MODES = {
     "precommit", "zed-precommit", "trae-precommit",
     "openclaw-precommit", "kilo-precommit",
 }
+# What the hook wiring actually calls, by harness id. Mirrors the
+# ENGINE variable in install.sh — see the module docstring for the
+# source of truth (the wiring files themselves).
+ENGINE = {
+    "claude": "direct",
+    "codex": "precommit",
+    "antigravity": "direct",
+    "gemini": "direct",
+    "qoder": "direct",
+    "kimi": "direct",
+    "zed": "precommit",
+    "vscode": "translator:vscode_hook_translate.py",
+    "qwen": "direct",
+    "trae": "precommit",
+    "kiro": "translator:kiro_hook_translate.py",
+    "codebuddy": "translator:codebuddy_hook_translate.py",
+    "grok": "translator:grok_hook_translate.py",
+    "openclaw": "precommit",
+    "pi": "translator:pi_hook_translate.py",
+    "adal": "translator:adal_hook_translate.py",
+    "hermes": "translator:hermes_hook_translate.py",
+    "kilocode": "precommit",
+    "cursor-opencode": "none",
+}
+# --global is proved only for these four; the rest must exit 2.
+GLOBAL_HARNESSES = ("claude", "kilocode", "openclaw", "zed")
 
 
 def core_count(kind):
@@ -82,6 +133,53 @@ class TestInstallScript(unittest.TestCase):
             cwd=ROOT, env=env, capture_output=True, text=True,
             timeout=300)
         return proc.returncode, proc.stdout + proc.stderr
+
+    def assert_file_bytes(self, got_path, want_path, label):
+        with open(got_path, "rb") as handle:
+            got = handle.read()
+        with open(want_path, "rb") as handle:
+            want = handle.read()
+        self.assertEqual(got, want, "%s differs" % label)
+
+    def assert_engine_installed(self, project, harness_id):
+        """The hook engine the wiring calls must be in the project."""
+        mode = ENGINE[harness_id]
+        engine_dir = os.path.join(project, "core", "hooks")
+        if mode in ("direct",) or mode.startswith("translator:"):
+            shim = os.path.join(engine_dir, "studio-check.py")
+            self.assertTrue(os.path.isfile(shim),
+                            "%s: core/hooks/studio-check.py missing"
+                            % harness_id)
+            self.assert_file_bytes(
+                shim, os.path.join(ROOT, "core", "hooks",
+                                   "studio-check.py"),
+                "%s: installed studio-check.py" % harness_id)
+            package = os.path.join(engine_dir, "studio_check")
+            self.assertTrue(os.path.isdir(package),
+                            "%s: core/hooks/studio_check missing"
+                            % harness_id)
+            for name in sorted(os.listdir(os.path.join(
+                    ROOT, "core", "hooks", "studio_check"))):
+                if not name.endswith(".py"):
+                    continue
+                self.assert_file_bytes(
+                    os.path.join(package, name),
+                    os.path.join(ROOT, "core", "hooks", "studio_check",
+                                 name),
+                    "%s: studio_check/%s" % (harness_id, name))
+        if mode.startswith("translator:"):
+            translator = mode.split(":", 1)[1]
+            installed = os.path.join(project, "scripts", translator)
+            self.assertTrue(os.path.isfile(installed),
+                            "%s: scripts/%s missing"
+                            % (harness_id, translator))
+            self.assert_file_bytes(
+                installed, os.path.join(ROOT, "scripts", translator),
+                "%s: scripts/%s" % (harness_id, translator))
+        if mode == "none":
+            self.assertFalse(os.path.exists(engine_dir),
+                             "%s: no hook is wired, core/hooks must not "
+                             "be copied" % harness_id)
 
     def installer_ids(self):
         code, out = self.run_install(["--list"])
@@ -199,6 +297,154 @@ class TestInstallScript(unittest.TestCase):
                         got, want["skills"],
                         "Zed: global skills copy has %d, core/ has %d"
                         % (got, want["skills"]))
+                self.assert_engine_installed(project, harness_id)
+
+
+    def test_global_install(self):
+        want = {"skills": core_count("skills"),
+                "agents": core_count("agents"),
+                "commands": core_count("commands"),
+                "rules": core_count("rules")}
+        # Global skills dirs per harness id (the merge target).
+        global_skills = {
+            "claude": os.path.join(self.home, ".claude", "skills"),
+            "kilocode": os.path.join(self.home, ".kilo", "skills"),
+            "openclaw": os.path.join(self.home, ".openclaw", "skills"),
+            "zed": os.path.join(self.home, ".agents", "skills"),
+        }
+        for harness_id in GLOBAL_HARNESSES:
+            with self.subTest(harness=harness_id):
+                skills_dir = global_skills[harness_id]
+                user_skill = os.path.join(skills_dir, "my-own-skill")
+                os.makedirs(user_skill, exist_ok=True)
+                with open(os.path.join(user_skill, "SKILL.md"),
+                          "w") as handle:
+                    handle.write("my stuff\n")
+                if harness_id == "claude":
+                    with open(os.path.join(self.home, ".claude",
+                                           "settings.json"),
+                              "w") as handle:
+                        handle.write('{\n  "mcpServers": {"mine": {}}\n}\n')
+                code, out = self.run_install(
+                    ["--global", "--harness", harness_id])
+                self.assertEqual(
+                    code, 0,
+                    "--global failed for %s: %s" % (harness_id, out))
+                # The user's own skill survives the merge, next to
+                # the full DevPeak roster.
+                self.assertTrue(os.path.isfile(os.path.join(
+                    user_skill, "SKILL.md")),
+                    "%s: user skill lost by the global install"
+                    % harness_id)
+                got = count_files(skills_dir, "SKILL.md")
+                self.assertEqual(
+                    got, want["skills"] + 1,
+                    "%s: global skills has %d, core/ has %d + 1 user"
+                    % (harness_id, got, want["skills"]))
+                if harness_id == "claude":
+                    self.assertEqual(
+                        count_files(os.path.join(
+                            self.home, ".claude", "agents"), ".md"),
+                        want["agents"],
+                        "claude: global agents mismatch")
+                    self.assertEqual(
+                        count_files(os.path.join(
+                            self.home, ".claude", "commands"), ".md"),
+                        want["commands"],
+                        "claude: global commands mismatch")
+                    self.assertTrue(os.path.isfile(os.path.join(
+                        self.home, ".claude", "CLAUDE.md")),
+                        "claude: ~/.claude/CLAUDE.md missing")
+                    self.assertFalse(os.path.exists(os.path.join(
+                        self.home, ".claude", "AGENTS.md")),
+                        "claude: AGENTS.md stays per-project")
+                    engine = os.path.join(self.home, ".devpeak", "hooks")
+                    self.assertTrue(os.path.isfile(os.path.join(
+                        engine, "studio-check.py")),
+                        "claude: global hook engine missing")
+                    self.assertTrue(os.path.isdir(os.path.join(
+                        engine, "studio_check")),
+                        "claude: global hook engine package missing")
+                    self.assertIn(
+                        os.path.join(engine, "studio-check.py"), out,
+                        "claude: hooks snippet must print the absolute "
+                        "engine path")
+                    self.assertIn("~/.claude/settings.json", out,
+                                  "claude: must print the settings step")
+                    with open(os.path.join(self.home, ".claude",
+                                           "settings.json")) as handle:
+                        settings = handle.read()
+                    self.assertIn("mcpServers", settings,
+                                  "claude: user settings.json must not "
+                                  "be overwritten")
+                if harness_id == "kilocode":
+                    self.assertEqual(
+                        count_files(os.path.join(
+                            self.home, ".kilo", "agents"), ".md"),
+                        want["agents"],
+                        "kilocode: global agents mismatch")
+                    self.assertEqual(
+                        count_files(os.path.join(
+                            self.home, ".kilo", "commands"), ".md"),
+                        want["commands"],
+                        "kilocode: global commands mismatch")
+                    self.assertEqual(
+                        count_files(os.path.join(
+                            self.home, ".kilo", "rules"), ".md"),
+                        want["rules"],
+                        "kilocode: global rules mismatch")
+                    self.assertIn("~/.config/kilo/kilo.jsonc", out,
+                                  "kilocode: must print the rules step")
+                    snippet_lines = sum(
+                        1 for line in out.splitlines()
+                        if os.path.join(self.home, ".kilo", "rules")
+                        in line)
+                    self.assertEqual(
+                        snippet_lines, want["rules"],
+                        "kilocode: snippet must list %d rule paths, got %d"
+                        % (want["rules"], snippet_lines))
+        code, out = self.run_install(["--global", "--harness", "pi"])
+        self.assertEqual(code, 2,
+                         "--global for an unverified harness must exit 2")
+        self.assertIn("--harness pi --project", out,
+                      "unverified --global must print the per-project "
+                      "command")
+        code, _out = self.run_install(
+            ["--global", "--harness", "claude", "--project",
+             os.path.join(self.tmp, "x")])
+        self.assertEqual(code, 2,
+                         "--global with --project must exit 2")
+
+    def test_reinstall_is_idempotent(self):
+        # Per-project: a second install over the first must stay exact
+        # (no nested copy) — the cp -r src dest trap.
+        project = os.path.join(self.tmp, "proj-reinstall")
+        for _ in range(2):
+            code, out = self.run_install(
+                ["--harness", "claude", "--project", project])
+            self.assertEqual(code, 0, "re-install failed: %s" % out)
+        self.assertEqual(
+            count_files(os.path.join(project, ".claude", "skills"),
+                        "SKILL.md"),
+            core_count("skills"),
+            "re-install changed the skills roster")
+        # Global: a second install must not nest and must keep the
+        # user's own skill.
+        user_skill = os.path.join(self.home, ".claude", "skills",
+                                  "my-own-skill")
+        os.makedirs(user_skill, exist_ok=True)
+        with open(os.path.join(user_skill, "SKILL.md"), "w") as handle:
+            handle.write("my stuff\n")
+        for _ in range(2):
+            code, out = self.run_install(
+                ["--global", "--harness", "claude"])
+            self.assertEqual(code, 0, "global re-install failed: %s" % out)
+        self.assertFalse(os.path.isdir(os.path.join(
+            self.home, ".claude", "skills", "skills")),
+            "global re-install nested the skills dir")
+        self.assertTrue(os.path.isfile(os.path.join(
+            user_skill, "SKILL.md")),
+            "global re-install lost the user skill")
 
 
 if __name__ == "__main__":

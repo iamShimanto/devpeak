@@ -40,6 +40,17 @@ Five minutes from clone to your first run.
   Any of the 18 harnesses works — `--harness` takes the id from the
   table below.
 
+- Global, every project: install once and it works in every project —
+  only Claude Code, Kilo Code, OpenClaw and Zed so far (their global
+  locations are proved; the rest stay per-project):
+
+  ```bash
+  ./install.sh --global --harness claude-code
+  ```
+
+  It merges into your own global folders — your own skills and
+  settings are left alone.
+
 - Manual, no script: copy your harness's files into your project
   yourself — the table below says what to copy. Example — Claude
   Code: copy `.claude/` and `AGENTS.md` into your project folder.
