@@ -31,6 +31,7 @@ generated views live in — one row per harness, one folder per view.
 | Pi (Wave 3, fourth) | `.pi/skills/` | `.pi/agents/` | `AGENTS.md` (read natively) | anthropic/claude-opus-5.5 / anthropic/claude-sonnet-5.5 / anthropic/claude-haiku-5.5 | `.pi/extensions/devpeak-secret-scan.ts`, `tool_call` write/edit |
 | Adal (Wave 3, fifth) | `.adal/skills/` | — (no project agent-file dir is documented — subagents are built-in delegation, configured with `/subagent`) | `AGENTS.md` (read natively, every turn) | anthropic-claude-opus-5-5 / anthropic-claude-sonnet-5-5 / openai-gpt-6-luna | PreToolUse entry in the user's `~/.adal/settings.json` (template `adapters/adal/hooks-settings.json.tmpl`, merged by hand), `create_file` / `replace_by_string` / `rewrite_file` / `edit_file` |
 | Hermes (Wave 3, sixth) | `.hermes/skills/` | — (no project agent-file dir is documented — subagents are anonymous `delegate_task` children, routed by one global `delegation.model`) | `AGENTS.md` (read natively, at session start) | anthropic/claude-opus-4.6 / anthropic/claude-sonnet-4.6 / deepseek/deepseek-v3.2 | `pre_tool_call` entry in the user's `~/.hermes/config.yaml` (template `adapters/hermes/hooks-config.yaml.tmpl`, merged by hand), `write_file` / `patch` |
+| Kilo Code (Wave 4, first) | `.kilo/skills/` | `.kilo/agents/` | `AGENTS.md` (read natively) | anthropic/claude-opus-5-5 / anthropic/claude-sonnet-5-5 / anthropic/claude-haiku-5-5 (CANDIDATE — not verified against the CLI's catalog) | git pre-commit check (no shell-hook system; TypeScript plugin is a separate later build) |
 | Cursor / OpenCode | `.agents/skills/` | `.agents/agents/` | `AGENTS.md` | your tool's choice | where the harness supports it, else by hand |
 
 ## What never changes
@@ -68,6 +69,7 @@ generated views live in — one row per harness, one folder per view.
 | `adapters/pi/` | `.pi/` mapping, Pi model names (Anthropic `provider/modelId` refs — strong `anthropic/claude-opus-5.5`, default `anthropic/claude-sonnet-5.5`, fast `anthropic/claude-haiku-5.5`; per-agent `model:` binding VERIFIED from the shipped subagent example's source), prompt-template generation (commands are `.pi/prompts/*.md`), `settings.json` generation (defaultModel + defaultProvider, no hook entry — the extension is auto-discovered), `devpeak-secret-scan.ts.tmpl` (the `tool_call` extension, copied verbatim) (no rules dir — Pi has no native rules mechanism, rules reach it only as the `AGENTS.md` roster; no main-file template — Pi reads `AGENTS.md` natively; the subagent view is only live when the subagent example extension is installed and the dispatch passes `agentScope` "project" / "both") |
 | `adapters/adal/` | `.adal/` mapping, Adal model names (AdaL `provider-model` slugs with a hyphen, NOT `provider/model` — strong `anthropic-claude-opus-5-5`, default `anthropic-claude-sonnet-5-5`, fast `openai-gpt-6-luna`; per-agent `model:` binding UNVERIFIED — no agent-file surface is documented at all, so sync writes no `model:` line anywhere), `hooks-settings.json.tmpl` (the PreToolUse snippet for the user's `~/.adal/settings.json`, merged by hand — sync writes NO hook file) (no agents/commands/rules/settings file surface — no project agent-file dir, no custom-command dir, no rules dir and no project settings file are documented; skills only in `.adal/skills/`; no main-file template — Adal reads `AGENTS.md` natively, on every turn) |
 | `adapters/hermes/` | `.hermes/` mapping, Hermes model names (Hermes `provider/model` slugs with a slash — strong `anthropic/claude-opus-4.6`, default `anthropic/claude-sonnet-4.6`, fast `deepseek/deepseek-v3.2`; per-agent `model:` binding UNVERIFIED — no agent-file surface is documented at all, so sync writes no `model:` line anywhere), `hooks-config.yaml.tmpl` (the pre_tool_call snippet for the user's `~/.hermes/config.yaml`, merged by hand — sync writes NO hook file; `fail_closed` deliberately NOT set — the studio's translators are fail-open by design) (no agents/commands/rules/settings file surface — no project agent-file dir, no custom-command dir, no rules dir and no project settings file are documented; skills only in `.hermes/skills/`, flat — no required category level; no main-file template — Hermes reads `AGENTS.md` natively, at session start; a `.hermes.md` must NEVER be generated, it outranks `AGENTS.md`) |
+| `adapters/kilocode/` | `.kilo/` mapping, Kilo Code model names (Anthropic `provider/model` refs — strong `anthropic/claude-opus-5-5`, default `anthropic/claude-sonnet-5-5`, fast `anthropic/claude-haiku-5-5`; CANDIDATE — `kilo models anthropic` returns "Provider not found: anthropic" with no Anthropic key, so the ids are NOT verified against the CLI's catalog; per-agent `model:` binding doc-verified — the agent docs + the installed CLI's own kilo-config skill show `model:` pinning a specific model in `provider/model` format), agent generation (name from filename, `mode: all` on every agent, no `permission:` map — no per-role derivation exists in core/), command generation (workflows with fresh frontmatter `description` + `agent` + `model`, body verbatim from core/), rule generation (plain Markdown, text unchanged, + `instructions` entries in `.kilo/kilo.jsonc`), `kilo.jsonc` generation (strict JSON, default-tier model, `default_agent: "code"`, no `{env:...}`, no `apiKey`) (no `.kilocodemodes`, no `KILOCODE.md` — Kilo reads `AGENTS.md` natively; no translator — Kilo has no shell-hook system; the hook runs as a git pre-commit check) |
 | `adapters/cursor-opencode/` | Nothing extra — shares the `AGENTS.md` view and `.agents/` |
 
 Codex and Antigravity share one generated `.agents/` view, so one
@@ -974,11 +976,133 @@ official docs warn are NOT for agent work) and NOT Meta's
 Hermes JavaScript engine — see
 `adapters/hermes/adapter.yaml`.
 
+### Kilo Code — why it gets its own copies
+
+Kilo Code gets its own skill, agent, command, rule AND
+settings copies — the fullest view of any harness, because
+Kilo is the only harness with all five surfaces — on the
+same treatment Gemini CLI, Qoder CLI, Kimi Code CLI, Qwen
+Code CLI, Trae, Kiro, CodeBuddy, Grok, OpenClaw, Pi, Adal
+and Hermes need: the shared `.agents/` copies start with
+the HTML generated header, and Kilo's frontmatter parse
+needs `---` on line 1. PROVED 2026-12-03 with the installed
+7.8.40: `kilo debug skill` in the repo listed 0 of the 316
+core skills from the shared `.agents/skills/` copies (only
+the builtin `kilo-config` skill); a discriminating probe in
+a scratch project then showed a skill from
+`.agents/skills/` WITH the HTML header is NOT discovered,
+the same skill with the header stripped IS discovered, and
+a `.kilo/skills/` copy with the generated marker as a YAML
+comment inside the frontmatter IS discovered. So the view
+carries its own `.kilo/skills/` copies with the YAML-comment
+marker (the file still starts with `---`), exactly like the
+Gemini, Qoder, Kimi, Zed, Qwen, Trae, Kiro, CodeBuddy,
+Grok, Pi, Adal and Hermes copies. Longest core description
+is 156 chars (0 of 316 over Kilo's 1024-char cap); largest
+skill file is 60,379 bytes. `kilo debug skill` in the repo
+lists 317 entries — the 316 project skills plus the builtin
+`kilo-config`.
+
+Agents live in `.kilo/agents/<name>.md` with the name from
+the FILENAME — sync strips the core `name:` line and writes
+no `name:` line. The `model:` line IS the binding: Kilo pins
+a model per agent in `provider/model` format — doc-verified
+(the agent docs + the installed CLI's own `kilo-config`
+skill both show `model:` pinning a specific model that
+way), so sync writes one tier-resolved `model:` line per
+agent. The tier ids themselves are CANDIDATE, not settled:
+`kilo models anthropic` on the installed 7.8.40 returns
+"Provider not found: anthropic" with no Anthropic key
+configured, so the claude-*-5-5 ids are NOT verified against
+the CLI's catalog — re-check once a real Anthropic key
+exists. Every agent carries `mode: all` (every core agent
+is both user-selectable and delegable; no primary/subagent
+split is made here). No `permission:` map is generated: no
+per-role permission derivation exists in `core/`, and
+inventing one from role names would be a guess — Kilo's
+defaults apply. A per-role permission derivation is an open
+item, not a hidden default. Legacy `.kilocodemodes` is NOT
+generated (agent-md only).
+
+Commands are workflows in `.kilo/commands/<name>.md` — the
+filename without `.md` is the slash command. Fresh
+frontmatter per command: `description` (from core,
+json.dumps-quoted so strict YAML holds), `agent` (the FIRST
+`agent:` step in the core chain — the one that starts the
+run; 25 of the 110 commands have more than one distinct
+agent in the chain, and the rest of the chain runs by
+delegation from the body), `model` (tier-resolved —
+per-workflow model binding). Body = the core command body
+verbatim. Command names do NOT match skill names 1:1
+(measured: 94 of the 110 command names are not skill dir
+names), so the chain — not a name match — is what the test
+proves. `/goal` is reserved in Kilo (a command named `goal`
+is ignored under that name) — no core command is named
+`goal`, so nothing collides.
+
+Rules are the one surface Kilo carries in FULL text, unlike
+OpenClaw, Pi, Adal and Hermes (roster-only): plain Markdown
+files in `.kilo/rules/`, text unchanged below the generated
+header (the Grok shape), and every rule ALSO wired as an
+`instructions` entry in the project `.kilo/kilo.jsonc`.
+Precedence: agent prompt > project instructions > `AGENTS.md`
+> global. The project kilo.jsonc is generated as STRICT JSON
+(a valid JSONC subset): `$schema`, `model` (the default-tier
+model), `default_agent: "code"`, `instructions` (one entry
+per rule file). It carries NO secrets and NO `{env:...}` — a
+project kilo.jsonc containing any `{env:...}` reference is
+REJECTED as a whole, so provider config lives ONLY in the
+global `~/.config/kilo/kilo.jsonc`. `kilo debug config`
+proves the shape on the installed 7.8.40: exit 0, the
+`$generated` first key silently stripped, relative
+instruction paths resolved to absolute.
+
+The hook is a git pre-commit check, like OpenClaw, Trae,
+Zed and Codex — NOT a real hook mechanism: Kilo has NO
+shell-hook system (no PreToolUse / JSON-over-stdin /
+exit-code-2-to-block contract), so there is no hook file to
+copy and no translator to write. Blocking a tool call needs
+a TypeScript plugin (`.kilo/plugin/`,
+`tool.execute.before` throws to block), a separate build,
+not a generated file. And `kilo run --pure` skips external
+plugins, so the golden run must NEVER use `--pure` once the
+plugin exists.
+
+**Golden run NOT RUN YET, honestly recorded** — the loop is
+a separate later step on Sir's go. The CLI IS installed
+(`@kilocode/cli@7.8.40`, 2026-12-03, on Sir's go, verified
+`~/.local/bin/kilo --version` → 7.8.40; the shell installer
+was NOT used — it needs its own explicit go) and the
+LLMSwitch provider path (RELAY-OK + file-write probe) is
+proved at landing, after the gate — the probes run as the
+last step of this build, and their result is recorded in
+PROOF-LOG.md §2 in
+`workspace/devpeak-live-tests-proof/wave4-kilocode/`; until
+they run, the provider block is a research sketch, not a
+proved config. Once proved, the loop can run headless via
+`kilo run --auto --format json` with Step-5-Preview serving
+every tier through the relay — but that proves harness
+mechanics, NOT a Kilo/Anthropic model. What is proved is
+the view (sync drift zero, 5,688/5,688 simulated cells), every skill
+discovered by the installed CLI itself (`kilo debug skill`:
+317 entries), every agent/command/rule file parsing under
+Kilo's frontmatter shape, and the pre-commit hook proof
+(shim + package byte-identical, staged secret blocked,
+clean file passed). The VS Code extension side is NOT proved
+(CLI-first; extension proof needs VS Code + Xvfb). Kilo
+reads `AGENTS.md` natively at the project root, so there is
+no `KILOCODE.md`. Version watch: npm `next: 1.0.8` suggests
+a v1 line is coming — re-check `npm view @kilocode/cli
+version` at build time. Anaconda owns Kilo since Jul 2026:
+code stays MIT and open, but enterprise governance is
+Anaconda's stated direction — watch for license/packaging
+changes on the v1 line.
+
 ## The sync contract
 
 `scripts/sync_harnesses.py` reads `core/` + `adapters/` and generates
 `.claude/`, `.agents/`, `.codex-plugin/`, `.gemini/`, `.qoder/`,
-`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `.grok/`, `.pi/`, `.adal/`, `.hermes/`, `skills/` (OpenClaw), `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
+`.kimi-code/`, `.zed/`, `.github/`, `.qwen/`, `.trae/`, `.kiro/`, `.codebuddy/`, `.grok/`, `.pi/`, `.adal/`, `.hermes/`, `.kilo/`, `skills/` (OpenClaw), `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`. Generated views are committed so a clone
 works without running anything, but nobody edits them by hand. CI
 fails the PR if a generated file differs from the sync output.
 
