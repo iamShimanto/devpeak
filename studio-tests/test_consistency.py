@@ -36,10 +36,20 @@ EXPECTED_SKILLS = 316
 EXPECTED_RULES = 35
 EXPECTED_COMMANDS = 110
 EXPECTED_TEMPLATES = 180
-# The current-counts line the README must carry (added in Phase 13;
-# update it in the same step as the roster).
-CURRENT_COUNTS_LINE = ("Current: 123 agents, 316 skills, 35 rules, "
-                       "110 commands, 180 templates.")
+# The README is user-facing only: it must never carry project-progress
+# content (counts snapshots, live-proof marks, test totals). Those live
+# in docs/COVERAGE.md, docs/HARNESS-MAP.md and docs/EVAL-REPORT.md.
+# (Policy set 2026-12-04: a user only uses the studio — what the
+# project is doing now is not README content.)
+FORBIDDEN_README_PROGRESS = (
+    "Current: 123 agents, 316 skills, 35 rules, 110 commands, 180 templates.",
+    "Live proof",
+    "✅",
+    "🔶",
+    "⏳",
+    "4,906",
+    "5,688",
+)
 PHASE_STEP_NAME_RE = re.compile(r"(phase|step)[-_ ]?\d", re.IGNORECASE)
 TREE_DIRS = ("core", "scripts", "docs", "studio-tests", "examples")
 
@@ -96,11 +106,12 @@ class TestHouseRules(unittest.TestCase):
 
 
 class TestDocsStateTrueCounts(unittest.TestCase):
-    def test_readme_states_current_counts(self):
+    def test_readme_carries_no_progress_status(self):
         text = read_text(os.path.join(ROOT, "README.md"))
-        self.assertIn(CURRENT_COUNTS_LINE, text,
-                      "README must carry the current-counts line: %r"
-                      % CURRENT_COUNTS_LINE)
+        bad = [m for m in FORBIDDEN_README_PROGRESS if m in text]
+        self.assertEqual(bad, [],
+                         "README must not carry project-progress content: %s"
+                         % bad)
 
     def test_coverage_doc_states_true_totals(self):
         text = read_text(os.path.join(ROOT, "docs", "COVERAGE.md"))
