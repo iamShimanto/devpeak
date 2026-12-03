@@ -37,6 +37,11 @@
       "passed": 199,
       "total": 199
     },
+    "test_install_script": {
+      "failed": 0,
+      "passed": 38,
+      "total": 38
+    },
     "test_memory": {
       "failed": 0,
       "passed": 11,
@@ -53,9 +58,9 @@
       "total": 3488
     }
   },
-  "generated_at": "2026-12-03T10:33:40.275966Z",
+  "generated_at": "2026-12-03T18:35:43.938283Z",
   "generated_by": "studio-tests/run_tests.py",
-  "git_head": "d621167",
-  "passed": 4906,
-  "total": 4906
+  "git_head": "71da916",
+  "passed": 4944,
+  "total": 4944
 }
