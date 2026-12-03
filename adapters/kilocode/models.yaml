@@ -1,0 +1,28 @@
+# Kilo Code model mapping: model_tier (core) -> Kilo model.
+# CANDIDATE — NOT verified against the installed CLI's catalog
+# (2026-12-03, @kilocode/cli@7.8.40): `kilo models anthropic`
+# returns "Provider not found: anthropic" with no Anthropic key
+# configured, so the provider is not loaded and the ids below
+# cannot be checked against `kilo models <provider>` yet.
+# Re-check once an Anthropic key exists; change names here,
+# never in core/. Core files name only the tier.
+# Candidates from the research (PROOF-LOG.md §8): Kilo model
+# ids are always `provider/model`; 500+ models are claimed.
+#   strong: anthropic/claude-opus-5-5 — flagship reasoning;
+#     directors, architect, security lead, code reviewer.
+#   default: anthropic/claude-sonnet-5-5 — standard model;
+#     leads and most specialists.
+#   fast: anthropic/claude-haiku-5-5 — cheap, fast model;
+#     docs, changelog, formatting, scaffolding.
+# Alternatives in circulation Nov 2026 (from the research):
+#   strong: anthropic/claude-fable-5-1, openai/gpt-6-astra
+#   default: (no recorded alternative)
+#   fast: (no recorded alternative)
+# Frontier names in circulation Nov 2026: GPT-6 Astra,
+# Claude Fable 5.1, Gemini 3.8 Flash.
+# The golden run does NOT use these: it runs Step-5-Preview
+# via LLMSwitch for ALL tiers (harness mechanics only) — the
+# tier mapping is for real use.
+strong: anthropic/claude-opus-5-5
+default: anthropic/claude-sonnet-5-5
+fast: anthropic/claude-haiku-5-5

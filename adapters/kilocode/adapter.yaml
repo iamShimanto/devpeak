@@ -1,0 +1,229 @@
+# Kilo Code adapter (Wave 4, first harness).
+#
+# Kilo Code is a GUI-first AI coding agent with a real CLI: MIT,
+# Kilo-Org/kilocode, ~28.1k stars, a fork of Roo Code (ex-Cline)
+# rebuilt on OpenCode, acquired by Anaconda Jul 2026. Extension
+# kilocode.Kilo-Code, ~1.78M installs (2026-12-03). The CLI is the
+# golden-run path — `kilo run --auto --format json` — no GUI, no
+# Xvfb, no VS Code needed. Install: `npm install -g
+# @kilocode/cli@7.8.40` (verified live 2026-12-03: `npm view`
+# -> 7.8.40, installed first try in 44s at ~/.local/bin/kilo,
+# `--version` -> 7.8.40; the shell installer
+# `curl -fsSL https://kilo.ai/cli/install | bash` needs its own
+# explicit go and was NOT used). Config lives in kilo.jsonc
+# (project ./kilo.jsonc or .kilo/kilo.jsonc; global
+# ~/.config/kilo/kilo.jsonc). Sources: kilo.ai/docs/customize/
+# skills, /customize/custom-modes, /customize/custom-rules,
+# /customize/workflows, /automate/extending/plugins,
+# /code-with-ai/platforms/cli, /code-with-ai/platforms/
+# cli-reference; the installed CLI's own bundled `kilo-config`
+# skill (the authoritative config reference on 7.8.40); all
+# checked 2026-12-03. Full evidence in
+# workspace/devpeak-live-tests-proof/wave4-kilocode/
+# (PROOF-LOG.md §1-§13, RESEARCH.md).
+harness: kilocode
+display_name: Kilo Code
+home_page: https://kilo.ai
+docs:
+  overview: https://kilo.ai/docs/
+  skills: https://kilo.ai/docs/customize/skills
+  agents: https://kilo.ai/docs/customize/custom-modes
+  rules: https://kilo.ai/docs/customize/custom-rules
+  commands: https://kilo.ai/docs/customize/workflows
+  plugins: https://kilo.ai/docs/automate/extending/plugins
+  cli: https://kilo.ai/docs/code-with-ai/platforms/cli
+  cli-reference: https://kilo.ai/docs/code-with-ai/platforms/cli-reference
+  install: https://kilo.ai/docs/getting-started/installing
+  source: https://github.com/Kilo-Org/kilocode
+dirs:
+  # Skills: .kilo/skills/<name>/SKILL.md — Kilo implements
+  # Agent Skills natively (SKILL.md with YAML frontmatter +
+  # Markdown body; name: required, max 64 chars, must match
+  # the parent directory name; description: required, max
+  # 1024 chars). Discovery scans .kilo/skills/, .agents/
+  # skills/ and .claude/skills/ in the project without config
+  # — BUT the shared .agents/skills/ copies cannot serve
+  # Kilo: every one starts with the HTML generated header,
+  # and Kilo's frontmatter parse needs `---` on line 1.
+  # PROVED 2026-12-03 with the installed 7.8.40: `kilo debug
+  # skill` in the repo listed 0 of the 316 core skills (only
+  # the builtin kilo-config skill); a discriminating probe in
+  # a scratch project then showed a skill from
+  # .agents/skills/ WITH the HTML header is NOT discovered,
+  # the same skill with the header stripped IS discovered,
+  # and a .kilo/skills/ copy with the generated marker as a
+  # YAML comment inside the frontmatter IS discovered. So
+  # the view carries its own .kilo/skills/ copies with the
+  # YAML-comment marker (the file still starts with `---`),
+  # exactly the Gemini/Qoder/Kimi/Zed/Qwen/Trae/Kiro/
+  # CodeBuddy/Grok/Pi/Adal/Hermes shape. Longest core
+  # description is 156 chars (0 of 316 over the 1024 cap);
+  # largest skill file is 60,379 bytes. The core skill files
+  # carry no extra frontmatter keys beyond name: +
+  # description: + the marker comment, so nothing is lost.
+  # Project skills NEVER execute embedded shell commands
+  # (untrusted marker) — the core skill files carry no
+  # shell commands, so nothing is lost there either.
+  skills: .kilo/skills
+  # Agents: .kilo/agents/<name>.md — Markdown + YAML
+  # frontmatter (current, recommended format). The agent
+  # name comes from the FILENAME, not frontmatter — `name:`
+  # is never written, so sync strips the core `name:` line.
+  # Frontmatter: description (from core, quoted), `model:`
+  # (tier-resolved from models.yaml — THE binding: Kilo
+  # pins a model per agent in `provider/model` format),
+  # `mode: all` on every agent (every core agent is both
+  # user-selectable and delegable — the research
+  # recommendation; no primary/subagent split is made here).
+  # No `permission:` map is generated: no per-role
+  # permission derivation exists in core/, and inventing one
+  # from role names would be a guess — Kilo's defaults apply
+  # (ask on first use per tool; `kilo run --auto`
+  # auto-approves for the golden run). A per-role
+  # permission derivation is an open item, not a hidden
+  # default. Body = the core agent text unchanged. Built-ins
+  # (code, plan, ask, debug) are Kilo's own; `orchestrator`
+  # is deprecated. Legacy `.kilocodemodes` is NOT generated
+  # (agent-md only — the extension-side loop does not need
+  # it yet; see the notes below).
+  agents: .kilo/agents
+  # Rules: .kilo/rules/<name>.md — plain Markdown, NO YAML
+  # frontmatter (Kilo's rule files are plain Markdown; the
+  # generated header is an HTML comment, not frontmatter).
+  # The rule text itself is unchanged below the header (the
+  # Grok shape). Every rule is ALSO wired as an
+  # `instructions` entry in the project .kilo/kilo.jsonc
+  # (paths only — no secrets, and project config must not
+  # contain `{env:...}` anyway). Precedence: agent prompt >
+  # project instructions > AGENTS.md > global. Flat
+  # structure, descriptive names (no nested dirs).
+  rules: .kilo/rules
+  # Commands: .kilo/commands/<name>.md — workflows ARE slash
+  # commands (filename without .md is the command name, e.g.
+  # .kilo/commands/submit-pr.md -> /submit-pr). Fresh
+  # frontmatter per command: `description` (from core,
+  # json.dumps-quoted so strict YAML holds), `agent` (the
+  # FIRST agent: step in the core chain — the one that
+  # starts the run; 25 of the 110 commands have more than
+  # one distinct agent in the chain, and the rest of the
+  # chain runs by delegation from the body), `model`
+  # (tier-resolved from models.yaml — per-workflow model
+  # binding). The core frontmatter fields name:/cost:/
+  # model_tier:/group: do NOT ride along: the name comes
+  # from the filename, cost: and group: are DevPeak-internal
+  # metadata Kilo has no field for, and model_tier: is
+  # replaced by model:. Body = the core command body
+  # verbatim (the Chain table + steps — the loop follows the
+  # chain, it does not assume command names match skill
+  # names 1:1; measured 94/110 differ, the OpenClaw caveat).
+  # `/goal` is reserved in Kilo (a command named `goal` is
+  # ignored under that name) — no core command is named
+  # `goal`, so nothing collides.
+  commands: .kilo/commands
+  # Settings: .kilo/kilo.jsonc — the project config (the
+  # .kilo/ one wins over a root kilo.jsonc). Generated as
+  # STRICT JSON (a valid JSONC subset) so the fresh-install
+  # test can parse it: $schema, `model` (the default-tier
+  # model from models.yaml), `default_agent: "code"` (Kilo's
+  # own built-in default primary agent), `instructions`
+  # (one entry per rule file, .kilo/rules/<name>.md). NO
+  # secrets and NO `{env:...}` anywhere in the file — a
+  # project kilo.jsonc containing any `{env:...}` reference
+  # is REJECTED as a whole (its model and permission rules
+  # silently stop applying), so provider config lives ONLY
+  # in the global ~/.config/kilo/kilo.jsonc (see the
+  # LLMSwitch note below). No `permission:` block is
+  # generated either (user-level choice, not derivable from
+  # core/ — same reason as the agent permission note above).
+  settings: .kilo/kilo.jsonc
+# Hooks: Kilo has NO shell-hook system (no PreToolUse /
+# JSON-over-stdin / exit-code-2-to-block contract). The
+# secret-scan needs a TypeScript PLUGIN
+# (.kilo/plugin/devpeak-secret-scan.ts, `tool.execute.before`
+# throws to block) — a NEW build item, bigger than the
+# hooks.json translators the other harnesses use. It is NOT
+# built in this landing: the hook runs as a git pre-commit
+# check (hook_mode kilo-precommit in
+# scripts/fresh_install_test.py), the same shape as
+# OpenClaw/Trae/Zed/Codex. There is NO translator script:
+# nothing to translate, because no Kilo event carries a tool
+# call to a shell hook. Do NOT fake a live block until the
+# plugin is built and proved with a planted secret — and
+# `kilo run --pure` skips external plugins, so the golden
+# run must NEVER use --pure once the plugin exists.
+hook_mode: kilo-precommit
+hook_wiring: .kilo/kilo.jsonc
+# Kilo reads AGENTS.md natively at the project root
+# (filename must be uppercase; per-directory AGENTS.md
+# files load when the agent reads files in that directory),
+# so there is no KILOCODE.md — the repo's AGENTS.md IS the
+# main file, and generating a second copy would make the two
+# drift. The project must be the agent's working directory
+# for .kilo/ + AGENTS.md to load (`kilo run --dir
+# <project>`); Kilo walks up from the cwd to the git
+# worktree root checking config dirs.
+main_file: AGENTS.md
+models_file: adapters/kilocode/models.yaml
+install_doc: docs/INSTALL-KILOCODE.md
+# Notes / open items (recorded, not solved here):
+# - CLI INSTALLED 2026-12-03 on Sir's go (exact package
+#   @kilocode/cli@7.8.40): `npm install -g --prefix
+#   ~/.local @kilocode/cli@7.8.40` — exit 0 first try in
+#   44s, 3 packages; `~/.local/bin/kilo --version` ->
+#   7.8.40. The OpenClaw EPERM-chown lesson did NOT bite
+#   here (no --no-bin-links needed this time); the npm
+#   account suspension (iamshimanto, 72h from 2026-12-03
+#   14:20 +06) does not block installs (read-only allows
+#   install/browse). The shell installer was NOT used
+#   (needs its own explicit go).
+# - Tier models are CANDIDATE, not settled (see
+#   models.yaml): `kilo models anthropic` on the installed
+#   7.8.40 returns "Provider not found: anthropic" with no
+#   Anthropic key configured, so the claude-*-5-5 ids are
+#   NOT verified against the CLI's catalog. Re-check once an
+#   Anthropic key exists. The golden run uses LLMSwitch
+#   Step-5-Preview for ALL tiers (mechanics only) — the tier
+#   mapping is for real use.
+# - LLMSwitch (custom OpenAI-compatible provider) is PROVED
+#   at landing (RELAY-OK + file-write probe, see
+#   PROOF-LOG.md §2): the provider block MUST live in the
+#   GLOBAL ~/.config/kilo/kilo.jsonc (project config rejects
+#   `{env:...}` — see dirs.settings above); the model id is
+#   passed through unchanged; a custom model entry needs a
+#   `limit.context` / `limit.output` block or Kilo's
+#   automatic context compaction turns off and long sessions
+#   fall over with no obvious cause. The wrapper reads the
+#   key from ~/.claude/settings.json in memory only, never
+#   in a file/log/arg. Model served is Step-5-Preview via
+#   the relay — harness mechanics only, NOT a Kilo/Anthropic
+#   model. A real-model run needs a real provider key via
+#   Secure Vault (Sir's call).
+# - `kilo run` has NO --timeout flag — wrap the call with
+#   the shell `timeout` command. Exit 0 does NOT mean the
+#   task was done (a model that edited nothing also exits
+#   0), so every golden-run step must be verified on disk.
+#   No --message-file either — the prompt goes as a
+#   positional argument.
+# - Telemetry is ON by default — disable in the GLOBAL
+#   kilo.jsonc (`{ "experimental": { "openTelemetry":
+#   false } }`), not in the generated project file (a
+#   user/global concern, not the studio view's business).
+# - The TS plugin hook (.kilo/plugin/
+#   devpeak-secret-scan.ts) is a SEPARATE later build on
+#   Sir's go — NOT this landing. Until it lands, the secret
+#   scan is pre-commit only (fail-open inside a Kilo
+#   session, fail-closed at commit time).
+# - `.kilocodemodes` (legacy extension-modes file) is NOT
+#   generated — agent-md only, unless the extension-side
+#   loop needs it. The VS Code extension side itself is
+#   NOT proved in this landing (CLI-first; extension proof
+#   needs VS Code + Xvfb on this VM, same class of work as
+#   the blocked VS Code/Zed runs).
+# - Version watch: npm `next: 1.0.8` suggests a v1 line is
+#   coming, and the CLI ships near-daily releases — re-check
+#   `npm view @kilocode/cli version` at build time and pin
+#   the exact version installed (7.8.40 here).
+# - Anaconda ownership (acquired Jul 2026): code stays MIT
+#   and open, but enterprise governance is Anaconda's stated
+#   direction — watch for license/packaging changes on the
+#   v1 line.
