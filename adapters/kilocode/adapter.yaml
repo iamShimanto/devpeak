@@ -8,8 +8,8 @@
 # Xvfb, no VS Code needed. Install: `npm install -g
 # @kilocode/cli@7.8.40` (verified live 2026-12-03: `npm view`
 # -> 7.8.40, installed first try in 44s at ~/.local/bin/kilo,
-# `--version` -> 7.8.40; the shell installer
-# `curl -fsSL https://kilo.ai/cli/install | bash` needs its own
+# `--version` -> 7.8.40; the shell installer (a download
+# piped into a shell, at kilo.ai/cli/install) needs its own
 # explicit go and was NOT used). Config lives in kilo.jsonc
 # (project ./kilo.jsonc or .kilo/kilo.jsonc; global
 # ~/.config/kilo/kilo.jsonc). Sources: kilo.ai/docs/customize/

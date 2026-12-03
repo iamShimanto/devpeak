@@ -127,8 +127,8 @@ whole `.kilo/` directory and `AGENTS.md` into your project
    account suspension (iamshimanto, 72 h from 2026-12-03
    14:20 +06) does not block installs (read-only allows
    install/browse). The shell installer
-   `curl -fsSL https://kilo.ai/cli/install | bash` needs its
-   own explicit go — do NOT use it. The VS Code extension
+   `curl -fsSL https://kilo.ai/cli/install
+   | bash` needs its own explicit go — do NOT use it. The VS Code extension
    is `kilocode.Kilo-Code` (~1.78M installs, 4.5 stars) —
    CLI-first in this landing; the extension side is NOT
    proved (needs VS Code + Xvfb on this VM, same class of
