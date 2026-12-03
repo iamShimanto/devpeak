@@ -13,23 +13,49 @@ your rules at every step. It works in 18 harnesses, from one shared core:
 agents and skills are written once in `core/` and adapted per harness,
 never rewritten per harness.
 
-## Quickstart
+## Install and use
 
 Five minutes from clone to your first run.
 
-1. Clone the repo:
+**Install — pick one:**
 
-   ```bash
-   git clone https://github.com/iamShimanto/devpeak.git
-   ```
+- Easiest, no clone — download the installer and run it (it only
+  copies files; read it first if you like — it is
+  [install.sh](install.sh)):
 
-2. Copy your harness's view into your project — see the table below.
-3. Open the project in your harness and run `/start` with a one-sentence
-   goal, for example: "a task tracker with login, lists and due dates".
-   Then follow the loop: `/brief` → `/spec` → `/crud` → `/tdd` →
-   `/review` → `/release`.
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/iamShimanto/devpeak/main/install.sh \
+    -o /tmp/devpeak-install.sh
+  bash /tmp/devpeak-install.sh --harness pi --project ~/my-project
+  ```
 
-## Install
+- From a clone:
+
+  ```bash
+  git clone https://github.com/iamShimanto/devpeak.git
+  ./install.sh --harness pi --project ~/my-project
+  ```
+
+  Leave the flags out and it asks which harness and which project.
+  Any of the 18 harnesses works — `--harness` takes the id from the
+  table below.
+
+- Manual, no script: copy your harness's files into your project
+  yourself — the table below says what to copy. Example — Claude
+  Code: copy `.claude/` and `AGENTS.md` into your project folder.
+
+Then open your project in that harness. Done — the studio is ready.
+
+**Use — 3 steps:**
+
+1. Type `/start` and write your goal in one sentence, for example:
+   "a task tracker with login, lists and due dates".
+2. Answer its questions about stack and constraints. It writes the brief.
+3. Then run the commands in order: `/brief` → `/spec` → `/crud` →
+   `/tdd` → `/review` → `/release`. Each one does its job and hands
+   over to the next — you just read, answer, and approve.
+
+## All harnesses
 
 Pick your harness. Copy the view folder(s) plus `AGENTS.md` into your
 project root, then open the project in that harness. Full steps, sign-in
@@ -67,18 +93,17 @@ copies it needs.
 
 ## The loop
 
-Seven commands take a goal from a sentence to a release. Each one is a
-chain of agents and skills, defined once in `core/commands/`.
+Seven commands take a goal from a sentence to a release.
 
-| Command | What happens |
+| Command | What it does |
 | --- | --- |
-| `/start` | Say the goal in one sentence. The producer asks the stack and constraints, then writes the brief. |
-| `/brief` | The goal becomes a one-page brief: milestones, task list, risks. |
-| `/spec` | The technical director writes the spec: data model, API contract, tasks. |
-| `/crud` | Developers build it module by module — route, service, repository, schema, test. |
-| `/tdd` | Tests first: a failing test, then the smallest code that turns it green. |
-| `/review` | The code reviewer checks correctness, security basics, readability and coverage — verdict APPROVED or NEEDS CHANGES. |
-| `/release` | Changelog, version and deploy checklist. |
+| `/start` | You tell it your goal in one sentence. |
+| `/brief` | It turns the goal into a one-page plan: milestones, tasks, risks. |
+| `/spec` | It writes the technical spec: data, API, tasks. |
+| `/crud` | It builds the feature, module by module, with tests. |
+| `/tdd` | It writes the failing test first, then the code that turns it green. |
+| `/review` | It reviews the code and says APPROVED or NEEDS CHANGES. |
+| `/release` | It writes the changelog, version and deploy checklist. |
 
 ## What you get
 

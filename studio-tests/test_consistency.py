@@ -5,7 +5,7 @@ docs state the true counts, and the house rules hold:
 - every agent is listed in AGENTS.md (105 checks);
 - no file name carries a phase/step name;
 - no harness model name appears anywhere in core/;
-- the README states the current counts;
+- the README carries no project-progress content;
 - docs/COVERAGE.md states the true coverage totals;
 - the generated indexes list every skill, agent and command;
 - validate_core.py --skip-report-check lets the eval harness check
